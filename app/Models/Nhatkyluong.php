@@ -1,0 +1,27 @@
+<?php
+
+namespace App\Models;
+
+use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Model;
+
+class Nhatkyluong extends Model
+{
+    use HasFactory;
+    public function nhanvien() {
+        return $this->belongsTo(Nhanvien::class);
+    }
+
+    protected $table = 'nhatkyluongs';
+
+     protected $fillable = [
+        'id',
+        'luong_thang',
+        'nhanvien_id',
+        'tro_cap_quan_ly',
+        'bao_hiem',
+        'quy_cong_doan',
+        'ngay_ap_dung',
+        'ngay_ket_thuc',
+    ];
+}

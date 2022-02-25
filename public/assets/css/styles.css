@@ -1,0 +1,106 @@
+* {
+  box-sizing: inherit;
+}
+
+html {
+  box-sizing: border-box;
+  font-family: DejaVu Sans !important;
+  font-size: 62.5%;
+}
+
+.m-t-80 {
+  margin-top: 80px;
+}
+
+.d-flex {
+  display: flex;
+  align-items: center;
+}
+
+p {
+  margin: 0;
+  padding: 0;
+}
+
+h1, h2, h3, h4, h5, p {
+  font-size: 1.6rem;
+  line-height: 2.6rem;
+}
+
+tr, td {
+  line-height: 2rem;
+  height: 2rem;
+}
+
+.header {
+  font-family: DejaVu Sans !important;
+}
+.header-logo img {
+  width: 300px;
+}
+.header-text {
+  text-align: center;
+}
+.header-text-heading h2 {
+  text-transform: uppercase;
+  font-weight: 400;
+  font-size: 2rem;
+}
+.header-text-heading h3 {
+  font-weight: 400;
+}
+.header-text-heading p {
+  font-size: 1.8rem;
+}
+.header-text-date {
+  font-size: 1.6rem;
+  font-weight: 400;
+}
+.header-title h2 {
+  text-align: center;
+  font-size: 2rem;
+  font-weight: 350;
+  text-transform: uppercase;
+}
+
+.content {
+  font-family: DejaVu Sans !important;
+}
+.content i {
+  font-size: 1.6rem;
+}
+
+.table {
+  font-family: DejaVu Sans !important;
+}
+.table th {
+  font-size: 1.6rem;
+  border: 1px solid #000;
+}
+.table td {
+  font-size: 1.6rem;
+  border: 1px solid #000;
+}
+.table td .content td {
+  width: auto;
+}
+.table td:first-child {
+  text-align: center;
+}
+.table td:nth-child(3) {
+  text-align: right;
+}
+.table .colspan td {
+  font-weight: 700;
+}
+.table .colspan td:nth-child(2) {
+  text-align: right;
+}
+.table .colspan td:first-child {
+  text-align: right;
+}
+.table .colspan td:last-child {
+  text-align: left;
+}
+
+/*# sourceMappingURL=styles.css.map */
