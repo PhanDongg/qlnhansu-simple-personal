@@ -1,11 +1,13 @@
 <?php
 
+use App\Http\Controllers\AjaxController;
 use App\Http\Controllers\LuongthangController;
 use App\Http\Controllers\NhanvienController;
 use App\Http\Controllers\NhatkyluongController;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\PDFController;
 use App\Models\Luongthang;
+use Carbon\Carbon;
 
 /*
 |--------------------------------------------------------------------------
@@ -39,8 +41,9 @@ Route::get('create/export/{id}', function($id) {
     $luongthang = Luongthang::find($id);
     $data = json_decode($luongthang->data_luong);
      // instantiate and use the dompdf class
+     $month = $luongthang->thang;
      $dompdf = new Dompdf();
-
+    // dd($month);
      $dompdf->loadHtml(view('pdf', ['luongthang' => $luongthang, 'data' => $data]));
      // (Optional) Setup the paper size and orientation
      $dompdf->setPaper('A4', 'portrait');
@@ -49,10 +52,11 @@ Route::get('create/export/{id}', function($id) {
      $dompdf->render();
 
      // Output the generated PDF to Browser
-     $dompdf->stream('demo.pdf', ['Attachment' => false]);
+     $dompdf->stream('Thongbaoluongthang'.$month, ['Attachment' => false]);
 });
 
 // route resource
 Route::resource('nhanvien', NhanvienController::class);
 Route::resource('nhatkyluong', NhatkyluongController::class);
 Route::resource('luongthang', LuongthangController::class);
+Route::get('get-luong-thang', [LuongthangController::class, 'getNV'])->name('getLuong');

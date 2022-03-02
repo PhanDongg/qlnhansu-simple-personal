@@ -143,6 +143,21 @@
                         <input type="date" name="ngay_lam_chinh_thuc" required value="{{$nhanvien->ngay_lam_chinh_thuc}}" class="form-control" id="exampleInputEmail1" aria-describedby="emailHelp">
                         <div id="emailHelp" class="form-text"></div>
                     </div>
+                    <div class="mb-3 col-lg-6">
+                        <label for="exampleInputEmail1" class="form-label">Trạng thái nhân viên</label>
+                        <select name="trang_thai_nhan_vien" class="form-control"   value="{{$nhanvien->trang_thai_nhan_vien}}" id="" >
+                            <option value="{{$nhanvien->trang_thai_nhan_vien}}">{{$nhanvien->trang_thai_nhan_vien}}</option>
+                            <option value=""></option>
+                            <option value="Đang làm việc">Đang làm việc</option>
+                            <option value="Đã nghỉ việc">Đã nghỉ việc</option>
+                        </select>
+                        <div id="emailHelp" class="form-text"></div>
+                    </div>
+                    <div class="mb-3 col-lg-6">
+                        <label for="exampleInputEmail1" class="form-label">Ngày nghỉ việc</label>
+                        <input type="date" name="ngay_nghi_viec"  value="{{$nhanvien->ngay_nghi_viec}}" class="form-control" id="exampleInputEmail1" aria-describedby="emailHelp">
+                        <div id="emailHelp" class="form-text"></div>
+                    </div>
                     <div class="col-lg-12">
                         <button type="submit" class="btn btn-primary ">Submit</button>
                     </div>

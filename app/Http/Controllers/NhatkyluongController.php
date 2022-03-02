@@ -39,13 +39,19 @@ class NhatkyluongController extends Controller
      * @param  \Illuminate\Http\Request  $request
      * @return \Illuminate\Http\Response
      */
-    public function store(NhatkyluongRequest $request)
+    public function store(Request $request)
     {
-
-        $request->validated();
+        // dd($request->all());
         $data = array();
-        $data = request()->all();
-        // dd($data);
+        // $data['luong_thang'] = str_replace(',','',$request->luong_thang);
+        // $data['nhanvien_id'] = $request->nhanvien_id;
+        // $data['tro_cap_quan_ly'] = str_replace(',','',$request->tro_cap_quan_ly);
+        // $data['bao_hiem'] = str_replace(',','',$request->bao_hiem);
+        // $data['quy_cong_doan'] = str_replace(',','',$request->quy_cong_doan);
+        // $data['ngay_ap_dung'] = $request->ngay_ap_dung;
+        // $data['ngay_ket_thuc'] = $request->ngay_ket_thuc;
+        // $data['luong_tb_nam_truoc'] = str_replace(',','',$request->luong_tb_nam_truoc);
+        $data = $request->all();
         $nhatkyluong = Nhatkyluong::create($data);
         if ($nhatkyluong) {
             return redirect()->back()->with('thanhcong', 'Tạo mới thành công');
@@ -86,10 +92,8 @@ class NhatkyluongController extends Controller
      * @param  int  $id
      * @return \Illuminate\Http\Response
      */
-    public function update(NhatkyluongRequest $request, $id)
+    public function update(Request $request, $id)
     {
-        //
-        $request->validated();
         $data = array();
         $data = request()->all();
         $nhatkkyluong = Nhatkyluong::find($id)->update($data);

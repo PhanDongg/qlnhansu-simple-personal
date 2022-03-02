@@ -21,6 +21,7 @@ class Nhatkyluong extends Model
         'tro_cap_quan_ly',
         'bao_hiem',
         'quy_cong_doan',
+        'luong_tb_nam_truoc',
         'ngay_ap_dung',
         'ngay_ket_thuc',
     ];

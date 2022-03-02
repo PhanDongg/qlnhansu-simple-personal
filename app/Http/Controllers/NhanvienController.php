@@ -42,10 +42,12 @@ class NhanvienController extends Controller
     public function store(NhanvienRequest $request)
     {
         //
-
+        // dd($request->all());
         $request->validated();
         $data = array();
         $data = request()->all();
+
+        // dd($data);
         $nhanvien = Nhanvien::create($data);
         if ($nhanvien) {
             return redirect()->back()->with('thanhcong', 'Tạo mới thành công');
@@ -85,10 +87,9 @@ class NhanvienController extends Controller
      * @param  int  $id
      * @return \Illuminate\Http\Response
      */
-    public function update(NhanvienRequest $request, $id)
+    public function update(Request $request, $id)
     {
         //
-        $request->validated();
         $data = array();
         $data = request()->all();
         $nhanvien = Nhanvien::find($id)->update($data);
@@ -109,10 +110,11 @@ class NhanvienController extends Controller
     {
         $id = intval($id);
         $nhanvienNK = Nhanvien::find($id)->nhatky()->get();
+        // dd($nhanvienNK);
         if(count($nhanvienNK)){
             return Redirect()->back()->with('thanhcong', 'Không thể xóa vì đang được sử dụng ở bảng khác');
         } else {
-            $delete = Nhanvien::find($id)->delete();
+            Nhanvien::find($id)->delete();
             return Redirect()->back()->with('thanhcong', 'Xóa thành công');
         }
     }

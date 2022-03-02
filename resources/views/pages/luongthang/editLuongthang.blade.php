@@ -18,10 +18,65 @@
 
     <!-- Page JS Code -->
     <script src="{{ asset('js/pages/tables_datatables.js') }}"></script>
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/cleave.js/1.4.0/cleave.min.js"></script>
+    <script type="text/javascript">
+        $(document).ready(function() {
+
+            new Cleave('#hoa-hong-h1', {
+                numeral: true,
+                numeralThousandsGroupStyle: 'thousand'
+            });
+            new Cleave('#hoa-hong-h2', {
+                numeral: true,
+                numeralThousandsGroupStyle: 'thousand'
+            });
+            new Cleave('#thuong-ki-truoc', {
+                numeral: true,
+                numeralThousandsGroupStyle: 'thousand'
+            });
+            new Cleave('#da-ung', {
+                numeral: true,
+                numeralThousandsGroupStyle: 'thousand'
+            });
+            var thang_df = $('#thang').find(":selected").val();
+            console.log(thang_df);
+            if (thang_df == 1) {
+                $('#month-1').html(11);
+                $('#month-2').html(12);
+
+            } else if (thang_df == 2) {
+                $('#month-1').html(12);
+                $('#month-2').html(thang_df - 1);
+            } else {
+                $('#month-1').html(thang_df - 2);
+                $('#month-2').html(thang_df - 1);
+
+            }
+            $('#thang').change(function() {
+                var thang = $(this).children("option:selected").val();
+                if (thang == 1) {
+                    $('#month-1').html(11);
+                    $('#month-2').html(12);
+
+                } else if (thang == 2) {
+                    $('#month-1').html(12);
+                    $('#month-2').html(thang - 1);
+                } else {
+                    $('#month-1').html(thang - 2);
+                    $('#month-2').html(thang - 1);
+
+                }
+            })
+        });
+    </script>
 @endsection
 
 @section('content')
     <!-- Hero -->
+    <?php
+    use Carbon\Carbon;
+    ?>
     <div class="bg-body-light">
         <div class="content content-full">
             <div class="d-flex flex-column flex-sm-row justify-content-sm-between align-items-sm-center">
@@ -39,7 +94,7 @@
                     </ol>
                 </nav>
             </div>
-            <a href="{{url('/luongthang')}}" style="text-decoration: revert">Black</a>
+            <a href="{{ url('/nhatkyluong') }}" style="text-decoration: revert">Black</a>
         </div>
     </div>
     <!-- END Hero -->
@@ -55,67 +110,117 @@
             @if (Session::has('thanhcong'))
                 <h2 style="color: blue">{{ Session::get('thanhcong') }}</h2>
             @endif
-            <form style="width: 100%" action="{{route('luongthang.update', $luongthang->id)}}" method="post" >
+            <form style="width: 100%" action="{{ route('luongthang.store') }}" method="post">
                 @csrf
-                @method('put')
                 <div class="row">
+
                     <div class="mb-3 col-lg-6">
-                        <label for="exampleInputEmail1" class="form-label">Nhân viên</label>
-                        <select name="nhanvien_id" class="form-control"  required  value="{{$luongthang->nhanvien_id}}" id="" >
-                            <option value="{{$luongthang->nhanvien_id}}">{{$luongthang->nhanvien->ho_ten}}</option>
-                            @foreach($nhanvien as $nv)
-                                <option  value="{{$nv->id}}">{{$nv->ho_ten}}</option>
-                            @endforeach
+                        <label for="exampleInputEmail1" class="form-label">Tháng</label>
+                        <select name="thang" class="form-control" required value="{{ old('thang') }}" id="thang">
+                            <option value="{{ $luongthang->thang }}" selected>{{ $luongthang->thang }}</option>
+                            <option value=""></option>
+                            <option value="1">1</option>
+                            <option value="2">2</option>
+                            <option value="3">3</option>
+                            <option value="4">4</option>
+                            <option value="5">5</option>
+                            <option value="6">6</option>
+                            <option value="7">7</option>
+                            <option value="8">8</option>
+                            <option value="9">9</option>
+                            <option value="10">10</option>
+                            <option value="11">11</option>
+                            <option value="12">12</option>
                         </select>
                     </div>
                     <div class="mb-3 col-lg-6">
-                        <label for="exampleInputEmail1" class="form-label">Tháng</label>
-                        <input type="number" class="form-control" name="thang" required value="{{$luongthang->thang}}" id="exampleInputEmail1" aria-describedby="emailHelp">
+                        <label for="exampleInputEmail1" class="form-label">Hoa hồng quản lý dự án tháng <span
+                                id="month-1"></span>(H1)</label>
+                        <input type="text" class="form-control" name="hoa_hong_thang_5" id="hoa-hong-h1" required
+                            value="{{$dataluong->hoa_hong_thang_5}}" aria-describedby="emailHelp">
                     </div>
 
                     <div class="mb-3 col-lg-6">
                         <label for="exampleInputEmail1" class="form-label">Năm</label>
-                        <input type="number" class="form-control" name="nam" required value="{{$luongthang->nam}}" id="exampleInputEmail1" aria-describedby="emailHelp">
+                        <select name="nam" class="form-control" required value="{{$luongthang->nam}}" id="thang">
+                            <option value="{{$luongthang->nam}}">{{$luongthang->nam}}</option>
+                            <option value=""></option>
+                            <option value="
+                                    <?php
+                                    echo Carbon::now()->year - 1;
+                                    ?>">
+                                <?php
+                                echo Carbon::now()->year - 1;
+                                ?>
+                            </option>
+                            <option value="
+                                            <?php
+                                            echo Carbon::now()->year;
+                                            ?>">
+                                <?php
+                                echo Carbon::now()->year;
+                                ?>
+                            </option>
+                            <option value="
+                                    <?php
+                                    echo Carbon::now()->year + 1;
+                                    ?>">
+                                <?php
+                                echo Carbon::now()->year + 1;
+                                ?>
+                            </option>
+                        </select>
+                    </div>
+                    <div class="mb-3 col-lg-6">
+                        <label for="exampleInputEmail1" class="form-label">Hoa hồng quản lý dự án tháng <span
+                                id="month-2"></span> (H2)</label>
+                        <input type="text" class="form-control" name="hoa_hong_thang_6" id="hoa-hong-h2" required
+                            value="{{$dataluong->hoa_hong_thang_6}}" aria-describedby="emailHelp">
+                    </div>
+                    <div class="mb-3 col-lg-6">
+                        <label for="exampleInputEmail1" class="form-label">Nhân viên</label>
+                        <select name="nhanvien_id" class="form-control" required value="{{ $luongthang->nhanvien->ho_ten }}"
+                            id="">
+                            <option value="{{$luongthang->nhanvien_id}}">{{ $luongthang->nhanvien->ho_ten }}</option>
+                            <option value=""></option>
+                            @foreach ($nhanvien as $nv)
+                                <option value="{{ $nv->id }}">{{ $nv->ho_ten }}</option>
+                            @endforeach
+                        </select>
                     </div>
 
+                    <div class="mb-3 col-lg-6">
+                        <label for="exampleInputEmail1" class="form-label">Thưởng kết quả làm việc trong kỳ làm việc
+                            trước(Th)</label>
+                        <input type="text" class="form-control" name="thuong_ky_truoc" id="thuong-ki-truoc" required
+                            value="{{$dataluong->thuong_ky_truoc}}" aria-describedby="emailHelp">
+                    </div>
                     <div class="mb-3 col-lg-6">
                         <label for="exampleInputEmail1" class="form-label">Tổng số ngày công trong tháng</label>
-                        <input type="number" class="form-control" name="tong_ngay_cong" required  value="{{$dataluong->ngay_cong}}" id="exampleInputEmail1" aria-describedby="emailHelp">
-
-                    </div>
-                    <div class="mb-3 col-lg-6">
-                        <label for="exampleInputEmail1" class="form-label">Ngày nghỉ phép có lương</label>
-                        <input type="number" class="form-control" name="ngay_nghi_co_luong" required value="{{$dataluong->ngay_nghi_co_luong}}" id="exampleInputEmail1" aria-describedby="emailHelp">
-                    </div>
-                    <div class="mb-3 col-lg-6">
-                        <label for="exampleInputEmail1" class="form-label">Ngày nghỉ phép không nhận lương</label>
-                        <input type="number" class="form-control" name="ngay_nghi_khong_luong" required value="{{$dataluong->ngay_nghi_khong_luong}}" id="exampleInputEmail1" aria-describedby="emailHelp">
-
-                    </div>
-                    <div class="mb-3 col-lg-6">
-                        <label for="exampleInputEmail1" class="form-label">Lương các ngày nghỉ phép có lương</label>
-                        <input type="number" class="form-control" name="luong_nghi_phep" required value="{{$dataluong->luong_nghi_phep}}" id="exampleInputEmail1" aria-describedby="emailHelp">
-                    </div>
-                    <div class="mb-3 col-lg-6">
-                        <label for="exampleInputEmail1" class="form-label">Hoa hồng quản lý dự án tháng 5(H1)</label>
-                        <input type="number" class="form-control" name="hoa_hong_thang_5" required value="{{$dataluong->hoa_hong_thang_5}}" id="exampleInputEmail1" aria-describedby="emailHelp">
-                    </div>
-                    <div class="mb-3 col-lg-6">
-                        <label for="exampleInputEmail1" class="form-label">Hoa hồng quản lý dự án tháng 6(H1)</label>
-                        <input type="number" class="form-control" name="hoa_hong_thang_6" required value="{{$dataluong->hoa_hong_thang_6}}" id="exampleInputEmail1" aria-describedby="emailHelp">
-                    </div>
-                    <div class="mb-3 col-lg-6">
-                        <label for="exampleInputEmail1" class="form-label">Thưởng kết quả làm việc trong kỳ làm việc trước(Th)</label>
-                        <input type="number" class="form-control" name="thuong_ky_truoc" required value="{{$dataluong->thuong_ky_truoc}}" id="exampleInputEmail1" aria-describedby="emailHelp">
+                        <input type="number" class="form-control" name="tong_ngay_cong" required
+                            value="{{ $dataluong->ngay_cong }}" aria-describedby="emailHelp">
                     </div>
                     <div class="mb-3 col-lg-6">
                         <label for="exampleInputEmail1" class="form-label">Đã ứng</label>
-                        <input type="number" class="form-control" name="da_ung" required value="{{$dataluong->da_ung}}" id="exampleInputEmail1" aria-describedby="emailHelp">
+                        <input type="text" class="form-control" name="da_ung" id="da-ung" required value="{{$dataluong->da_ung}}"
+                            aria-describedby="emailHelp">
+                    </div>
+                    <div class="mb-3 col-lg-6">
+                        <label for="exampleInputEmail1" class="form-label">Ngày nghỉ phép có lương</label>
+                        <input type="number" class="form-control" name="ngay_nghi_co_luong" required value="{{$dataluong->ngay_nghi_co_luong}}"
+                            aria-describedby="emailHelp">
+                    </div>
+                    <div class="mb-3 col-lg-6">
+                        <label for="exampleInputEmail1" class="form-label">Ngày nghỉ phép không nhận lương</label>
+                        <input type="text" class="form-control" name="ngay_nghi_khong_luong" required value="{{$dataluong->ngay_nghi_khong_luong}}"
+                            aria-describedby="emailHelp">
+
                     </div>
                     <div class="col-lg-12">
                         <button type="submit" class="btn btn-primary ">Submit</button>
                     </div>
                 </div>
+
             </form>
 
         </div>

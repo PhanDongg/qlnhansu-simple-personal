@@ -26,13 +26,13 @@
         <div class="content content-full">
             <div class="d-flex flex-column flex-sm-row justify-content-sm-between align-items-sm-center">
                 <h1 class="flex-sm-fill h3 my-2">
-                    Danh sách nhân viên <small
+                    Nhật ký lương nhân viên <small
                         class="d-block d-sm-inline-block mt-2 mt-sm-0 font-size-base font-w400 text-muted">Plugin
                         Integration</small>
                 </h1>
                 <nav class="flex-sm-00-auto ml-sm-3" aria-label="breadcrumb">
                     <ol class="breadcrumb breadcrumb-alt">
-                        <li class="breadcrumb-item">Nhân viên</li>
+                        <li class="breadcrumb-item">Nhật ký lương</li>
                         <li class="breadcrumb-item" aria-current="page">
                             <a class="link-fx" href="">Plugin</a>
                         </li>
@@ -54,9 +54,20 @@
             <div class="block-header">
                 <h3 class="block-title">Dynamic Table <small>Full</small></h3>
                 <a class="dt-button buttons-copy btn btn-html5 btn-sm btn-primary"
-                href="{{route('nhatkyluong.create')}}">
-                Thêm nhật ký lương
-            </a>
+                    href="{{ route('nhatkyluong.create') }}">
+                    Thêm nhật ký lương
+                </a>
+            </div>
+            <div class="block-header">
+                <div class="col-lg-4">
+                    <select name="" id="">
+                        <option value="">1</option>
+                        <option value="">2</option>
+                        <option value="">3</option>
+                    </select>
+                </div>
+                <div class="col-lg-4"></div>
+                <div class="col-lg-4"></div>
             </div>
             <div class="col-xs-6 col-sm-6 col-md-6 col-lg-6">
                 @if (Session::has('thanhcong'))
@@ -69,11 +80,12 @@
                     <thead>
                         <tr>
                             <th class="text-center">#</th>
-                            <th>Lương tháng</th>
                             <th class="d-none d-sm-table-cell">Nhân viên</th>
+                            <th>Lương tháng</th>
                             <th>Trợ cấp quản lý</th>
-                            <th>Bảo hiểm</th>
                             <th>Quỹ công đoàn</th>
+                            <th>Bảo hiểm</th>
+                            <th>Lương trung bình năm trước</th>
                             <th>Ngày áp dụng</th>
                             <th>Ngày kết thúc</th>
                             <th>Lựa chọn</th>
@@ -84,26 +96,29 @@
                         @foreach ($nhatkyluong as $nkl)
                             <tr>
                                 <td class="text-center">{{ $nkl->id }}</td>
-                                <td class="font-w600">
-                                    <a href="javascript:void(0)">{{ $nkl->luong_thang }}</a>
-                                </td>
                                 <td class="">
                                     <em class="text-muted">{{ $nkl->nhanvien->ho_ten }}</em>
                                 </td>
-                                <td>
-                                    <em class="text-muted">{{ $nkl->tro_cap_quan_ly }} </em>
+                                <td class="font-w600">
+                                    <em class="text-muted">{{$nkl->luong_thang }}</em>
                                 </td>
                                 <td>
-                                    <em class="text-muted">{{ $nkl->bao_hiem }} </em>
+                                    <em class="text-muted">{{ $nkl->tro_cap_quan_ly  }} </em>
                                 </td>
                                 <td>
-                                    <em class="text-muted">{{ $nkl->quy_cong_doan }} </em>
+                                    <em class="text-muted">{{ $nkl->quy_cong_doan  }} </em>
                                 </td>
                                 <td>
-                                    <em class="text-muted">{{ $nkl->ngay_ap_dung }} </em>
+                                    <em class="text-muted">{{ $nkl->bao_hiem  }} </em>
                                 </td>
                                 <td>
-                                    <em class="text-muted">{{ $nkl->ngay_ket_thuc }} </em>
+                                    <em class="text-muted">{{ $nkl->luong_tb_nam_truoc  }} </em>
+                                </td>
+                                <td>
+                                    <em class="text-muted">{{ date('d/m/Y',strtotime($nkl->ngay_ap_dung)) }} </em>
+                                </td>
+                                <td>
+                                    <em class="text-muted">{{ date('d/m/Y',strtotime($nkl->ngay_ket_thuc)) }} </em>
                                 </td>
                                 <td>
                                     <a class="dt-button buttons-copy btn btn-html5 btn-sm btn-primary"

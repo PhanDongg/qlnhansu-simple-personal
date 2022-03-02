@@ -29,7 +29,10 @@ class Nhanvien extends Model
         'chi_nhanh',
         'ngay_hoc_viec',
         'ngay_thu_viec',
-        'ngay_lam_chinh_thuc'
+        'ngay_lam_chinh_thuc',
+        'trang_thai_nhan_vien',
+        'ngay_nghi_viec',
+
     ];
 
 

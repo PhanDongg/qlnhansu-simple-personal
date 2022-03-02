@@ -20,6 +20,7 @@ class CreateNhatkyluongsTable extends Migration
             $table->string('tro_cap_quan_ly');
             $table->string('bao_hiem');
             $table->string('quy_cong_doan');
+            $table->string('luong_tb_nam_truoc');
             $table->date('ngay_ap_dung');
             $table->date('ngay_ket_thuc');
             $table->foreign('nhanvien_id')->references('id')->on('nhanviens');

@@ -52,11 +52,26 @@
         <!-- Dynamic Table Full -->
         <div class="block block-rounded" style="overflow-x: auto">
             <div class="block-header">
-                <h3 class="block-title">Dynamic Table <small>Full</small></h3>
-                <a class="dt-button buttons-copy btn btn-html5 btn-sm btn-primary"
-                href="{{route('nhanvien.create')}}">
-                Thêm nhân viên
-            </a>
+                <div class="">
+                    <form action="" class="tree-most" method="post">
+                        @csrf
+                        <div class="orderby-wrapper">
+                            <label for="">Họ tên:</label>
+                            <input type="text" class="orderby" name="name" placeholder="Nhập tên">
+                            <label for="">Trạng thái:</label>
+                            <select name="orderby" name="trang_thai" id="" class="orderby" style="height: 30px">
+                                <option value="" >Mặc định</option>
+                                <option value="" >Đang làm việc</option>
+                                <option value="" >Đã nghỉ việc</option>
+                            </select>
+                            <button class="btn-primary ml-2"><i class="fas fa-search"></i> Tìm kiếm</button>
+                            <button class="btn-secondary ml-2"><i class="fas fa-sync-alt"></i> Reset</button>
+                        </div>
+                    </form>
+                </div>
+                <a class="dt-button buttons-copy btn btn-html5 btn-sm btn-primary" href="{{ route('nhanvien.create') }}">
+                    Thêm nhân viên
+                </a>
             </div>
             <div class="col-xs-6 col-sm-6 col-md-6 col-lg-6">
                 @if (Session::has('thanhcong'))
@@ -70,7 +85,7 @@
                         <tr>
                             <th class="text-center">#</th>
                             <th>Họ tên</th>
-                            <th class="d-none d-sm-table-cell" style="width: 30%;">Chức vụ</th>
+                            <th >Chức vụ</th>
                             <th>Số điện thoại</th>
                             <th>Ngày sinh</th>
                             <th>Email</th>
@@ -78,8 +93,9 @@
                             <th>Ngày học việc</th>
                             <th>Ngày thử việc</th>
                             <th>Ngày làm chính thức</th>
+                            <th>Trạng thái nhân viên</th>
+                            <th>Ngày nghỉ việc</th>
                             <th>Lựa chọn</th>
-
                         </tr>
                     </thead>
                     <tbody>
@@ -87,7 +103,7 @@
                             <tr>
                                 <td class="text-center">{{ $nv->id }}</td>
                                 <td class="font-w600">
-                                    <a href="javascript:void(0)">{{ $nv->ho_ten }}</a>
+                                    <em class="text-muted">{{ $nv->ho_ten }}</em>
                                 </td>
                                 <td class="d-none d-sm-table-cell">
                                     <em class="text-muted">{{ $nv->chuc_vu }}</em>
@@ -96,7 +112,7 @@
                                     <em class="text-muted">{{ $nv->so_dien_thoai }} </em>
                                 </td>
                                 <td>
-                                    <em class="text-muted">{{ $nv->ngay_sinh }} </em>
+                                    <em class="text-muted">{{ date('d/m/Y', strtotime($nv->ngay_sinh)) }} </em>
                                 </td>
                                 <td>
                                     <em class="text-muted">{{ $nv->email }} </em>
@@ -105,13 +121,26 @@
                                     <em class="text-muted">{{ $nv->loai_nhan_vien }} </em>
                                 </td>
                                 <td>
-                                    <em class="text-muted">{{ $nv->ngay_hoc_viec }} </em>
+                                    <em class="text-muted">{{ date('d/m/Y', strtotime($nv->ngay_hoc_viec)) }} </em>
                                 </td>
                                 <td>
-                                    <em class="text-muted">{{ $nv->ngay_thu_viec }} </em>
+                                    <em class="text-muted">{{ date('d/m/Y', strtotime($nv->ngay_thu_viec)) }} </em>
                                 </td>
                                 <td>
-                                    <em class="text-muted">{{ $nv->ngay_lam_chinh_thuc }} </em>
+                                    <em class="text-muted">{{ date('d/m/Y', strtotime($nv->ngay_lam_chinh_thuc)) }}
+                                    </em>
+                                </td>
+                                <td>
+                                    <em class="text-muted">{{ $nv->trang_thai_nhan_vien }} </em>
+                                </td>
+                                <td>
+                                    <em class="text-muted">
+                                        <?php
+                                        if ($nv->ngay_nghi_viec != null) {
+                                            echo  date('d/m/Y',strtotime($nv->ngay_nghi_viec)) ;
+                                        }
+                                        ?>
+                                    </em>
                                 </td>
                                 <td>
                                     <a class="dt-button buttons-copy btn btn-html5 btn-sm btn-primary"

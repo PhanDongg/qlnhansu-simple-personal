@@ -27,6 +27,8 @@ class CreateNhanviensTable extends Migration
             $table->date('ngay_hoc_viec');
             $table->date('ngay_thu_viec');
             $table->date('ngay_lam_chinh_thuc');
+            $table->string('trang_thai_nhan_vien');
+            $table->date('ngay_nghi_viec')->nullable();
             $table->timestamps();
         });
     }

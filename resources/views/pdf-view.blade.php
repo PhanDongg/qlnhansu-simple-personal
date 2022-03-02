@@ -184,7 +184,7 @@
                         </td>
                         <td></td>
                         <td>
-                            <p>0</p>
+                            <p>{{number_format($data->luong_tb_nam_truoc, 0,'.',',')}}</p>
                         </td>
                     </tr>
                     <tr>

@@ -15,9 +15,34 @@
     <script src="{{ asset('js/plugins/datatables/buttons/buttons.html5.min.js') }}"></script>
     <script src="{{ asset('js/plugins/datatables/buttons/buttons.flash.min.js') }}"></script>
     <script src="{{ asset('js/plugins/datatables/buttons/buttons.colVis.min.js') }}"></script>
-
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
     <!-- Page JS Code -->
     <script src="{{ asset('js/pages/tables_datatables.js') }}"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/cleave.js/1.4.0/cleave.min.js" ></script>
+    <script type="text/javascript">
+        $(document).ready(function() {
+            new Cleave('#luong-thang', {
+                numeral: true,
+                numeralThousandsGroupStyle: 'thousand'
+            });
+            new Cleave('#tro-cap-quan-ly', {
+                numeral: true,
+                numeralThousandsGroupStyle: 'thousand'
+            });
+            new Cleave('#quy-cong-doan', {
+                numeral: true,
+                numeralThousandsGroupStyle: 'thousand'
+            });
+            new Cleave('#bao-hiem', {
+                numeral: true,
+                numeralThousandsGroupStyle: 'thousand'
+            });
+            new Cleave('#luong_tb_nam_truoc', {
+                numeral: true,
+                numeralThousandsGroupStyle: 'thousand'
+            });
+        });
+    </script>
 @endsection
 
 @section('content')
@@ -60,7 +85,7 @@
                 <div class="row">
                     <div class="mb-3 col-lg-6">
                         <label for="exampleInputEmail1" class="form-label">Lương tháng</label>
-                        <input type="text" class="form-control" name="luong_thang" required value="{{old('luong_thang')}}" id="exampleInputEmail1" aria-describedby="emailHelp">
+                        <input type="text" class="form-control" id="luong-thang" name="luong_thang" required value="{{old('luong_thang')}}"  aria-describedby="emailHelp">
                         <div id="emailHelp" class="form-text">
                             <span style="color: red">
                                 @error('luong_thang')
@@ -81,7 +106,7 @@
                     </div>
                     <div class="mb-3 col-lg-6">
                         <label for="exampleInputEmail1" class="form-label">Trợ cấp quản lý</label>
-                        <input type="text" class="form-control" name="tro_cap_quan_ly" required  value="{{old('tro_cap_quan_ly')}}" id="exampleInputEmail1" aria-describedby="emailHelp">
+                        <input type="text" class="form-control" id="tro-cap-quan-ly" name="tro_cap_quan_ly" required  value="{{old('tro_cap_quan_ly')}}"  aria-describedby="emailHelp">
                         <div id="emailHelp" class="form-text">
                             <div id="emailHelp" class="form-text">
                                 <span style="color: red">
@@ -94,7 +119,7 @@
                     </div>
                     <div class="mb-3 col-lg-6">
                         <label for="exampleInputEmail1" class="form-label">Bảo hiểm</label>
-                        <input type="text" class="form-control" name="bao_hiem" required  value="0" id="exampleInputEmail1" aria-describedby="emailHelp">
+                        <input type="text" class="form-control" id="bao-hiem" name="bao_hiem" required  value="0"  aria-describedby="emailHelp">
                         <div id="emailHelp" class="form-text">
                             <div id="emailHelp" class="form-text">
                                 <span style="color: red">
@@ -107,7 +132,7 @@
                     </div>
                     <div class="mb-3 col-lg-6">
                         <label for="exampleInputEmail1" class="form-label">Quỹ công đoàn</label>
-                        <input type="text" class="form-control" name="quy_cong_doan" required  value="50000" id="exampleInputEmail1" aria-describedby="emailHelp">
+                        <input type="text" class="form-control" id="quy-cong-doan" name="quy_cong_doan" required  value="50000"  aria-describedby="emailHelp">
                         <div id="emailHelp" class="form-text">
                             <div id="emailHelp" class="form-text">
                                 <span style="color: red">
@@ -119,12 +144,16 @@
                         </div>
                     </div>
                     <div class="mb-3 col-lg-6">
+                        <label for="exampleInputEmail1" class="form-label">Lương trung bình năm trước</label>
+                        <input type="text" class="form-control" id="luong_tb_nam_truoc" name="luong_tb_nam_truoc" required  value="0"  aria-describedby="emailHelp">
+                    </div>
+                    <div class="mb-3 col-lg-6">
                         <label for="exampleInputEmail1" class="form-label">Ngày áp dụng</label>
-                        <input type="date" class="form-control" name="ngay_ap_dung" required value="{{old('ngay_ap_dung')}}" id="exampleInputEmail1" aria-describedby="emailHelp">
+                        <input type="date" class="form-control" name="ngay_ap_dung" required value="{{old('ngay_ap_dung')}}"  aria-describedby="emailHelp">
                     </div>
                     <div class="mb-3 col-lg-6">
                         <label for="exampleInputEmail1" class="form-label">Ngày kết thúc</label>
-                        <input type="date" class="form-control" name="ngay_ket_thuc" required value="{{old('ngay_ket_thuc')}}" id="exampleInputEmail1" aria-describedby="emailHelp">
+                        <input type="date" class="form-control" name="ngay_ket_thuc" required value="{{old('ngay_ket_thuc')}}"  aria-describedby="emailHelp">
                         <div id="emailHelp" class="form-text">
                             <div id="emailHelp" class="form-text">
                                 <span style="color: red">
