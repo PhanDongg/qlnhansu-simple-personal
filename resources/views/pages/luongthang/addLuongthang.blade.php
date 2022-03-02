@@ -52,25 +52,31 @@ window.onload = function () {
             numeralThousandsGroupStyle: 'thousand'
         });
         $('#thang').change(function () {
-
-            var thang = $(this).children("option:selected").val();
-            if (thang == 1) {
-                $('#month-1').html(11);
-                $('#month-2').html(12);
-
-            } else if (thang == 2) {
-                $('#month-1').html(12);
-                $('#month-2').html(thang - 1);
-            } else {
-                $('#month-1').html(thang - 2);
-                $('#month-2').html(thang - 1);
-
-            }
+            changeTitleMonthYear();
             loadEmployees();
         })
         $('#nam').change(function () {
+            changeTitleMonthYear();
             loadEmployees();
         });
+        function changeTitleMonthYear() {
+            var nam = $('#nam').val();
+            var thang = $('#thang').val();
+            if (thang == 1) {
+                $('#month-1').html("[11/" + (nam - 1) + "]");
+                $('#month-2').html("[12/" + (nam - 1) + "]");
+
+            } else if (thang == 2) {
+                $('#month-1').html("[12/" + (nam - 1) + "]");
+                $('#month-2').html("[" + (thang - 1) + "/" + nam + "]");
+            } else {
+                $('#month-1').html("[" + (thang - 2) + "/" + nam + "]");
+                $('#month-2').html("[" + (thang - 1) + "/" + nam + "]");
+
+            }
+        }
+        //Hiển thi mặc định title
+        changeTitleMonthYear();
 
         function loadEmployees() {
             var thang = $('#thang').val();
@@ -154,7 +160,7 @@ use Carbon\Carbon;
             </div>
             <div class="mb-3 col-lg-6">
                 <label for="exampleInputEmail1" class="form-label">Hoa hồng quản lý dự án tháng <span
-                        id="month-1"></span>(H1)</label>
+                        id="month-1"></span>(H1)(VNĐ)</label>
                 <input type="text" class="form-control" name="hoa_hong_thang_5" id="hoa-hong-h1" required
                        value="0" aria-de                                        scribedby="emailHelp">
             </div>
@@ -171,7 +177,7 @@ use Carbon\Carbon;
         </div>
         <div class="mb-3 col-lg-6">
             <label for="exampleInputEmail1" class="form-label">Hoa hồng quản lý dự án tháng <span
-                    id="month-2"></span> (H2)</label>
+                    id="month-2"></span> (H2) (VNĐ)</label>
             <input type="text" class="form-control" name="hoa_hong_thang_6" id="hoa-hong-h2" required
                    value="0" aria-describedby="emailHelp">
         </div>
@@ -180,34 +186,34 @@ use Carbon\Carbon;
             <select name="nhanvien_id" id="nhanvien" class="form-control" required>
                 <option value="">--Chọn nhân viên--</option>
                 @foreach ($employeeList as $item)
-                    <option value="{{ $item->id }}">{{ $item->ho_ten }}</option>
+                <option value="{{ $item->id }}">{{ $item->ho_ten }}</option>
                 @endforeach
             </select>
         </div>
 
         <div class="mb-3 col-lg-6">
             <label for="exampleInputEmail1" class="form-label">Thưởng kết quả làm việc trong kỳ làm việc
-                trước(Th)</label>
+                trước(Th) (VNĐ)</label>
             <input type="text" class="form-control" name="thuong_ky_truoc" id="thuong-ki-truoc" required
                    value="0" aria-describedby="emailHelp">
         </div>
         <div class="mb-3 col-lg-6">
-            <label for="exampleInputEmail1" class="form-label">Tổng số ngày công trong tháng</label>
+            <label for="exampleInputEmail1" class="form-label">Tổng số ngày công trong tháng (Ngày)</label>
             <input type="number" class="form-control" name="tong_ngay_cong" required
                    value="{{ old('ngay_cong') }}" aria-describedby="emailHelp">
         </div>
         <div class="mb-3 col-lg-6">
-            <label for="exampleInputEmail1" class="form-label">Đã ứng</label>
+            <label for="exampleInputEmail1" class="form-label">Đã ứng (VNĐ)</label>
             <input type="text" class="form-control" name="da_ung" id="da-ung" required value="0"
                    aria-describedby="emailHelp">
         </div>
         <div class="mb-3 col-lg-6">
-            <label for="exampleInputEmail1" class="form-label">Ngày nghỉ phép có lương</label>
+            <label for="exampleInputEmail1" class="form-label">Ngày nghỉ phép có lương (Ngày)</label>
             <input type="number" class="form-control" name="ngay_nghi_co_luong" required value="0"
                    aria-describedby="emailHelp">
         </div>
         <div class="mb-3 col-lg-6">
-            <label for="exampleInputEmail1" class="form-label">Ngày nghỉ phép không nhận lương</label>
+            <label for="exampleInputEmail1" class="form-label">Ngày nghỉ phép không nhận lương (Ngày)</label>
             <input type="text" class="form-control" name="ngay_nghi_khong_luong" required value="0"
                    aria-describedby="emailHelp">
 
