@@ -18,10 +18,24 @@
 
     <!-- Page JS Code -->
     <script src="{{ asset('js/pages/tables_datatables.js') }}"></script>
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script type="text/javascript">
+        $(document).ready(function() {
+            $('#reset').click(function() {
+                $('#name').val("");
+                $('#thang').val("");
+                $('#nam').val("");
+            })
+        });
+    </script>
 @endsection
 
 @section('content')
     <!-- Hero -->
+    <?php
+
+    use Carbon\Carbon;
+    ?>
     <div class="bg-body-light">
         <div class="content content-full">
             <div class="d-flex flex-column flex-sm-row justify-content-sm-between align-items-sm-center">
@@ -52,7 +66,43 @@
         <!-- Dynamic Table Full -->
         <div class="block block-rounded" style="overflow-x: auto">
             <div class="block-header">
-                <h3 class="block-title">Dynamic Table <small>Full</small></h3>
+                <div class="">
+                    <form action="{{ route('luongthang.index') }}" class="tree-most" method="get">
+                        @csrf
+                        <div class="orderby-wrapper">
+                            <input type="text" class="orderby" id="name" value="{{ request()->name }}" name="name"
+                                placeholder="Nhập tên">
+                            <label for="">Tháng:</label>
+                            <select name="thang" id="thang">
+                                @if (request()->thang)
+                                    <option value="{{ request()->thang }}">{{ request()->thang }}</option>
+                                @endif
+                                <option value=""></option>
+                                @for ($i = 1; $i <= 12; $i++)
+                                    <option value="{{ $i }}" @if (Carbon::now()->month == $i)  @endif>
+                                        {{ $i }}
+                                    </option>
+                                @endfor
+                            </select>
+                            <label for="">Năm:</label>
+                            <select name="nam" id="nam">
+                                @if (request()->thang)
+                                    <option value="{{ request()->nam }}">{{ request()->nam }}</option>
+                                @endif
+                                <option value=""></option>
+                                @for ($i = -2; $i <= 2; $i++)
+                                    <option value="{{ Carbon::now()->year + $i }}"
+                                        @if (Carbon::now()->year + $i == Carbon::now()->year)  @endif>
+                                        {{ Carbon::now()->year + $i }}
+                                    </option>
+                                @endfor
+                            </select>
+                            <button class="btn-primary ml-2" id="submit"><i class="fas fa-search"></i> Tìm kiếm</button>
+                            <a class="btn-secondary ml-2" style="display: inline-block; padding: 3px 8px" id="reset"><i
+                                    class="fas fa-sync-alt"></i> Reset</a>
+                        </div>
+                    </form>
+                </div>
                 <a class="dt-button buttons-copy btn btn-html5 btn-sm btn-primary"
                     href="{{ route('nhatkyluong.create') }}">
                     Thêm lương tháng
@@ -96,13 +146,12 @@
                                     <em class="text-muted">{{ $lt->nam }} </em>
                                 </td>
                                 <?php
-                                    $data = json_decode($lt->data_luong);
+                                $data = json_decode($lt->data_luong);
                                 ?>
                                 <td>
                                     <em class="text-muted">
-                                        {{
-                                            $data->luong_duoc_nhan
-                                         }} </em>
+                                        {{ $data->luong_duoc_nhan }}
+                                    </em>
                                 </td>
                                 <td>
                                     <em class="text-muted">{{ $lt->nhanvien->tenchu_taikhoan }} </em>

@@ -14,12 +14,24 @@ class LuongthangController extends Controller {
      *
      * @return \Illuminate\Http\Response
      */
-    public function index() {
+    public function index(Request $request) {
         //
+        if($request->input())
+        {
+            $luongthangs = Luongthang::where('thang','like','%'.$request->input('thang').'%')
+            ->where('nam','like','%'.$request->input('nam').'%')
+            ->whereHas('Nhanvien', function($q) use($request){
+                $q->where('ho_ten','like','%'.$request->input('name').'%');
+            })
+            ->orderby('id','desc')
+            ->paginate(10);
+            return view('pages.luongthang.listLuongthang', ['luongthangs' => $luongthangs]);
+        }
+        else {
+            $luongthangs = Luongthang::orderby('id','desc')->get();
+            return view('pages.luongthang.listLuongthang', ['luongthangs' => $luongthangs]);
+        }
 
-        $luongthangs = Luongthang::all();
-
-        return view('pages.luongthang.listLuongthang', ['luongthangs' => $luongthangs]);
     }
 
     /**
@@ -56,11 +68,10 @@ class LuongthangController extends Controller {
         $ngay_cong = $request->tong_ngay_cong;
         $ngay_nghi_co_luong = $request->ngay_nghi_co_luong;
         $ngay_nghi_khong_luong = $request->ngay_nghi_khong_luong;
-<<<<<<< HEAD
-        $hoa_hong_thang_5 = str_replace(',','',$request->hoa_hong_thang_5);
-        $hoa_hong_thang_6 = str_replace(',','',$request->hoa_hong_thang_6);
-        $thuong_ky_truoc = str_replace(',','',$request->thuong_ky_truoc);
-        $da_ung = str_replace(',','',$request->da_ung);
+        $hoa_hong_thang_5 = str_replace(',','', $request->hoa_hong_thang_5);
+        $hoa_hong_thang_6 = str_replace(',','', $request->hoa_hong_thang_6);
+        $thuong_ky_truoc = str_replace(',','', $request->thuong_ky_truoc);
+        $da_ung = str_replace(',','', $request->da_ung);
         // dd($hoa_hong_thang_5);
         $nhanvien = Nhanvien::find($id)->nhatky()->get();
         foreach($nhanvien as $nv) {
@@ -69,22 +80,6 @@ class LuongthangController extends Controller {
             $bao_hiem = str_replace(',','',$nv->bao_hiem);
             $quy_cong_doan = str_replace(',','',$nv->quy_cong_doan);
             $luong_tb_nam_truoc = str_replace(',','',$nv->luong_tb_nam_truoc);
-=======
-        $luong_nghi_phep = str_replace(',', '', $request->luong_nghi_phep);
-        $hoa_hong_thang_5 = str_replace(',', '', $request->hoa_hong_thang_5);
-        $hoa_hong_thang_6 = str_replace(',', '', $request->hoa_hong_thang_6);
-        $thuong_ky_truoc = str_replace(',', '', $request->thuong_ky_truoc);
-        $da_ung = str_replace(',', '', $request->da_ung);
-        // dd($hoa_hong_thang_5);
-        $nhanvien = Nhanvien::find($id)->nhatky()->get();
-        foreach ($nhanvien as $nv) {
-            $luongthang = str_replace(',', '', $nv->luong_thang);
-            $tro_cap_quan_ly = str_replace(',', '', $nv->tro_cap_quan_ly);
-            $bao_hiem = str_replace(',', '', $nv->bao_hiem);
-            $quy_cong_doan = str_replace(',', '', $nv->quy_cong_doan);
-            $luong_tb_nam_truoc = str_replace(',', '', $nv->luong_tb_nam_truoc);
-        };
->>>>>>> ae734c9756c7e9e9d7dfb6e46a793f0f5f49dd7a
 
         };
         $luong_nghi_phep = ($ngay_nghi_co_luong/$ngay_cong) * $luong_tb_nam_truoc;

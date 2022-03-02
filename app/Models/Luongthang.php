@@ -9,8 +9,9 @@ class Luongthang extends Model {
 
     use HasFactory;
 
-    public function nhanvien() {
-        return $this->belongsTo(Nhanvien::class);
+    public function nhanvien()
+    {
+        return $this->belongsTo('App\Models\Nhanvien', 'nhanvien_id', 'id');
     }
 
     protected $fillable = [

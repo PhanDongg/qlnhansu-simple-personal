@@ -15,12 +15,30 @@ class NhanvienController extends Controller
      */
     public function index(Request $request)
     {
+        if($request->input())
+        {
+            // dd($request->all());
+            $nhanvien = Nhanvien::where('ho_ten','like','%'.$request->input('name').'%')
+            ->where('trang_thai_nhan_vien','like','%'.$request->input('trang_thai').'%')
+            ->orderby('id','desc')
+            ->paginate(10);
+            // dd($nhanvien);
+            return view('pages.nhanvien.listNhanvien', ['nhanvien' => $nhanvien]);
+        }
+        else {
+            $nhanvien = Nhanvien::orderby('id','desc')->get();
+            return view('pages.nhanvien.listNhanvien', ['nhanvien' => $nhanvien]);
+        }
+        // dd($request->all());
+        // $re = $request->all();
+        // if($re == []) {
 
-        $nhanvien = Nhanvien::whereFullLike('ho_ten', 'tran van a')
-        ->whereFUllLIke('trang_thai_nhan_vien', 'Đang làm việc')
-        ->orderby('id','desc')
-        ->paginate(10);
-        return view('pages.nhanvien.listNhanvien', ['nhanvien' => $nhanvien]);
+        // $nhanvien = Nhanvien::whereFullLike('ho_ten', 'tran van a')
+        // ->whereFUllLIke('trang_thai_nhan_vien', 'Đang làm việc')
+        // ->orderby('id','desc')
+        // ->paginate(10);
+
+
     }
 
     /**

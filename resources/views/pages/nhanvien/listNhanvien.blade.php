@@ -18,6 +18,16 @@
 
     <!-- Page JS Code -->
     <script src="{{ asset('js/pages/tables_datatables.js') }}"></script>
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script type="text/javascript">
+        $(document).ready(function() {
+            $('#reset').click(function() {
+                console.log('hello');
+                $('#name').val("");
+                $('#trang-thai').val("");
+            })
+        });
+    </script>
 @endsection
 
 @section('content')
@@ -53,19 +63,24 @@
         <div class="block block-rounded" style="overflow-x: auto">
             <div class="block-header">
                 <div class="">
-                    <form action="{{\request()->fullUrl()}}" class="tree-most" method="post">
+                    <form action="{{ route('nhanvien.index') }}" class="tree-most" method="get">
                         @csrf
                         <div class="orderby-wrapper">
                             <label for="">Họ tên:</label>
-                            <input type="text" class="orderby" name="name" placeholder="Nhập tên">
+                            <input type="text" class="orderby" id="name" value="{{ request()->name }}" name="name"
+                                placeholder="Nhập tên">
                             <label for="">Trạng thái:</label>
-                            <select name="orderby" name="trang_thai" id="" class="orderby" style="height: 30px">
-                                <option value="" >Mặc định</option>
-                                <option value="" >Đang làm việc</option>
-                                <option value="" >Đã nghỉ việc</option>
+                            <select name="trang_thai" id="trang-thai" value="{{ request()->trang_thai }} "
+                                class="orderby" style="height: 30px">
+                                @if (request()->trang_thai)
+                                    <option value="{{ request()->trang_thai }}">{{ request()->trang_thai }}</option>
+                                @endif
+                                <option value="">Mặc định</option>
+                                <option value="Đang làm việc">Đang làm việc</option>
+                                <option value="Đã nghỉ việc">Đã nghỉ việc</option>
                             </select>
-                            <button class="btn-primary ml-2"><i class="fas fa-search"></i> Tìm kiếm</button>
-                            <button class="btn-secondary ml-2"><i class="fas fa-sync-alt"></i> Reset</button>
+                            <button  class="btn-primary ml-2" id="submit" ><i class="fas fa-search"></i> Tìm kiếm</button>
+                            <a class="btn-secondary ml-2" style="display: inline-block; padding: 3px 8px" id="reset"><i class="fas fa-sync-alt"></i> Reset</a>
                         </div>
                     </form>
                 </div>
@@ -85,7 +100,7 @@
                         <tr>
                             <th class="text-center">#</th>
                             <th>Họ tên</th>
-                            <th >Chức vụ</th>
+                            <th>Chức vụ</th>
                             <th>Số điện thoại</th>
                             <th>Ngày sinh</th>
                             <th>Email</th>
@@ -137,7 +152,7 @@
                                     <em class="text-muted">
                                         <?php
                                         if ($nv->ngay_nghi_viec != null) {
-                                            echo  date('d/m/Y',strtotime($nv->ngay_nghi_viec)) ;
+                                            echo date('d/m/Y', strtotime($nv->ngay_nghi_viec));
                                         }
                                         ?>
                                     </em>
