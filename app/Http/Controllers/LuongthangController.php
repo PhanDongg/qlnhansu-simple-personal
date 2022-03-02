@@ -64,7 +64,6 @@ class LuongthangController extends Controller
         $ngay_cong = $request->tong_ngay_cong;
         $ngay_nghi_co_luong = $request->ngay_nghi_co_luong;
         $ngay_nghi_khong_luong = $request->ngay_nghi_khong_luong;
-        $luong_nghi_phep = str_replace(',','',$request->luong_nghi_phep);
         $hoa_hong_thang_5 = str_replace(',','',$request->hoa_hong_thang_5);
         $hoa_hong_thang_6 = str_replace(',','',$request->hoa_hong_thang_6);
         $thuong_ky_truoc = str_replace(',','',$request->thuong_ky_truoc);
@@ -77,8 +76,10 @@ class LuongthangController extends Controller
             $bao_hiem = str_replace(',','',$nv->bao_hiem);
             $quy_cong_doan = str_replace(',','',$nv->quy_cong_doan);
             $luong_tb_nam_truoc = str_replace(',','',$nv->luong_tb_nam_truoc);
-        };
 
+        };
+        $luong_nghi_phep = ($ngay_nghi_co_luong/$ngay_cong) * $luong_tb_nam_truoc;
+        // dd($luong_nghi_phep);
         $luong_tru_ngay_nghi = (($luongthang + $tro_cap_quan_ly) / $ngay_cong ) * $ngay_nghi_khong_luong;
         $tong_luong = ($luongthang  + $tro_cap_quan_ly) - $luong_tru_ngay_nghi;
         $luong_duoc_nhan = ($tong_luong + $luong_nghi_phep + $hoa_hong_thang_5 + $hoa_hong_thang_6 + $thuong_ky_truoc) - ($bao_hiem + $quy_cong_doan) - $da_ung ;

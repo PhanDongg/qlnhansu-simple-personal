@@ -13,10 +13,13 @@ class NhanvienController extends Controller
      *
      * @return \Illuminate\Http\Response
      */
-    public function index()
+    public function index(Request $request)
     {
-        //
-        $nhanvien = Nhanvien::all();
+
+        $nhanvien = Nhanvien::whereFullLike('ho_ten', 'tran van a')
+        ->whereFUllLIke('trang_thai_nhan_vien', 'Đang làm việc')
+        ->orderby('id','desc')
+        ->paginate(10);
         return view('pages.nhanvien.listNhanvien', ['nhanvien' => $nhanvien]);
     }
 

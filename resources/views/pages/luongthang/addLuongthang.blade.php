@@ -51,9 +51,34 @@
                 numeral: true,
                 numeralThousandsGroupStyle: 'thousand'
             });
+            function getNV(thang = '', nam = '')
+            {
+                if(thang == ''){
+                    thang = $('#thang').val();
+                }
+                if(nam == ''){
+                    nam = $('#nam').val();
+                }
+                $.ajax({
+                    type: "GET",
+                    url: "{{ route('getLuong') }}",
+                    data: {
+                        thang: thang,
+                        nam: nam,
+                    },
+                }).done(function(data) {
+                    var html_option = '';
+                    for(let i in data) {
+                        html_option += '<option value="'+data[i].id+'">'+data[i].ho_ten+'</option>'
+                    }
+
+                    $('#nhanvien').empty().append(html_option);
+                });
+            }
             $('#thang').change(function() {
 
                 var thang = $(this).children("option:selected").val();
+                var nam = $('#nam').children("option:selected").val();
                 if (thang == 1) {
                     $('#month-1').html(11);
                     $('#month-2').html(12);
@@ -66,26 +91,13 @@
                     $('#month-2').html(thang - 1);
 
                 }
+                getNV(thang, nam);
             })
 
-            $('#nhanvien').click(function() {
-                var thang = $('#thang').val();
-                var nam = $('#nam').val();
-                console.log('thang', thang,'nam', nam);
-                $.ajax({
-                    type: "GET",
-                    url: "{{ route('getLuong') }}",
-                    data: {
-                        thang: thang,
-                        nam: nam,
-                    },
-                }).done(function(data) {
-                    // var html_option = '';
-                    // for(let i in data) {
-                    //     html_option += '<option value="'+data[i].nhanvien_id+'">'+data[i].nhanvien_id'</option>'
-                    // }
-                    $('#nhanvien').append(data);
-                });
+            $('#nam').change(function() {
+                var thang = $('#thang').children("option:selected").val();
+                var nam = $(this).children("option:selected").val();
+                getNV(thang,nam);
             })
         });
     </script>

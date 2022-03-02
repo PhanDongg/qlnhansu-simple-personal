@@ -53,7 +53,7 @@
         <div class="block block-rounded" style="overflow-x: auto">
             <div class="block-header">
                 <div class="">
-                    <form action="" class="tree-most" method="post">
+                    <form action="{{\request()->fullUrl()}}" class="tree-most" method="post">
                         @csrf
                         <div class="orderby-wrapper">
                             <label for="">Họ tên:</label>
