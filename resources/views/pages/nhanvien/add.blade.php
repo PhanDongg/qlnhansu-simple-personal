@@ -140,7 +140,7 @@
                     </div>
                     <div class="mb-3 col-lg-6">
                         <label for="exampleInputEmail1" class="form-label">Trạng thái nhân viên</label>
-                        <select name="trang_thai_nhan_vien" class="form-control"  tabindex="13" value="{{old('trang_thai_nhan_vien')}}" id="" >
+                        <select name="trang_thai_nhan_vien" required class="form-control"  tabindex="13" value="{{old('trang_thai_nhan_vien')}}" id="" >
                             <option value=""></option>
                             <option value="Đang làm việc">Đang làm việc</option>
                             <option value="Đã nghỉ việc">Đã nghỉ việc</option>

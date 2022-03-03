@@ -92,7 +92,7 @@ class NhanVienController extends Controller
      * @param  int  $id
      * @return \Illuminate\Http\Response
      */
-    public function update(NhanvienRequest $request, $id)
+    public function update(NhanVienRequest $request, $id)
     {
 
         $request->validated();

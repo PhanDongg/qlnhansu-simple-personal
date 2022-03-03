@@ -109,8 +109,9 @@
             @if (Session::has('thanhcong'))
                 <h2 style="color: blue">{{ Session::get('thanhcong') }}</h2>
             @endif
-            <form style="width: 100%" action="{{ route('luongthang.store') }}" method="post">
+            <form style="width: 100%" action="{{ route('luongthang.update',$luongthang->id) }}" method="post">
                 @csrf
+                @method('put')
                 <div class="row">
 
                     <div class="mb-3 col-lg-6">
@@ -118,18 +119,12 @@
                         <select name="thang" class="form-control" required value="{{ old('thang') }}" id="thang">
                             <option value="{{ $luongthang->thang }}" selected>{{ $luongthang->thang }}</option>
                             <option value=""></option>
-                            <option value="1">1</option>
-                            <option value="2">2</option>
-                            <option value="3">3</option>
-                            <option value="4">4</option>
-                            <option value="5">5</option>
-                            <option value="6">6</option>
-                            <option value="7">7</option>
-                            <option value="8">8</option>
-                            <option value="9">9</option>
-                            <option value="10">10</option>
-                            <option value="11">11</option>
-                            <option value="12">12</option>
+                            @for ($i = 1; $i <= 12; $i++)
+                                <option value="{{ $i }}"
+                                    @if (Carbon::now()->month == $i)  @endif>
+                                    {{ $i }}
+                                </option>
+                            @endfor
                         </select>
                     </div>
                     <div class="mb-3 col-lg-6">
@@ -144,30 +139,12 @@
                         <select name="nam" class="form-control" required value="{{$luongthang->nam}}" id="thang">
                             <option value="{{$luongthang->nam}}">{{$luongthang->nam}}</option>
                             <option value=""></option>
-                            <option value="
-                                    <?php
-                                    echo Carbon::now()->year - 1;
-                                    ?>">
-                                <?php
-                                echo Carbon::now()->year - 1;
-                                ?>
-                            </option>
-                            <option value="
-                                            <?php
-                                            echo Carbon::now()->year;
-                                            ?>">
-                                <?php
-                                echo Carbon::now()->year;
-                                ?>
-                            </option>
-                            <option value="
-                                    <?php
-                                    echo Carbon::now()->year + 1;
-                                    ?>">
-                                <?php
-                                echo Carbon::now()->year + 1;
-                                ?>
-                            </option>
+                            @for ($i = -2; $i <= 2; $i++)
+                                <option value="{{ Carbon::now()->year + $i }}"
+                                    @if (Carbon::now()->year + $i == Carbon::now()->year) selected="selected" @endif>
+                                    {{ Carbon::now()->year + $i }}
+                                </option>
+                            @endfor
                         </select>
                     </div>
                     <div class="mb-3 col-lg-6">

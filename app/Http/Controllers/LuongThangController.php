@@ -166,58 +166,64 @@ class LuongThangController extends Controller
      * @return \Illuminate\Http\Response
      */
     public function update(Request $request, $id) {
-        $nhanvien_id = $request->nhanvien_id;
+        $id = $request->nhanvien_id;
         $ngay_cong = $request->tong_ngay_cong;
         $ngay_nghi_co_luong = $request->ngay_nghi_co_luong;
         $ngay_nghi_khong_luong = $request->ngay_nghi_khong_luong;
-        $luong_nghi_phep = str_replace(',', '', $request->luong_nghi_phep);
-        $hoa_hong_thang_5 = str_replace(',', '', $request->hoa_hong_thang_5);
-        $hoa_hong_thang_6 = str_replace(',', '', $request->hoa_hong_thang_6);
-        $thuong_ky_truoc = str_replace(',', '', $request->thuong_ky_truoc);
-        $da_ung = str_replace(',', '', $request->da_ung);
-        $nhanvien = NhanVien::find($nhanvien_id)->nhatky()->get();
-        foreach ($nhanvien as $nv) {
-            $luongthang = str_replace(',', '', $nv->luong_thang);
-            $tro_cap_quan_ly = str_replace(',', '', $nv->tro_cap_quan_ly);
-            $bao_hiem = str_replace(',', '', $nv->bao_hiem);
-            $quy_cong_doan = str_replace(',', '', $nv->quy_cong_doan);
-            $luong_tb_nam_truoc = str_replace(',', '', $nv->luong_tb_nam_truoc);
+        $hoa_hong_thang_5 = str_replace(',','', $request->hoa_hong_thang_5);
+        $hoa_hong_thang_6 = str_replace(',','', $request->hoa_hong_thang_6);
+        $thuong_ky_truoc = str_replace(',','', $request->thuong_ky_truoc);
+        $da_ung = str_replace(',','', $request->da_ung);
+        $nhanvien = NhanVien::find($id)->nhatky()->orderby('id','desc')->get();
+        if(count($nhanvien)) {
+            foreach($nhanvien as $nv) {
+                $luongthang = str_replace(',','',$nv->luong_thang);
+                $tro_cap_quan_ly = str_replace(',','',$nv->tro_cap_quan_ly);
+                $bao_hiem = str_replace(',','',$nv->bao_hiem);
+                $quy_cong_doan = str_replace(',','',$nv->quy_cong_doan);
+                $luong_tb_nam_truoc = str_replace(',','',$nv->luong_tb_nam_truoc);
+
+            };
+            $luong_nghi_phep = ($ngay_nghi_co_luong/$ngay_cong) * $luong_tb_nam_truoc;
+            $luong_tru_ngay_nghi = (($luongthang + $tro_cap_quan_ly) / $ngay_cong ) * $ngay_nghi_khong_luong;
+            $tong_luong = ($luongthang + $tro_cap_quan_ly) - $luong_tru_ngay_nghi;
+            $luong_duoc_nhan = ($tong_luong + $luong_nghi_phep + $hoa_hong_thang_5 + $hoa_hong_thang_6 + $thuong_ky_truoc) - ($bao_hiem + $quy_cong_doan) - $da_ung;
+            $luong_duoc_nhan = number_format($luong_duoc_nhan, 0, '.', ',');
+
+            $data = array();
+            $data['nhanvien_id'] = $id;
+            $data['thang'] = $request->thang;
+            $data['nam'] = $request->nam;
+            $data['data_luong'] = json_encode([
+                'ngay_cong' => $ngay_cong,
+                'ngay_nghi_co_luong' => $ngay_nghi_co_luong,
+                'ngay_nghi_khong_luong' => $ngay_nghi_khong_luong,
+                'luong_thang' => $luongthang,
+                'tro_cap_quan_ly' => $tro_cap_quan_ly,
+                'luong_nghi_phep' => $luong_nghi_phep,
+                'hoa_hong_thang_5' => $hoa_hong_thang_5,
+                'hoa_hong_thang_6' => $hoa_hong_thang_6,
+                'thuong_ky_truoc' => $thuong_ky_truoc,
+                'da_ung' => $da_ung,
+                'luong_tru_ngay_nghi' => $luong_tru_ngay_nghi,
+                'bao_hiem' => $bao_hiem,
+                'quy_cong_doan' => $quy_cong_doan,
+                'tong_luong' => $tong_luong,
+                'luong_duoc_nhan' => $luong_duoc_nhan,
+                'luong_tb_nam_truoc' => $luong_tb_nam_truoc,
+            ]);
+            $db = LuongThang::create($data);
+            if ($db) {
+                return redirect()->back()->with('thanhcong', 'Cập nhật thành công');
+            } else {
+                return redirect()->back()->with('thanhcong', 'Cập nhật không thành công');
+            }
+
+        }
+        else {
+            return redirect()->back()->with('thanhcong', 'Chưa có nhật ký lương nhân viên');
         }
 
-        if ($ngay_nghi_khong_luong != 0) {
-            $luong_tru_ngay_nghi = (($luongthang + $tro_cap_quan_ly) / $ngay_cong ) * $ngay_nghi_khong_luong;
-        }
-        $tong_luong = ($luongthang + $tro_cap_quan_ly) - $luong_tru_ngay_nghi;
-        $luong_duoc_nhan = ($tong_luong + $luong_nghi_phep + $hoa_hong_thang_5 + $hoa_hong_thang_6 + $thuong_ky_truoc) - ($bao_hiem + $quy_cong_doan) - $da_ung;
-        $luong_duoc_nhan = number_format($luong_duoc_nhan, 0, '.', ',');
-        $data = array();
-        $data['nhanvien_id'] = $nhanvien_id;
-        $data['thang'] = $request->thang;
-        $data['nam'] = $request->nam;
-        $data['data_luong'] = json_encode([
-            'ngay_cong' => $ngay_cong,
-            'ngay_nghi_co_luong' => $ngay_nghi_co_luong,
-            'ngay_nghi_khong_luong' => $ngay_nghi_khong_luong,
-            'luong_thang' => $luongthang,
-            'tro_cap_quan_ly' => $tro_cap_quan_ly,
-            'luong_nghi_phep' => $luong_nghi_phep,
-            'hoa_hong_thang_5' => $hoa_hong_thang_5,
-            'hoa_hong_thang_6' => $hoa_hong_thang_6,
-            'thuong_ky_truoc' => $thuong_ky_truoc,
-            'da_ung' => $da_ung,
-            'luong_tru_ngay_nghi' => $luong_tru_ngay_nghi,
-            'bao_hiem' => $bao_hiem,
-            'quy_cong_doan' => $quy_cong_doan,
-            'tong_luong' => $tong_luong,
-            'luong_duoc_nhan' => $luong_duoc_nhan,
-            'luong_tb_nam_truoc' => $luong_tb_nam_truoc,
-        ]);
-        $db = LuongThang::find($id)->update($data);
-        if ($db) {
-            return redirect()->back()->with('thanhcong', 'Cập nhật thành công');
-        } else {
-            return redirect()->back()->with('thanhcong', 'Cập nhật không thành công');
-        }
     }
 
     /**
