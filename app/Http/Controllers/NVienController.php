@@ -3,7 +3,6 @@
 namespace App\Http\Controllers;
 
 use App\Http\Requests\NhanvienRequest;
-use App\Http\Requests\NhanVienRequest as RequestsNhanVienRequest;
 use App\Models\NhanVien;
 use Illuminate\Http\Request;
 
