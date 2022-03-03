@@ -5,14 +5,14 @@ namespace App\Models;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 
-class Nhatkyluong extends Model
+class NhatKyLuong extends Model
 {
     use HasFactory;
     public function nhanvien() {
         return $this->belongsTo(Nhanvien::class);
     }
 
-    protected $table = 'nhatkyluongs';
+    protected $table = 'nhat_ky_luongs';
 
      protected $fillable = [
         'id',

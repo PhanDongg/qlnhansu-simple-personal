@@ -18,7 +18,6 @@
 
     <!-- Page JS Code -->
     <script src="{{ asset('js/pages/tables_datatables.js') }}"></script>
-    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
     <script type="text/javascript">
         $(document).ready(function() {
             $('#reset').click(function() {
@@ -86,7 +85,7 @@
                             </select>
                             <label for="">Năm:</label>
                             <select name="nam" id="nam">
-                                @if (request()->thang)
+                                @if (request()->nam)
                                     <option value="{{ request()->nam }}">{{ request()->nam }}</option>
                                 @endif
                                 <option value=""></option>
@@ -104,7 +103,7 @@
                     </form>
                 </div>
                 <a class="dt-button buttons-copy btn btn-html5 btn-sm btn-primary"
-                    href="{{ route('nhatkyluong.create') }}">
+                    href="{{ route('luongthang.create') }}">
                     Thêm lương tháng
                 </a>
             </div>

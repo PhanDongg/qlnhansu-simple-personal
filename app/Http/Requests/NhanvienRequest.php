@@ -4,7 +4,7 @@ namespace App\Http\Requests;
 
 use Illuminate\Foundation\Http\FormRequest;
 
-class NhanvienRequest extends FormRequest
+class NhanVienRequest extends FormRequest
 {
     /**
      * Determine if the user is authorized to make this request.
@@ -29,6 +29,7 @@ class NhanvienRequest extends FormRequest
             'so_tai_khoan' => 'regex:/^([0-9\s\-\+\(\)]*)$/',
 
         ];
+
     }
 
     public function messages() {
@@ -39,7 +40,7 @@ class NhanvienRequest extends FormRequest
             'so_dien_thoai.regex' => 'Chỉ được nhập chữ số',
             'so_dien_thoai.min' => 'Nhập tối thiểu 10 số',
             'so_tai_khoan.regex' => 'Chỉ được nhập chữ số',
-
         ];
     }
+
 }

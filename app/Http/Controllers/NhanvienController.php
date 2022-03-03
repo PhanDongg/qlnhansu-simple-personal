@@ -3,10 +3,11 @@
 namespace App\Http\Controllers;
 
 use App\Http\Requests\NhanvienRequest;
-use App\Models\Nhanvien;
+use App\Http\Requests\NhanVienRequest as RequestsNhanVienRequest;
+use App\Models\NhanVien;
 use Illuminate\Http\Request;
 
-class NhanvienController extends Controller
+class NhanVienController extends Controller
 {
     /**
      * Display a listing of the resource.
@@ -17,29 +18,18 @@ class NhanvienController extends Controller
     {
         if($request->input())
         {
-            // dd($request->all());
-            $nhanvien = Nhanvien::where('ho_ten','like','%'.$request->input('name').'%')
+            $nhanvien = NhanVien::where('ho_ten','like','%'.$request->input('name').'%')
             ->where('trang_thai_nhan_vien','like','%'.$request->input('trang_thai').'%')
             ->orderby('id','desc')
             ->paginate(10);
-            // dd($nhanvien);
-            return view('pages.nhanvien.listNhanvien', ['nhanvien' => $nhanvien]);
+            return view('pages.nhanvien.list', ['nhanvien' => $nhanvien]);
         }
         else {
-            $nhanvien = Nhanvien::orderby('id','desc')->get();
-            return view('pages.nhanvien.listNhanvien', ['nhanvien' => $nhanvien]);
+            $nhanvien = NhanVien::orderby('id','desc')->get();
+            return view('pages.nhanvien.list', ['nhanvien' => $nhanvien]);
         }
-        // dd($request->all());
-        // $re = $request->all();
-        // if($re == []) {
-
-        // $nhanvien = Nhanvien::whereFullLike('ho_ten', 'tran van a')
-        // ->whereFUllLIke('trang_thai_nhan_vien', 'Đang làm việc')
-        // ->orderby('id','desc')
-        // ->paginate(10);
-
-
     }
+
 
     /**
      * Show the form for creating a new resource.
@@ -48,11 +38,9 @@ class NhanvienController extends Controller
      */
     public function create()
     {
-        //
-
-        return view('pages.nhanvien.addNhanvien');
-
+        return view('pages.nhanvien.add');
     }
+
 
     /**
      * Store a newly created resource in storage.
@@ -62,21 +50,17 @@ class NhanvienController extends Controller
      */
     public function store(NhanvienRequest $request)
     {
-        //
-        // dd($request->all());
         $request->validated();
         $data = array();
         $data = request()->all();
-
-        // dd($data);
-        $nhanvien = Nhanvien::create($data);
+        $nhanvien = NhanVien::create($data);
         if ($nhanvien) {
             return redirect()->back()->with('thanhcong', 'Tạo mới thành công');
         } else {
             return redirect()->back()->with('thanhcong', 'Tạo mới không thành công');
         }
-
     }
+
 
     /**
      * Display the specified resource.
@@ -97,9 +81,10 @@ class NhanvienController extends Controller
      */
     public function edit($id)
     {
-        $nhanvien = Nhanvien::find($id);
-        return view('pages.nhanvien.editNhanvien', ['nhanvien' => $nhanvien]);
+        $nhanvien = NhanVien::find($id);
+        return view('pages.nhanvien.edit', ['nhanvien' => $nhanvien]);
     }
+
 
     /**
      * Update the specified resource in storage.
@@ -108,18 +93,20 @@ class NhanvienController extends Controller
      * @param  int  $id
      * @return \Illuminate\Http\Response
      */
-    public function update(Request $request, $id)
+    public function update(NhanvienRequest $request, $id)
     {
-        //
+
+        $request->validated();
         $data = array();
         $data = request()->all();
-        $nhanvien = Nhanvien::find($id)->update($data);
+        $nhanvien = NhanVien::find($id)->update($data);
         if($nhanvien) {
             return redirect()->back()->with('thanhcong', 'Cập nhật thành công');
         } else {
             return redirect()->back()->with('thanhcong', 'Cập nhật không thành công');
         }
     }
+
 
     /**
      * Remove the specified resource from storage.
@@ -130,13 +117,13 @@ class NhanvienController extends Controller
     public function destroy($id)
     {
         $id = intval($id);
-        $nhanvienNK = Nhanvien::find($id)->nhatky()->get();
-        // dd($nhanvienNK);
+        $nhanvienNK = NhanVien::find($id)->nhatky()->get();
         if(count($nhanvienNK)){
             return Redirect()->back()->with('thanhcong', 'Không thể xóa vì đang được sử dụng ở bảng khác');
         } else {
-            Nhanvien::find($id)->delete();
+            NhanVien::find($id)->delete();
             return Redirect()->back()->with('thanhcong', 'Xóa thành công');
         }
     }
+
 }

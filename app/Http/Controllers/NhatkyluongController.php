@@ -2,12 +2,11 @@
 
 namespace App\Http\Controllers;
 
-use App\Http\Requests\NhatkyluongRequest;
-use App\Models\Nhanvien;
-use App\Models\Nhatkyluong;
+use App\Models\NhanVien;
+use App\Models\NhatKyLuong;
 use Illuminate\Http\Request;
 
-class NhatkyluongController extends Controller
+class NhatKyLuongController extends Controller
 {
     /**
      * Display a listing of the resource.
@@ -16,10 +15,10 @@ class NhatkyluongController extends Controller
      */
     public function index()
     {
-        //
-        $nhatkyluong = Nhatkyluong::all();
-        return view('pages.nhatkyluong.listNhatkyluong', ['nhatkyluong' => $nhatkyluong]);
+        $nhatkyluong = NhatKyLuong::all();
+        return view('pages.nhatkyluong.list', ['nhatkyluong' => $nhatkyluong]);
     }
+
 
     /**
      * Show the form for creating a new resource.
@@ -28,11 +27,23 @@ class NhatkyluongController extends Controller
      */
     public function create()
     {
-        //
-        $nhanvien = Nhanvien::all();
-        return view('pages.nhatkyluong.addNhatkyluong', ['nhanvien' => $nhanvien]);
+        $employeeList = NhanVien::all();
+        return view('pages.nhatkyluong.add',['employeeList' => $employeeList]);
     }
 
+
+    public function getNV(Request $request) {
+
+        $nhanvien = NhanVien::select(['id', 'ho_ten'])->whereDoesntHave('nhatky', function ($q) use($request) {
+                    $q->whereDate('ngay_ap_dung', '<=' , $request->ngay_ap_dung)
+                    ->whereDate('ngay_ket_thuc','>=' ,$request->ngay_ket_thuc);
+                })->orderBy('ho_ten', 'DESC')->get();
+        if ($nhanvien) {
+            return response()->json($nhanvien);
+        }else{
+            return response()->json([]);
+        }
+    }
     /**
      * Store a newly created resource in storage.
      *
@@ -41,24 +52,16 @@ class NhatkyluongController extends Controller
      */
     public function store(Request $request)
     {
-        // dd($request->all());
         $data = array();
-        // $data['luong_thang'] = str_replace(',','',$request->luong_thang);
-        // $data['nhanvien_id'] = $request->nhanvien_id;
-        // $data['tro_cap_quan_ly'] = str_replace(',','',$request->tro_cap_quan_ly);
-        // $data['bao_hiem'] = str_replace(',','',$request->bao_hiem);
-        // $data['quy_cong_doan'] = str_replace(',','',$request->quy_cong_doan);
-        // $data['ngay_ap_dung'] = $request->ngay_ap_dung;
-        // $data['ngay_ket_thuc'] = $request->ngay_ket_thuc;
-        // $data['luong_tb_nam_truoc'] = str_replace(',','',$request->luong_tb_nam_truoc);
         $data = $request->all();
-        $nhatkyluong = Nhatkyluong::create($data);
+        $nhatkyluong = NhatKyLuong::create($data);
         if ($nhatkyluong) {
             return redirect()->back()->with('thanhcong', 'Tạo mới thành công');
         } else {
             return redirect()->back()->with('thanhcong', 'Tạo mới không thành công');
         }
     }
+
 
     /**
      * Display the specified resource.
@@ -80,10 +83,11 @@ class NhatkyluongController extends Controller
     public function edit($id)
     {
         //
-        $nhatkyluong = Nhatkyluong::find($id);
-        $nhanvien = Nhanvien::all();
-        return view('pages.nhatkyluong.editNhatkyluong', ['nhatkyluong' => $nhatkyluong, 'nhanvien' => $nhanvien]);
+        $nhatkyluong = NhatKyLuong::find($id);
+        $nhanvien = NhanVien::all();
+        return view('pages.nhatkyluong.edit', ['nhatkyluong' => $nhatkyluong, 'nhanvien' => $nhanvien]);
     }
+
 
     /**
      * Update the specified resource in storage.
@@ -96,13 +100,14 @@ class NhatkyluongController extends Controller
     {
         $data = array();
         $data = request()->all();
-        $nhatkkyluong = Nhatkyluong::find($id)->update($data);
+        $nhatkkyluong = NhatKyLuong::find($id)->update($data);
         if($nhatkkyluong) {
             return redirect()->back()->with('thanhcong', 'Cập nhật thành công');
         } else {
             return redirect()->back()->with('thanhcong', 'Cập nhật không thành công');
         }
     }
+
 
     /**
      * Remove the specified resource from storage.
@@ -113,8 +118,8 @@ class NhatkyluongController extends Controller
     public function destroy($id)
     {
         //
-        Nhatkyluong::find($id)->delete();
+        NhatKyLuong::find($id)->delete();
         return Redirect()->back()->with('thanhcong', 'Xóa thành công');
-
     }
+
 }

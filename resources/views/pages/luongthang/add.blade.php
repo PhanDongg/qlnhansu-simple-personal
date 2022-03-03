@@ -19,9 +19,6 @@
 
     <!-- Page JS Code -->
     <script src="{{ asset('js/pages/tables_datatables.js') }}"></script>
-    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/popper.js/1.16.0/umd/popper.min.js"></script>
-    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/cleave.js/1.4.0/cleave.min.js"></script>
     <script type="text/javascript">
         window.onload = function() {
@@ -77,6 +74,7 @@
                 var thang = $('#thang').val();
                 var nam = $('#nam').val();
                 console.log('thang', thang, 'nam', nam);
+                // $('#month-1').html('[' +thang+ ' / '+nam+']');
                 $.ajax({
                     type: "GET",
                     url: "{{ route('getLuong') }}",
@@ -97,6 +95,7 @@
                     }
                 })
             };
+
         });
     </script>
 @endsection
@@ -111,9 +110,7 @@
         <div class="content content-full">
             <div class="d-flex flex-column flex-sm-row justify-content-sm-between align-items-sm-center">
                 <h1 class="flex-sm-fill h3 my-2">
-                    Thêm lương tháng <small
-                        class="d-block d-sm-inline-block mt-2 mt-sm-0 font-size-base font-w400 text-muted">Plugin
-                        Integration</small>
+                    Thêm lương tháng
                 </h1>
                 <nav class="flex-sm-00-auto ml-sm-3" aria-label="breadcrumb">
                     <ol class="breadcrumb breadcrumb-alt">
@@ -147,7 +144,7 @@
                     <div class="mb-3 col-lg-6">
                         <label for="exampleInputEmail1" class="form-label">Tháng</label>
                         <select name="thang" class="form-control" required value="{{ old('thang') }}" id="thang">
-                            @for ($i = 0; $i <= 12; $i++)
+                            @for ($i = 1; $i <= 12; $i++)
                                 <option value="{{ $i }}"
                                     @if (Carbon::now()->month == $i) selected="selected" @endif>
                                     {{ $i }}
@@ -158,7 +155,7 @@
                     <div class="mb-3 col-lg-6">
                         <label for="exampleInputEmail1" class="form-label">Hoa hồng quản lý dự án tháng <span
                                 id="month-1"></span>(H1)</label>
-                        <input type="text" class="form-control" name="hoa_hong_thang_5" id="hoa-hong-h1" required
+                        <input type="text" class="form-control" tabindex="4" name="hoa_hong_thang_5" id="hoa-hong-h1" required
                             value="0" aria-de scribedby="emailHelp">
                     </div>
 
@@ -176,7 +173,7 @@
                     <div class="mb-3 col-lg-6">
                         <label for="exampleInputEmail1" class="form-label">Hoa hồng quản lý dự án tháng <span
                                 id="month-2"></span> (H2)</label>
-                        <input type="text" class="form-control" name="hoa_hong_thang_6" id="hoa-hong-h2" required
+                        <input type="text" tabindex="5" class="form-control" name="hoa_hong_thang_6" id="hoa-hong-h2" required
                             value="0" aria-describedby="emailHelp">
                     </div>
                     <div class="mb-3 col-lg-6">
@@ -192,27 +189,27 @@
                     <div class="mb-3 col-lg-6">
                         <label for="exampleInputEmail1" class="form-label">Thưởng kết quả làm việc trong kỳ làm việc
                             trước(Th)</label>
-                        <input type="text" class="form-control" name="thuong_ky_truoc" id="thuong-ki-truoc" required
+                        <input type="text" class="form-control" tabindex="6" name="thuong_ky_truoc" id="thuong-ki-truoc" required
                             value="0" aria-describedby="emailHelp">
                     </div>
                     <div class="mb-3 col-lg-6">
                         <label for="exampleInputEmail1" class="form-label">Tổng số ngày công trong tháng</label>
-                        <input type="number" class="form-control" name="tong_ngay_cong" required
+                        <input type="number" tabindex="1" class="form-control" name="tong_ngay_cong" required
                             value="{{ old('ngay_cong') }}" aria-describedby="emailHelp">
                     </div>
                     <div class="mb-3 col-lg-6">
                         <label for="exampleInputEmail1" class="form-label">Đã ứng</label>
-                        <input type="text" class="form-control" name="da_ung" id="da-ung" required value="0"
+                        <input type="text" class="form-control" tabindex="7" name="da_ung" id="da-ung" required value="0"
                             aria-describedby="emailHelp">
                     </div>
                     <div class="mb-3 col-lg-6">
                         <label for="exampleInputEmail1" class="form-label">Ngày nghỉ phép có lương</label>
-                        <input type="number" class="form-control" name="ngay_nghi_co_luong" required value="0"
+                        <input type="number" class="form-control" tabindex="2" name="ngay_nghi_co_luong" required value="0"
                             aria-describedby="emailHelp">
                     </div>
                     <div class="mb-3 col-lg-6">
                         <label for="exampleInputEmail1" class="form-label">Ngày nghỉ phép không nhận lương</label>
-                        <input type="text" class="form-control" name="ngay_nghi_khong_luong" required value="0"
+                        <input type="text" class="form-control" tabindex="3" name="ngay_nghi_khong_luong" required value="0"
                             aria-describedby="emailHelp">
 
                     </div>

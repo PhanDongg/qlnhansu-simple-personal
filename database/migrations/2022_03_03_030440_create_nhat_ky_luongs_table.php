@@ -4,7 +4,7 @@ use Illuminate\Database\Migrations\Migration;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Support\Facades\Schema;
 
-class CreateNhatkyluongsTable extends Migration
+class CreateNhatKyLuongsTable extends Migration
 {
     /**
      * Run the migrations.
@@ -13,7 +13,7 @@ class CreateNhatkyluongsTable extends Migration
      */
     public function up()
     {
-        Schema::create('nhatkyluongs', function (Blueprint $table) {
+        Schema::create('nhat_ky_luongs', function (Blueprint $table) {
             $table->increments('id');
             $table->string('luong_thang');
             $table->unsignedInteger('nhanvien_id');
@@ -23,7 +23,7 @@ class CreateNhatkyluongsTable extends Migration
             $table->string('luong_tb_nam_truoc');
             $table->date('ngay_ap_dung');
             $table->date('ngay_ket_thuc');
-            $table->foreign('nhanvien_id')->references('id')->on('nhanviens');
+            $table->foreign('nhanvien_id')->references('id')->on('nhan_viens');
             $table->timestamps();
         });
     }
@@ -35,6 +35,6 @@ class CreateNhatkyluongsTable extends Migration
      */
     public function down()
     {
-        Schema::dropIfExists('nhatkyluongs');
+        Schema::dropIfExists('nhat_ky_luongs');
     }
 }

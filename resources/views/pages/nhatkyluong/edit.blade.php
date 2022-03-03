@@ -15,7 +15,6 @@
     <script src="{{ asset('js/plugins/datatables/buttons/buttons.html5.min.js') }}"></script>
     <script src="{{ asset('js/plugins/datatables/buttons/buttons.flash.min.js') }}"></script>
     <script src="{{ asset('js/plugins/datatables/buttons/buttons.colVis.min.js') }}"></script>
-    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
     <!-- Page JS Code -->
     <script src="{{ asset('js/pages/tables_datatables.js') }}"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/cleave.js/1.4.0/cleave.min.js"></script>
@@ -37,7 +36,7 @@
                 numeral: true,
                 numeralThousandsGroupStyle: 'thousand'
             });
-            new Cleave('#luong_tb_nam_truoc', {
+            new Cleave('#luong-tb-nam-truoc', {
                 numeral: true,
                 numeralThousandsGroupStyle: 'thousand'
             });

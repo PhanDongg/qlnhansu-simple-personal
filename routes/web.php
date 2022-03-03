@@ -60,3 +60,4 @@ Route::resource('nhanvien', NhanvienController::class);
 Route::resource('nhatkyluong', NhatkyluongController::class);
 Route::resource('luongthang', LuongthangController::class);
 Route::get('get-luong-thang', [LuongthangController::class, 'getNV'])->name('getLuong');
+Route::get('get-nhan-vien', [NhatkyluongController::class, 'getNV'])->name('getNhanVien');
