@@ -1,12 +1,12 @@
 <?php
 
 use App\Http\Controllers\AjaxController;
-use App\Http\Controllers\LuongthangController;
-use App\Http\Controllers\NhanvienController;
-use App\Http\Controllers\NhatkyluongController;
+use App\Http\Controllers\LuongThangController;
+use App\Http\Controllers\NhanVienController;
+use App\Http\Controllers\NhatKyLuongController;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\PDFController;
-use App\Models\Luongthang;
+use App\Models\LuongThang;
 use Carbon\Carbon;
 
 /*
@@ -38,7 +38,7 @@ Route::get('create', [PDFController::class, 'index']);
 use Dompdf\Dompdf;
 
 Route::get('create/export/{id}', function($id) {
-    $luongthang = Luongthang::find($id);
+    $luongthang = LuongThang::find($id);
     $data = json_decode($luongthang->data_luong);
      // instantiate and use the dompdf class
      $month = $luongthang->thang;
@@ -56,8 +56,8 @@ Route::get('create/export/{id}', function($id) {
 });
 
 // route resource
-Route::resource('nhanvien', NhanvienController::class);
-Route::resource('nhatkyluong', NhatkyluongController::class);
-Route::resource('luongthang', LuongthangController::class);
-Route::get('get-luong-thang', [LuongthangController::class, 'getNV'])->name('getLuong');
-Route::get('get-nhan-vien', [NhatkyluongController::class, 'getNV'])->name('getNhanVien');
+Route::resource('nhanvien', NhanVienController::class);
+Route::resource('nhatkyluong', NhatKyLuongController::class);
+Route::resource('luongthang', LuongThangController::class);
+Route::get('get-luong-thang', [LuongThangController::class, 'getNV'])->name('getLuong');
+Route::get('get-nhan-vien', [NhatKyLuongController::class, 'getNV'])->name('getNhanVien');
