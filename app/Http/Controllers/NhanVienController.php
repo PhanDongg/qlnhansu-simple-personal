@@ -2,7 +2,7 @@
 
 namespace App\Http\Controllers;
 
-use App\Http\Requests\NhanvienRequest;
+use App\Http\Requests\NhanVienRequest;
 use App\Models\NhanVien;
 use Illuminate\Http\Request;
 
@@ -47,7 +47,7 @@ class NhanVienController extends Controller
      * @param  \Illuminate\Http\Request  $request
      * @return \Illuminate\Http\Response
      */
-    public function store(NhanvienRequest $request)
+    public function store(NhanVienRequest $request)
     {
         $request->validated();
         $data = array();
