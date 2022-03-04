@@ -31,6 +31,7 @@
         <script>window.Laravel = {!! json_encode(['csrfToken' => csrf_token(),]) !!};</script>
     </head>
     <body>
+        @php $user = \Illuminate\Support\Facades\Auth::user() @endphp
         <div id="page-container" class="sidebar-o enable-page-overlay sidebar-dark side-scroll page-header-fixed main-content-narrow">
             <!-- Side Overlay-->
             <aside id="side-overlay" class="font-size-sm">
@@ -76,7 +77,7 @@
                             <i class="fa fa-circle-notch text-primary"></i>
                         </span>
                         <span class="smini-hide font-size-h5 tracking-wider">
-                            One<span class="font-w400">UI</span>
+                            <span class="font-w400">QLNV</span>
                         </span>
                     </a>
                     <!-- END Logo -->
@@ -160,16 +161,10 @@
                     <!-- Side Navigation -->
                     <div class="content-side">
                         <ul class="nav-main">
-                            <li class="nav-main-item">
-                                <a class="nav-main-link{{ request()->is('dashboard') ? ' active' : '' }}" href="/dashboard">
-                                    <i class="nav-main-link-icon si si-cursor"></i>
-                                    <span class="nav-main-link-name">Dashboard</span>
-                                </a>
-                            </li>
-                            <li class="nav-main-heading">Various</li>
+                            @if($user->isAdmin() || $user->isAccountant())
                             <li class="nav-main-item {{ request()->is('nhanvien/*', 'nhanvien') ? ' open' : '' }}">
                                 <a class="nav-main-link nav-main-link-submenu" data-toggle="submenu" aria-haspopup="true" aria-expanded="true" href="#">
-                                    <i class="nav-main-link-icon si si-bulb"></i>
+                                    <i class="nav-main-link-icon fas fa-user-friends"></i>
                                     <span class="nav-main-link-name">Quản lý nhân viên</span>
                                 </a>
                                 <ul class="nav-main-submenu">
@@ -185,6 +180,8 @@
                                     </li>
                                 </ul>
                             </li>
+                            @endif
+                            @if($user->isAdmin() || $user->isAccountant())
                             <li class="nav-main-item {{ request()->is('nhatkyluong/*', 'nhatkyluong') ? ' open' : '' }}">
                                 <a class="nav-main-link nav-main-link-submenu" data-toggle="submenu" aria-haspopup="true" aria-expanded="true" href="#">
                                     <i class="nav-main-link-icon si si-bulb"></i>
@@ -204,9 +201,11 @@
                                     </li>
                                 </ul>
                             </li>
+                            @endif
+                            @if($user->isAdmin() || $user->isAccountant())
                             <li class="nav-main-item {{ request()->is('luongthang/*', 'luongthang') ? ' open' : '' }}">
                                 <a class="nav-main-link nav-main-link-submenu" data-toggle="submenu" aria-haspopup="true" aria-expanded="true" href="#">
-                                    <i class="nav-main-link-icon si si-bulb"></i>
+                                    <i class="nav-main-link-icon  fas fa-calculator"></i>
                                     <span class="nav-main-link-name">Lương tháng</span>
                                 </a>
                                 <ul class="nav-main-submenu">
@@ -223,7 +222,28 @@
                                     </li>
                                 </ul>
                             </li>
-
+                            @endif
+                            @if($user->isAdmin() )
+                            <li class="nav-main-item {{ request()->is('nguoidung/*', 'nguoidung') ? ' open' : '' }}">
+                                <a class="nav-main-link nav-main-link-submenu" data-toggle="submenu" aria-haspopup="true" aria-expanded="true" href="#">
+                                    <i class="nav-main-link-icon fas fa-user"></i>
+                                    <span class="nav-main-link-name">Người dùng</span>
+                                </a>
+                                <ul class="nav-main-submenu">
+                                    <li class="nav-main-item">
+                                        <a class="nav-main-link {{\Request::route()->getName() == 'nguoidung.index' ? 'active' : ''}}" href="{{route('nguoidung.index')}}">
+                                            <span class="nav-main-link-name">
+                                                Danh sách </span>
+                                        </a>
+                                    </li>
+                                    <li class="nav-main-item">
+                                        <a class="nav-main-link {{\Request::route()->getName() == 'nguoidung.create' ? 'active' : ''}}" href="{{route('nguoidung.create')}}">
+                                            <span class="nav-main-link-name">Thêm mới</span>
+                                        </a>
+                                    </li>
+                                </ul>
+                            </li>
+                            @endif
                         </ul>
                     </div>
                     <!-- END Side Navigation -->
@@ -246,32 +266,16 @@
                         <div class="dropdown d-inline-block ml-2">
                             <button type="button" class="btn btn-sm btn-dual d-flex align-items-center" id="page-header-user-dropdown" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
                                 <img class="rounded-circle" src="{{ asset('media/avatars/avatar10.jpg') }}" alt="Header Avatar" style="width: 21px;">
-                                <span class="d-none d-sm-inline-block ml-2">Adam</span>
+                                <span class="d-none d-sm-inline-block ml-2">{{$user->name}}</span>
                                 <i class="fa fa-fw fa-angle-down d-none d-sm-inline-block ml-1 mt-1"></i>
                             </button>
                             <div class="dropdown-menu dropdown-menu-md dropdown-menu-right p-0 border-0" aria-labelledby="page-header-user-dropdown">
                                 <div class="p-3 text-center bg-primary-dark rounded-top">
                                     <img class="img-avatar img-avatar48 img-avatar-thumb" src="{{ asset('media/avatars/avatar10.jpg') }}" alt="">
-                                    <p class="mt-2 mb-0 text-white font-w500">Adam Smith</p>
-                                    <p class="mb-0 text-white-50 font-size-sm">Web Developer</p>
+                                    <p class="mt-2 mb-0 text-white font-w500">{{$user->email}}</p>
                                 </div>
                                 <div class="p-2">
-                                    <a class="dropdown-item d-flex align-items-center justify-content-between" href="javascript:void(0)">
-                                        <span class="font-size-sm font-w500">Inbox</span>
-                                        <span class="badge badge-pill badge-primary ml-2">3</span>
-                                    </a>
-                                    <a class="dropdown-item d-flex align-items-center justify-content-between" href="javascript:void(0)">
-                                        <span class="font-size-sm font-w500">Profile</span>
-                                        <span class="badge badge-pill badge-primary ml-2">1</span>
-                                    </a>
-                                    <a class="dropdown-item d-flex align-items-center justify-content-between" href="javascript:void(0)">
-                                        <span class="font-size-sm font-w500">Settings</span>
-                                    </a>
-                                    <div role="separator" class="dropdown-divider"></div>
-                                    <a class="dropdown-item d-flex align-items-center justify-content-between" href="javascript:void(0)">
-                                        <span class="font-size-sm font-w500">Lock Account</span>
-                                    </a>
-                                    <a class="dropdown-item d-flex align-items-center justify-content-between" href="javascript:void(0)">
+                                    <a class="dropdown-item d-flex align-items-center justify-content-between" href="{{route('logout')}}">
                                         <span class="font-size-sm font-w500">Log Out</span>
                                     </a>
                                 </div>

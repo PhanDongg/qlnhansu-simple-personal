@@ -50,30 +50,16 @@
         <div class="content content-full">
             <div class="d-flex flex-column flex-sm-row justify-content-sm-between align-items-sm-center">
                 <h1 class="flex-sm-fill h3 my-2">
-                    Cập nhật nhật ký lương <small
-                        class="d-block d-sm-inline-block mt-2 mt-sm-0 font-size-base font-w400 text-muted">Plugin
-                        Integration</small>
+                    Cập nhật nhật ký lương
                 </h1>
-                <nav class="flex-sm-00-auto ml-sm-3" aria-label="breadcrumb">
-                    <ol class="breadcrumb breadcrumb-alt">
-                        <li class="breadcrumb-item">Cập nhật nhật ký lương</li>
-                        <li class="breadcrumb-item" aria-current="page">
-                            <a class="link-fx" href="">Plugin</a>
-                        </li>
-                    </ol>
-                </nav>
             </div>
-            <a href="{{ url('/nhatkyluong') }}" style="text-decoration: revert">Black</a>
+            <a href="{{ url('admin/nhatkyluong') }}" style="text-decoration: revert">Black</a>
         </div>
     </div>
     <!-- END Hero -->
 
     <!-- Page Content -->
     <div class="content">
-        <!-- Info -->
-
-        <!-- END Info -->
-
         <!-- Dynamic Table Full -->
         <div class="container">
             @if (Session::has('thanhcong'))

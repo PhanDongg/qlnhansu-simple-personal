@@ -6,6 +6,7 @@ use App\Models\LuongThang;
 use App\Models\NhanVien;
 use Carbon\Carbon;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
 
 class LuongThangController extends Controller
 {
@@ -16,6 +17,10 @@ class LuongThangController extends Controller
      */
     public function index(Request $request) {
         //
+        $user = Auth::user();
+        if(!$user->isAdmin() && !$user->isAccountant()){
+            return view('errors.403');
+        }
         if($request->input())
         {
             $luongthangs = LuongThang::where('thang','like','%'.$request->input('thang').'%')
@@ -41,13 +46,19 @@ class LuongThangController extends Controller
      * @return \Illuminate\Http\Response
      */
     public function create() {
-
+        $user = Auth::user();
+        if(!$user->isAdmin() && !$user->isAccountant()){
+            return view('errors.403');
+        }
         $employeeList = LuongThang::getListEmployeeNeedCreateSalary(Carbon::now()->month, Carbon::now()->year);
         return view('pages.luongthang.add',['employeeList' => $employeeList]);
     }
 
     public function getNV(Request $request) {
-
+        $user = Auth::user();
+        if(!$user->isAdmin() && !$user->isAccountant()){
+            return view('errors.403');
+        }
         $nhanvien = NhanVien::select(['id', 'ho_ten'])->whereDoesntHave('luongthang', function ($q) use($request) {
                     $q->where('thang', $request->thang)->where('nam', $request->nam);
                 })->orderBy('ho_ten', 'DESC')->get();
@@ -67,6 +78,10 @@ class LuongThangController extends Controller
      * @return \Illuminate\Http\Response
      */
     public function store(Request $request) {
+        $user = Auth::user();
+        if(!$user->isAdmin() && !$user->isAccountant()){
+            return view('errors.403');
+        }
         $id = $request->nhanvien_id;
         $ngay_cong = $request->tong_ngay_cong;
         $ngay_nghi_co_luong = $request->ngay_nghi_co_luong;
@@ -136,6 +151,10 @@ class LuongThangController extends Controller
      */
     public function show($id) {
         //
+        $user = Auth::user();
+        if(!$user->isAdmin() && !$user->isAccountant()){
+            return view('errors.403');
+        }
         $luongthang = LuongThang::find($id);
         $data = json_decode($luongthang->data_luong);
         return view('pdf-view', ['data' => $data, 'luongthang' => $luongthang]);
@@ -150,6 +169,10 @@ class LuongThangController extends Controller
      */
     public function edit($id) {
         //
+        $user = Auth::user();
+        if(!$user->isAdmin() && !$user->isAccountant()){
+            return view('errors.403');
+        }
         $nhanvien = NhanVien::all();
         $luongthangs = LuongThang::find($id);
         $data_luong = json_decode($luongthangs->data_luong);
@@ -166,6 +189,10 @@ class LuongThangController extends Controller
      * @return \Illuminate\Http\Response
      */
     public function update(Request $request, $id) {
+        $user = Auth::user();
+        if(!$user->isAdmin() && !$user->isAccountant()){
+            return view('errors.403');
+        }
         $id = $request->nhanvien_id;
         $ngay_cong = $request->tong_ngay_cong;
         $ngay_nghi_co_luong = $request->ngay_nghi_co_luong;
@@ -234,6 +261,10 @@ class LuongThangController extends Controller
      */
     public function destroy($id) {
         //
+        $user = Auth::user();
+        if(!$user->isAdmin() && !$user->isAccountant()){
+            return view('errors.403');
+        }
         $delete = LuongThang::find($id)->delete();
         if ($delete) {
             return Redirect()->back()->with('thanhcong', 'Xóa thành công');

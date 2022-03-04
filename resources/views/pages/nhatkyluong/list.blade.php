@@ -26,18 +26,8 @@
         <div class="content content-full">
             <div class="d-flex flex-column flex-sm-row justify-content-sm-between align-items-sm-center">
                 <h1 class="flex-sm-fill h3 my-2">
-                    Nhật ký lương nhân viên <small
-                        class="d-block d-sm-inline-block mt-2 mt-sm-0 font-size-base font-w400 text-muted">Plugin
-                        Integration</small>
+                    Nhật ký lương nhân viên
                 </h1>
-                <nav class="flex-sm-00-auto ml-sm-3" aria-label="breadcrumb">
-                    <ol class="breadcrumb breadcrumb-alt">
-                        <li class="breadcrumb-item">Nhật ký lương</li>
-                        <li class="breadcrumb-item" aria-current="page">
-                            <a class="link-fx" href="">Plugin</a>
-                        </li>
-                    </ol>
-                </nav>
             </div>
         </div>
     </div>
@@ -45,10 +35,6 @@
 
     <!-- Page Content -->
     <div class="content">
-        <!-- Info -->
-
-        <!-- END Info -->
-
         <!-- Dynamic Table Full -->
         <div class="block block-rounded" style="overflow-x: auto">
             <div class="block-header">

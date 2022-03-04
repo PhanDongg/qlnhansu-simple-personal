@@ -112,16 +112,8 @@
                 <h1 class="flex-sm-fill h3 my-2">
                     Thêm lương tháng
                 </h1>
-                <nav class="flex-sm-00-auto ml-sm-3" aria-label="breadcrumb">
-                    <ol class="breadcrumb breadcrumb-alt">
-                        <li class="breadcrumb-item">Thêm lương tháng</li>
-                        <li class="breadcrumb-item" aria-current="page">
-                            <a class="link-fx" href="">Plugin</a>
-                        </li>
-                    </ol>
-                </nav>
             </div>
-            <a href="{{ url('/luongthang') }}" style="text-decoration: revert">Black</a>
+            <a href="{{ url('admin/luongthang') }}" style="text-decoration: revert">Black</a>
         </div>
     </div>
     <!-- END Hero -->

@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Models\NhanVien;
 use App\Models\NhatKyLuong;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
 
 class NhatKyLuongController extends Controller
 {
@@ -15,6 +16,10 @@ class NhatKyLuongController extends Controller
      */
     public function index()
     {
+        $user = Auth::user();
+        if(!$user->isAdmin() && !$user->isAccountant()){
+            return view('errors.403');
+        }
         $nhatkyluong = NhatKyLuong::all();
         return view('pages.nhatkyluong.list', ['nhatkyluong' => $nhatkyluong]);
     }
@@ -27,13 +32,20 @@ class NhatKyLuongController extends Controller
      */
     public function create()
     {
+        $user = Auth::user();
+        if(!$user->isAdmin() && !$user->isAccountant()){
+            return view('errors.403');
+        }
         $employeeList = NhanVien::all();
         return view('pages.nhatkyluong.add',['employeeList' => $employeeList]);
     }
 
 
     public function getNV(Request $request) {
-
+        $user = Auth::user();
+        if(!$user->isAdmin() && !$user->isAccountant()){
+            return view('errors.403');
+        }
         $nhanvien = NhanVien::select(['id', 'ho_ten'])->whereDoesntHave('nhatky', function ($q) use($request) {
                     $q->whereDate('ngay_ap_dung', '<=' , $request->ngay_ap_dung)
                     ->whereDate('ngay_ket_thuc','>=' ,$request->ngay_ket_thuc);
@@ -52,6 +64,10 @@ class NhatKyLuongController extends Controller
      */
     public function store(Request $request)
     {
+        $user = Auth::user();
+        if(!$user->isAdmin() && !$user->isAccountant()){
+            return view('errors.403');
+        }
         $data = array();
         $data = $request->all();
         $nhatkyluong = NhatKyLuong::create($data);
@@ -72,6 +88,10 @@ class NhatKyLuongController extends Controller
     public function show($id)
     {
         //
+        $user = Auth::user();
+        if(!$user->isAdmin() && !$user->isAccountant()){
+            return view('errors.403');
+        }
     }
 
     /**
@@ -83,6 +103,10 @@ class NhatKyLuongController extends Controller
     public function edit($id)
     {
         //
+        $user = Auth::user();
+        if(!$user->isAdmin() && !$user->isAccountant()){
+            return view('errors.403');
+        }
         $nhatkyluong = NhatKyLuong::find($id);
         $nhanvien = NhanVien::all();
         return view('pages.nhatkyluong.edit', ['nhatkyluong' => $nhatkyluong, 'nhanvien' => $nhanvien]);
@@ -98,6 +122,10 @@ class NhatKyLuongController extends Controller
      */
     public function update(Request $request, $id)
     {
+        $user = Auth::user();
+        if(!$user->isAdmin() && !$user->isAccountant()){
+            return view('errors.403');
+        }
         $data = array();
         $data = request()->all();
         $nhatkkyluong = NhatKyLuong::find($id)->update($data);
@@ -118,6 +146,10 @@ class NhatKyLuongController extends Controller
     public function destroy($id)
     {
         //
+        $user = Auth::user();
+        if(!$user->isAdmin() && !$user->isAccountant()){
+            return view('errors.403');
+        }
         NhatKyLuong::find($id)->delete();
         return Redirect()->back()->with('thanhcong', 'Xóa thành công');
     }

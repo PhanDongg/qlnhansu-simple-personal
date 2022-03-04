@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Http\Requests\NhanVienRequest;
 use App\Models\NhanVien;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
 
 class NhanVienController extends Controller
 {
@@ -15,6 +16,10 @@ class NhanVienController extends Controller
      */
     public function index(Request $request)
     {
+        $user = Auth::user();
+        if(!$user->isAdmin() && !$user->isAccountant()){
+            return view('errors.403');
+        }
         if($request->input())
         {
             $nhanvien = NhanVien::where('ho_ten','like','%'.$request->input('name').'%')
@@ -37,6 +42,10 @@ class NhanVienController extends Controller
      */
     public function create()
     {
+        $user = Auth::user();
+        if(!$user->isAdmin() && !$user->isAccountant()){
+            return view('errors.403');
+        }
         return view('pages.nhanvien.add');
     }
 
@@ -49,6 +58,10 @@ class NhanVienController extends Controller
      */
     public function store(NhanVienRequest $request)
     {
+        $user = Auth::user();
+        if(!$user->isAdmin() && !$user->isAccountant()){
+            return view('errors.403');
+        }
         $request->validated();
         $data = array();
         $data = request()->all();
@@ -70,6 +83,10 @@ class NhanVienController extends Controller
     public function show($id)
     {
         //
+        $user = Auth::user();
+        if(!$user->isAdmin() && !$user->isAccountant()){
+            return view('errors.403');
+        }
     }
 
     /**
@@ -80,6 +97,10 @@ class NhanVienController extends Controller
      */
     public function edit($id)
     {
+        $user = Auth::user();
+        if(!$user->isAdmin() && !$user->isAccountant()){
+            return view('errors.403');
+        }
         $nhanvien = NhanVien::find($id);
         return view('pages.nhanvien.edit', ['nhanvien' => $nhanvien]);
     }
@@ -94,7 +115,10 @@ class NhanVienController extends Controller
      */
     public function update(NhanVienRequest $request, $id)
     {
-
+        $user = Auth::user();
+        if(!$user->isAdmin() && !$user->isAccountant()){
+            return view('errors.403');
+        }
         $request->validated();
         $data = array();
         $data = request()->all();
@@ -115,6 +139,10 @@ class NhanVienController extends Controller
      */
     public function destroy($id)
     {
+        $user = Auth::user();
+        if(!$user->isAdmin() && !$user->isAccountant()){
+            return view('errors.403');
+        }
         $id = intval($id);
         $nhanvienNK = NhanVien::find($id)->nhatky()->get();
         if(count($nhanvienNK)){

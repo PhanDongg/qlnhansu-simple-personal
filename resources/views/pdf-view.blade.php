@@ -18,7 +18,7 @@
     <div class="app">
         <div class="container">
             <div class="d-flex justify-content-end ">
-                <a class="btn btn-primary" href="{{ URL::to('create/export',$luongthang->id) }}">Export to PDF</a>
+                <a class="btn btn-primary" href="{{ URL::to('admin/create/export',$luongthang->id) }}">Export to PDF</a>
             </div>
             <table style="width: 100%;" class="m-t-80" cellpadding="0">
                 <thead class="header">
