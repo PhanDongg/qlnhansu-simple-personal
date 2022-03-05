@@ -4,7 +4,7 @@ namespace App\Http\Requests;
 
 use Illuminate\Foundation\Http\FormRequest;
 
-class LuongthangRequest extends FormRequest
+class NhanVienRequest extends FormRequest
 {
     /**
      * Determine if the user is authorized to make this request.
@@ -13,7 +13,7 @@ class LuongthangRequest extends FormRequest
      */
     public function authorize()
     {
-        return false;
+        return true;
     }
 
     /**
@@ -24,11 +24,12 @@ class LuongthangRequest extends FormRequest
     public function rules()
     {
         return [
-            'thang' => 'min:10 | max:50',
+            'ho_ten' => 'min:10 | max:50',
             'so_dien_thoai' => 'regex:/^([0-9\s\-\+\(\)]*)$/|min:10',
             'so_tai_khoan' => 'regex:/^([0-9\s\-\+\(\)]*)$/',
 
         ];
+
     }
 
     public function messages() {
@@ -39,7 +40,7 @@ class LuongthangRequest extends FormRequest
             'so_dien_thoai.regex' => 'Chỉ được nhập chữ số',
             'so_dien_thoai.min' => 'Nhập tối thiểu 10 số',
             'so_tai_khoan.regex' => 'Chỉ được nhập chữ số',
-
         ];
     }
+
 }

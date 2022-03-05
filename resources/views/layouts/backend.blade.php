@@ -31,45 +31,7 @@
         <script>window.Laravel = {!! json_encode(['csrfToken' => csrf_token(),]) !!};</script>
     </head>
     <body>
-        <!-- Page Container -->
-        <!--
-            Available classes for #page-container:
-
-        GENERIC
-
-            'enable-cookies'                            Remembers active color theme between pages (when set through color theme helper Template._uiHandleTheme())
-
-        SIDEBAR & SIDE OVERLAY
-
-            'sidebar-r'                                 Right Sidebar and left Side Overlay (default is left Sidebar and right Side Overlay)
-            'sidebar-mini'                              Mini hoverable Sidebar (screen width > 991px)
-            'sidebar-o'                                 Visible Sidebar by default (screen width > 991px)
-            'sidebar-o-xs'                              Visible Sidebar by default (screen width < 992px)
-            'sidebar-dark'                              Dark themed sidebar
-
-            'side-overlay-hover'                        Hoverable Side Overlay (screen width > 991px)
-            'side-overlay-o'                            Visible Side Overlay by default
-
-            'enable-page-overlay'                       Enables a visible clickable Page Overlay (closes Side Overlay on click) when Side Overlay opens
-
-            'side-scroll'                               Enables custom scrolling on Sidebar and Side Overlay instead of native scrolling (screen width > 991px)
-
-        HEADER
-
-            ''                                          Static Header if no class is added
-            'page-header-fixed'                         Fixed Header
-
-        HEADER STYLE
-
-            ''                                          Light themed Header
-            'page-header-dark'                          Dark themed Header
-
-        MAIN CONTENT LAYOUT
-
-            ''                                          Full width Main Content if no class is added
-            'main-content-boxed'                        Full width Main Content with a specific maximum width (screen width > 1200px)
-            'main-content-narrow'                       Full width Main Content with a percentage width (screen width > 1200px)
-        -->
+        @php $user = \Illuminate\Support\Facades\Auth::user() @endphp
         <div id="page-container" class="sidebar-o enable-page-overlay sidebar-dark side-scroll page-header-fixed main-content-narrow">
             <!-- Side Overlay-->
             <aside id="side-overlay" class="font-size-sm">
@@ -106,18 +68,6 @@
             </aside>
             <!-- END Side Overlay -->
 
-            <!-- Sidebar -->
-            <!--
-                Sidebar Mini Mode - Display Helper classes
-
-                Adding 'smini-hide' class to an element will make it invisible (opacity: 0) when the sidebar is in mini mode
-                Adding 'smini-show' class to an element will make it visible (opacity: 1) when the sidebar is in mini mode
-                    If you would like to disable the transition animation, make sure to also add the 'no-transition' class to your element
-
-                Adding 'smini-hidden' to an element will hide it when the sidebar is in mini mode
-                Adding 'smini-visible' to an element will show it (display: inline-block) only when the sidebar is in mini mode
-                Adding 'smini-visible-block' to an element will show it (display: block) only when the sidebar is in mini mode
-            -->
             <nav id="sidebar" aria-label="Main Navigation">
                 <!-- Side Header -->
                 <div class="content-header bg-white-5">
@@ -127,7 +77,7 @@
                             <i class="fa fa-circle-notch text-primary"></i>
                         </span>
                         <span class="smini-hide font-size-h5 tracking-wider">
-                            One<span class="font-w400">UI</span>
+                            <span class="font-w400">QLNV</span>
                         </span>
                     </a>
                     <!-- END Logo -->
@@ -211,16 +161,10 @@
                     <!-- Side Navigation -->
                     <div class="content-side">
                         <ul class="nav-main">
-                            <li class="nav-main-item">
-                                <a class="nav-main-link{{ request()->is('dashboard') ? ' active' : '' }}" href="/dashboard">
-                                    <i class="nav-main-link-icon si si-cursor"></i>
-                                    <span class="nav-main-link-name">Dashboard</span>
-                                </a>
-                            </li>
-                            <li class="nav-main-heading">Various</li>
+                            @if($user->isAdmin() || $user->isAccountant())
                             <li class="nav-main-item {{ request()->is('nhanvien/*', 'nhanvien') ? ' open' : '' }}">
                                 <a class="nav-main-link nav-main-link-submenu" data-toggle="submenu" aria-haspopup="true" aria-expanded="true" href="#">
-                                    <i class="nav-main-link-icon si si-bulb"></i>
+                                    <i class="nav-main-link-icon fas fa-user-friends"></i>
                                     <span class="nav-main-link-name">Quản lý nhân viên</span>
                                 </a>
                                 <ul class="nav-main-submenu">
@@ -236,6 +180,8 @@
                                     </li>
                                 </ul>
                             </li>
+                            @endif
+                            @if($user->isAdmin() || $user->isAccountant())
                             <li class="nav-main-item {{ request()->is('nhatkyluong/*', 'nhatkyluong') ? ' open' : '' }}">
                                 <a class="nav-main-link nav-main-link-submenu" data-toggle="submenu" aria-haspopup="true" aria-expanded="true" href="#">
                                     <i class="nav-main-link-icon si si-bulb"></i>
@@ -255,9 +201,11 @@
                                     </li>
                                 </ul>
                             </li>
+                            @endif
+                            @if($user->isAdmin() || $user->isAccountant())
                             <li class="nav-main-item {{ request()->is('luongthang/*', 'luongthang') ? ' open' : '' }}">
                                 <a class="nav-main-link nav-main-link-submenu" data-toggle="submenu" aria-haspopup="true" aria-expanded="true" href="#">
-                                    <i class="nav-main-link-icon si si-bulb"></i>
+                                    <i class="nav-main-link-icon  fas fa-calculator"></i>
                                     <span class="nav-main-link-name">Lương tháng</span>
                                 </a>
                                 <ul class="nav-main-submenu">
@@ -274,13 +222,28 @@
                                     </li>
                                 </ul>
                             </li>
-                            <li class="nav-main-heading">More</li>
-                            <li class="nav-main-item open">
-                                <a class="nav-main-link" href="/">
-                                    <i class="nav-main-link-icon si si-globe"></i>
-                                    <span class="nav-main-link-name">Landing</span>
+                            @endif
+                            @if($user->isAdmin() )
+                            <li class="nav-main-item {{ request()->is('nguoidung/*', 'nguoidung') ? ' open' : '' }}">
+                                <a class="nav-main-link nav-main-link-submenu" data-toggle="submenu" aria-haspopup="true" aria-expanded="true" href="#">
+                                    <i class="nav-main-link-icon fas fa-user"></i>
+                                    <span class="nav-main-link-name">Người dùng</span>
                                 </a>
+                                <ul class="nav-main-submenu">
+                                    <li class="nav-main-item">
+                                        <a class="nav-main-link {{\Request::route()->getName() == 'nguoidung.index' ? 'active' : ''}}" href="{{route('nguoidung.index')}}">
+                                            <span class="nav-main-link-name">
+                                                Danh sách </span>
+                                        </a>
+                                    </li>
+                                    <li class="nav-main-item">
+                                        <a class="nav-main-link {{\Request::route()->getName() == 'nguoidung.create' ? 'active' : ''}}" href="{{route('nguoidung.create')}}">
+                                            <span class="nav-main-link-name">Thêm mới</span>
+                                        </a>
+                                    </li>
+                                </ul>
                             </li>
+                            @endif
                         </ul>
                     </div>
                     <!-- END Side Navigation -->
@@ -292,51 +255,9 @@
             <!-- Header -->
             <header id="page-header">
                 <!-- Header Content -->
-                <div class="content-header">
+                <div class="content-header" style="display: flex; justify-content: flex-end">
                     <!-- Left Section -->
-                    <div class="d-flex align-items-center">
-                        <!-- Toggle Sidebar -->
-                        <!-- Layout API, functionality initialized in Template._uiApiLayout()-->
-                        <button type="button" class="btn btn-sm btn-dual mr-2 d-lg-none" data-toggle="layout" data-action="sidebar_toggle">
-                            <i class="fa fa-fw fa-bars"></i>
-                        </button>
-                        <!-- END Toggle Sidebar -->
 
-                        <!-- Toggle Mini Sidebar -->
-                        <!-- Layout API, functionality initialized in Template._uiApiLayout()-->
-                        <button type="button" class="btn btn-sm btn-dual mr-2 d-none d-lg-inline-block" data-toggle="layout" data-action="sidebar_mini_toggle">
-                            <i class="fa fa-fw fa-ellipsis-v"></i>
-                        </button>
-                        <!-- END Toggle Mini Sidebar -->
-
-                        <!-- Apps Modal -->
-                        <!-- Opens the Apps modal found at the bottom of the page, after footer’s markup -->
-                        <button type="button" class="btn btn-sm btn-dual mr-2" data-toggle="modal" data-target="#one-modal-apps">
-                            <i class="fa fa-fw fa-cubes"></i>
-                        </button>
-                        <!-- END Apps Modal -->
-
-                        <!-- Open Search Section (visible on smaller screens) -->
-                        <!-- Layout API, functionality initialized in Template._uiApiLayout() -->
-                        <button type="button" class="btn btn-sm btn-dual d-sm-none" data-toggle="layout" data-action="header_search_on">
-                            <i class="fa fa-fw fa-search"></i>
-                        </button>
-                        <!-- END Open Search Section -->
-
-                        <!-- Search Form (visible on larger screens) -->
-                        <form class="d-none d-sm-inline-block" action="/dashboard" method="POST">
-                            @csrf
-                            <div class="input-group input-group-sm">
-                                <input type="text" class="form-control form-control-alt" placeholder="Search.." id="page-header-search-input2" name="page-header-search-input2">
-                                <div class="input-group-append">
-                                    <span class="input-group-text bg-body border-0">
-                                        <i class="fa fa-fw fa-search"></i>
-                                    </span>
-                                </div>
-                            </div>
-                        </form>
-                        <!-- END Search Form -->
-                    </div>
                     <!-- END Left Section -->
 
                     <!-- Right Section -->
@@ -345,32 +266,16 @@
                         <div class="dropdown d-inline-block ml-2">
                             <button type="button" class="btn btn-sm btn-dual d-flex align-items-center" id="page-header-user-dropdown" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
                                 <img class="rounded-circle" src="{{ asset('media/avatars/avatar10.jpg') }}" alt="Header Avatar" style="width: 21px;">
-                                <span class="d-none d-sm-inline-block ml-2">Adam</span>
+                                <span class="d-none d-sm-inline-block ml-2">{{$user->name}}</span>
                                 <i class="fa fa-fw fa-angle-down d-none d-sm-inline-block ml-1 mt-1"></i>
                             </button>
                             <div class="dropdown-menu dropdown-menu-md dropdown-menu-right p-0 border-0" aria-labelledby="page-header-user-dropdown">
                                 <div class="p-3 text-center bg-primary-dark rounded-top">
                                     <img class="img-avatar img-avatar48 img-avatar-thumb" src="{{ asset('media/avatars/avatar10.jpg') }}" alt="">
-                                    <p class="mt-2 mb-0 text-white font-w500">Adam Smith</p>
-                                    <p class="mb-0 text-white-50 font-size-sm">Web Developer</p>
+                                    <p class="mt-2 mb-0 text-white font-w500">{{$user->email}}</p>
                                 </div>
                                 <div class="p-2">
-                                    <a class="dropdown-item d-flex align-items-center justify-content-between" href="javascript:void(0)">
-                                        <span class="font-size-sm font-w500">Inbox</span>
-                                        <span class="badge badge-pill badge-primary ml-2">3</span>
-                                    </a>
-                                    <a class="dropdown-item d-flex align-items-center justify-content-between" href="javascript:void(0)">
-                                        <span class="font-size-sm font-w500">Profile</span>
-                                        <span class="badge badge-pill badge-primary ml-2">1</span>
-                                    </a>
-                                    <a class="dropdown-item d-flex align-items-center justify-content-between" href="javascript:void(0)">
-                                        <span class="font-size-sm font-w500">Settings</span>
-                                    </a>
-                                    <div role="separator" class="dropdown-divider"></div>
-                                    <a class="dropdown-item d-flex align-items-center justify-content-between" href="javascript:void(0)">
-                                        <span class="font-size-sm font-w500">Lock Account</span>
-                                    </a>
-                                    <a class="dropdown-item d-flex align-items-center justify-content-between" href="javascript:void(0)">
+                                    <a class="dropdown-item d-flex align-items-center justify-content-between" href="{{route('logout')}}">
                                         <span class="font-size-sm font-w500">Log Out</span>
                                     </a>
                                 </div>
@@ -378,92 +283,7 @@
                         </div>
                         <!-- END User Dropdown -->
 
-                        <!-- Notifications Dropdown -->
-                        <div class="dropdown d-inline-block ml-2">
-                            <button type="button" class="btn btn-sm btn-dual" id="page-header-notifications-dropdown" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
-                                <i class="fa fa-fw fa-bell"></i>
-                                <span class="text-primary">•</span>
-                            </button>
-                            <div class="dropdown-menu dropdown-menu-lg dropdown-menu-right p-0 border-0 font-size-sm" aria-labelledby="page-header-notifications-dropdown">
-                                <div class="p-2 bg-primary-dark text-center rounded-top">
-                                    <h5 class="dropdown-header text-uppercase text-white">Notifications</h5>
-                                </div>
-                                <ul class="nav-items mb-0">
-                                    <li>
-                                        <a class="text-dark media py-2" href="javascript:void(0)">
-                                            <div class="mr-2 ml-3">
-                                                <i class="fa fa-fw fa-check-circle text-success"></i>
-                                            </div>
-                                            <div class="media-body pr-2">
-                                                <div class="font-w600">You have a new follower</div>
-                                                <span class="font-w500 text-muted">15 min ago</span>
-                                            </div>
-                                        </a>
-                                    </li>
-                                    <li>
-                                        <a class="text-dark media py-2" href="javascript:void(0)">
-                                            <div class="mr-2 ml-3">
-                                                <i class="fa fa-fw fa-plus-circle text-primary"></i>
-                                            </div>
-                                            <div class="media-body pr-2">
-                                                <div class="font-w600">1 new sale, keep it up</div>
-                                                <span class="font-w500 text-muted">22 min ago</span>
-                                            </div>
-                                        </a>
-                                    </li>
-                                    <li>
-                                        <a class="text-dark media py-2" href="javascript:void(0)">
-                                            <div class="mr-2 ml-3">
-                                                <i class="fa fa-fw fa-times-circle text-danger"></i>
-                                            </div>
-                                            <div class="media-body pr-2">
-                                                <div class="font-w600">Update failed, restart server</div>
-                                                <span class="font-w500 text-muted">26 min ago</span>
-                                            </div>
-                                        </a>
-                                    </li>
-                                    <li>
-                                        <a class="text-dark media py-2" href="javascript:void(0)">
-                                            <div class="mr-2 ml-3">
-                                                <i class="fa fa-fw fa-plus-circle text-primary"></i>
-                                            </div>
-                                            <div class="media-body pr-2">
-                                                <div class="font-w600">2 new sales, keep it up</div>
-                                                <span class="font-w500 text-muted">33 min ago</span>
-                                            </div>
-                                        </a>
-                                    </li>
-                                    <li>
-                                        <a class="text-dark media py-2" href="javascript:void(0)">
-                                            <div class="mr-2 ml-3">
-                                                <i class="fa fa-fw fa-user-plus text-success"></i>
-                                            </div>
-                                            <div class="media-body pr-2">
-                                                <div class="font-w600">You have a new subscriber</div>
-                                                <span class="font-w500 text-muted">41 min ago</span>
-                                            </div>
-                                        </a>
-                                    </li>
-                                    <li>
-                                        <a class="text-dark media py-2" href="javascript:void(0)">
-                                            <div class="mr-2 ml-3">
-                                                <i class="fa fa-fw fa-check-circle text-success"></i>
-                                            </div>
-                                            <div class="media-body pr-2">
-                                                <div class="font-w600">You have a new follower</div>
-                                                <span class="font-w500 text-muted">42 min ago</span>
-                                            </div>
-                                        </a>
-                                    </li>
-                                </ul>
-                                <div class="p-2 border-top">
-                                    <a class="btn btn-sm btn-light btn-block text-center" href="javascript:void(0)">
-                                        <i class="fa fa-fw fa-arrow-down mr-1"></i> Load More..
-                                    </a>
-                                </div>
-                            </div>
-                        </div>
-                        <!-- END Notifications Dropdown -->
+
 
                         <!-- Toggle Side Overlay -->
                         <!-- Layout API, functionality initialized in Template._uiApiLayout() -->

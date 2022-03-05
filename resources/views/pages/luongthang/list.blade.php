@@ -18,26 +18,29 @@
 
     <!-- Page JS Code -->
     <script src="{{ asset('js/pages/tables_datatables.js') }}"></script>
+    <script type="text/javascript">
+        $(document).ready(function() {
+            $('#reset').click(function() {
+                $('#name').val("");
+                $('#thang').val("");
+                $('#nam').val("");
+            })
+        });
+    </script>
 @endsection
 
 @section('content')
     <!-- Hero -->
+    <?php
+
+    use Carbon\Carbon;
+    ?>
     <div class="bg-body-light">
         <div class="content content-full">
             <div class="d-flex flex-column flex-sm-row justify-content-sm-between align-items-sm-center">
                 <h1 class="flex-sm-fill h3 my-2">
-                    Danh sách lương tháng <small
-                        class="d-block d-sm-inline-block mt-2 mt-sm-0 font-size-base font-w400 text-muted">Plugin
-                        Integration</small>
+                    Danh sách lương tháng
                 </h1>
-                <nav class="flex-sm-00-auto ml-sm-3" aria-label="breadcrumb">
-                    <ol class="breadcrumb breadcrumb-alt">
-                        <li class="breadcrumb-item">Danh sách lương tháng</li>
-                        <li class="breadcrumb-item" aria-current="page">
-                            <a class="link-fx" href="">Plugin</a>
-                        </li>
-                    </ol>
-                </nav>
             </div>
         </div>
     </div>
@@ -52,9 +55,45 @@
         <!-- Dynamic Table Full -->
         <div class="block block-rounded" style="overflow-x: auto">
             <div class="block-header">
-                <h3 class="block-title">Dynamic Table <small>Full</small></h3>
+                <div class="">
+                    <form action="{{ route('luongthang.index') }}" class="tree-most" method="get">
+                        @csrf
+                        <div class="orderby-wrapper">
+                            <input type="text" class="orderby" id="name" value="{{ request()->name }}" name="name"
+                                placeholder="Nhập tên">
+                            <label for="">Tháng:</label>
+                            <select name="thang" id="thang">
+                                @if (request()->thang)
+                                    <option value="{{ request()->thang }}">{{ request()->thang }}</option>
+                                @endif
+                                <option value=""></option>
+                                @for ($i = 1; $i <= 12; $i++)
+                                    <option value="{{ $i }}" @if (Carbon::now()->month == $i)  @endif>
+                                        {{ $i }}
+                                    </option>
+                                @endfor
+                            </select>
+                            <label for="">Năm:</label>
+                            <select name="nam" id="nam">
+                                @if (request()->nam)
+                                    <option value="{{ request()->nam }}">{{ request()->nam }}</option>
+                                @endif
+                                <option value=""></option>
+                                @for ($i = -2; $i <= 2; $i++)
+                                    <option value="{{ Carbon::now()->year + $i }}"
+                                        @if (Carbon::now()->year + $i == Carbon::now()->year)  @endif>
+                                        {{ Carbon::now()->year + $i }}
+                                    </option>
+                                @endfor
+                            </select>
+                            <button class="btn-primary ml-2" id="submit"><i class="fas fa-search"></i> Tìm kiếm</button>
+                            <a class="btn-secondary ml-2" style="display: inline-block; padding: 3px 8px" id="reset"><i
+                                    class="fas fa-sync-alt"></i> Reset</a>
+                        </div>
+                    </form>
+                </div>
                 <a class="dt-button buttons-copy btn btn-html5 btn-sm btn-primary"
-                    href="{{ route('nhatkyluong.create') }}">
+                    href="{{ route('luongthang.create') }}">
                     Thêm lương tháng
                 </a>
             </div>
@@ -96,13 +135,12 @@
                                     <em class="text-muted">{{ $lt->nam }} </em>
                                 </td>
                                 <?php
-                                    $data = json_decode($lt->data_luong);
+                                $data = json_decode($lt->data_luong);
                                 ?>
                                 <td>
                                     <em class="text-muted">
-                                        {{
-                                            $data->luong_duoc_nhan
-                                         }} </em>
+                                        {{ $data->luong_duoc_nhan }}
+                                    </em>
                                 </td>
                                 <td>
                                     <em class="text-muted">{{ $lt->nhanvien->tenchu_taikhoan }} </em>

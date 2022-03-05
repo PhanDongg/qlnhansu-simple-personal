@@ -5,17 +5,17 @@ namespace App\Models;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 
-class Nhanvien extends Model
+class NhanVien extends Model
 {
     use HasFactory;
     public function nhatky() {
-        return $this->hasMany(Nhatkyluong::class);
+        return $this->hasMany('App\Models\NhatKyLuong','nhanvien_id','id');
     }
 
     public function luongthang() {
-        return $this->hasMany(Luongthang::class);
+        return $this->hasMany('App\Models\LuongThang','nhanvien_id','id');
     }
-    protected $table = 'nhanviens';
+    protected $table = 'nhan_viens';
 
     protected $fillable = [
         'id',
