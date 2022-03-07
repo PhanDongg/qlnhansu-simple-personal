@@ -62,7 +62,7 @@
                             <input type="text" class="orderby" id="name" value="{{ request()->name }}" name="name"
                                 placeholder="Nhập tên">
                             <label for="">Tháng:</label>
-                            <select name="thang" id="thang"  style="height: 30px">
+                            <select name="thang" id="thang" style="height: 30px">
                                 @if (request()->thang)
                                     <option value="{{ request()->thang }}">{{ request()->thang }}</option>
                                 @endif
@@ -100,6 +100,9 @@
             <div class="col-xs-6 col-sm-6 col-md-6 col-lg-6" style="padding: 0px 20px">
                 @if (Session::has('thanhcong'))
                     <h3 style="color: blue; font-size: 15px !important;">{{ Session::get('thanhcong') }}</h3>
+                @endif
+                @if (Session::has('thatbai'))
+                    <h3 style="color: red; font-size: 15px !important;">{{ Session::get('thatbai') }}</h3>
                 @endif
             </div>
             <div class="block-content block-content-full">

@@ -69,31 +69,37 @@ class NhatKyLuongController extends Controller
         if(!$user->isAdmin() && !$user->isAccountant()){
             return view('errors.403');
         }
-        $nhatkyluong = NhatKyLuong::orderby('id', 'desc')->first();
-        $old_date = $nhatkyluong->ngay_ap_dung;
-        $ngay_ap_dung = date('Y-m-d', strtotime($request->ngay_ap_dung)) ;
-        $new_date = strtotime ( '-1 month' , strtotime ( $ngay_ap_dung ) ) ;
-        $new_date = date('Y-m-d', $new_date) ;
-        if($new_date >= $old_date) {
-            $data = array();
-            $data = $request->all();
-            $request->validate([
-                'ngay_ap_dung' => 'date',
-                'ngay_ket_thuc' => 'date | after_or_equal:ngay_ap_dung',
-            ],
-            [
-                'ngay_ket_thuc.after_or_equal' => 'Ngày kết thúc không hợp lệ'
-            ]);
-            $nhatkyluong = NhatKyLuong::create($data);
+
+        $request->validate([
+            'ngay_ap_dung' => 'date',
+            'ngay_ket_thuc' => 'date | after_or_equal:ngay_ap_dung',
+        ],
+        [
+            'ngay_ket_thuc.after_or_equal' => 'Ngày kết thúc không hợp lệ'
+        ]);
+
+        $old_date = NhatKyLuong::latest('ngay_ap_dung')->where('nhanvien_id', $request->nhanvien_id)->first('ngay_ap_dung');
+
+        $flag = true;
+        if($old_date) {
+            $old_date = strtotime($old_date->ngay_ap_dung);
+            $new_date = strtotime ( '-1 month' , strtotime ( $request->ngay_ap_dung ) ) ;
+
+            if($new_date < $old_date) $flag = false;
+        }
+
+        if($flag) {
+            $nhatkyluong = NhatKyLuong::create($request->all());
+
             if ($nhatkyluong) {
                 return redirect()->back()->with('thanhcong', 'Tạo mới thành công');
             } else {
-                return redirect()->back()->with('thanhcong', 'Tạo mới không thành công');
+                return redirect()->back()->with('thatbai', 'Tạo mới không thành công');
             }
         }
-        else if($new_date < $old_date) {
-            return redirect()->back()->with('thanhcong', 'Ngày áp dụng không hợp lệ');
-        }
+
+        dd('that bai');
+        return redirect()->back()->with('thatbai', 'Ngày áp dụng không hợp lệ');
 
     }
 
@@ -141,18 +147,55 @@ class NhatKyLuongController extends Controller
      */
     public function update(Request $request, $id)
     {
+
         $user = Auth::user();
         if(!$user->isAdmin() && !$user->isAccountant()){
             return view('errors.403');
         }
-        $data = array();
-        $data = request()->all();
-        $nhatkkyluong = NhatKyLuong::find($id)->update($data);
-        if($nhatkkyluong) {
-            return redirect()->back()->with('thanhcong', 'Cập nhật thành công');
-        } else {
-            return redirect()->back()->with('thanhcong', 'Cập nhật không thành công');
+
+        $request->validate([
+            'ngay_ap_dung' => 'date',
+            'ngay_ket_thuc' => 'date | after_or_equal:ngay_ap_dung',
+        ],
+        [
+            'ngay_ket_thuc.after_or_equal' => 'Ngày kết thúc không hợp lệ'
+        ]);
+
+        // Lấy ngày áp dụng gần nhất của nv
+        $old_date = NhatKyLuong::latest('ngay_ap_dung')
+        ->where(
+            [
+                ['nhanvien_id', $request->nhanvien_id],
+                ['id', '<>', $id]
+            ]
+        )
+        ->first('ngay_ap_dung');
+
+        $flag = true;
+
+        // Kiểm tra ngày áp dụng nếu tồn tại nhật ký cũ
+        if($old_date) {
+            $old_date = strtotime($old_date->ngay_ap_dung);
+            $new_date = strtotime ( '-1 month' , strtotime($request->ngay_ap_dung) ) ;
+
+            // kiểm tra thời gian thỏa mãn
+            if($new_date < $old_date) {
+                $flag = false;
+            }
         }
+
+        // Cập nhật nhật ký lương
+        if($flag) {
+            $nhatkkyluong = NhatKyLuong::find($id)->update($request->all());
+
+            if($nhatkkyluong) {
+                return redirect()->back()->with('thanhcong', 'Cập nhật thành công');
+            } else {
+                return redirect()->back()->with('thatbai', 'Cập nhật không thành công');
+            }
+        }
+        dd('that bai');
+        return redirect()->back()->with('thatbai', 'Ngày áp dụng không hợp lệ');
     }
 
 

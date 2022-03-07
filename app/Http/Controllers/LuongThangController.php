@@ -132,7 +132,7 @@ class LuongThangController extends Controller
             if ($db) {
                 return redirect()->back()->with('thanhcong', 'Thêm mới thành công');
             } else {
-                return redirect()->back()->with('thanhcong', 'Thêm mới không thành công');
+                return redirect()->back()->with('thatbai', 'Thêm mới không thành công');
             }
 
         }
@@ -244,7 +244,7 @@ class LuongThangController extends Controller
             if ($db) {
                 return redirect()->back()->with('thanhcong', 'Cập nhật thành công');
             } else {
-                return redirect()->back()->with('thanhcong', 'Cập nhật không thành công');
+                return redirect()->back()->with('thatbai', 'Cập nhật không thành công');
             }
 
         }
@@ -270,7 +270,7 @@ class LuongThangController extends Controller
         if ($delete) {
             return Redirect()->back()->with('thanhcong', 'Xóa thành công');
         } else {
-            return Redirect()->back()->with('thanhcong', 'Xóa không thành công');
+            return Redirect()->back()->with('thatbai', 'Xóa không thành công');
         }
     }
 

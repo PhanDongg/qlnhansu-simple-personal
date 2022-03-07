@@ -47,6 +47,9 @@
                 @if (Session::has('thanhcong'))
                     <h3 style="color: blue; font-size: 15px !important;">{{ Session::get('thanhcong') }}</h3>
                 @endif
+                @if (Session::has('thatbai'))
+                    <h3 style="color: red; font-size: 15px !important;">{{ Session::get('thatbai') }}</h3>
+                @endif
             </div>
             <div class="block-content block-content-full">
                 <!-- DataTables init on table by adding .js-dataTable-full class, functionality is initialized in js/pages/tables_datatables.js -->
@@ -74,25 +77,25 @@
                                     <em class="text-muted">{{ $nkl->nhanvien->ho_ten }}</em>
                                 </td>
                                 <td class="font-w600">
-                                    <em class="text-muted">{{$nkl->luong_thang }}</em>
+                                    <em class="text-muted">{{ $nkl->luong_thang }}</em>
                                 </td>
                                 <td>
-                                    <em class="text-muted">{{ $nkl->tro_cap_quan_ly  }} </em>
+                                    <em class="text-muted">{{ $nkl->tro_cap_quan_ly }} </em>
                                 </td>
                                 <td>
-                                    <em class="text-muted">{{ $nkl->quy_cong_doan  }} </em>
+                                    <em class="text-muted">{{ $nkl->quy_cong_doan }} </em>
                                 </td>
                                 <td>
-                                    <em class="text-muted">{{ $nkl->bao_hiem  }} </em>
+                                    <em class="text-muted">{{ $nkl->bao_hiem }} </em>
                                 </td>
                                 <td>
-                                    <em class="text-muted">{{ $nkl->luong_tb_nam_truoc  }} </em>
+                                    <em class="text-muted">{{ $nkl->luong_tb_nam_truoc }} </em>
                                 </td>
                                 <td>
-                                    <em class="text-muted">{{ date('d/m/Y',strtotime($nkl->ngay_ap_dung)) }} </em>
+                                    <em class="text-muted">{{ date('d/m/Y', strtotime($nkl->ngay_ap_dung)) }} </em>
                                 </td>
                                 <td>
-                                    <em class="text-muted">{{ date('d/m/Y',strtotime($nkl->ngay_ket_thuc)) }} </em>
+                                    <em class="text-muted">{{ date('d/m/Y', strtotime($nkl->ngay_ket_thuc)) }} </em>
                                 </td>
                                 <td>
                                     <a class="dt-button buttons-copy btn btn-html5 btn-sm btn-primary"

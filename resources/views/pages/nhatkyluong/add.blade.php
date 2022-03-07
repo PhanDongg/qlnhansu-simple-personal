@@ -111,6 +111,9 @@
             @if (Session::has('thanhcong'))
                 <h3 style="color: blue; font-size: 15px !important;">{{ Session::get('thanhcong') }}</h3>
             @endif
+            @if (Session::has('thatbai'))
+                <h3 style="color: red; font-size: 15px !important;">{{ Session::get('thatbai') }}</h3>
+            @endif
             <form style="width: 100%" action="{{ route('nhatkyluong.store') }}" method="post">
                 @csrf
                 <div class="row">
@@ -136,7 +139,7 @@
                     <div class="mb-3 col-lg-6">
                         <label for="exampleInputEmail1" class="form-label">Ngày kết thúc</label>
                         <input type="date" class="form-control" id="ngay-ket-thuc" tabindex="2" name="ngay_ket_thuc"
-                             required value="{{ old('ngay_ket_thuc') }}" aria-describedby="emailHelp">
+                            required value="{{ old('ngay_ket_thuc') }}" aria-describedby="emailHelp">
                         <div id="emailHelp" class="form-text">
                             <div id="emailHelp" class="form-text">
                                 <span style="color: red">

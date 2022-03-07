@@ -69,8 +69,9 @@
                                 <option value="Đang làm việc">Đang làm việc</option>
                                 <option value="Đã nghỉ việc">Đã nghỉ việc</option>
                             </select>
-                            <button  class="btn-primary ml-2" id="submit" ><i class="fas fa-search"></i> Tìm kiếm</button>
-                            <a class="btn-secondary ml-2" style="display: inline-block; padding: 3px 8px" id="reset"><i class="fas fa-sync-alt"></i> Reset</a>
+                            <button class="btn-primary ml-2" id="submit"><i class="fas fa-search"></i> Tìm kiếm</button>
+                            <a class="btn-secondary ml-2" style="display: inline-block; padding: 3px 8px" id="reset"><i
+                                    class="fas fa-sync-alt"></i> Reset</a>
                         </div>
                     </form>
                 </div>
@@ -81,6 +82,9 @@
             <div class="col-xs-6 col-sm-6 col-md-6 col-lg-6" style="padding: 0px 20px">
                 @if (Session::has('thanhcong'))
                     <h3 style="color: blue; font-size: 15px !important;">{{ Session::get('thanhcong') }}</h3>
+                @endif
+                @if (Session::has('thatbai'))
+                    <h3 style="color: red; font-size: 15px !important;">{{ Session::get('thatbai') }}</h3>
                 @endif
             </div>
             <div class="block-content ">
@@ -111,40 +115,40 @@
                                     {{ $nv->ho_ten }}
                                 </td>
                                 <td class="d-none d-sm-table-cell">
-                                   {{ $nv->chuc_vu }}
+                                    {{ $nv->chuc_vu }}
                                 </td>
                                 <td>
-                                   {{ $nv->so_dien_thoai }}
+                                    {{ $nv->so_dien_thoai }}
                                 </td>
                                 <td>
-                                   {{ date('d/m/Y', strtotime($nv->ngay_sinh)) }}
+                                    {{ date('d/m/Y', strtotime($nv->ngay_sinh)) }}
                                 </td>
                                 <td>
-                                   {{ $nv->email }}
+                                    {{ $nv->email }}
                                 </td>
                                 <td>
-                                   {{ $nv->loai_nhan_vien }}
+                                    {{ $nv->loai_nhan_vien }}
                                 </td>
                                 <td>
-                                   {{ date('d/m/Y', strtotime($nv->ngay_hoc_viec)) }}
+                                    {{ date('d/m/Y', strtotime($nv->ngay_hoc_viec)) }}
                                 </td>
                                 <td>
-                                   {{ date('d/m/Y', strtotime($nv->ngay_thu_viec)) }}
+                                    {{ date('d/m/Y', strtotime($nv->ngay_thu_viec)) }}
                                 </td>
                                 <td>
-                                   {{ date('d/m/Y', strtotime($nv->ngay_lam_chinh_thuc)) }}
+                                    {{ date('d/m/Y', strtotime($nv->ngay_lam_chinh_thuc)) }}
 
                                 </td>
                                 <td>
-                                   {{ $nv->trang_thai_nhan_vien }}
+                                    {{ $nv->trang_thai_nhan_vien }}
                                 </td>
                                 <td>
 
-                                        <?php
-                                        if ($nv->ngay_nghi_viec != null) {
-                                            echo date('d/m/Y', strtotime($nv->ngay_nghi_viec));
-                                        }
-                                        ?>
+                                    <?php
+                                    if ($nv->ngay_nghi_viec != null) {
+                                        echo date('d/m/Y', strtotime($nv->ngay_nghi_viec));
+                                    }
+                                    ?>
 
                                 </td>
                                 <td>

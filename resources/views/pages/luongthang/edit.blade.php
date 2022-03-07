@@ -99,6 +99,9 @@
             @if (Session::has('thanhcong'))
                 <h3 style="color: blue; font-size: 15px !important;">{{ Session::get('thanhcong') }}</h3>
             @endif
+            @if (Session::has('thatbai'))
+                <h3 style="color: red; font-size: 15px !important;">{{ Session::get('thatbai') }}</h3>
+            @endif
             <form style="width: 100%" action="{{ route('luongthang.update', $luongthang->id) }}" method="post">
                 @csrf
                 @method('put')
@@ -146,7 +149,8 @@
                         <label for="exampleInputEmail1" class="form-label">Nhân viên</label>
                         <select name="nhanvien_id" class="form-control" required
                             value="{{ $luongthang->nhanvien->ho_ten }}" id="">
-                            <option value="{{ $luongthang->nhanvien_id }}">{{ $luongthang->nhanvien->ho_ten }}</option>
+                            <option value="{{ $luongthang->nhanvien_id }}">{{ $luongthang->nhanvien->ho_ten }}
+                            </option>
                             <option value=""></option>
                             @foreach ($nhanvien as $nv)
                                 <option value="{{ $nv->id }}">{{ $nv->ho_ten }}</option>

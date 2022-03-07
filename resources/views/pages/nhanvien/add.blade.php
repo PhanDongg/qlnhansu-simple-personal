@@ -41,6 +41,9 @@
             @if (Session::has('thanhcong'))
                 <h3 style="color: blue; font-size: 15px !important;">{{ Session::get('thanhcong') }}</h3>
             @endif
+            @if (Session::has('thatbai'))
+                <h3 style="color: red; font-size: 15px !important;">{{ Session::get('thatbai') }}</h3>
+            @endif
             <form style="width: 100%" action="{{ route('nhanvien.store') }}" method="post">
                 @csrf
                 <div class="row">

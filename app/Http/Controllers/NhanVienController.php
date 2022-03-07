@@ -69,7 +69,7 @@ class NhanVienController extends Controller
         if ($nhanvien) {
             return redirect()->back()->with('thanhcong', 'Tạo mới thành công');
         } else {
-            return redirect()->back()->with('thanhcong', 'Tạo mới không thành công');
+            return redirect()->back()->with('thatbai', 'Tạo mới không thành công');
         }
     }
 
@@ -126,7 +126,7 @@ class NhanVienController extends Controller
         if($nhanvien) {
             return redirect()->back()->with('thanhcong', 'Cập nhật thành công');
         } else {
-            return redirect()->back()->with('thanhcong', 'Cập nhật không thành công');
+            return redirect()->back()->with('thatbai', 'Cập nhật không thành công');
         }
     }
 
@@ -149,7 +149,7 @@ class NhanVienController extends Controller
             return Redirect()->back()->with('thanhcong', 'Không thể xóa vì đang được sử dụng ở bảng khác');
         } else {
             NhanVien::find($id)->delete();
-            return Redirect()->back()->with('thanhcong', 'Xóa thành công');
+            return Redirect()->back()->with('thatbai', 'Xóa thành công');
         }
     }
 
