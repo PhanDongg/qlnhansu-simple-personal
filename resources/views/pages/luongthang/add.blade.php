@@ -50,25 +50,32 @@
             });
 
             $('#thang').change(function() {
-
-                var thang = $(this).children("option:selected").val();
-                if (thang == 1) {
-                    $('#month-1').html(11);
-                    $('#month-2').html(12);
-
-                } else if (thang == 2) {
-                    $('#month-1').html(12);
-                    $('#month-2').html(thang - 1);
-                } else {
-                    $('#month-1').html(thang - 2);
-                    $('#month-2').html(thang - 1);
-
-                }
                 loadEmployees();
+                changeTitleMonthYear();
             })
             $('#nam').change(function() {
                 loadEmployees();
+                changeTitleMonthYear();
             });
+
+            function changeTitleMonthYear() {
+                var nam = $('#nam').val();
+                var thang = $('#thang').val();
+                if (thang == 1) {
+                    $('#month-1').html("[11/" + (nam - 1) + "]");
+                    $('#month-2').html("[12/" + (nam - 1) + "]");
+
+                } else if (thang == 2) {
+                    $('#month-1').html("[12/" + (nam - 1) + "]");
+                    $('#month-2').html("[" + (thang - 1) + "/" + nam + "]");
+                } else {
+                    $('#month-1').html("[" + (thang - 2) + "/" + nam + "]");
+                    $('#month-2').html("[" + (thang - 1) + "/" + nam + "]");
+
+                }
+            }
+            //Hiển thi mặc định title
+            changeTitleMonthYear();
 
             function loadEmployees() {
                 var thang = $('#thang').val();
@@ -127,7 +134,7 @@
         <!-- Dynamic Table Full -->
         <div class="container">
             @if (Session::has('thanhcong'))
-                <h2 style="color: blue">{{ Session::get('thanhcong') }}</h2>
+                <h3 style="color: blue; font-size: 15px !important;">{{ Session::get('thanhcong') }}</h3>
             @endif
             <form style="width: 100%" action="{{ route('luongthang.store') }}" method="post">
                 @csrf
@@ -147,8 +154,8 @@
                     <div class="mb-3 col-lg-6">
                         <label for="exampleInputEmail1" class="form-label">Hoa hồng quản lý dự án tháng <span
                                 id="month-1"></span>(H1)</label>
-                        <input type="text" class="form-control" tabindex="4" name="hoa_hong_thang_5" id="hoa-hong-h1" required
-                            value="0" aria-de scribedby="emailHelp">
+                        <input type="text" class="form-control" tabindex="4" name="hoa_hong_thang_5" id="hoa-hong-h1"
+                            required value="0" aria-de scribedby="emailHelp">
                     </div>
 
                     <div class="mb-3 col-lg-6">
@@ -165,8 +172,8 @@
                     <div class="mb-3 col-lg-6">
                         <label for="exampleInputEmail1" class="form-label">Hoa hồng quản lý dự án tháng <span
                                 id="month-2"></span> (H2)</label>
-                        <input type="text" tabindex="5" class="form-control" name="hoa_hong_thang_6" id="hoa-hong-h2" required
-                            value="0" aria-describedby="emailHelp">
+                        <input type="text" tabindex="5" class="form-control" name="hoa_hong_thang_6" id="hoa-hong-h2"
+                            required value="0" aria-describedby="emailHelp">
                     </div>
                     <div class="mb-3 col-lg-6">
                         <label for="exampleInputEmail1" class="form-label">Nhân viên</label>
@@ -181,8 +188,8 @@
                     <div class="mb-3 col-lg-6">
                         <label for="exampleInputEmail1" class="form-label">Thưởng kết quả làm việc trong kỳ làm việc
                             trước(Th)</label>
-                        <input type="text" class="form-control" tabindex="6" name="thuong_ky_truoc" id="thuong-ki-truoc" required
-                            value="0" aria-describedby="emailHelp">
+                        <input type="text" class="form-control" tabindex="6" name="thuong_ky_truoc" id="thuong-ki-truoc"
+                            required value="0" aria-describedby="emailHelp">
                     </div>
                     <div class="mb-3 col-lg-6">
                         <label for="exampleInputEmail1" class="form-label">Tổng số ngày công trong tháng</label>
@@ -196,13 +203,13 @@
                     </div>
                     <div class="mb-3 col-lg-6">
                         <label for="exampleInputEmail1" class="form-label">Ngày nghỉ phép có lương</label>
-                        <input type="number" class="form-control" tabindex="2" name="ngay_nghi_co_luong" required value="0"
-                            aria-describedby="emailHelp">
+                        <input type="number" class="form-control" tabindex="2" name="ngay_nghi_co_luong" required
+                            value="0" aria-describedby="emailHelp">
                     </div>
                     <div class="mb-3 col-lg-6">
                         <label for="exampleInputEmail1" class="form-label">Ngày nghỉ phép không nhận lương</label>
-                        <input type="text" class="form-control" tabindex="3" name="ngay_nghi_khong_luong" required value="0"
-                            aria-describedby="emailHelp">
+                        <input type="text" class="form-control" tabindex="3" name="ngay_nghi_khong_luong" required
+                            value="0" aria-describedby="emailHelp">
 
                     </div>
                     <div class="col-lg-12">

@@ -53,7 +53,6 @@ class UserController extends Controller
     {
         $data = array();
         $data = $request->all();
-
         $request->validate([
             'username' => 'unique:users',
             'phone' => [ 'min:10', new CheckPhoneNumber()],

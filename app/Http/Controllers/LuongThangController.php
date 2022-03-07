@@ -189,11 +189,12 @@ class LuongThangController extends Controller
      * @return \Illuminate\Http\Response
      */
     public function update(Request $request, $id) {
+        // dd($request->all());
         $user = Auth::user();
         if(!$user->isAdmin() && !$user->isAccountant()){
             return view('errors.403');
         }
-        $id = $request->nhanvien_id;
+        $nhanvien_id = $request->nhanvien_id;
         $ngay_cong = $request->tong_ngay_cong;
         $ngay_nghi_co_luong = $request->ngay_nghi_co_luong;
         $ngay_nghi_khong_luong = $request->ngay_nghi_khong_luong;
@@ -201,7 +202,7 @@ class LuongThangController extends Controller
         $hoa_hong_thang_6 = str_replace(',','', $request->hoa_hong_thang_6);
         $thuong_ky_truoc = str_replace(',','', $request->thuong_ky_truoc);
         $da_ung = str_replace(',','', $request->da_ung);
-        $nhanvien = NhanVien::find($id)->nhatky()->orderby('id','desc')->get();
+        $nhanvien = NhanVien::find($nhanvien_id)->nhatky()->orderby('id','desc')->get();
         if(count($nhanvien)) {
             foreach($nhanvien as $nv) {
                 $luongthang = str_replace(',','',$nv->luong_thang);
@@ -218,7 +219,7 @@ class LuongThangController extends Controller
             $luong_duoc_nhan = number_format($luong_duoc_nhan, 0, '.', ',');
 
             $data = array();
-            $data['nhanvien_id'] = $id;
+            $data['nhanvien_id'] = $nhanvien_id;
             $data['thang'] = $request->thang;
             $data['nam'] = $request->nam;
             $data['data_luong'] = json_encode([
@@ -239,7 +240,7 @@ class LuongThangController extends Controller
                 'luong_duoc_nhan' => $luong_duoc_nhan,
                 'luong_tb_nam_truoc' => $luong_tb_nam_truoc,
             ]);
-            $db = LuongThang::create($data);
+            $db = LuongThang::find($id)->update($data);
             if ($db) {
                 return redirect()->back()->with('thanhcong', 'Cập nhật thành công');
             } else {

@@ -9,7 +9,7 @@ class NhatKyLuong extends Model
 {
     use HasFactory;
     public function nhanvien() {
-        return $this->belongsTo(Nhanvien::class);
+        return $this->belongsTo('App\Models\NhanVien', 'nhanvien_id', 'id');
     }
 
     protected $table = 'nhat_ky_luongs';

@@ -9,8 +9,11 @@ use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\PDFController;
 use App\Http\Controllers\UserController;
 use App\Models\LuongThang;
+use Barryvdh\DomPDF\Facade\Pdf;
 use Carbon\Carbon;
 use Dompdf\Dompdf;
+use Illuminate\Support\Facades\Mail;
+
 /*
 |--------------------------------------------------------------------------
 | Web Routes
@@ -46,20 +49,19 @@ Route::group(['prefix' => 'admin'], function() {
             $luongthang = LuongThang::find($id);
             $data = json_decode($luongthang->data_luong);
              // instantiate and use the dompdf class
-             $month = $luongthang->thang;
-             $dompdf = new Dompdf();
+            $month = $luongthang->thang;
+            $dompdf = new Dompdf();
             // dd($month);
              $dompdf->loadHtml(view('pdf', ['luongthang' => $luongthang, 'data' => $data]));
              // (Optional) Setup the paper size and orientation
              $dompdf->setPaper('A4', 'portrait');
-
              // Render the HTML as PDF
              $dompdf->render();
-
              // Output the generated PDF to Browser
              $dompdf->stream('Thongbaoluongthang'.$month, ['Attachment' => false]);
         });
         Route::get('create', [PDFController::class, 'index']);
+        Route::get('/get-sendMail/{id}', [PDFController::class, 'sendMail'])->name('sendmail');
     });
 
 });

@@ -9,3 +9,19 @@
 
 // For example, changing the primary color
 // $primary: #a48ad4;
+#data_log .log.d-flex.mb-1 {
+    align-items: center;
+}
+#data_log .log.d-flex.mb-1 .log-time {
+    width: 15%;
+    text-align: left;
+    min-width: 205px;
+}
+
+#data_log .log.d-flex.mb-1 .log-description {
+    width: 85%;
+    text-align: left;
+}
+.table thead th {
+    font-size: 10px !important;
+}

@@ -97,9 +97,9 @@
         <!-- Dynamic Table Full -->
         <div class="container">
             @if (Session::has('thanhcong'))
-                <h2 style="color: blue">{{ Session::get('thanhcong') }}</h2>
+                <h3 style="color: blue; font-size: 15px !important;">{{ Session::get('thanhcong') }}</h3>
             @endif
-            <form style="width: 100%" action="{{ route('luongthang.update',$luongthang->id) }}" method="post">
+            <form style="width: 100%" action="{{ route('luongthang.update', $luongthang->id) }}" method="post">
                 @csrf
                 @method('put')
                 <div class="row">
@@ -110,8 +110,7 @@
                             <option value="{{ $luongthang->thang }}" selected>{{ $luongthang->thang }}</option>
                             <option value=""></option>
                             @for ($i = 1; $i <= 12; $i++)
-                                <option value="{{ $i }}"
-                                    @if (Carbon::now()->month == $i)  @endif>
+                                <option value="{{ $i }}" @if (Carbon::now()->month == $i)  @endif>
                                     {{ $i }}
                                 </option>
                             @endfor
@@ -121,13 +120,13 @@
                         <label for="exampleInputEmail1" class="form-label">Hoa hồng quản lý dự án tháng <span
                                 id="month-1"></span>(H1)</label>
                         <input type="text" class="form-control" name="hoa_hong_thang_5" id="hoa-hong-h1" required
-                            value="{{$dataluong->hoa_hong_thang_5}}" aria-describedby="emailHelp">
+                            value="{{ $dataluong->hoa_hong_thang_5 }}" aria-describedby="emailHelp">
                     </div>
 
                     <div class="mb-3 col-lg-6">
                         <label for="exampleInputEmail1" class="form-label">Năm</label>
-                        <select name="nam" class="form-control" required value="{{$luongthang->nam}}" id="thang">
-                            <option value="{{$luongthang->nam}}">{{$luongthang->nam}}</option>
+                        <select name="nam" class="form-control" required value="{{ $luongthang->nam }}" id="thang">
+                            <option value="{{ $luongthang->nam }}">{{ $luongthang->nam }}</option>
                             <option value=""></option>
                             @for ($i = -2; $i <= 2; $i++)
                                 <option value="{{ Carbon::now()->year + $i }}"
@@ -141,13 +140,13 @@
                         <label for="exampleInputEmail1" class="form-label">Hoa hồng quản lý dự án tháng <span
                                 id="month-2"></span> (H2)</label>
                         <input type="text" class="form-control" name="hoa_hong_thang_6" id="hoa-hong-h2" required
-                            value="{{$dataluong->hoa_hong_thang_6}}" aria-describedby="emailHelp">
+                            value="{{ $dataluong->hoa_hong_thang_6 }}" aria-describedby="emailHelp">
                     </div>
                     <div class="mb-3 col-lg-6">
                         <label for="exampleInputEmail1" class="form-label">Nhân viên</label>
-                        <select name="nhanvien_id" class="form-control" required value="{{ $luongthang->nhanvien->ho_ten }}"
-                            id="">
-                            <option value="{{$luongthang->nhanvien_id}}">{{ $luongthang->nhanvien->ho_ten }}</option>
+                        <select name="nhanvien_id" class="form-control" required
+                            value="{{ $luongthang->nhanvien->ho_ten }}" id="">
+                            <option value="{{ $luongthang->nhanvien_id }}">{{ $luongthang->nhanvien->ho_ten }}</option>
                             <option value=""></option>
                             @foreach ($nhanvien as $nv)
                                 <option value="{{ $nv->id }}">{{ $nv->ho_ten }}</option>
@@ -159,7 +158,7 @@
                         <label for="exampleInputEmail1" class="form-label">Thưởng kết quả làm việc trong kỳ làm việc
                             trước(Th)</label>
                         <input type="text" class="form-control" name="thuong_ky_truoc" id="thuong-ki-truoc" required
-                            value="{{$dataluong->thuong_ky_truoc}}" aria-describedby="emailHelp">
+                            value="{{ $dataluong->thuong_ky_truoc }}" aria-describedby="emailHelp">
                     </div>
                     <div class="mb-3 col-lg-6">
                         <label for="exampleInputEmail1" class="form-label">Tổng số ngày công trong tháng</label>
@@ -168,18 +167,18 @@
                     </div>
                     <div class="mb-3 col-lg-6">
                         <label for="exampleInputEmail1" class="form-label">Đã ứng</label>
-                        <input type="text" class="form-control" name="da_ung" id="da-ung" required value="{{$dataluong->da_ung}}"
-                            aria-describedby="emailHelp">
+                        <input type="text" class="form-control" name="da_ung" id="da-ung" required
+                            value="{{ $dataluong->da_ung }}" aria-describedby="emailHelp">
                     </div>
                     <div class="mb-3 col-lg-6">
                         <label for="exampleInputEmail1" class="form-label">Ngày nghỉ phép có lương</label>
-                        <input type="number" class="form-control" name="ngay_nghi_co_luong" required value="{{$dataluong->ngay_nghi_co_luong}}"
-                            aria-describedby="emailHelp">
+                        <input type="number" class="form-control" name="ngay_nghi_co_luong" required
+                            value="{{ $dataluong->ngay_nghi_co_luong }}" aria-describedby="emailHelp">
                     </div>
                     <div class="mb-3 col-lg-6">
                         <label for="exampleInputEmail1" class="form-label">Ngày nghỉ phép không nhận lương</label>
-                        <input type="text" class="form-control" name="ngay_nghi_khong_luong" required value="{{$dataluong->ngay_nghi_khong_luong}}"
-                            aria-describedby="emailHelp">
+                        <input type="text" class="form-control" name="ngay_nghi_khong_luong" required
+                            value="{{ $dataluong->ngay_nghi_khong_luong }}" aria-describedby="emailHelp">
 
                     </div>
                     <div class="col-lg-12">

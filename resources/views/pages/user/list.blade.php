@@ -122,7 +122,7 @@
                                 <td>
                                     <a class="dt-button buttons-copy btn btn-html5 btn-sm btn-primary"
                                         href="{{ route('nguoidung.edit', $user->id) }}">
-                                        Edit
+                                        Sửa
                                     </a>
                                     <form action="{{ route('nguoidung.destroy', $user->id) }}" method="post">
                                         @csrf

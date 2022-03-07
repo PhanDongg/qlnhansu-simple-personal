@@ -37,32 +37,20 @@
     <div class="content">
         <!-- Dynamic Table Full -->
         <div class="block block-rounded" style="overflow-x: auto">
-            <div class="block-header">
-                <h3 class="block-title">Dynamic Table <small>Full</small></h3>
+            <div class="block-header" style="display: flex; justify-content: flex-end">
                 <a class="dt-button buttons-copy btn btn-html5 btn-sm btn-primary"
                     href="{{ route('nhatkyluong.create') }}">
                     Thêm nhật ký lương
                 </a>
             </div>
-            <div class="block-header">
-                <div class="col-lg-4">
-                    <select name="" id="">
-                        <option value="">1</option>
-                        <option value="">2</option>
-                        <option value="">3</option>
-                    </select>
-                </div>
-                <div class="col-lg-4"></div>
-                <div class="col-lg-4"></div>
-            </div>
-            <div class="col-xs-6 col-sm-6 col-md-6 col-lg-6">
+            <div class="col-xs-6 col-sm-6 col-md-6 col-lg-6" style="padding: 0px 20px">
                 @if (Session::has('thanhcong'))
-                    <h3 style="color: blue">{{ Session::get('thanhcong') }}</h3>
+                    <h3 style="color: blue; font-size: 15px !important;">{{ Session::get('thanhcong') }}</h3>
                 @endif
             </div>
             <div class="block-content block-content-full">
                 <!-- DataTables init on table by adding .js-dataTable-full class, functionality is initialized in js/pages/tables_datatables.js -->
-                <table class="table table-bordered table-striped table-vcenter js-dataTable-full">
+                <table class="table table-bordered table-striped table-vcenter ">
                     <thead>
                         <tr>
                             <th class="text-center">#</th>
@@ -109,7 +97,7 @@
                                 <td>
                                     <a class="dt-button buttons-copy btn btn-html5 btn-sm btn-primary"
                                         href="{{ route('nhatkyluong.edit', $nkl->id) }}">
-                                        Edit
+                                        Sửa
                                     </a>
                                     <form action="{{ route('nhatkyluong.destroy', $nkl->id) }}" method="post">
                                         @csrf

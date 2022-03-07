@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Models\NhanVien;
 use App\Models\NhatKyLuong;
+use DateTime;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 
@@ -68,14 +69,32 @@ class NhatKyLuongController extends Controller
         if(!$user->isAdmin() && !$user->isAccountant()){
             return view('errors.403');
         }
-        $data = array();
-        $data = $request->all();
-        $nhatkyluong = NhatKyLuong::create($data);
-        if ($nhatkyluong) {
-            return redirect()->back()->with('thanhcong', 'Tạo mới thành công');
-        } else {
-            return redirect()->back()->with('thanhcong', 'Tạo mới không thành công');
+        $nhatkyluong = NhatKyLuong::orderby('id', 'desc')->first();
+        $old_date = $nhatkyluong->ngay_ap_dung;
+        $ngay_ap_dung = date('Y-m-d', strtotime($request->ngay_ap_dung)) ;
+        $new_date = strtotime ( '-1 month' , strtotime ( $ngay_ap_dung ) ) ;
+        $new_date = date('Y-m-d', $new_date) ;
+        if($new_date >= $old_date) {
+            $data = array();
+            $data = $request->all();
+            $request->validate([
+                'ngay_ap_dung' => 'date',
+                'ngay_ket_thuc' => 'date | after_or_equal:ngay_ap_dung',
+            ],
+            [
+                'ngay_ket_thuc.after_or_equal' => 'Ngày kết thúc không hợp lệ'
+            ]);
+            $nhatkyluong = NhatKyLuong::create($data);
+            if ($nhatkyluong) {
+                return redirect()->back()->with('thanhcong', 'Tạo mới thành công');
+            } else {
+                return redirect()->back()->with('thanhcong', 'Tạo mới không thành công');
+            }
         }
+        else if($new_date < $old_date) {
+            return redirect()->back()->with('thanhcong', 'Ngày áp dụng không hợp lệ');
+        }
+
     }
 
 
