@@ -73,7 +73,7 @@ class UserController extends Controller
         }catch (\Exception $e){
             DB::rollBack();
             throw $e;
-            return redirect()->back()->with('thanhcong', 'Tạo mới không thành công');;
+            return redirect()->back()->with('thatbai', 'Tạo mới không thành công');;
         }
 
     }

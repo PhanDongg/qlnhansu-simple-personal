@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\AjaxController;
 use App\Http\Controllers\AuthController;
+use App\Http\Controllers\ChamCongController;
 use App\Http\Controllers\LuongThangController;
 use App\Http\Controllers\NhanVienController;
 use App\Http\Controllers\NhatKyLuongController;
@@ -43,6 +44,7 @@ Route::group(['prefix' => 'admin'], function() {
         Route::resource('nhatkyluong', NhatKyLuongController::class);
         Route::resource('luongthang', LuongThangController::class);
         Route::resource('nguoidung', UserController::class);
+        Route::resource('chamcong', ChamCongController::class);
         Route::get('get-luong-thang', [LuongThangController::class, 'getNV'])->name('getLuong');
         Route::get('get-nhan-vien', [NhatKyLuongController::class, 'getNV'])->name('getNhanVien');
         Route::get('create/export/{id}', function($id) {
