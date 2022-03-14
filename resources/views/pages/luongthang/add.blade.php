@@ -7,18 +7,6 @@
 @endsection
 
 @section('js_after')
-    <!-- Page JS Plugins -->
-
-    <script src="{{ asset('js/plugins/datatables/jquery.dataTables.min.js') }}"></script>
-    <script src="{{ asset('js/plugins/datatables/dataTables.bootstrap4.min.js') }}"></script>
-    <script src="{{ asset('js/plugins/datatables/buttons/dataTables.buttons.min.js') }}"></script>
-    <script src="{{ asset('js/plugins/datatables/buttons/buttons.print.min.js') }}"></script>
-    <script src="{{ asset('js/plugins/datatables/buttons/buttons.html5.min.js') }}"></script>
-    <script src="{{ asset('js/plugins/datatables/buttons/buttons.flash.min.js') }}"></script>
-    <script src="{{ asset('js/plugins/datatables/buttons/buttons.colVis.min.js') }}"></script>
-
-    <!-- Page JS Code -->
-    <script src="{{ asset('js/pages/tables_datatables.js') }}"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/cleave.js/1.4.0/cleave.min.js"></script>
     <script type="text/javascript">
         window.onload = function() {
@@ -31,7 +19,6 @@
     </script>
     <script type="text/javascript">
         $(document).ready(function() {
-
             new Cleave('#hoa-hong-h1', {
                 numeral: true,
                 numeralThousandsGroupStyle: 'thousand'
@@ -50,31 +37,46 @@
             });
 
             $('#thang').change(function() {
-
-                var thang = $(this).children("option:selected").val();
-                if (thang == 1) {
-                    $('#month-1').html(11);
-                    $('#month-2').html(12);
-
-                } else if (thang == 2) {
-                    $('#month-1').html(12);
-                    $('#month-2').html(thang - 1);
-                } else {
-                    $('#month-1').html(thang - 2);
-                    $('#month-2').html(thang - 1);
-
-                }
                 loadEmployees();
+                changeTitleMonthYear();
+                loadNumber();
+                // loadNoNumber()
             })
             $('#nam').change(function() {
                 loadEmployees();
+                changeTitleMonthYear();
+                loadNumber();
+                // loadNoNumber()
+            });
+            $('#nhanvien').change(function() {
+                loadNumber();
+                // loadNoNumber()
             });
 
+            function changeTitleMonthYear() {
+                var nam = $('#nam').val();
+                var thang = $('#thang').val();
+                if (thang == 1) {
+                    $('#month-1').html("[11/" + (nam - 1) + "]");
+                    $('#month-2').html("[12/" + (nam - 1) + "]");
+
+                } else if (thang == 2) {
+                    $('#month-1').html("[12/" + (nam - 1) + "]");
+                    $('#month-2').html("[" + (thang - 1) + "/" + nam + "]");
+                } else {
+                    $('#month-1').html("[" + (thang - 2) + "/" + nam + "]");
+                    $('#month-2').html("[" + (thang - 1) + "/" + nam + "]");
+
+                }
+            }
+            //Hiển thi mặc định title
+            changeTitleMonthYear();
+            loadNumber();
+            // loadNoNumber()
             function loadEmployees() {
                 var thang = $('#thang').val();
                 var nam = $('#nam').val();
-                console.log('thang', thang, 'nam', nam);
-                // $('#month-1').html('[' +thang+ ' / '+nam+']');
+                console.log('thang', thang, 'nam', nam,'nhanvien', nhanvien);
                 $.ajax({
                     type: "GET",
                     url: "{{ route('getLuong') }}",
@@ -92,6 +94,26 @@
                                 '</option>';
                         });
                         $('#nhanvien').html(html_option);
+                    }
+                })
+            };
+            function loadNumber() {
+                var thang = $('#thang').val();
+                var nam = $('#nam').val();
+                var nhanvien = $('#nhanvien').val();
+                console.log('thang', thang, 'nam', nam,'nhanvien', nhanvien);
+                $.ajax({
+                    type: "GET",
+                    url: "{{ route('getNumber') }}",
+                    data: {
+                        thang: thang,
+                        nam: nam,
+                        nhanvien: nhanvien,
+                    },
+                }).done(function(data) {
+                    if(data) {
+                        $('#nghi_phep_co_luong').val(data[0]);
+                        $('#nghi_phep_khong_luong').val(data[1]);
                     }
                 })
             };
@@ -127,7 +149,10 @@
         <!-- Dynamic Table Full -->
         <div class="container">
             @if (Session::has('thanhcong'))
-                <h2 style="color: blue">{{ Session::get('thanhcong') }}</h2>
+                <h3 style="color: blue; font-size: 15px !important;">{{ Session::get('thanhcong') }}</h3>
+            @endif
+            @if (Session::has('thatbai'))
+                <h3 style="color: red; font-size: 15px !important;">{{ Session::get('thatbai') }}</h3>
             @endif
             <form style="width: 100%" action="{{ route('luongthang.store') }}" method="post">
                 @csrf
@@ -147,8 +172,8 @@
                     <div class="mb-3 col-lg-6">
                         <label for="exampleInputEmail1" class="form-label">Hoa hồng quản lý dự án tháng <span
                                 id="month-1"></span>(H1)</label>
-                        <input type="text" class="form-control" tabindex="4" name="hoa_hong_thang_5" id="hoa-hong-h1" required
-                            value="0" aria-de scribedby="emailHelp">
+                        <input type="text" class="form-control" tabindex="4" name="hoa_hong_thang_5" id="hoa-hong-h1"
+                            required value="0" aria-de scribedby="emailHelp">
                     </div>
 
                     <div class="mb-3 col-lg-6">
@@ -165,8 +190,8 @@
                     <div class="mb-3 col-lg-6">
                         <label for="exampleInputEmail1" class="form-label">Hoa hồng quản lý dự án tháng <span
                                 id="month-2"></span> (H2)</label>
-                        <input type="text" tabindex="5" class="form-control" name="hoa_hong_thang_6" id="hoa-hong-h2" required
-                            value="0" aria-describedby="emailHelp">
+                        <input type="text" tabindex="5" class="form-control" name="hoa_hong_thang_6" id="hoa-hong-h2"
+                            required value="0" aria-describedby="emailHelp">
                     </div>
                     <div class="mb-3 col-lg-6">
                         <label for="exampleInputEmail1" class="form-label">Nhân viên</label>
@@ -181,8 +206,8 @@
                     <div class="mb-3 col-lg-6">
                         <label for="exampleInputEmail1" class="form-label">Thưởng kết quả làm việc trong kỳ làm việc
                             trước(Th)</label>
-                        <input type="text" class="form-control" tabindex="6" name="thuong_ky_truoc" id="thuong-ki-truoc" required
-                            value="0" aria-describedby="emailHelp">
+                        <input type="text" class="form-control" tabindex="6" name="thuong_ky_truoc" id="thuong-ki-truoc"
+                            required value="0" aria-describedby="emailHelp">
                     </div>
                     <div class="mb-3 col-lg-6">
                         <label for="exampleInputEmail1" class="form-label">Tổng số ngày công trong tháng</label>
@@ -196,13 +221,13 @@
                     </div>
                     <div class="mb-3 col-lg-6">
                         <label for="exampleInputEmail1" class="form-label">Ngày nghỉ phép có lương</label>
-                        <input type="number" class="form-control" tabindex="2" name="ngay_nghi_co_luong" required value="0"
-                            aria-describedby="emailHelp">
+                        <input type="number" id="nghi_phep_co_luong" class="form-control" tabindex="2" name="ngay_nghi_co_luong" required
+                            value="0" aria-describedby="emailHelp">
                     </div>
                     <div class="mb-3 col-lg-6">
                         <label for="exampleInputEmail1" class="form-label">Ngày nghỉ phép không nhận lương</label>
-                        <input type="text" class="form-control" tabindex="3" name="ngay_nghi_khong_luong" required value="0"
-                            aria-describedby="emailHelp">
+                        <input type="text" id="nghi_phep_khong_luong" class="form-control" tabindex="3" name="ngay_nghi_khong_luong" required
+                            value="0" aria-describedby="emailHelp">
 
                     </div>
                     <div class="col-lg-12">

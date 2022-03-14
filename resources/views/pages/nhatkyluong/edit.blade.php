@@ -63,39 +63,23 @@
         <!-- Dynamic Table Full -->
         <div class="container">
             @if (Session::has('thanhcong'))
-                <h2 style="color: blue">{{ Session::get('thanhcong') }}</h2>
+                <h3 style="color: blue; font-size: 15px !important;">{{ Session::get('thanhcong') }}</h3>
+            @endif
+            @if (Session::has('thatbai'))
+                <h3 style="color: red; font-size: 15px !important;">{{ Session::get('thatbai') }}</h3>
             @endif
             <form style="width: 100%" action="{{ route('nhatkyluong.update', $nhatkyluong->id) }}" method="post">
                 @csrf
                 @method('put')
                 <div class="row">
                     <div class="mb-3 col-lg-6">
-                        <label for="" class="form-label">Lương tháng</label>
-                        <input type="text" class="form-control" name="luong_thang" required
-                            value="{{ $nhatkyluong->luong_thang }}" id="luong-thang" aria-describedby="emailHelp">
-                        <div id="emailHelp" class="form-text">
-                            <span style="color: red">
-                                @error('luong_thang')
-                                    {{ $message }}
-                                @enderror
-                            </span>
-                        </div>
-                    </div>
-                    <div class="mb-3 col-lg-6">
-                        <label for="" class="form-label">Nhân viên</label>
-                        <select name="nhanvien_id" class="form-control" required
-                            value="{{ $nhatkyluong->nhanvien_id }}" id="">
-                            <option value="{{ $nhatkyluong->nhanvien_id }}">{{ $nhatkyluong->nhanvien->ho_ten }}
-                            </option>
-                            @foreach ($nhanvien as $nv)
-                                <option value="{{ $nv->id }}">{{ $nv->ho_ten }}</option>
-                            @endforeach
-                        </select>
-                        <div id="emailHelp" class="form-text"></div>
+                        <label for="" class="form-label">Ngày áp dụng</label>
+                        <input type="date" tabindex="1" class="form-control" name="ngay_ap_dung" required
+                            value="{{ $nhatkyluong->ngay_ap_dung }}" id="" aria-describedby="emailHelp">
                     </div>
                     <div class="mb-3 col-lg-6">
                         <label for="" class="form-label">Trợ cấp quản lý</label>
-                        <input type="text" class="form-control" name="tro_cap_quan_ly" required
+                        <input type="text" tabindex="6" class="form-control" name="tro_cap_quan_ly" required
                             value="{{ $nhatkyluong->tro_cap_quan_ly }}" id="tro-cap-quan-ly"
                             aria-describedby="emailHelp">
                         <div id="emailHelp" class="form-text">
@@ -109,8 +93,43 @@
                         </div>
                     </div>
                     <div class="mb-3 col-lg-6">
+                        <label for="" class="form-label">Ngày kết thúc</label>
+                        <input type="date" tabindex="2" class="form-control" name="ngay_ket_thuc" required
+                            value="{{ $nhatkyluong->ngay_ket_thuc }}" id="" aria-describedby="emailHelp">
+                        <div id="emailHelp" class="form-text">
+                            <div id="emailHelp" class="form-text">
+                                <span style="color: red">
+                                    @error('ngay_ket_thuc')
+                                        {{ $message }}
+                                    @enderror
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="mb-3 col-lg-6">
+                        <label for="" class="form-label">Lương trung bình năm trước</label>
+                        <input type="text" tabindex="7" class="form-control" name="luong_tb_nam_truoc" required
+                            value="{{ $nhatkyluong->luong_tb_nam_truoc }}" id="luong-tb-nam-truoc"
+                            aria-describedby="emailHelp">
+                    </div>
+
+
+                    <div class="mb-3 col-lg-6">
+                        <label for="" class="form-label">Nhân viên</label>
+                        <select name="nhanvien_id" tabindex="3" class="form-control" required
+                            value="{{ $nhatkyluong->nhanvien_id }}" id="">
+                            <option value="{{ $nhatkyluong->nhanvien_id }}">{{ $nhatkyluong->nhanvien->ho_ten }}
+                            </option>
+                            @foreach ($nhanvien as $nv)
+                                <option value="{{ $nv->id }}">{{ $nv->ho_ten }}</option>
+                            @endforeach
+                        </select>
+                        <div id="emailHelp" class="form-text"></div>
+                    </div>
+
+                    <div class="mb-3 col-lg-6">
                         <label for="" class="form-label">Bảo hiểm</label>
-                        <input type="text" class="form-control" name="bao_hiem" required
+                        <input type="text" tabindex="8" class="form-control" name="bao_hiem" required
                             value="{{ $nhatkyluong->bao_hiem }}" id="bao-hiem" aria-describedby="emailHelp">
                         <div id="emailHelp" class="form-text">
                             <div id="emailHelp" class="form-text">
@@ -123,10 +142,21 @@
                         </div>
                     </div>
                     <div class="mb-3 col-lg-6">
+                        <label for="" class="form-label">Lương tháng</label>
+                        <input type="text" tabindex="4" class="form-control" name="luong_thang" required
+                            value="{{ $nhatkyluong->luong_thang }}" id="luong-thang" aria-describedby="emailHelp">
+                        <div id="emailHelp" class="form-text">
+                            <span style="color: red">
+                                @error('luong_thang')
+                                    {{ $message }}
+                                @enderror
+                            </span>
+                        </div>
+                    </div>
+                    <div class="mb-3 col-lg-6">
                         <label for="" class="form-label">Quỹ công đoàn</label>
-                        <input type="text" class="form-control" name="quy_cong_doan" required
-                            value="{{ $nhatkyluong->quy_cong_doan }}" id="quy-cong-doan"
-                            aria-describedby="emailHelp">
+                        <input type="text" tabindex="9" class="form-control" name="quy_cong_doan" required
+                            value="{{ $nhatkyluong->quy_cong_doan }}" id="quy-cong-doan" aria-describedby="emailHelp">
                         <div id="emailHelp" class="form-text">
                             <div id="emailHelp" class="form-text">
                                 <span style="color: red">
@@ -138,31 +168,9 @@
                         </div>
                     </div>
                     <div class="mb-3 col-lg-6">
-                        <label for="" class="form-label">Lương trung bình năm trước</label>
-                        <input type="text" class="form-control" name="luong_tb_nam_truoc" required
-                            value="{{ $nhatkyluong->luong_tb_nam_truoc }}" id="luong-tb-nam-truoc"
-                            aria-describedby="emailHelp">
-                    </div>
-                    <div class="mb-3 col-lg-6">
-                        <label for="" class="form-label">Ngày áp dụng</label>
-                        <input type="date" class="form-control" name="ngay_ap_dung" required
-                            value="{{ $nhatkyluong->ngay_ap_dung }}" id=""
-                            aria-describedby="emailHelp">
-                    </div>
-                    <div class="mb-3 col-lg-6">
-                        <label for="" class="form-label">Ngày kết thúc</label>
-                        <input type="date" class="form-control" name="ngay_ket_thuc" required
-                            value="{{ $nhatkyluong->ngay_ket_thuc }}" id=""
-                            aria-describedby="emailHelp">
-                        <div id="emailHelp" class="form-text">
-                            <div id="emailHelp" class="form-text">
-                                <span style="color: red">
-                                    @error('ngay_ket_thuc')
-                                        {{ $message }}
-                                    @enderror
-                                </span>
-                            </div>
-                        </div>
+                        <label for="exampleInputEmail1" class="form-label">Số ngày nghỉ phép của năm</label>
+                        <input type="text" class="form-control" tabindex="5" id="" name="so_ngay_nghi_phep"
+                            required value="{{$nhatkyluong->so_ngay_nghi_phep}}" aria-describedby="emailHelp">
                     </div>
                     <div class="col-lg-12">
                         <button type="submit" class="btn btn-primary ">Submit</button>

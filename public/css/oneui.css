@@ -11401,10 +11401,13 @@ small,
 
 .table thead th {
   font-weight: 600;
-  font-size: 0.875rem;
+  font-size: 12px;
   text-transform: uppercase;
-  letter-spacing: 0.0625rem;
 }
+
+.table tbody td {
+    font-size: 15px;
+  }
 
 .table-vcenter th,
 .table-vcenter td {

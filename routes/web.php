@@ -1,7 +1,7 @@
 <?php
 
-use App\Http\Controllers\AjaxController;
 use App\Http\Controllers\AuthController;
+use App\Http\Controllers\ChamCongController;
 use App\Http\Controllers\LuongThangController;
 use App\Http\Controllers\NhanVienController;
 use App\Http\Controllers\NhatKyLuongController;
@@ -9,8 +9,8 @@ use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\PDFController;
 use App\Http\Controllers\UserController;
 use App\Models\LuongThang;
-use Carbon\Carbon;
 use Dompdf\Dompdf;
+
 /*
 |--------------------------------------------------------------------------
 | Web Routes
@@ -40,26 +40,27 @@ Route::group(['prefix' => 'admin'], function() {
         Route::resource('nhatkyluong', NhatKyLuongController::class);
         Route::resource('luongthang', LuongThangController::class);
         Route::resource('nguoidung', UserController::class);
+        Route::resource('chamcong', ChamCongController::class);
         Route::get('get-luong-thang', [LuongThangController::class, 'getNV'])->name('getLuong');
+        Route::get('get-number', [LuongThangController::class, 'getNB'])->name('getNumber');
         Route::get('get-nhan-vien', [NhatKyLuongController::class, 'getNV'])->name('getNhanVien');
         Route::get('create/export/{id}', function($id) {
             $luongthang = LuongThang::find($id);
             $data = json_decode($luongthang->data_luong);
              // instantiate and use the dompdf class
-             $month = $luongthang->thang;
-             $dompdf = new Dompdf();
+            $month = $luongthang->thang;
+            $dompdf = new Dompdf();
             // dd($month);
              $dompdf->loadHtml(view('pdf', ['luongthang' => $luongthang, 'data' => $data]));
              // (Optional) Setup the paper size and orientation
              $dompdf->setPaper('A4', 'portrait');
-
              // Render the HTML as PDF
              $dompdf->render();
-
              // Output the generated PDF to Browser
              $dompdf->stream('Thongbaoluongthang'.$month, ['Attachment' => false]);
         });
         Route::get('create', [PDFController::class, 'index']);
+        Route::get('/get-sendMail/{id}', [PDFController::class, 'sendMail'])->name('sendmail');
     });
 
 });

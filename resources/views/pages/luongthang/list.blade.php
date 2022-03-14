@@ -1,23 +1,8 @@
 @extends('layouts.backend')
 
 @section('css_before')
-    <!-- Page JS Plugins CSS -->
-    <link rel="stylesheet" href="{{ asset('js/plugins/datatables/dataTables.bootstrap4.css') }}">
-    <link rel="stylesheet" href="{{ asset('js/plugins/datatables/buttons-bs4/buttons.bootstrap4.min.css') }}">
 @endsection
-
 @section('js_after')
-    <!-- Page JS Plugins -->
-    <script src="{{ asset('js/plugins/datatables/jquery.dataTables.min.js') }}"></script>
-    <script src="{{ asset('js/plugins/datatables/dataTables.bootstrap4.min.js') }}"></script>
-    <script src="{{ asset('js/plugins/datatables/buttons/dataTables.buttons.min.js') }}"></script>
-    <script src="{{ asset('js/plugins/datatables/buttons/buttons.print.min.js') }}"></script>
-    <script src="{{ asset('js/plugins/datatables/buttons/buttons.html5.min.js') }}"></script>
-    <script src="{{ asset('js/plugins/datatables/buttons/buttons.flash.min.js') }}"></script>
-    <script src="{{ asset('js/plugins/datatables/buttons/buttons.colVis.min.js') }}"></script>
-
-    <!-- Page JS Code -->
-    <script src="{{ asset('js/pages/tables_datatables.js') }}"></script>
     <script type="text/javascript">
         $(document).ready(function() {
             $('#reset').click(function() {
@@ -32,7 +17,6 @@
 @section('content')
     <!-- Hero -->
     <?php
-
     use Carbon\Carbon;
     ?>
     <div class="bg-body-light">
@@ -48,10 +32,6 @@
 
     <!-- Page Content -->
     <div class="content">
-        <!-- Info -->
-
-        <!-- END Info -->
-
         <!-- Dynamic Table Full -->
         <div class="block block-rounded" style="overflow-x: auto">
             <div class="block-header">
@@ -62,7 +42,7 @@
                             <input type="text" class="orderby" id="name" value="{{ request()->name }}" name="name"
                                 placeholder="Nhập tên">
                             <label for="">Tháng:</label>
-                            <select name="thang" id="thang">
+                            <select name="thang" id="thang" style="height: 30px">
                                 @if (request()->thang)
                                     <option value="{{ request()->thang }}">{{ request()->thang }}</option>
                                 @endif
@@ -74,7 +54,7 @@
                                 @endfor
                             </select>
                             <label for="">Năm:</label>
-                            <select name="nam" id="nam">
+                            <select name="nam" id="nam" style="height: 30px">
                                 @if (request()->nam)
                                     <option value="{{ request()->nam }}">{{ request()->nam }}</option>
                                 @endif
@@ -94,17 +74,20 @@
                 </div>
                 <a class="dt-button buttons-copy btn btn-html5 btn-sm btn-primary"
                     href="{{ route('luongthang.create') }}">
-                    Thêm lương tháng
+                    Thêm
                 </a>
             </div>
-            <div class="col-xs-6 col-sm-6 col-md-6 col-lg-6">
+            <div class="col-xs-6 col-sm-6 col-md-6 col-lg-6" style="padding: 0px 20px">
                 @if (Session::has('thanhcong'))
-                    <h3 style="color: blue">{{ Session::get('thanhcong') }}</h3>
+                    <h3 style="color: blue; font-size: 15px !important;">{{ Session::get('thanhcong') }}</h3>
+                @endif
+                @if (Session::has('thatbai'))
+                    <h3 style="color: red; font-size: 15px !important;">{{ Session::get('thatbai') }}</h3>
                 @endif
             </div>
             <div class="block-content block-content-full">
                 <!-- DataTables init on table by adding .js-dataTable-full class, functionality is initialized in js/pages/tables_datatables.js -->
-                <table class="table table-bordered table-striped table-vcenter js-dataTable-full">
+                <table class="table table-bordered table-striped table-vcenter ">
                     <thead>
                         <tr>
                             <th class="text-center">#</th>
@@ -115,8 +98,9 @@
                             <th>Tên chủ tài khoản</th>
                             <th>Số tài khoản</th>
                             <th>Chi nhánh</th>
-                            <th>Lựa chọn</th>
-                            <th>Export PDF</th>
+                            <th style="text-align: center">Lựa chọn</th>
+                            <th style="text-align: center">Export PDF</th>
+                            <th style="text-align: center">Send mail</th>
                         </tr>
                     </thead>
                     <tbody>
@@ -151,10 +135,10 @@
                                 <td>
                                     <em class="text-muted">{{ $lt->nhanvien->chi_nhanh }} </em>
                                 </td>
-                                <td>
+                                <td style="text-align: center">
                                     <a class="dt-button buttons-copy btn btn-html5 btn-sm btn-primary"
                                         href="{{ route('luongthang.edit', $lt->id) }}">
-                                        Edit
+                                        Sửa
                                     </a>
                                     <form action="{{ route('luongthang.destroy', $lt->id) }}" method="post">
                                         @csrf
@@ -165,10 +149,16 @@
                                         </button>
                                     </form>
                                 </td>
-                                <td>
+                                <td style="text-align: center">
                                     <a style="margin-top: 5px" href="{{ route('luongthang.show', $lt->id) }}"
                                         class="dt-button buttons-copy btn btn-html5 btn-sm btn-primary">
                                         PDF
+                                    </a>
+                                </td>
+                                <td style="text-align: center">
+                                    <a style="text-align: center" href="{{ route('sendmail', $lt->id) }}"
+                                        class="dt-button buttons-copy btn btn-html5 btn-sm btn-primary">
+                                        Send Mail
                                     </a>
                                 </td>
                             </tr>

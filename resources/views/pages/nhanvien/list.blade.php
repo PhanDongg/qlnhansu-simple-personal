@@ -1,23 +1,9 @@
 @extends('layouts.backend')
 
 @section('css_before')
-    <!-- Page JS Plugins CSS -->
-    <link rel="stylesheet" href="{{ asset('js/plugins/datatables/dataTables.bootstrap4.css') }}">
-    <link rel="stylesheet" href="{{ asset('js/plugins/datatables/buttons-bs4/buttons.bootstrap4.min.css') }}">
 @endsection
 
 @section('js_after')
-    <!-- Page JS Plugins -->
-    <script src="{{ asset('js/plugins/datatables/jquery.dataTables.min.js') }}"></script>
-    <script src="{{ asset('js/plugins/datatables/dataTables.bootstrap4.min.js') }}"></script>
-    <script src="{{ asset('js/plugins/datatables/buttons/dataTables.buttons.min.js') }}"></script>
-    <script src="{{ asset('js/plugins/datatables/buttons/buttons.print.min.js') }}"></script>
-    <script src="{{ asset('js/plugins/datatables/buttons/buttons.html5.min.js') }}"></script>
-    <script src="{{ asset('js/plugins/datatables/buttons/buttons.flash.min.js') }}"></script>
-    <script src="{{ asset('js/plugins/datatables/buttons/buttons.colVis.min.js') }}"></script>
-
-    <!-- Page JS Code -->
-    <script src="{{ asset('js/pages/tables_datatables.js') }}"></script>
     <script type="text/javascript">
         $(document).ready(function() {
             $('#reset').click(function() {
@@ -42,13 +28,8 @@
         </div>
     </div>
     <!-- END Hero -->
-
     <!-- Page Content -->
     <div class="content">
-        <!-- Info -->
-
-        <!-- END Info -->
-
         <!-- Dynamic Table Full -->
         <div class="block block-rounded" style="overflow-x: auto">
             <div class="block-header">
@@ -69,32 +50,36 @@
                                 <option value="Đang làm việc">Đang làm việc</option>
                                 <option value="Đã nghỉ việc">Đã nghỉ việc</option>
                             </select>
-                            <button  class="btn-primary ml-2" id="submit" ><i class="fas fa-search"></i> Tìm kiếm</button>
-                            <a class="btn-secondary ml-2" style="display: inline-block; padding: 3px 8px" id="reset"><i class="fas fa-sync-alt"></i> Reset</a>
+                            <button class="btn-primary ml-2" id="submit"><i class="fas fa-search"></i> Tìm kiếm</button>
+                            <a class="btn-secondary ml-2" style="display: inline-block; padding: 3px 8px" id="reset"><i
+                                    class="fas fa-sync-alt"></i> Reset</a>
                         </div>
                     </form>
                 </div>
                 <a class="dt-button buttons-copy btn btn-html5 btn-sm btn-primary" href="{{ route('nhanvien.create') }}">
-                    Thêm nhân viên
+                    Thêm
                 </a>
             </div>
-            <div class="col-xs-6 col-sm-6 col-md-6 col-lg-6">
+            <div class="col-xs-6 col-sm-6 col-md-6 col-lg-6" style="padding: 0px 20px">
                 @if (Session::has('thanhcong'))
-                    <h3 style="color: blue">{{ Session::get('thanhcong') }}</h3>
+                    <h3 style="color: blue; font-size: 15px !important;">{{ Session::get('thanhcong') }}</h3>
+                @endif
+                @if (Session::has('thatbai'))
+                    <h3 style="color: red; font-size: 15px !important;">{{ Session::get('thatbai') }}</h3>
                 @endif
             </div>
-            <div class="block-content block-content-full">
+            <div class="block-content ">
                 <!-- DataTables init on table by adding .js-dataTable-full class, functionality is initialized in js/pages/tables_datatables.js -->
-                <table class="table table-bordered table-striped table-vcenter js-dataTable-full">
+                <table class="table table-bordered table-striped table-vcenter ">
                     <thead>
                         <tr>
                             <th class="text-center">#</th>
                             <th>Họ tên</th>
-                            <th>Chức vụ</th>
+                            <th style="width: 100px">Chức vụ</th>
                             <th>Số điện thoại</th>
                             <th>Ngày sinh</th>
                             <th>Email</th>
-                            <th>Loại nhân viên</th>
+                            <th style="width: 100px">Loại nhân viên</th>
                             <th>Ngày học việc</th>
                             <th>Ngày thử việc</th>
                             <th>Ngày làm chính thức</th>
@@ -107,50 +92,50 @@
                         @foreach ($nhanvien as $nv)
                             <tr>
                                 <td class="text-center">{{ $nv->id }}</td>
-                                <td class="font-w600">
-                                    <em class="text-muted">{{ $nv->ho_ten }}</em>
+                                <td class="">
+                                    {{ $nv->ho_ten }}
                                 </td>
                                 <td class="d-none d-sm-table-cell">
-                                    <em class="text-muted">{{ $nv->chuc_vu }}</em>
+                                    {{ $nv->chuc_vu }}
                                 </td>
                                 <td>
-                                    <em class="text-muted">{{ $nv->so_dien_thoai }} </em>
+                                    {{ $nv->so_dien_thoai }}
                                 </td>
                                 <td>
-                                    <em class="text-muted">{{ date('d/m/Y', strtotime($nv->ngay_sinh)) }} </em>
+                                    {{ date('d/m/Y', strtotime($nv->ngay_sinh)) }}
                                 </td>
                                 <td>
-                                    <em class="text-muted">{{ $nv->email }} </em>
+                                    {{ $nv->email }}
                                 </td>
                                 <td>
-                                    <em class="text-muted">{{ $nv->loai_nhan_vien }} </em>
+                                    {{ $nv->loai_nhan_vien }}
                                 </td>
                                 <td>
-                                    <em class="text-muted">{{ date('d/m/Y', strtotime($nv->ngay_hoc_viec)) }} </em>
+                                    {{ date('d/m/Y', strtotime($nv->ngay_hoc_viec)) }}
                                 </td>
                                 <td>
-                                    <em class="text-muted">{{ date('d/m/Y', strtotime($nv->ngay_thu_viec)) }} </em>
+                                    {{ date('d/m/Y', strtotime($nv->ngay_thu_viec)) }}
                                 </td>
                                 <td>
-                                    <em class="text-muted">{{ date('d/m/Y', strtotime($nv->ngay_lam_chinh_thuc)) }}
-                                    </em>
+                                    {{ date('d/m/Y', strtotime($nv->ngay_lam_chinh_thuc)) }}
+
                                 </td>
                                 <td>
-                                    <em class="text-muted">{{ $nv->trang_thai_nhan_vien }} </em>
+                                    {{ $nv->trang_thai_nhan_vien }}
                                 </td>
                                 <td>
-                                    <em class="text-muted">
-                                        <?php
-                                        if ($nv->ngay_nghi_viec != null) {
-                                            echo date('d/m/Y', strtotime($nv->ngay_nghi_viec));
-                                        }
-                                        ?>
-                                    </em>
+
+                                    <?php
+                                    if ($nv->ngay_nghi_viec != null) {
+                                        echo date('d/m/Y', strtotime($nv->ngay_nghi_viec));
+                                    }
+                                    ?>
+
                                 </td>
                                 <td>
                                     <a class="dt-button buttons-copy btn btn-html5 btn-sm btn-primary"
                                         href="{{ route('nhanvien.edit', $nv->id) }}">
-                                        Edit
+                                        Sửa
                                     </a>
                                     <form action="{{ route('nhanvien.destroy', $nv->id) }}" method="post">
                                         @csrf

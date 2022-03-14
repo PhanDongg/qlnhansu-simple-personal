@@ -9,7 +9,10 @@
                 </h1>
             </div>
             @if (Session::has('thanhcong'))
-                <h2 style="color: blue">{{ Session::get('thanhcong') }}</h2>
+                <h3 style="color: blue; font-size: 15px !important;">{{ Session::get('thanhcong') }}</h3>
+            @endif
+            @if (Session::has('thatbai'))
+                <h3 style="color: red; font-size: 15px !important;">{{ Session::get('thatbai') }}</h3>
             @endif
         </div>
 
@@ -74,8 +77,8 @@
                             </div>
                             <div class="form-group">
                                 <label>Nhóm <span class="text-danger">*</span></label>
-                                <select class="custom-select @error('group') is-invalid @enderror"
-                                   required  id="example-select-custom" name="group">
+                                <select class="custom-select @error('group') is-invalid @enderror" required
+                                    id="example-select-custom" name="group">
                                     <option value="">Please select</option>
                                     <option value="1">Admin</option>
                                     <option value="2">Kế toán</option>

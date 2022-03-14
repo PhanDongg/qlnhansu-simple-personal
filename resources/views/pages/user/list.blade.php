@@ -80,7 +80,10 @@
             </div>
             <div class="col-xs-6 col-sm-6 col-md-6 col-lg-6">
                 @if (Session::has('thanhcong'))
-                    <h3 style="color: blue">{{ Session::get('thanhcong') }}</h3>
+                    <h3 style="color: blue; font-size: 15px !important;">{{ Session::get('thanhcong') }}</h3>
+                @endif
+                @if (Session::has('thatbai'))
+                    <h3 style="color: red; font-size: 15px !important;">{{ Session::get('thatbai') }}</h3>
                 @endif
             </div>
             <div class="block-content block-content-full">
@@ -122,7 +125,7 @@
                                 <td>
                                     <a class="dt-button buttons-copy btn btn-html5 btn-sm btn-primary"
                                         href="{{ route('nguoidung.edit', $user->id) }}">
-                                        Edit
+                                        Sửa
                                     </a>
                                     <form action="{{ route('nguoidung.destroy', $user->id) }}" method="post">
                                         @csrf

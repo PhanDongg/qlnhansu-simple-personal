@@ -69,7 +69,7 @@ class NhanVienController extends Controller
         if ($nhanvien) {
             return redirect()->back()->with('thanhcong', 'Tạo mới thành công');
         } else {
-            return redirect()->back()->with('thanhcong', 'Tạo mới không thành công');
+            return redirect()->back()->with('thatbai', 'Tạo mới không thành công');
         }
     }
 
@@ -126,7 +126,7 @@ class NhanVienController extends Controller
         if($nhanvien) {
             return redirect()->back()->with('thanhcong', 'Cập nhật thành công');
         } else {
-            return redirect()->back()->with('thanhcong', 'Cập nhật không thành công');
+            return redirect()->back()->with('thatbai', 'Cập nhật không thành công');
         }
     }
 
@@ -144,10 +144,19 @@ class NhanVienController extends Controller
             return view('errors.403');
         }
         $id = intval($id);
-        $nhanvienNK = NhanVien::find($id)->nhatky()->get();
-        if(count($nhanvienNK)){
-            return Redirect()->back()->with('thanhcong', 'Không thể xóa vì đang được sử dụng ở bảng khác');
-        } else {
+        $nhatky = NhanVien::find($id)->nhatky()->get();
+        $luongthang = NhanVien::find($id)->nhatky()->get();
+        $chamcong = NhanVien::find($id)->nhatky()->get();
+        if(count($nhatky)){
+            return Redirect()->back()->with('thatbai', 'Không thể xóa vì đang được sử dụng ở bảng nhật ký');
+        }
+        else if(count($luongthang)) {
+            return Redirect()->back()->with('thaibai', 'Không thể xóa vì đang được sử dụng ở bảng lương tháng');
+        }
+        else if(count($chamcong)) {
+            return Redirect()->back()->with('thatbai', 'Không thể xóa vì đang được sử dụng ở bảng chấm công');
+        }
+         else {
             NhanVien::find($id)->delete();
             return Redirect()->back()->with('thanhcong', 'Xóa thành công');
         }

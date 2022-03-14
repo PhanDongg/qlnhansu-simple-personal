@@ -1,25 +1,4 @@
 @extends('layouts.backend')
-
-@section('css_before')
-    <!-- Page JS Plugins CSS -->
-    <link rel="stylesheet" href="{{ asset('js/plugins/datatables/dataTables.bootstrap4.css') }}">
-    <link rel="stylesheet" href="{{ asset('js/plugins/datatables/buttons-bs4/buttons.bootstrap4.min.css') }}">
-@endsection
-
-@section('js_after')
-    <!-- Page JS Plugins -->
-    <script src="{{ asset('js/plugins/datatables/jquery.dataTables.min.js') }}"></script>
-    <script src="{{ asset('js/plugins/datatables/dataTables.bootstrap4.min.js') }}"></script>
-    <script src="{{ asset('js/plugins/datatables/buttons/dataTables.buttons.min.js') }}"></script>
-    <script src="{{ asset('js/plugins/datatables/buttons/buttons.print.min.js') }}"></script>
-    <script src="{{ asset('js/plugins/datatables/buttons/buttons.html5.min.js') }}"></script>
-    <script src="{{ asset('js/plugins/datatables/buttons/buttons.flash.min.js') }}"></script>
-    <script src="{{ asset('js/plugins/datatables/buttons/buttons.colVis.min.js') }}"></script>
-
-    <!-- Page JS Code -->
-    <script src="{{ asset('js/pages/tables_datatables.js') }}"></script>
-@endsection
-
 @section('content')
     <!-- Hero -->
     <div class="bg-body-light">
@@ -37,32 +16,23 @@
     <div class="content">
         <!-- Dynamic Table Full -->
         <div class="block block-rounded" style="overflow-x: auto">
-            <div class="block-header">
-                <h3 class="block-title">Dynamic Table <small>Full</small></h3>
+            <div class="block-header" style="display: flex; justify-content: flex-end">
                 <a class="dt-button buttons-copy btn btn-html5 btn-sm btn-primary"
                     href="{{ route('nhatkyluong.create') }}">
-                    Thêm nhật ký lương
+                    Thêm
                 </a>
             </div>
-            <div class="block-header">
-                <div class="col-lg-4">
-                    <select name="" id="">
-                        <option value="">1</option>
-                        <option value="">2</option>
-                        <option value="">3</option>
-                    </select>
-                </div>
-                <div class="col-lg-4"></div>
-                <div class="col-lg-4"></div>
-            </div>
-            <div class="col-xs-6 col-sm-6 col-md-6 col-lg-6">
+            <div class="col-xs-6 col-sm-6 col-md-6 col-lg-6" style="padding: 0px 20px">
                 @if (Session::has('thanhcong'))
-                    <h3 style="color: blue">{{ Session::get('thanhcong') }}</h3>
+                    <h3 style="color: blue; font-size: 15px !important;">{{ Session::get('thanhcong') }}</h3>
+                @endif
+                @if (Session::has('thatbai'))
+                    <h3 style="color: red; font-size: 15px !important;">{{ Session::get('thatbai') }}</h3>
                 @endif
             </div>
             <div class="block-content block-content-full">
                 <!-- DataTables init on table by adding .js-dataTable-full class, functionality is initialized in js/pages/tables_datatables.js -->
-                <table class="table table-bordered table-striped table-vcenter js-dataTable-full">
+                <table class="table table-bordered table-striped table-vcenter ">
                     <thead>
                         <tr>
                             <th class="text-center">#</th>
@@ -71,11 +41,11 @@
                             <th>Trợ cấp quản lý</th>
                             <th>Quỹ công đoàn</th>
                             <th>Bảo hiểm</th>
+                            <th>Số ngày nghỉ phép</th>
                             <th>Lương trung bình năm trước</th>
                             <th>Ngày áp dụng</th>
                             <th>Ngày kết thúc</th>
                             <th>Lựa chọn</th>
-
                         </tr>
                     </thead>
                     <tbody>
@@ -86,30 +56,33 @@
                                     <em class="text-muted">{{ $nkl->nhanvien->ho_ten }}</em>
                                 </td>
                                 <td class="font-w600">
-                                    <em class="text-muted">{{$nkl->luong_thang }}</em>
+                                    <em class="text-muted">{{ $nkl->luong_thang }}</em>
                                 </td>
                                 <td>
-                                    <em class="text-muted">{{ $nkl->tro_cap_quan_ly  }} </em>
+                                    <em class="text-muted">{{ $nkl->tro_cap_quan_ly }} </em>
                                 </td>
                                 <td>
-                                    <em class="text-muted">{{ $nkl->quy_cong_doan  }} </em>
+                                    <em class="text-muted">{{ $nkl->quy_cong_doan }} </em>
                                 </td>
                                 <td>
-                                    <em class="text-muted">{{ $nkl->bao_hiem  }} </em>
+                                    <em class="text-muted">{{ $nkl->bao_hiem }} </em>
                                 </td>
                                 <td>
-                                    <em class="text-muted">{{ $nkl->luong_tb_nam_truoc  }} </em>
+                                    <em class="text-muted">{{ $nkl->so_ngay_nghi_phep }} </em>
                                 </td>
                                 <td>
-                                    <em class="text-muted">{{ date('d/m/Y',strtotime($nkl->ngay_ap_dung)) }} </em>
+                                    <em class="text-muted">{{ $nkl->luong_tb_nam_truoc }} </em>
                                 </td>
                                 <td>
-                                    <em class="text-muted">{{ date('d/m/Y',strtotime($nkl->ngay_ket_thuc)) }} </em>
+                                    <em class="text-muted">{{ date('d/m/Y', strtotime($nkl->ngay_ap_dung)) }} </em>
+                                </td>
+                                <td>
+                                    <em class="text-muted">{{ date('d/m/Y', strtotime($nkl->ngay_ket_thuc)) }} </em>
                                 </td>
                                 <td>
                                     <a class="dt-button buttons-copy btn btn-html5 btn-sm btn-primary"
                                         href="{{ route('nhatkyluong.edit', $nkl->id) }}">
-                                        Edit
+                                        Sửa
                                     </a>
                                     <form action="{{ route('nhatkyluong.destroy', $nkl->id) }}" method="post">
                                         @csrf

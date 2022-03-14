@@ -20,6 +20,7 @@ class CreateNhatKyLuongsTable extends Migration
             $table->string('tro_cap_quan_ly');
             $table->string('bao_hiem');
             $table->string('quy_cong_doan');
+            $table->string('so_ngay_nghi_phep');
             $table->string('luong_tb_nam_truoc');
             $table->date('ngay_ap_dung');
             $table->date('ngay_ket_thuc');
