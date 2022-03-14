@@ -1,23 +1,8 @@
 @extends('layouts.backend')
 
 @section('css_before')
-    <!-- Page JS Plugins CSS -->
-    <link rel="stylesheet" href="{{ asset('js/plugins/datatables/dataTables.bootstrap4.css') }}">
-    <link rel="stylesheet" href="{{ asset('js/plugins/datatables/buttons-bs4/buttons.bootstrap4.min.css') }}">
 @endsection
-
 @section('js_after')
-    <!-- Page JS Plugins -->
-    <script src="{{ asset('js/plugins/datatables/jquery.dataTables.min.js') }}"></script>
-    <script src="{{ asset('js/plugins/datatables/dataTables.bootstrap4.min.js') }}"></script>
-    <script src="{{ asset('js/plugins/datatables/buttons/dataTables.buttons.min.js') }}"></script>
-    <script src="{{ asset('js/plugins/datatables/buttons/buttons.print.min.js') }}"></script>
-    <script src="{{ asset('js/plugins/datatables/buttons/buttons.html5.min.js') }}"></script>
-    <script src="{{ asset('js/plugins/datatables/buttons/buttons.flash.min.js') }}"></script>
-    <script src="{{ asset('js/plugins/datatables/buttons/buttons.colVis.min.js') }}"></script>
-
-    <!-- Page JS Code -->
-    <script src="{{ asset('js/pages/tables_datatables.js') }}"></script>
     <script type="text/javascript">
         $(document).ready(function() {
             $('#reset').click(function() {
@@ -32,7 +17,6 @@
 @section('content')
     <!-- Hero -->
     <?php
-
     use Carbon\Carbon;
     ?>
     <div class="bg-body-light">
@@ -48,10 +32,6 @@
 
     <!-- Page Content -->
     <div class="content">
-        <!-- Info -->
-
-        <!-- END Info -->
-
         <!-- Dynamic Table Full -->
         <div class="block block-rounded" style="overflow-x: auto">
             <div class="block-header">
@@ -94,7 +74,7 @@
                 </div>
                 <a class="dt-button buttons-copy btn btn-html5 btn-sm btn-primary"
                     href="{{ route('luongthang.create') }}">
-                    Thêm lương tháng
+                    Thêm
                 </a>
             </div>
             <div class="col-xs-6 col-sm-6 col-md-6 col-lg-6" style="padding: 0px 20px">

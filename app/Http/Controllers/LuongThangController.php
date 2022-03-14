@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\ChamCong;
 use App\Models\LuongThang;
 use App\Models\NhanVien;
 use Carbon\Carbon;
@@ -54,6 +55,7 @@ class LuongThangController extends Controller
         return view('pages.luongthang.add',['employeeList' => $employeeList]);
     }
 
+    //Lấy ra danh sách nhân viên chưa tính lương trong khoảng thời gian
     public function getNV(Request $request) {
         $user = Auth::user();
         if(!$user->isAdmin() && !$user->isAccountant()){
@@ -66,6 +68,72 @@ class LuongThangController extends Controller
             return response()->json($nhanvien);
         }else{
             return response()->json([]);
+        }
+    }
+
+    //Lấy ra số ngày nghỉ phép có lương
+    public function getNB(Request $request) {
+        $user = Auth::user();
+        if(!$user->isAdmin() && !$user->isAccountant()){
+            return view('errors.403');
+        }
+        $tong_ngay_nghi = 0;
+        $tong_nghi_thang_truoc = 0;
+        $ngay_nghi_co_luong = 0;
+
+        // Lấy ra tổng số ngày nghỉ của tháng trước đó và hiện tại
+        for($i = 1 ; $i <= $request->thang ; $i ++) {
+            $item = ChamCong::whereMonth('thoi_gian_nghi' , '=', $i)
+            ->whereYear('thoi_gian_nghi', '=', $request->nam)
+            ->whereHas('Nhanvien', function($q) use($request){
+            $q->where('id', $request->nhanvien);
+            })
+            ->orderby('id','desc')
+            ->get();
+            $tong_ngay_nghi += count($item);
+        }
+
+        // Tổng nghỉ tháng trước
+        for($i = 1 ; $i < $request->thang ; $i ++) {
+            $item = ChamCong::whereMonth('thoi_gian_nghi' , '=', $i)
+            ->whereYear('thoi_gian_nghi', '=', $request->nam)
+            ->whereHas('Nhanvien', function($q) use($request){
+            $q->where('id', $request->nhanvien);
+            })
+            ->orderby('id','desc')
+            ->get();
+            $tong_nghi_thang_truoc += count($item);
+        }
+
+        // Lấy ra số ngày nghỉ phép của cả năm
+        $nhat_ky_moi = NhanVien::findOrFail($request->nhanvien)->nhatky()->first();
+        $ngay_nghi_ca_nam = $nhat_ky_moi->so_ngay_nghi_phep;
+
+        // Lấy ra số ngày nghỉ của tháng hiện tại
+        $cham_cong = ChamCong::whereMonth('thoi_gian_nghi' , '=', $request->thang)
+        ->whereYear('thoi_gian_nghi', '=', $request->nam)
+        ->whereHas('Nhanvien', function($q) use($request){
+        $q->where('id', $request->nhanvien);
+        })
+        ->orderby('id','desc')
+        ->get();
+        $ngay_nghi_thang = count($cham_cong);
+
+        // Tính hiệu số
+        $hieu_so = $ngay_nghi_ca_nam - $tong_ngay_nghi;
+
+        if ($hieu_so >= 0) {
+            // Ngày nghỉ có lương bằng ngày nghỉ không lương
+            return response()->json($ngay_nghi_thang);
+        }else if($hieu_so < 0){
+            $hieu_so_truoc =  $ngay_nghi_ca_nam - $tong_nghi_thang_truoc;
+            if($hieu_so_truoc > 0) {
+                $ngay_nghi_co_luong = $hieu_so_truoc;
+                return response()->json($hieu_so_truoc);
+            }
+            else if($hieu_so_truoc <= 0) {
+                return response()->json($ngay_nghi_co_luong);
+            }
         }
     }
 

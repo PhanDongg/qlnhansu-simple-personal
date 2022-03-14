@@ -7,21 +7,18 @@
 @endsection
 
 @section('js_after')
-    <!-- Page JS Plugins -->
-    <script src="{{ asset('js/plugins/datatables/jquery.dataTables.min.js') }}"></script>
-    <script src="{{ asset('js/plugins/datatables/dataTables.bootstrap4.min.js') }}"></script>
-    <script src="{{ asset('js/plugins/datatables/buttons/dataTables.buttons.min.js') }}"></script>
-    <script src="{{ asset('js/plugins/datatables/buttons/buttons.print.min.js') }}"></script>
-    <script src="{{ asset('js/plugins/datatables/buttons/buttons.html5.min.js') }}"></script>
-    <script src="{{ asset('js/plugins/datatables/buttons/buttons.flash.min.js') }}"></script>
-    <script src="{{ asset('js/plugins/datatables/buttons/buttons.colVis.min.js') }}"></script>
-
-    <!-- Page JS Code -->
-    <script src="{{ asset('js/pages/tables_datatables.js') }}"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/cleave.js/1.4.0/cleave.min.js"></script>
     <script type="text/javascript">
+        window.onload = function() {
+            $.ajaxSetup({
+                headers: {
+                    'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
+                }
+            });
+        }
+    </script>
+    <script type="text/javascript">
         $(document).ready(function() {
-
             new Cleave('#hoa-hong-h1', {
                 numeral: true,
                 numeralThousandsGroupStyle: 'thousand'
@@ -38,35 +35,83 @@
                 numeral: true,
                 numeralThousandsGroupStyle: 'thousand'
             });
-            var thang_df = $('#thang').find(":selected").val();
-            console.log(thang_df);
-            if (thang_df == 1) {
-                $('#month-1').html(11);
-                $('#month-2').html(12);
 
-            } else if (thang_df == 2) {
-                $('#month-1').html(12);
-                $('#month-2').html(thang_df - 1);
-            } else {
-                $('#month-1').html(thang_df - 2);
-                $('#month-2').html(thang_df - 1);
-
-            }
             $('#thang').change(function() {
-                var thang = $(this).children("option:selected").val();
+                loadEmployees();
+                changeTitleMonthYear();
+                loadNumber();
+            })
+            $('#nam').change(function() {
+                loadEmployees();
+                changeTitleMonthYear();
+                loadNumber();
+            });
+            $('#nhanvien').change(function() {
+                loadNumber();
+            });
+
+            function changeTitleMonthYear() {
+                var nam = $('#nam').val();
+                var thang = $('#thang').val();
                 if (thang == 1) {
-                    $('#month-1').html(11);
-                    $('#month-2').html(12);
+                    $('#month-1').html("[11/" + (nam - 1) + "]");
+                    $('#month-2').html("[12/" + (nam - 1) + "]");
 
                 } else if (thang == 2) {
-                    $('#month-1').html(12);
-                    $('#month-2').html(thang - 1);
+                    $('#month-1').html("[12/" + (nam - 1) + "]");
+                    $('#month-2').html("[" + (thang - 1) + "/" + nam + "]");
                 } else {
-                    $('#month-1').html(thang - 2);
-                    $('#month-2').html(thang - 1);
+                    $('#month-1').html("[" + (thang - 2) + "/" + nam + "]");
+                    $('#month-2').html("[" + (thang - 1) + "/" + nam + "]");
 
                 }
-            })
+            }
+            //Hiển thi mặc định title
+            changeTitleMonthYear();
+
+            function loadEmployees() {
+                var thang = $('#thang').val();
+                var nam = $('#nam').val();
+                console.log('thang', thang, 'nam', nam,'nhanvien', nhanvien);
+                $.ajax({
+                    type: "GET",
+                    url: "{{ route('getLuong') }}",
+                    data: {
+                        thang: thang,
+                        nam: nam,
+                    },
+                }).done(function(data) {
+                    var html_option = '';
+                    if (!data) {
+                        html_option = '<option value="">--Chọn nhân viên--</option>';
+                    } else {
+                        data.forEach(function(item, index) {
+                            html_option += '<option value="' + item.id + '">' + item.ho_ten +
+                                '</option>';
+                        });
+                        $('#nhanvien').html(html_option);
+                    }
+                })
+            };
+            function loadNumber() {
+                var thang = $('#thang').val();
+                var nam = $('#nam').val();
+                var nhanvien = $('#nhanvien').val();
+                $.ajax({
+                    type: "GET",
+                    url: "{{ route('getNumber') }}",
+                    data: {
+                        thang: thang,
+                        nam: nam,
+                        nhanvien: nhanvien,
+                    },
+                }).done(function(data) {
+                    if(data) {
+                        $('#nghi_phep_co_luong').val(data);
+                    }
+                })
+            };
+            // loadNumber();
         });
     </script>
 @endsection
@@ -110,7 +155,7 @@
                     <div class="mb-3 col-lg-6">
                         <label for="exampleInputEmail1" class="form-label">Tháng</label>
                         <select name="thang" class="form-control" required value="{{ old('thang') }}" id="thang">
-                            <option value="{{ $luongthang->thang }}" selected>{{ $luongthang->thang }}</option>
+                            <option value="{{ $luongthang->thang }}">{{ $luongthang->thang }}</option>
                             <option value=""></option>
                             @for ($i = 1; $i <= 12; $i++)
                                 <option value="{{ $i }}" @if (Carbon::now()->month == $i)  @endif>
@@ -128,7 +173,7 @@
 
                     <div class="mb-3 col-lg-6">
                         <label for="exampleInputEmail1" class="form-label">Năm</label>
-                        <select name="nam" class="form-control" required value="{{ $luongthang->nam }}" id="thang">
+                        <select name="nam" class="form-control" required value="{{ $luongthang->nam }}" id="nam">
                             <option value="{{ $luongthang->nam }}">{{ $luongthang->nam }}</option>
                             <option value=""></option>
                             @for ($i = -2; $i <= 2; $i++)
@@ -148,7 +193,7 @@
                     <div class="mb-3 col-lg-6">
                         <label for="exampleInputEmail1" class="form-label">Nhân viên</label>
                         <select name="nhanvien_id" class="form-control" required
-                            value="{{ $luongthang->nhanvien->ho_ten }}" id="">
+                            value="{{ $luongthang->nhanvien->ho_ten }}" id="nhanvien">
                             <option value="{{ $luongthang->nhanvien_id }}">{{ $luongthang->nhanvien->ho_ten }}
                             </option>
                             <option value=""></option>
@@ -176,7 +221,7 @@
                     </div>
                     <div class="mb-3 col-lg-6">
                         <label for="exampleInputEmail1" class="form-label">Ngày nghỉ phép có lương</label>
-                        <input type="number" class="form-control" name="ngay_nghi_co_luong" required
+                        <input type="number" id="nghi_phep_co_luong" class="form-control" name="ngay_nghi_co_luong" required
                             value="{{ $dataluong->ngay_nghi_co_luong }}" aria-describedby="emailHelp">
                     </div>
                     <div class="mb-3 col-lg-6">

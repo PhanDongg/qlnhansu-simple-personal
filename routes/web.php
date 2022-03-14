@@ -1,6 +1,5 @@
 <?php
 
-use App\Http\Controllers\AjaxController;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\ChamCongController;
 use App\Http\Controllers\LuongThangController;
@@ -10,10 +9,7 @@ use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\PDFController;
 use App\Http\Controllers\UserController;
 use App\Models\LuongThang;
-use Barryvdh\DomPDF\Facade\Pdf;
-use Carbon\Carbon;
 use Dompdf\Dompdf;
-use Illuminate\Support\Facades\Mail;
 
 /*
 |--------------------------------------------------------------------------
@@ -46,6 +42,7 @@ Route::group(['prefix' => 'admin'], function() {
         Route::resource('nguoidung', UserController::class);
         Route::resource('chamcong', ChamCongController::class);
         Route::get('get-luong-thang', [LuongThangController::class, 'getNV'])->name('getLuong');
+        Route::get('get-number', [LuongThangController::class, 'getNB'])->name('getNumber');
         Route::get('get-nhan-vien', [NhatKyLuongController::class, 'getNV'])->name('getNhanVien');
         Route::get('create/export/{id}', function($id) {
             $luongthang = LuongThang::find($id);

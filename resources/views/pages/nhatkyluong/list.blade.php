@@ -1,25 +1,4 @@
 @extends('layouts.backend')
-
-@section('css_before')
-    <!-- Page JS Plugins CSS -->
-    <link rel="stylesheet" href="{{ asset('js/plugins/datatables/dataTables.bootstrap4.css') }}">
-    <link rel="stylesheet" href="{{ asset('js/plugins/datatables/buttons-bs4/buttons.bootstrap4.min.css') }}">
-@endsection
-
-@section('js_after')
-    <!-- Page JS Plugins -->
-    <script src="{{ asset('js/plugins/datatables/jquery.dataTables.min.js') }}"></script>
-    <script src="{{ asset('js/plugins/datatables/dataTables.bootstrap4.min.js') }}"></script>
-    <script src="{{ asset('js/plugins/datatables/buttons/dataTables.buttons.min.js') }}"></script>
-    <script src="{{ asset('js/plugins/datatables/buttons/buttons.print.min.js') }}"></script>
-    <script src="{{ asset('js/plugins/datatables/buttons/buttons.html5.min.js') }}"></script>
-    <script src="{{ asset('js/plugins/datatables/buttons/buttons.flash.min.js') }}"></script>
-    <script src="{{ asset('js/plugins/datatables/buttons/buttons.colVis.min.js') }}"></script>
-
-    <!-- Page JS Code -->
-    <script src="{{ asset('js/pages/tables_datatables.js') }}"></script>
-@endsection
-
 @section('content')
     <!-- Hero -->
     <div class="bg-body-light">
@@ -40,7 +19,7 @@
             <div class="block-header" style="display: flex; justify-content: flex-end">
                 <a class="dt-button buttons-copy btn btn-html5 btn-sm btn-primary"
                     href="{{ route('nhatkyluong.create') }}">
-                    Thêm nhật ký lương
+                    Thêm
                 </a>
             </div>
             <div class="col-xs-6 col-sm-6 col-md-6 col-lg-6" style="padding: 0px 20px">
@@ -62,11 +41,11 @@
                             <th>Trợ cấp quản lý</th>
                             <th>Quỹ công đoàn</th>
                             <th>Bảo hiểm</th>
+                            <th>Số ngày nghỉ phép</th>
                             <th>Lương trung bình năm trước</th>
                             <th>Ngày áp dụng</th>
                             <th>Ngày kết thúc</th>
                             <th>Lựa chọn</th>
-
                         </tr>
                     </thead>
                     <tbody>
@@ -87,6 +66,9 @@
                                 </td>
                                 <td>
                                     <em class="text-muted">{{ $nkl->bao_hiem }} </em>
+                                </td>
+                                <td>
+                                    <em class="text-muted">{{ $nkl->so_ngay_nghi_phep }} </em>
                                 </td>
                                 <td>
                                     <em class="text-muted">{{ $nkl->luong_tb_nam_truoc }} </em>

@@ -7,18 +7,6 @@
 @endsection
 
 @section('js_after')
-    <!-- Page JS Plugins -->
-
-    <script src="{{ asset('js/plugins/datatables/jquery.dataTables.min.js') }}"></script>
-    <script src="{{ asset('js/plugins/datatables/dataTables.bootstrap4.min.js') }}"></script>
-    <script src="{{ asset('js/plugins/datatables/buttons/dataTables.buttons.min.js') }}"></script>
-    <script src="{{ asset('js/plugins/datatables/buttons/buttons.print.min.js') }}"></script>
-    <script src="{{ asset('js/plugins/datatables/buttons/buttons.html5.min.js') }}"></script>
-    <script src="{{ asset('js/plugins/datatables/buttons/buttons.flash.min.js') }}"></script>
-    <script src="{{ asset('js/plugins/datatables/buttons/buttons.colVis.min.js') }}"></script>
-
-    <!-- Page JS Code -->
-    <script src="{{ asset('js/pages/tables_datatables.js') }}"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/cleave.js/1.4.0/cleave.min.js"></script>
     <script type="text/javascript">
         window.onload = function() {
@@ -31,7 +19,6 @@
     </script>
     <script type="text/javascript">
         $(document).ready(function() {
-
             new Cleave('#hoa-hong-h1', {
                 numeral: true,
                 numeralThousandsGroupStyle: 'thousand'
@@ -52,10 +39,15 @@
             $('#thang').change(function() {
                 loadEmployees();
                 changeTitleMonthYear();
+                loadNumber();
             })
             $('#nam').change(function() {
                 loadEmployees();
                 changeTitleMonthYear();
+                loadNumber();
+            });
+            $('#nhanvien').change(function() {
+                loadNumber();
             });
 
             function changeTitleMonthYear() {
@@ -80,8 +72,7 @@
             function loadEmployees() {
                 var thang = $('#thang').val();
                 var nam = $('#nam').val();
-                console.log('thang', thang, 'nam', nam);
-                // $('#month-1').html('[' +thang+ ' / '+nam+']');
+                console.log('thang', thang, 'nam', nam,'nhanvien', nhanvien);
                 $.ajax({
                     type: "GET",
                     url: "{{ route('getLuong') }}",
@@ -102,7 +93,27 @@
                     }
                 })
             };
+            function loadNumber() {
+                var thang = $('#thang').val();
+                var nam = $('#nam').val();
+                var nhanvien = $('#nhanvien').val();
+                console.log('thang', thang, 'nam', nam,'nhanvien', nhanvien);
+                $.ajax({
+                    type: "GET",
+                    url: "{{ route('getNumber') }}",
+                    data: {
+                        thang: thang,
+                        nam: nam,
+                        nhanvien: nhanvien,
+                    },
+                }).done(function(data) {
+                    if(data) {
+                        $('#nghi_phep_co_luong').val(data);
+                    }
 
+                })
+            };
+            loadNumber();
         });
     </script>
 @endsection
@@ -206,7 +217,7 @@
                     </div>
                     <div class="mb-3 col-lg-6">
                         <label for="exampleInputEmail1" class="form-label">Ngày nghỉ phép có lương</label>
-                        <input type="number" class="form-control" tabindex="2" name="ngay_nghi_co_luong" required
+                        <input type="number" id="nghi_phep_co_luong" class="form-control" tabindex="2" name="ngay_nghi_co_luong" required
                             value="0" aria-describedby="emailHelp">
                     </div>
                     <div class="mb-3 col-lg-6">

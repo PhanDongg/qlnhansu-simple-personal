@@ -3,8 +3,9 @@
 namespace App\Http\Controllers;
 
 use App\Models\LuongThang;
+use Barryvdh\DomPDF\Facade\Pdf;
 use Illuminate\Http\Request;
-use Barryvdh\DomPDF\Facade\PDF;
+
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Mail;
 
@@ -47,7 +48,7 @@ class PDFController extends Controller
         $data["hoa_hong_thang_6"] = $data_luong->hoa_hong_thang_6;
         $data["thuong_ky_truoc"] = $data_luong->thuong_ky_truoc;
         $data["da_ung"] = $data_luong->da_ung;
-        $data["luong_tru_ngay_nghi"] = $data_luong->ngay_cong;
+        $data["luong_tru_ngay_nghi"] = $data_luong->luong_tru_ngay_nghi;
         $data["bao_hiem"] = $data_luong->bao_hiem;
         $data["quy_cong_doan"] = $data_luong->quy_cong_doan;
         $data["tong_luong"] = $data_luong->tong_luong;

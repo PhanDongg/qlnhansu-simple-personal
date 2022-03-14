@@ -33,7 +33,7 @@ class ChamCongController extends Controller
                 $q->where('ho_ten','like','%'.$request->input('name').'%');
             })
             ->orderby('id','desc')
-            ->paginate(10);
+            ->get();
             $count = count($lists);
             return view('pages.chamcong.list', compact('lists','nhanviens','count'))->with('thanhcong', $count);
         }

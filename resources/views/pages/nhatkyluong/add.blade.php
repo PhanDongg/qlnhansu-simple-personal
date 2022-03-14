@@ -124,17 +124,8 @@
                     </div>
                     <div class="mb-3 col-lg-6">
                         <label for="exampleInputEmail1" class="form-label">Trợ cấp quản lý</label>
-                        <input type="text" class="form-control" tabindex="5" id="tro-cap-quan-ly" name="tro_cap_quan_ly"
+                        <input type="text" class="form-control" tabindex="6" id="tro-cap-quan-ly" name="tro_cap_quan_ly"
                             required value="0" aria-describedby="emailHelp">
-                        <div id="emailHelp" class="form-text">
-                            <div id="emailHelp" class="form-text">
-                                <span style="color: red">
-                                    @error('tro_cap_quan_ly')
-                                        {{ $message }}
-                                    @enderror
-                                </span>
-                            </div>
-                        </div>
                     </div>
                     <div class="mb-3 col-lg-6">
                         <label for="exampleInputEmail1" class="form-label">Ngày kết thúc</label>
@@ -152,7 +143,7 @@
                     </div>
                     <div class="mb-3 col-lg-6">
                         <label for="exampleInputEmail1" class="form-label">Lương trung bình năm trước</label>
-                        <input type="text" class="form-control" tabindex="6" id="luong_tb_nam_truoc"
+                        <input type="text" class="form-control" tabindex="7" id="luong_tb_nam_truoc"
                             name="luong_tb_nam_truoc" required value="0" aria-describedby="emailHelp">
                     </div>
                     <div class="mb-3 col-lg-6">
@@ -169,7 +160,7 @@
                     </div>
                     <div class="mb-3 col-lg-6">
                         <label for="exampleInputEmail1" class="form-label">Bảo hiểm</label>
-                        <input type="text" class="form-control" tabindex="7" id="bao-hiem" name="bao_hiem" required
+                        <input type="text" class="form-control" tabindex="8" id="bao-hiem" name="bao_hiem" required
                             value="0" aria-describedby="emailHelp">
                         <div id="emailHelp" class="form-text">
                             <div id="emailHelp" class="form-text">
@@ -196,7 +187,7 @@
 
                     <div class="mb-3 col-lg-6">
                         <label for="exampleInputEmail1" class="form-label">Quỹ công đoàn</label>
-                        <input type="text" class="form-control" tabindex="8" id="quy-cong-doan" name="quy_cong_doan"
+                        <input type="text" class="form-control" tabindex="9" id="quy-cong-doan" name="quy_cong_doan"
                             required value="50000" aria-describedby="emailHelp">
                         <div id="emailHelp" class="form-text">
                             <div id="emailHelp" class="form-text">
@@ -207,6 +198,11 @@
                                 </span>
                             </div>
                         </div>
+                    </div>
+                    <div class="mb-3 col-lg-6">
+                        <label for="exampleInputEmail1" class="form-label">Số ngày nghỉ phép của năm</label>
+                        <input type="text" class="form-control" tabindex="5" id="" name="so_ngay_nghi_phep"
+                            required value="0" aria-describedby="emailHelp">
                     </div>
 
                     <div class="col-lg-12">

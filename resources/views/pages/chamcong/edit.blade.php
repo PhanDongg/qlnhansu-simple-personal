@@ -7,12 +7,9 @@
                 <h1 class="flex-sm-fill h3 my-2">
                     Cập nhật ngày nghỉ
                 </h1>
-
             </div>
             <a href="{{ url('admin/chamcong') }}" style="text-decoration: revert">Black</a>
-
         </div>
-
     </div>
     <div class="content">
         <div class="block block-rounded">

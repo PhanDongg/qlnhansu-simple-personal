@@ -15,6 +15,11 @@ class NhanVien extends Model
     public function luongthang() {
         return $this->hasMany('App\Models\LuongThang','nhanvien_id','id');
     }
+
+    public function chamcong() {
+        return $this->hasMany('App\Models\ChamCong','nhanvien_id','id');
+    }
+
     protected $table = 'nhan_viens';
 
     protected $fillable = [
@@ -32,8 +37,5 @@ class NhanVien extends Model
         'ngay_lam_chinh_thuc',
         'trang_thai_nhan_vien',
         'ngay_nghi_viec',
-
     ];
-
-
 }
