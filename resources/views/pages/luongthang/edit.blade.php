@@ -107,7 +107,8 @@
                     },
                 }).done(function(data) {
                     if(data) {
-                        $('#nghi_phep_co_luong').val(data);
+                        $('#nghi_phep_co_luong').val(data[0]);
+                        $('#nghi_phep_khong_luong').val(data[1]);
                     }
                 })
             };
@@ -226,7 +227,7 @@
                     </div>
                     <div class="mb-3 col-lg-6">
                         <label for="exampleInputEmail1" class="form-label">Ngày nghỉ phép không nhận lương</label>
-                        <input type="text" class="form-control" name="ngay_nghi_khong_luong" required
+                        <input type="text" id="nghi_phep_khong_luong" class="form-control" name="ngay_nghi_khong_luong" required
                             value="{{ $dataluong->ngay_nghi_khong_luong }}" aria-describedby="emailHelp">
 
                     </div>

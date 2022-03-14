@@ -40,14 +40,17 @@
                 loadEmployees();
                 changeTitleMonthYear();
                 loadNumber();
+                // loadNoNumber()
             })
             $('#nam').change(function() {
                 loadEmployees();
                 changeTitleMonthYear();
                 loadNumber();
+                // loadNoNumber()
             });
             $('#nhanvien').change(function() {
                 loadNumber();
+                // loadNoNumber()
             });
 
             function changeTitleMonthYear() {
@@ -68,7 +71,8 @@
             }
             //Hiển thi mặc định title
             changeTitleMonthYear();
-
+            loadNumber();
+            // loadNoNumber()
             function loadEmployees() {
                 var thang = $('#thang').val();
                 var nam = $('#nam').val();
@@ -108,12 +112,12 @@
                     },
                 }).done(function(data) {
                     if(data) {
-                        $('#nghi_phep_co_luong').val(data);
+                        $('#nghi_phep_co_luong').val(data[0]);
+                        $('#nghi_phep_khong_luong').val(data[1]);
                     }
-
                 })
             };
-            loadNumber();
+
         });
     </script>
 @endsection
@@ -222,7 +226,7 @@
                     </div>
                     <div class="mb-3 col-lg-6">
                         <label for="exampleInputEmail1" class="form-label">Ngày nghỉ phép không nhận lương</label>
-                        <input type="text" class="form-control" tabindex="3" name="ngay_nghi_khong_luong" required
+                        <input type="text" id="nghi_phep_khong_luong" class="form-control" tabindex="3" name="ngay_nghi_khong_luong" required
                             value="0" aria-describedby="emailHelp">
 
                     </div>
