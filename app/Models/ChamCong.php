@@ -18,6 +18,8 @@ class ChamCong extends Model
         'id',
         'nhanvien_id',
         'thoi_gian_nghi',
+        'so_ngay_nghi',
+        'che_do_thai_san',
         'li_do_nghi',
     ];
 

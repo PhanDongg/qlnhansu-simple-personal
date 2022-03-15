@@ -18,6 +18,8 @@ class CreateChamCongsTable extends Migration
             $table->unsignedInteger('nhanvien_id');
             $table->date('thoi_gian_nghi');
             $table->string('li_do_nghi');
+            $table->string('so_ngay_nghi');
+            $table->string('che_do_thai_san');
             $table->foreign('nhanvien_id')->references('id')->on('nhan_viens');
             $table->timestamps();
         });

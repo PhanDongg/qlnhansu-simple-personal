@@ -110,6 +110,8 @@
                             <th class="text-center">#</th>
                             <th>Họ tên</th>
                             <th>Thời gian nghỉ</th>
+                            <th>Số ngày nghỉ</th>
+                            <th>Chế độ thai sản</th>
                             <th>Lí do nghỉ</th>
                             <th style="width: 10%; text-align: center">Lựa chọn</th>
                         </tr>
@@ -124,6 +126,12 @@
                                 <td>
                                     {{ date('d/m/Y', strtotime($list->thoi_gian_nghi)) }}
 
+                                </td>
+                                <td>
+                                    {{ $list->so_ngay_nghi }}
+                                </td>
+                                <td>
+                                    {{ $list->che_do_thai_san }}
                                 </td>
                                 <td>
                                     {{ $list->li_do_nghi }}
