@@ -49,6 +49,32 @@
                                 @enderror
                             </div>
                             <div class="form-group">
+                                <label for="example-email-input">Số ngày nghỉ <span class="text-danger">*</span></label>
+                                <input type="text" required class="form-control @error('so_ngay_nghi') is-invalid @enderror"
+                                    id="example-email-input" name="so_ngay_nghi" placeholder="Số ngày nghỉ"
+                                    value="{{ old('so_ngay_nghi', $item->so_ngay_nghi) }}">
+                                @error('so_ngay_nghi')
+                                    <span class="invalid-feedback">
+                                        <strong>{{ $message }}</strong>
+                                    </span>
+                                @enderror
+                            </div>
+                            <div class="form-group">
+                                <label>Chỉ chế độ thai sản <span class="text-danger">*</span></label>
+                                <select class="custom-select @error('che_do_thai_san') is-invalid @enderror" required
+                                    id="example-select-custom" name="che_do_thai_san">
+                                    <option value="{{$item->che_do_thai_san}}">{{$item->che_do_thai_san}}</option>
+                                    <option value="">--Chọn chế độ--</option>
+                                    <option value="có">Có</option>
+                                    <option value="không">Không</option>
+                                </select>
+                                @error('che_do_thai_san')
+                                    <span class="invalid-feedback">
+                                        <strong>{{ $message }}</strong>
+                                    </span>
+                                @enderror
+                            </div>
+                            <div class="form-group">
                                 <label for="example-email-input">Lí do nghỉ <span class="text-danger">*</span></label>
                                 <input type="text" required class="form-control @error('li_do_nghi') is-invalid @enderror"
                                     id="example-email-input" name="li_do_nghi" placeholder="Lí do nghỉ"

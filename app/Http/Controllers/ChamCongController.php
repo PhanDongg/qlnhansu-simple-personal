@@ -21,12 +21,10 @@ class ChamCongController extends Controller
         if(!$user->isAdmin() && !$user->isAccountant()){
             return view('errors.403');
         }
-        // dd($request->all());
         if($request->input())
         {
-            // dd($request->all());
             $nhanviens = NhanVien::all();
-
+            $count = 0;
              $lists = ChamCong::whereMonth('thoi_gian_nghi' , '=', $request->thang)
              ->whereYear('thoi_gian_nghi', '=', $request->nam)
              ->whereHas('Nhanvien', function($q) use($request){
@@ -34,7 +32,9 @@ class ChamCongController extends Controller
             })
             ->orderby('id','desc')
             ->get();
-            $count = count($lists);
+            foreach($lists as $ls) {
+                $count += $ls->so_ngay_nghi;
+            }
             return view('pages.chamcong.list', compact('lists','nhanviens','count'))->with('thanhcong', $count);
         }
         else {

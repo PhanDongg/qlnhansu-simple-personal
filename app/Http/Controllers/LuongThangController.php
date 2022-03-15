@@ -8,6 +8,7 @@ use App\Models\NhanVien;
 use Carbon\Carbon;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\DB;
 
 class LuongThangController extends Controller
 {
@@ -77,81 +78,94 @@ class LuongThangController extends Controller
         if(!$user->isAdmin() && !$user->isAccountant()){
             return view('errors.403');
         }
-        $tong_ngay_nghi = 0;
-        $tong_nghi_thang_truoc = 0;
+
         $ngay_nghi_co_luong = 0;
-
-        // Lấy ra tổng số ngày nghỉ của tháng trước đó và hiện tại
-        for($i = 1 ; $i <= $request->thang ; $i ++) {
-            $item = ChamCong::whereMonth('thoi_gian_nghi' , '=', $i)
-            ->whereYear('thoi_gian_nghi', '=', $request->nam)
-            ->whereHas('Nhanvien', function($q) use($request){
-            $q->where('id', $request->nhanvien);
-            })
-            ->orderby('id','desc')
-            ->get();
-            $tong_ngay_nghi += count($item);
-        }
-
-        // Lấy ra số ngày nghỉ tháng hiện tại
-        $thang_hien_tai =  ChamCong::whereMonth('thoi_gian_nghi' , '=', $request->thang)
-        ->whereYear('thoi_gian_nghi', '=', $request->nam)
-        ->whereHas('Nhanvien', function($q) use($request){
-        $q->where('id', $request->nhanvien);
-        })
-        ->orderby('id','desc')
-        ->get();
-        $ngay_nghi_thang_nay = count($thang_hien_tai);
-
-        // Tổng nghỉ tháng trước
-        for($i = 1 ; $i < $request->thang ; $i ++) {
-            $item = ChamCong::whereMonth('thoi_gian_nghi' , '=', $i)
-            ->whereYear('thoi_gian_nghi', '=', $request->nam)
-            ->whereHas('Nhanvien', function($q) use($request){
-            $q->where('id', $request->nhanvien);
-            })
-            ->orderby('id','desc')
-            ->get();
-            $tong_nghi_thang_truoc += count($item);
-        }
+        $ngay_nghi_thang_nay = 0;
 
         // Lấy ra số ngày nghỉ phép của cả năm
         $nhat_ky_moi = NhanVien::findOrFail($request->nhanvien)->nhatky()->first();
         $ngay_nghi_ca_nam = $nhat_ky_moi->so_ngay_nghi_phep;
 
-        // Lấy ra số ngày nghỉ của tháng hiện tại
-        $cham_cong = ChamCong::whereMonth('thoi_gian_nghi' , '=', $request->thang)
+        // Lấy ra số ngày nghỉ tháng hiện tại
+        $thang_hien_tai = ChamCong::whereMonth('thoi_gian_nghi' , '=', $request->thang)
+        ->where('che_do_thai_san','không')
         ->whereYear('thoi_gian_nghi', '=', $request->nam)
-        ->whereHas('Nhanvien', function($q) use($request){
-        $q->where('id', $request->nhanvien);
-        })
-        ->orderby('id','desc')
-        ->get();
-        $ngay_nghi_thang = count($cham_cong);
+        ->whereHas('Nhanvien', function($q) use($request)
+        {
+            $q->where('id', $request->nhanvien);
+        })->orderby('id','desc')->get();
 
-        // Tính hiệu số
-        $hieu_so = $ngay_nghi_ca_nam - $tong_ngay_nghi;
+        foreach($thang_hien_tai as $tht) {
+            $ngay_nghi_thang_nay += $tht->so_ngay_nghi;
+        }
 
-        if ($hieu_so >= 0) {
-            // Ngày nghỉ có lương bằng ngày nghỉ không lương
-            return response()->json([
-                $ngay_nghi_thang,
-                $ngay_nghi_thang_nay,
-            ] );
-        }else if($hieu_so < 0){
-            $hieu_so_truoc =  $ngay_nghi_ca_nam - $tong_nghi_thang_truoc;
-            if($hieu_so_truoc > 0) {
-                $ngay_nghi_co_luong = $hieu_so_truoc;
+        // So sánh tháng đầu
+        if($request->thang == 1) {
+            $hs = $ngay_nghi_ca_nam - $ngay_nghi_thang_nay;
+            if($hs < 0) {
                 return response()->json([
-                    $hieu_so_truoc,
+                    $ngay_nghi_ca_nam,
                     $ngay_nghi_thang_nay,
-                ]);
+                ] );
             }
-            else if($hieu_so_truoc <= 0) {
+            else {
+                $ngay_nghi_co_luong = $ngay_nghi_thang_nay;
                 return response()->json([
                     $ngay_nghi_co_luong,
                     $ngay_nghi_thang_nay,
-                ]);
+                ] );
+            }
+        }
+        else {
+
+             // Lấy ra tổng số ngày nghỉ của tháng trước đó và hiện tại
+            $item =  ChamCong::whereRaw('DATE_FORMAT(thoi_gian_nghi,"%m") BETWEEN 1 AND '.$request->thang)
+            ->whereYear('thoi_gian_nghi', '=', $request->nam)
+            ->where('che_do_thai_san', 'không')
+            ->whereHas('Nhanvien', function($q) use($request){
+            $q->where('id', $request->nhanvien);})->orderby('id','desc')->get();
+
+            $tong_ngay_nghi = 0;
+            foreach($item as $it) {
+                $tong_ngay_nghi += $it->so_ngay_nghi;
+            }
+
+            // Tổng ngày nghỉ các tháng trước
+            $itemOld = ChamCong::whereRaw('DATE_FORMAT(thoi_gian_nghi,"%m") BETWEEN 1 AND '.($request->thang -1))
+            ->whereYear('thoi_gian_nghi', '=', $request->nam)
+            ->where('che_do_thai_san', 'không')
+            ->whereHas('Nhanvien', function($q) use($request){
+            $q->where('id', $request->nhanvien); })->orderby('id','desc')->get();
+
+            $tong_nghi_thang_truoc = 0;
+            foreach($itemOld as $ito) {
+                $tong_nghi_thang_truoc += $ito->so_ngay_nghi;
+            }
+
+            // Tính hiệu số
+            $hieu_so = $ngay_nghi_ca_nam - $tong_ngay_nghi;
+            if ($hieu_so >= 0) {
+                // Ngày nghỉ có lương bằng ngày nghỉ không lương
+                $ngay_nghi_thang = $ngay_nghi_thang_nay;
+                return response()->json([
+                    $ngay_nghi_thang,
+                    $ngay_nghi_thang_nay,
+                ] );
+            }else if($hieu_so < 0){
+                $hieu_so_truoc =  $ngay_nghi_ca_nam - $tong_nghi_thang_truoc;
+                if($hieu_so_truoc > 0) {
+                    $ngay_nghi_co_luong = $hieu_so_truoc;
+                    return response()->json([
+                        $hieu_so_truoc,
+                        $ngay_nghi_thang_nay,
+                    ]);
+                }
+                else if($hieu_so_truoc <= 0) {
+                    return response()->json([
+                        $ngay_nghi_co_luong,
+                        $ngay_nghi_thang_nay,
+                    ]);
+                }
             }
         }
     }
