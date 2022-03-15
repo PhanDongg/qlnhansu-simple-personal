@@ -21,10 +21,8 @@ class ChamCongController extends Controller
         if(!$user->isAdmin() && !$user->isAccountant()){
             return view('errors.403');
         }
-        // dd($request->all());
         if($request->input())
         {
-            dd($request->all());
             $nhanviens = NhanVien::all();
             $count = 0;
              $lists = ChamCong::whereMonth('thoi_gian_nghi' , '=', $request->thang)
