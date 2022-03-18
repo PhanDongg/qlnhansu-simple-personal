@@ -14,11 +14,12 @@
 
 <body>
     <?php
-        use Carbon\Carbon; ?>
+    use Carbon\Carbon; ?>
     <div class="app">
         <div class="container">
             <div class="d-flex justify-content-end ">
-                <a class="btn btn-primary" href="{{ URL::to('admin/create/export',$luongthang->id) }}">Export to PDF</a>
+                <a class="btn btn-primary" href="{{ URL::to('admin/create/export', $luongthang->id) }}">Export to
+                    PDF</a>
             </div>
             <table style="width: 100%;" class="m-t-80" cellpadding="0">
                 <thead class="header">
@@ -184,7 +185,7 @@
                         </td>
                         <td></td>
                         <td>
-                            <p>{{number_format($data->luong_tb_nam_truoc, 0,'.',',')}}</p>
+                            <p>{{ number_format($data->luong_tb_nam_truoc, 0, '.', ',') }}</p>
                         </td>
                     </tr>
                     <tr>
@@ -274,9 +275,21 @@
                                             (**)
                                         </td>
                                     </tr>
+
                                     <tr>
                                         <td width="auto">6</td>
-                                        <td>Hoa hồng quản lý dự án tháng 5(H1)</td>
+                                        <td>Hoa hồng quản lý dự án tháng
+                                            <?php
+                                            if ($luongthang->thang == 1) {
+                                                echo 11;
+                                            }
+                                            else if ($luongthang->thang == 2) {
+                                                echo 12;
+                                            }
+                                            else {
+                                                echo $luongthang->thang - 2;
+                                            }
+                                             ?> (H2)</td>
                                         <td>
                                             <?php
                                             echo number_format($data->hoa_hong_thang_5, 0, '.', ',');
@@ -288,7 +301,14 @@
                                     </tr>
                                     <tr>
                                         <td width="auto">7</td>
-                                        <td>Hoa hồng quản lý dự án tháng 6(H1)</td>
+                                        <td>Hoa hồng quản lý dự án tháng
+                                            <?php
+                                            if ($luongthang->thang == 1) {
+                                                echo 12;
+                                            } else {
+                                                echo $luongthang->thang - 1;
+                                            }
+                                            ?> (H1)</td>
                                         <td>
                                             <?php
                                             echo number_format($data->hoa_hong_thang_6, 0, '.', ',');

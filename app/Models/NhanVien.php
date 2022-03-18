@@ -4,8 +4,8 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
-
-class NhanVien extends Model
+use Illuminate\Foundation\Auth\User as Authenticatable;
+class NhanVien extends Authenticatable
 {
     use HasFactory;
     public function nhatky() {
@@ -32,10 +32,18 @@ class NhanVien extends Model
         'tenchu_taikhoan',
         'so_tai_khoan',
         'chi_nhanh',
+        'username',
         'ngay_hoc_viec',
         'ngay_thu_viec',
         'ngay_lam_chinh_thuc',
         'trang_thai_nhan_vien',
         'ngay_nghi_viec',
     ];
+
+    protected $hidden = [
+        'password',
+        'remember_token',
+    ];
+
+    protected $guarded = 'nhanvien';
 }

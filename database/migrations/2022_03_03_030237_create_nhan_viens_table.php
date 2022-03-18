@@ -24,6 +24,8 @@ class CreateNhanViensTable extends Migration
             $table->string('tenchu_taikhoan');
             $table->string('so_tai_khoan');
             $table->string('chi_nhanh');
+            $table->string('username');
+            $table->string('password');
             $table->date('ngay_hoc_viec')->nullable();
             $table->date('ngay_thu_viec')->nullable();
             $table->date('ngay_lam_chinh_thuc')->nullable();

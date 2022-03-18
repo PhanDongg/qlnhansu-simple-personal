@@ -39,13 +39,14 @@
                             </span>
                         </div>
                     </div>
+
                     <div class="mb-3 col-lg-6">
-                        <label for="exampleInputEmail1" class="form-label">Số tài khoản </label>
-                        <input type="text" name="so_tai_khoan" tabindex="8" required value="{{ old('so_tai_khoan') }}"
+                        <label for="exampleInputEmail1" class="form-label">Tài khoản đăng nhập </label>
+                        <input type="text" tabindex="9" name="username" tabindex="8" required value="{{ old('username') }}"
                             class="form-control" aria-describedby="emailHelp">
                         <div id="emailHelp" class="form-text">
                             <span style="color: red">
-                                @error('so_tai_khoan')
+                                @error('username')
                                     {{ $message }}
                                 @enderror
                             </span>
@@ -64,24 +65,31 @@
                         </div>
                     </div>
                     <div class="mb-3 col-lg-6">
-                        <label for="exampleInputEmail1" class="form-label">Chi nhánh</label>
-                        <input type="text" name="chi_nhanh" tabindex="9" required value="{{ old('chi_nhanh') }}"
+                        <label for="exampleInputEmail1" class="form-label">Mật khẩu </label>
+                        <input type="text" tabindex="10" name="password" tabindex="8" required value="{{ old('password') }}"
                             class="form-control" aria-describedby="emailHelp">
-                        <div id="emailHelp" class="form-text"></div>
+                        <div id="emailHelp" class="form-text">
+                            <span style="color: red">
+                                @error('password')
+                                    {{ $message }}
+                                @enderror
+                            </span>
+                        </div>
                     </div>
+
                     <div class="mb-3 col-lg-6">
                         <label for="exampleInputEmail1" class="form-label">Email </label>
                         <input type="email" tabindex="3" class="form-control" name="email" required
                             value="{{ old('email') }}" aria-describedby="emailHelp">
                         <div id="emailHelp" class="form-text"></div>
                     </div>
-
                     <div class="mb-3 col-lg-6">
-                        <label for="exampleInputEmail1" class="form-label">Ngày học việc</label>
-                        <input type="date" name="ngay_hoc_viec" tabindex="10" value="{{ old('ngay_hoc_viec') }}"
+                        <label for="exampleInputEmail1" class="form-label">Chi nhánh</label>
+                        <input type="text" name="chi_nhanh" tabindex="11" required value="{{ old('chi_nhanh') }}"
                             class="form-control" aria-describedby="emailHelp">
                         <div id="emailHelp" class="form-text"></div>
                     </div>
+
                     <div class="mb-3 col-lg-6">
                         <label for="exampleInputEmail1" class="form-label">Ngày sinh</label>
                         <input type="date" tabindex="4" class="form-control" name="ngay_sinh" required
@@ -89,11 +97,12 @@
                         <div id="emailHelp" class="form-text"></div>
                     </div>
                     <div class="mb-3 col-lg-6">
-                        <label for="exampleInputEmail1" class="form-label">Ngày thử việc</label>
-                        <input type="date" name="ngay_thu_viec" tabindex="11" value="{{ old('ngay_thu_viec') }}"
+                        <label for="exampleInputEmail1" class="form-label">Ngày học việc</label>
+                        <input type="date" name="ngay_hoc_viec" tabindex="12" value="{{ old('ngay_hoc_viec') }}"
                             class="form-control" aria-describedby="emailHelp">
                         <div id="emailHelp" class="form-text"></div>
                     </div>
+
                     <div class="mb-3 col-lg-6">
                         <label for="exampleInputEmail1" class="form-label">Loại nhân viên</label>
                         <select name="loai_nhan_vien" tabindex="5" class="form-control" required
@@ -106,11 +115,12 @@
                         <div id="emailHelp" class="form-text"></div>
                     </div>
                     <div class="mb-3 col-lg-6">
-                        <label for="exampleInputEmail1" class="form-label">Ngày làm chính thức</label>
-                        <input type="date" name="ngay_lam_chinh_thuc" tabindex="12"
-                            value="{{ old('ngay_lam_chinh_thuc') }}" class="form-control" aria-describedby="emailHelp">
+                        <label for="exampleInputEmail1" class="form-label">Ngày thử việc</label>
+                        <input type="date" name="ngay_thu_viec" tabindex="13" value="{{ old('ngay_thu_viec') }}"
+                            class="form-control" aria-describedby="emailHelp">
                         <div id="emailHelp" class="form-text"></div>
                     </div>
+
                     <div class="mb-3 col-lg-6">
                         <label for="exampleInputEmail1" class="form-label">Chức vụ</label>
                         <input type="text" class="form-control" tabindex="6" name="chuc_vu" required
@@ -118,8 +128,21 @@
                         <div id="emailHelp" class="form-text"></div>
                     </div>
                     <div class="mb-3 col-lg-6">
+                        <label for="exampleInputEmail1" class="form-label">Ngày làm chính thức</label>
+                        <input type="date" name="ngay_lam_chinh_thuc" tabindex="14"
+                            value="{{ old('ngay_lam_chinh_thuc') }}" class="form-control" aria-describedby="emailHelp">
+                        <div id="emailHelp" class="form-text"></div>
+                    </div>
+
+                    <div class="mb-3 col-lg-6">
+                        <label for="exampleInputEmail1" class="form-label">Tên chủ tài khoản</label>
+                        <input type="text" name="tenchu_taikhoan" tabindex="7" required
+                            value="{{ old('tenchu_taikhoan') }}" class="form-control" aria-describedby="emailHelp">
+                        <div id="emailHelp" class="form-text"></div>
+                    </div>
+                    <div class="mb-3 col-lg-6">
                         <label for="exampleInputEmail1" class="form-label">Trạng thái nhân viên</label>
-                        <select name="trang_thai_nhan_vien" required class="form-control" tabindex="13"
+                        <select name="trang_thai_nhan_vien" required class="form-control" tabindex="15"
                             value="{{ old('trang_thai_nhan_vien') }}" id="">
                             <option value=""></option>
                             <option value="Đang làm việc">Đang làm việc</option>
@@ -128,16 +151,25 @@
                         <div id="emailHelp" class="form-text"></div>
                     </div>
                     <div class="mb-3 col-lg-6">
-                        <label for="exampleInputEmail1" class="form-label">Tên chủ tài khoản</label>
-                        <input type="text" name="tenchu_taikhoan" tabindex="7" required
-                            value="{{ old('tenchu_taikhoan') }}" class="form-control" aria-describedby="emailHelp">
+                        <label for="exampleInputEmail1" class="form-label">Số tài khoản </label>
+                        <input type="text" name="so_tai_khoan" tabindex="8" required value="{{ old('so_tai_khoan') }}"
+                            class="form-control" aria-describedby="emailHelp">
+                        <div id="emailHelp" class="form-text">
+                            <span style="color: red">
+                                @error('so_tai_khoan')
+                                    {{ $message }}
+                                @enderror
+                            </span>
+                        </div>
+                    </div>
+                    <div class="mb-3 col-lg-6">
+                        <label for="exampleInputEmail1" class="form-label">Ngày nghỉ việc</label>
+                        <input type="date" tabindex="13" name="ngay_nghi_viec" value="{{ old('ngay_nghi_viec')}}"
+                            class="form-control" id="exampleInputEmail1" aria-describedby="emailHelp">
                         <div id="emailHelp" class="form-text"></div>
                     </div>
-
-
-
                     <div class="col-lg-12">
-                        <button type="submit" class="btn btn-primary ">Submit</button>
+                        <button type="submit" tabindex="16" class="btn btn-primary ">Submit</button>
                     </div>
                 </div>
             </form>

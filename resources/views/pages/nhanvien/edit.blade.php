@@ -61,17 +61,17 @@
                         </div>
                     </div>
                     <div class="mb-3 col-lg-6">
-                        <label for="exampleInputEmail1" class="form-label">Số tài khoản </label>
-                        <input type="text" tabindex="8" name="so_tai_khoan" required value="{{ $nhanvien->so_tai_khoan }}"
-                            class="form-control" id="exampleInputEmail1" aria-describedby="emailHelp">
-                        <div id="emailHelp" class="form-text">
-                            <span style="color: red">
-                                @error('so_tai_khoan')
-                                    {{ $message }}
-                                @enderror
+                        <label for="example-text-input">Mật khẩu mới</label>
+                        <input type="password" class="form-control @error('password') is-invalid @enderror"
+                            id="example-text-input" name="password" placeholder="Mật khẩu mới">
+                        @error('password')
+                            <span class="invalid-feedback">
+                                <strong>{{ $message }}</strong>
                             </span>
-                        </div>
+                        @enderror
                     </div>
+
+
 
                     <div class="mb-3 col-lg-6">
                         <label for="exampleInputEmail1" class="form-label">Số điện thoại</label>
@@ -86,20 +86,28 @@
                         </div>
                     </div>
                     <div class="mb-3 col-lg-6">
-                        <label for="exampleInputEmail1" class="form-label">Chi nhánh</label>
-                        <input type="text" tabindex="9" name="chi_nhanh" required value="{{ $nhanvien->chi_nhanh }}"
-                            class="form-control" id="exampleInputEmail1" aria-describedby="emailHelp">
-                        <div id="emailHelp" class="form-text"></div>
+                        <label for="example-text-input">Nhập lại mật khẩu mới</label>
+                        <input type="password"
+                            class="form-control @error('password_confirmation') is-invalid @enderror"
+                            id="example-text-input" name="password_confirmation"
+                            placeholder="Nhập lại mật khẩu mới">
+                        @error('password_confirmation')
+                            <span class="invalid-feedback">
+                                <strong>{{ $message }}</strong>
+                            </span>
+                        @enderror
                     </div>
+
                     <div class="mb-3 col-lg-6">
                         <label for="exampleInputEmail1" class="form-label">Email </label>
                         <input type="email" tabindex="3" class="form-control" name="email" required value="{{ $nhanvien->email }}"
                             id="exampleInputEmail1" aria-describedby="emailHelp">
                         <div id="emailHelp" class="form-text"></div>
                     </div>
+
                     <div class="mb-3 col-lg-6">
-                        <label for="exampleInputEmail1" class="form-label">Ngày học việc</label>
-                        <input type="date" tabindex="10" name="ngay_hoc_viec" value="{{ $nhanvien->ngay_hoc_viec }}"
+                        <label for="exampleInputEmail1" class="form-label">Chi nhánh</label>
+                        <input type="text" tabindex="9" name="chi_nhanh" required value="{{ $nhanvien->chi_nhanh }}"
                             class="form-control" id="exampleInputEmail1" aria-describedby="emailHelp">
                         <div id="emailHelp" class="form-text"></div>
                     </div>
@@ -110,9 +118,10 @@
                         <div id="emailHelp" class="form-text"></div>
                     </div>
 
+
                     <div class="mb-3 col-lg-6">
-                        <label for="exampleInputEmail1" class="form-label">Ngày thử việc</label>
-                        <input type="date" tabindex="11" name="ngay_thu_viec" value="{{ $nhanvien->ngay_thu_viec }}"
+                        <label for="exampleInputEmail1" class="form-label">Ngày học việc</label>
+                        <input type="date" tabindex="10" name="ngay_hoc_viec" value="{{ $nhanvien->ngay_hoc_viec }}"
                             class="form-control" id="exampleInputEmail1" aria-describedby="emailHelp">
                         <div id="emailHelp" class="form-text"></div>
                     </div>
@@ -130,8 +139,8 @@
                     </div>
 
                     <div class="mb-3 col-lg-6">
-                        <label for="exampleInputEmail1" class="form-label">Ngày làm chính thức</label>
-                        <input type="date" tabindex="12" name="ngay_lam_chinh_thuc" value="{{ $nhanvien->ngay_lam_chinh_thuc }}"
+                        <label for="exampleInputEmail1" class="form-label">Ngày thử việc</label>
+                        <input type="date" tabindex="11" name="ngay_thu_viec" value="{{ $nhanvien->ngay_thu_viec }}"
                             class="form-control" id="exampleInputEmail1" aria-describedby="emailHelp">
                         <div id="emailHelp" class="form-text"></div>
                     </div>
@@ -141,9 +150,10 @@
                             value="{{ $nhanvien->chuc_vu }}" id="exampleInputEmail1" aria-describedby="emailHelp">
                         <div id="emailHelp" class="form-text"></div>
                     </div>
+
                     <div class="mb-3 col-lg-6">
-                        <label for="exampleInputEmail1" class="form-label">Ngày nghỉ việc</label>
-                        <input type="date" tabindex="13" name="ngay_nghi_viec" value="{{ $nhanvien->ngay_nghi_viec }}"
+                        <label for="exampleInputEmail1" class="form-label">Ngày làm chính thức</label>
+                        <input type="date" tabindex="12" name="ngay_lam_chinh_thuc" value="{{ $nhanvien->ngay_lam_chinh_thuc }}"
                             class="form-control" id="exampleInputEmail1" aria-describedby="emailHelp">
                         <div id="emailHelp" class="form-text"></div>
                     </div>
@@ -165,6 +175,37 @@
                             <option value="Đã nghỉ việc">Đã nghỉ việc</option>
                         </select>
                         <div id="emailHelp" class="form-text"></div>
+                    </div>
+
+                    <div class="mb-3 col-lg-6">
+                        <label for="exampleInputEmail1" class="form-label">Số tài khoản </label>
+                        <input type="text" tabindex="8" name="so_tai_khoan" required value="{{ $nhanvien->so_tai_khoan }}"
+                            class="form-control" id="exampleInputEmail1" aria-describedby="emailHelp">
+                        <div id="emailHelp" class="form-text">
+                            <span style="color: red">
+                                @error('so_tai_khoan')
+                                    {{ $message }}
+                                @enderror
+                            </span>
+                        </div>
+                    </div>
+                    <div class="mb-3 col-lg-6">
+                        <label for="exampleInputEmail1" class="form-label">Ngày nghỉ việc</label>
+                        <input type="date" tabindex="13" name="ngay_nghi_viec" value="{{ $nhanvien->ngay_nghi_viec }}"
+                            class="form-control" id="exampleInputEmail1" aria-describedby="emailHelp">
+                        <div id="emailHelp" class="form-text"></div>
+                    </div>
+                    <div class="mb-3 col-lg-6">
+                        <label for="exampleInputEmail1" class="form-label">Tài khoản đăng nhập</label>
+                        <input type="text" tabindex="8" name="username" required value="{{ $nhanvien->username }}"
+                            class="form-control" id="exampleInputEmail1" aria-describedby="emailHelp">
+                        <div id="emailHelp" class="form-text">
+                            <span style="color: red">
+                                @error('username')
+                                    {{ $message }}
+                                @enderror
+                            </span>
+                        </div>
                     </div>
 
                     <div class="col-lg-12">

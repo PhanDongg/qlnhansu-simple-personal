@@ -6,6 +6,7 @@ use App\Http\Requests\NhanVienRequest;
 use App\Models\NhanVien;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Hash;
 
 class NhanVienController extends Controller
 {
@@ -63,14 +64,21 @@ class NhanVienController extends Controller
             return view('errors.403');
         }
         $request->validated();
-        $data = array();
-        $data = request()->all();
-        $nhanvien = NhanVien::create($data);
-        if ($nhanvien) {
+        try {
+            $data = array();
+            $data = request()->all();
+            $nhanvien = new NhanVien();
+            $nhanvien->fill($data);
+            $nhanvien->password = Hash::make(request()->input('password')) ;
+            $nhanvien->save();
             return redirect()->back()->with('thanhcong', 'Tạo mới thành công');
-        } else {
-            return redirect()->back()->with('thatbai', 'Tạo mới không thành công');
         }
+        catch  (\Exception $e){
+            throw $e;
+            return redirect()->back()->with('thatbai',  $e);
+        }
+
+
     }
 
 
@@ -113,21 +121,47 @@ class NhanVienController extends Controller
      * @param  int  $id
      * @return \Illuminate\Http\Response
      */
-    public function update(NhanVienRequest $request, $id)
+    public function update(Request $request, $id)
     {
         $user = Auth::user();
         if(!$user->isAdmin() && !$user->isAccountant()){
             return view('errors.403');
         }
-        $request->validated();
-        $data = array();
-        $data = request()->all();
-        $nhanvien = NhanVien::find($id)->update($data);
-        if($nhanvien) {
+        $request->validate(
+            [
+                'ho_ten' => 'min:10 | max:50',
+                'so_dien_thoai' => 'regex:/^([0-9\s\-\+\(\)]*)$/|min:10',
+                'so_tai_khoan' => 'regex:/^([0-9\s\-\+\(\)]*)$/',
+                'password_confirmation' => 'required_with:password|same:password',
+            ],
+            [
+                //
+                'ho_ten.min' => 'Nhập tối thiểu 10 kí tự',
+                'ho_ten.max' => 'Nhập tối đa 50 kí tự',
+                'so_dien_thoai.regex' => 'Chỉ được nhập chữ số',
+                'so_dien_thoai.min' => 'Nhập tối thiểu 10 số',
+                'so_tai_khoan.regex' => 'Chỉ được nhập chữ số',
+                'same' => 'Mật khẩu không trùng khớp',
+            ]
+        );
+        $nhanvien = NhanVien::findOrFail($id);
+        try {
+            $data = array();
+            $data = $request->all();
+            $nhanvien->fill($data);
+            if($request->input('password')  != null) {
+                $nhanvien->password = Hash::make(request()->input('password'));
+            }
+            // dd($nhanvien);
+            $nhanvien->save();
             return redirect()->back()->with('thanhcong', 'Cập nhật thành công');
-        } else {
-            return redirect()->back()->with('thatbai', 'Cập nhật không thành công');
+
         }
+        catch  (\Exception $e){
+            throw $e;
+            return redirect()->back()->with('thatbai',  $e);
+        }
+
     }
 
 

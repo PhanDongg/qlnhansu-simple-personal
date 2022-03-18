@@ -65,8 +65,8 @@
                                     id="example-select-custom" name="che_do_thai_san">
                                     <option value="{{$item->che_do_thai_san}}">{{$item->che_do_thai_san}}</option>
                                     <option value="">--Chọn chế độ--</option>
-                                    <option value="có">Có</option>
-                                    <option value="không">Không</option>
+                                    <option value="yes">yes</option>
+                                    <option value="no">no</option>
                                 </select>
                                 @error('che_do_thai_san')
                                     <span class="invalid-feedback">

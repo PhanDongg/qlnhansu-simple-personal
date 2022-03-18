@@ -64,8 +64,8 @@
                                 <select class="custom-select @error('che_do_thai_san') is-invalid @enderror" required
                                     id="example-select-custom" name="che_do_thai_san">
                                     <option value="">--Chọn chế độ--</option>
-                                    <option value="có">Có</option>
-                                    <option value="không">Không</option>
+                                    <option value="yes">yes</option>
+                                    <option value="no">no</option>
                                 </select>
                                 @error('che_do_thai_san')
                                     <span class="invalid-feedback">

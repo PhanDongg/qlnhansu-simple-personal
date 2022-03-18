@@ -1,0 +1,39 @@
+<?php
+
+namespace App\Http\Controllers\Pages;
+
+use App\Http\Controllers\Controller;
+use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
+class LoginController extends Controller
+{
+    //
+      //
+      public function getLogin() {
+        return view('system.login');
+    }
+
+    public function postLogin(Request $request) {
+        // dd($request->all());
+        $credentials = $request->only('username', 'password');
+        $request->validate([
+            'username' => 'required',
+            'password' => 'required',
+                ], [
+            'required' => 'Trường này bắt buộc',
+        ]);
+        // dd($credentials);
+        if (Auth::guard('nhanvien')->attempt($credentials)) {
+            return redirect()->intended('/admin/get-view-luongthang');
+
+        }
+        \Session::flash('warning', 'Thông tin tài khoản không chính xác.');
+        return redirect(route('nv.login'));
+    }
+
+    // Logout
+    public function logout() {
+        Auth::logout();
+        return redirect(route('nv.login'));
+    }
+}

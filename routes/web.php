@@ -5,6 +5,8 @@ use App\Http\Controllers\ChamCongController;
 use App\Http\Controllers\LuongThangController;
 use App\Http\Controllers\NhanVienController;
 use App\Http\Controllers\NhatKyLuongController;
+use App\Http\Controllers\Pages\LoginController;
+use App\Http\Controllers\Pages\StaffController;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\PDFController;
 use App\Http\Controllers\UserController;
@@ -26,12 +28,16 @@ use Dompdf\Dompdf;
 Route::get('/', function() {
     return redirect()->route('login');
 });
+Route::get('/nhanvien-login', function() {
+    return redirect()->route('nv.login');
+});
 
 Route::group(['prefix' => 'admin'], function() {
     Route::group(['middleware' => 'guest'], function() {
         Route::get('/login',[AuthController::class, 'getLogin'])->name('login');
         Route::post('/login',[AuthController::class, 'postLogin']);
-
+        Route::get('/login-nhanvien',[LoginController::class, 'getLogin'])->name('nv.login');
+        Route::post('/login-nhanvien',[LoginController::class, 'postLogin']);
     });
     Route::group(['middleware' => 'auth'], function() {
         Route::get('logout',[AuthController::class, 'logout'])->name('logout');
@@ -62,8 +68,15 @@ Route::group(['prefix' => 'admin'], function() {
         Route::get('create', [PDFController::class, 'index']);
         Route::get('/get-sendMail/{id}', [PDFController::class, 'sendMail'])->name('sendmail');
     });
+    Route::group(['middleware' => 'auth:nhanvien'], function() {
+        Route::get('logout-nhanvien',[LoginController::class, 'logout'])->name('nv.logout');
+        Route::get('get-view-luongthang', [StaffController::class, 'viewLuong'])->name('viewLuong');
+        Route::get('get-show-luongthang/{id}', [StaffController::class, 'show'])->name('showLuong');
+        Route::get('get-view-nhatky', [StaffController::class, 'viewNhatKy'])->name('view.nhatky');
+    });
 
 });
+
 
 
 

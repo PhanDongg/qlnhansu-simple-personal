@@ -80,10 +80,11 @@
                             <th>Ngày sinh</th>
                             <th>Email</th>
                             <th style="width: 100px">Loại nhân viên</th>
+                            <th>Tài khoản đăng nhập</th>
                             <th>Ngày học việc</th>
                             <th>Ngày thử việc</th>
                             <th>Ngày làm chính thức</th>
-                            <th>Trạng thái nhân viên</th>
+                            <th>Trạng thái </th>
                             <th>Ngày nghỉ việc</th>
                             <th>Lựa chọn</th>
                         </tr>
@@ -110,6 +111,13 @@
                                 <td>
                                     {{ $nv->loai_nhan_vien }}
                                 </td>
+                                <td>
+                                    {{ $nv->username }}
+                                </td>
+                                {{-- <td>
+                                    {{ $nv->password }}
+                                </td> --}}
+
                                 <td>
                                     {{ date('d/m/Y', strtotime($nv->ngay_hoc_viec)) }}
                                 </td>

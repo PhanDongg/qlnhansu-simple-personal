@@ -88,16 +88,13 @@ class LuongThangController extends Controller
 
         // Lấy ra số ngày nghỉ tháng hiện tại
         $thang_hien_tai = ChamCong::whereMonth('thoi_gian_nghi' , '=', $request->thang)
-        ->where('che_do_thai_san','không')
+        ->where('che_do_thai_san','no')
         ->whereYear('thoi_gian_nghi', '=', $request->nam)
         ->whereHas('Nhanvien', function($q) use($request)
         {
             $q->where('id', $request->nhanvien);
-        })->orderby('id','desc')->get();
-
-        foreach($thang_hien_tai as $tht) {
-            $ngay_nghi_thang_nay += $tht->so_ngay_nghi;
-        }
+        })->sum('so_ngay_nghi');
+        $ngay_nghi_thang_nay = $thang_hien_tai;
 
         // So sánh tháng đầu
         if($request->thang == 1) {
@@ -121,26 +118,20 @@ class LuongThangController extends Controller
              // Lấy ra tổng số ngày nghỉ của tháng trước đó và hiện tại
             $item =  ChamCong::whereRaw('DATE_FORMAT(thoi_gian_nghi,"%m") BETWEEN 1 AND '.$request->thang)
             ->whereYear('thoi_gian_nghi', '=', $request->nam)
-            ->where('che_do_thai_san', 'không')
+            ->where('che_do_thai_san', 'no')
             ->whereHas('Nhanvien', function($q) use($request){
-            $q->where('id', $request->nhanvien);})->orderby('id','desc')->get();
+            $q->where('id', $request->nhanvien);})->sum('so_ngay_nghi');
 
-            $tong_ngay_nghi = 0;
-            foreach($item as $it) {
-                $tong_ngay_nghi += $it->so_ngay_nghi;
-            }
+            $tong_ngay_nghi = $item;
 
             // Tổng ngày nghỉ các tháng trước
             $itemOld = ChamCong::whereRaw('DATE_FORMAT(thoi_gian_nghi,"%m") BETWEEN 1 AND '.($request->thang -1))
             ->whereYear('thoi_gian_nghi', '=', $request->nam)
-            ->where('che_do_thai_san', 'không')
+            ->where('che_do_thai_san', 'no')
             ->whereHas('Nhanvien', function($q) use($request){
-            $q->where('id', $request->nhanvien); })->orderby('id','desc')->get();
+            $q->where('id', $request->nhanvien); })->sum('so_ngay_nghi');
+            $tong_nghi_thang_truoc = $itemOld;
 
-            $tong_nghi_thang_truoc = 0;
-            foreach($itemOld as $ito) {
-                $tong_nghi_thang_truoc += $ito->so_ngay_nghi;
-            }
 
             // Tính hiệu số
             $hieu_so = $ngay_nghi_ca_nam - $tong_ngay_nghi;

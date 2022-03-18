@@ -142,6 +142,7 @@ class UserController extends Controller
             if($request->input('password') != null){
                 $user->password = Hash::make($request->input('password'));
             }
+            dd($user);
             $user->save();
 
             DB::commit();

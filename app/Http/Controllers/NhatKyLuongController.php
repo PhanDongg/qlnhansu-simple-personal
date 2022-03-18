@@ -97,8 +97,6 @@ class NhatKyLuongController extends Controller
                 return redirect()->back()->with('thatbai', 'Tạo mới không thành công');
             }
         }
-
-        dd('that bai');
         return redirect()->back()->with('thatbai', 'Ngày áp dụng không hợp lệ');
 
     }

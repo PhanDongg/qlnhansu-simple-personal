@@ -32,9 +32,7 @@ class ChamCongController extends Controller
             })
             ->orderby('id','desc')
             ->get();
-            foreach($lists as $ls) {
-                $count += $ls->so_ngay_nghi;
-            }
+            $count = $lists->sum('so_ngay_nghi');
             return view('pages.chamcong.list', compact('lists','nhanviens','count'))->with('thanhcong', $count);
         }
         else {
