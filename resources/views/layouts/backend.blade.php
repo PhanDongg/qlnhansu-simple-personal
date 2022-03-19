@@ -161,6 +161,7 @@
                     <!-- Side Navigation -->
                     <div class="content-side">
                         <ul class="nav-main">
+                            <!-- EMPLOYEE START -->
                             @if($user->isAdmin() || $user->isAccountant())
                             <li class="nav-main-item {{ request()->is('nhanvien/*', 'nhanvien') ? ' open' : '' }}">
                                 <a class="nav-main-link nav-main-link-submenu" data-toggle="submenu" aria-haspopup="true" aria-expanded="true" href="#">
@@ -181,6 +182,10 @@
                                 </ul>
                             </li>
                             @endif
+                            <!-- EMPLOYEE START -->
+
+
+
                             @if($user->isAdmin() || $user->isAccountant())
                             <li class="nav-main-item {{ request()->is('nhatkyluong/*', 'nhatkyluong') ? ' open' : '' }}">
                                 <a class="nav-main-link nav-main-link-submenu" data-toggle="submenu" aria-haspopup="true" aria-expanded="true" href="#">
@@ -202,6 +207,7 @@
                                 </ul>
                             </li>
                             @endif
+
                             @if($user->isAdmin() || $user->isAccountant())
                             <li class="nav-main-item {{ request()->is('luongthang/*', 'luongthang') ? ' open' : '' }}">
                                 <a class="nav-main-link nav-main-link-submenu" data-toggle="submenu" aria-haspopup="true" aria-expanded="true" href="#">
@@ -223,6 +229,7 @@
                                 </ul>
                             </li>
                             @endif
+
                             @if($user->isAdmin() || $user->isAccountant())
                             <li class="nav-main-item {{ request()->is('chamcong/*', 'chamcong') ? ' open' : '' }}">
                                 <a class="nav-main-link nav-main-link-submenu" data-toggle="submenu" aria-haspopup="true" aria-expanded="true" href="#">
@@ -244,6 +251,7 @@
                                 </ul>
                             </li>
                             @endif
+
                             @if($user->isAdmin() )
                             <li class="nav-main-item {{ request()->is('nguoidung/*', 'nguoidung') ? ' open' : '' }}">
                                 <a class="nav-main-link nav-main-link-submenu" data-toggle="submenu" aria-haspopup="true" aria-expanded="true" href="#">
@@ -265,6 +273,30 @@
                                 </ul>
                             </li>
                             @endif
+
+                            @if($user->isAdmin() )
+                            <li class="nav-main-item {{ request()->is('customer/*', 'customer') ? ' open' : '' }}">
+                                <a class="nav-main-link nav-main-link-submenu" data-toggle="submenu" aria-haspopup="true" aria-expanded="true" href="#">
+                                    <i class="nav-main-link-icon fas fa-user"></i>
+                                    <span class="nav-main-link-name">Customers</span>
+                                </a>
+                                <ul class="nav-main-submenu">
+                                    <li class="nav-main-item">
+                                        <a class="nav-main-link {{\Request::route()->getName() == 'customer.index' ? 'active' : ''}}" href="{{route('customer.index')}}">
+                                            <span class="nav-main-link-name">
+                                                List Customers </span>
+                                        </a>
+                                    </li>
+                                    <li class="nav-main-item">
+                                        <a class="nav-main-link {{\Request::route()->getName() == 'customer.create' ? 'active' : ''}}" href="{{route('customer.create')}}">
+                                            <span class="nav-main-link-name">Add New</span>
+                                        </a>
+                                    </li>
+                                </ul>
+                            </li>
+                            @endif
+
+
                         </ul>
                     </div>
                     <!-- END Side Navigation -->

@@ -2,6 +2,8 @@
 
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\ChamCongController;
+use App\Http\Controllers\Customer;
+use App\Http\Controllers\CustomerController;
 use App\Http\Controllers\LuongThangController;
 use App\Http\Controllers\NhanVienController;
 use App\Http\Controllers\NhatKyLuongController;
@@ -33,9 +35,12 @@ Route::group(['prefix' => 'admin'], function() {
         Route::post('/login',[AuthController::class, 'postLogin']);
 
     });
+
+
     Route::group(['middleware' => 'auth'], function() {
         Route::get('logout',[AuthController::class, 'logout'])->name('logout');
         // route resource
+        // DUC LUONG START
         Route::resource('nhanvien', NhanVienController::class);
         Route::resource('nhatkyluong', NhatKyLuongController::class);
         Route::resource('luongthang', LuongThangController::class);
@@ -44,6 +49,13 @@ Route::group(['prefix' => 'admin'], function() {
         Route::get('get-luong-thang', [LuongThangController::class, 'getNV'])->name('getLuong');
         Route::get('get-number', [LuongThangController::class, 'getNB'])->name('getNumber');
         Route::get('get-nhan-vien', [NhatKyLuongController::class, 'getNV'])->name('getNhanVien');
+        // DUCLUONG END
+
+        // BACH START
+        Route::resource('customer', CustomerController::class);
+
+        // BACH END
+
         Route::get('create/export/{id}', function($id) {
             $luongthang = LuongThang::find($id);
             $data = json_decode($luongthang->data_luong);
@@ -62,11 +74,4 @@ Route::group(['prefix' => 'admin'], function() {
         Route::get('create', [PDFController::class, 'index']);
         Route::get('/get-sendMail/{id}', [PDFController::class, 'sendMail'])->name('sendmail');
     });
-
 });
-
-
-
-
-
-

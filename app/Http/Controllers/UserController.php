@@ -19,11 +19,14 @@ class UserController extends Controller
     public function index()
     {
         $user = Auth::user();
+
         if(!$user->isAdmin()){
             return view('errors.403');
         }
 
         $users = User::orderBy('id','desc')->paginate(20);
+        // get all record of userTable
+
         return view('pages.user.list')->with([
             'users' => $users
         ]);
