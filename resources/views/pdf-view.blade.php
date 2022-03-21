@@ -18,7 +18,7 @@
     <div class="app">
         <div class="container">
             <div class="d-flex justify-content-end ">
-                <a class="btn btn-primary" href="{{ URL::to('admin/create/export', $luongthang->id) }}">Export to
+                <a class="btn btn-primary" href="{{ URL::to('admin/create/export', $salary->id) }}">Export to
                     PDF</a>
             </div>
             <table style="width: 100%;" class="m-t-80" cellpadding="0">
@@ -89,7 +89,7 @@
                         <td colspan="4">
                             <h2>
                                 <strong>
-                                    Thông báo lương tháng {{ $luongthang->thang }} - {{ $luongthang->nam }}
+                                    Thông báo lương tháng {{ $salary->month }} - {{ $salary->year }}
                                 </strong>
                             </h2>
                         </td>
@@ -114,7 +114,7 @@
                         <td>
                             <p>
                                 <strong>
-                                    {{ $luongthang->nhanvien->ho_ten }}
+                                    {{ $salary->employee->name }}
                                 </strong>
                             </p>
                         </td>
@@ -131,7 +131,7 @@
                         </td>
                         <td>
                             <p>
-                                {{ $luongthang->nhanvien->loai_nhan_vien }}
+                                {{ $salary->employee->type_of_employee  }}
 
                             </p>
                         </td>
@@ -143,7 +143,7 @@
                         <td colspan="4">
                             <p>
                                 <strong>FGC Techlution</strong> xin trân trọng thông báo chi tiết lương tháng
-                                {{ $luongthang->thang }} năm {{ $luongthang->nam }}
+                                {{ $salary->month }} năm {{ $salary->year }}
                                 của anh
                                 như sau:
                             </p>
@@ -156,7 +156,7 @@
                         </td>
                         <td></td>
                         <td>
-                            <p>{{ $data->ngay_cong }}</p>
+                            <p>{{ $dataSalary->work_day }}</p>
 
                         </td>
                     </tr>
@@ -166,7 +166,7 @@
                         </td>
                         <td></td>
                         <td>
-                            <p>{{ $data->ngay_nghi_co_luong }}</p>
+                            <p>{{ $dataSalary->paid_leave  }}</p>
                         </td>
                     </tr>
                     <tr>
@@ -175,7 +175,7 @@
                         </td>
                         <td></td>
                         <td>
-                            <p>{{ $data->ngay_nghi_khong_luong }}</p>
+                            <p>{{ $dataSalary->unpaid_leave  }}</p>
 
                         </td>
                     </tr>
@@ -185,7 +185,7 @@
                         </td>
                         <td></td>
                         <td>
-                            <p>{{ number_format($data->luong_tb_nam_truoc, 0, '.', ',') }}</p>
+                            <p>{{ number_format($dataSalary->salary_last_year , 0, '.', ',') }}</p>
                         </td>
                     </tr>
                     <tr>
@@ -219,7 +219,7 @@
                                         <td>Lương chuyên môn (L1) (Học Việc)</td>
                                         <td>
                                             <?php
-                                            echo number_format($data->luong_thang, 0, '.', ',');
+                                            echo number_format($dataSalary->month_salary , 0, '.', ',');
                                             ?>
                                         </td>
                                         <td>
@@ -231,7 +231,7 @@
                                         <td>Lương trách nhiệm quản lý </td>
                                         <td>
                                             <?php
-                                            echo number_format($data->tro_cap_quan_ly, 0, '.', ',');
+                                            echo number_format($dataSalary->subsidy , 0, '.', ',');
                                             ?>
                                         </td>
                                         <td>
@@ -243,12 +243,12 @@
                                         <td>Lương bị trừ ngày nghỉ </td>
                                         <td>
                                             <?php
-                                            echo number_format($data->luong_tru_ngay_nghi, 0, '.', ',');
+                                            echo number_format($dataSalary->holiday_salary , 0, '.', ',');
                                             ?>
                                         </td>
                                         <td>
-                                            {{ $data->ngay_nghi_khong_luong }} ngày nghỉ trên
-                                            {{ $data->ngay_cong }} ngày công
+                                            {{ $dataSalary->unpaid_leave  }} ngày nghỉ trên
+                                            {{ $dataSalary->work_day  }} ngày công
                                         </td>
                                     </tr>
                                     <tr class="colspan">
@@ -256,7 +256,7 @@
 
                                         <td>
                                             <?php
-                                            echo number_format($data->tong_luong, 0, '.', ',');
+                                            echo number_format($dataSalary->total_salary , 0, '.', ',');
                                             ?>
                                         </td>
                                         <td>
@@ -268,7 +268,7 @@
                                         <td>Lương các ngày nghỉ phép có lương (Lp) </td>
                                         <td>
                                             <?php
-                                            echo number_format($data->luong_nghi_phep, 0, '.', ',');
+                                            echo number_format($dataSalary->leave_salary , 0, '.', ',');
                                             ?>
                                         </td>
                                         <td style="font-weight: 700;">
@@ -278,21 +278,18 @@
 
                                     <tr>
                                         <td width="auto">6</td>
-                                        <td>Hoa hồng quản lý dự án tháng
+                                        <td>Lương làm thêm giờ tháng
                                             <?php
-                                            if ($luongthang->thang == 1) {
-                                                echo 11;
-                                            }
-                                            else if ($luongthang->thang == 2) {
+                                            if ($salary->month == 1) {
                                                 echo 12;
+                                            } else {
+                                                echo $salary->month - 1;
                                             }
-                                            else {
-                                                echo $luongthang->thang - 2;
-                                            }
-                                             ?> (H2)</td>
+                                            ?>
+                                            (H1)</td>
                                         <td>
                                             <?php
-                                            echo number_format($data->hoa_hong_thang_5, 0, '.', ',');
+                                            echo number_format($dataSalary->overtime_pay_h1 , 0, '.', ',');
                                             ?>
                                         </td>
                                         <td style="font-weight: 700;">
@@ -301,17 +298,21 @@
                                     </tr>
                                     <tr>
                                         <td width="auto">7</td>
-                                        <td>Hoa hồng quản lý dự án tháng
+                                        <td>Lương làm thêm giờ tháng
                                             <?php
-                                            if ($luongthang->thang == 1) {
-                                                echo 12;
-                                            } else {
-                                                echo $luongthang->thang - 1;
+                                            if ($salary->month == 1) {
+                                                echo 11;
                                             }
-                                            ?> (H1)</td>
+                                            else if ($salary->month == 2) {
+                                                echo 12;
+                                            }
+                                            else {
+                                                echo $salary->month - 2;
+                                            }
+                                             ?> (H2)</td>
                                         <td>
                                             <?php
-                                            echo number_format($data->hoa_hong_thang_6, 0, '.', ',');
+                                            echo number_format($dataSalary->overtime_pay_h2 , 0, '.', ',');
                                             ?>
                                         </td>
                                         <td style="font-weight: 700;">
@@ -324,7 +325,7 @@
                                         </td>
                                         <td>
                                             <?php
-                                            echo number_format($data->thuong_ky_truoc, 0, '.', ',');
+                                            echo number_format($dataSalary->bonus_work_result , 0, '.', ',');
                                             ?>
                                         </td>
                                         <td>
@@ -335,7 +336,7 @@
                                         <td>Trích nộp bảo hiểm xã hội-y tế-thất nghiệp (Bh) </td>
                                         <td>
                                             <?php
-                                            echo number_format($data->bao_hiem, 0, '.', ',');
+                                            echo number_format($dataSalary->insurance , 0, '.', ',');
                                             ?>
                                         </td>
                                         <td>
@@ -349,7 +350,7 @@
                                         <td>
                                             (
                                             <?php
-                                            echo number_format($data->quy_cong_doan, 0, '.', ',');
+                                            echo number_format($dataSalary->union_fund , 0, '.', ',');
                                             ?>
                                             )
                                         </td>
@@ -363,7 +364,7 @@
                                         <td>
                                             (
                                             <?php
-                                            echo number_format($data->da_ung, 0, '.', ',');
+                                            echo number_format($dataSalary->improvised , 0, '.', ',');
                                             ?>
                                             )
                                         </td>
@@ -377,7 +378,7 @@
                                         <td>
                                             (
                                             <?php
-                                            echo $data->luong_duoc_nhan;
+                                            echo $dataSalary->received_salary ;
                                             ?>
                                             )
                                         </td>

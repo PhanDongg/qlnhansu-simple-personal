@@ -1,16 +1,17 @@
 <?php
 
-use App\Http\Controllers\AuthController;
-use App\Http\Controllers\ChamCongController;
-use App\Http\Controllers\LuongThangController;
-use App\Http\Controllers\NhanVienController;
-use App\Http\Controllers\NhatKyLuongController;
+use App\Http\Controllers\Admin\Auth\AuthController ;
+use App\Http\Controllers\Admin\DiaryController ;
+use App\Http\Controllers\Admin\EmployeeController;
+use App\Http\Controllers\Admin\SalaryController;
+use App\Http\Controllers\Admin\TimekeepController;
 use App\Http\Controllers\Pages\LoginController;
 use App\Http\Controllers\Pages\StaffController;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\PDFController;
-use App\Http\Controllers\UserController;
+use App\Http\Controllers\Admin\UserController;
 use App\Models\LuongThang;
+use App\Models\Salary;
 use Dompdf\Dompdf;
 
 /*
@@ -34,30 +35,43 @@ Route::get('/nhanvien-login', function() {
 
 Route::group(['prefix' => 'admin'], function() {
     Route::group(['middleware' => 'guest'], function() {
+
+        // Đăng nhập hệ thống quản trị
         Route::get('/login',[AuthController::class, 'getLogin'])->name('login');
         Route::post('/login',[AuthController::class, 'postLogin']);
+
+        // Đăng nhập hệ thống nhân viên
         Route::get('/login-nhanvien',[LoginController::class, 'getLogin'])->name('nv.login');
         Route::post('/login-nhanvien',[LoginController::class, 'postLogin']);
     });
     Route::group(['middleware' => 'auth'], function() {
+
+        // Đăng xuất quản trị
         Route::get('logout',[AuthController::class, 'logout'])->name('logout');
+
         // route resource
-        Route::resource('nhanvien', NhanVienController::class);
-        Route::resource('nhatkyluong', NhatKyLuongController::class);
-        Route::resource('luongthang', LuongThangController::class);
-        Route::resource('nguoidung', UserController::class);
-        Route::resource('chamcong', ChamCongController::class);
-        Route::get('get-luong-thang', [LuongThangController::class, 'getNV'])->name('getLuong');
-        Route::get('get-number', [LuongThangController::class, 'getNB'])->name('getNumber');
-        Route::get('get-nhan-vien', [NhatKyLuongController::class, 'getNV'])->name('getNhanVien');
+        Route::resource('employee', EmployeeController::class);
+
+        Route::resource('diary', DiaryController::class);
+        Route::get('get-employee', [DiaryController::class, 'getEmployee'])->name('getEmployee');
+
+        Route::resource('salary', SalaryController::class);
+        Route::get('salary-employee', [SalaryController::class, 'getEmployee'])->name('getEmployee');
+        Route::get('get-number', [SalaryController::class, 'getNumber'])->name('getNumber');
+
+        Route::resource('user', UserController::class);
+
+        Route::resource('timekeep', TimekeepController::class);
+
+
         Route::get('create/export/{id}', function($id) {
-            $luongthang = LuongThang::find($id);
-            $data = json_decode($luongthang->data_luong);
+            $salary = Salary::find($id);
+            $dataSalary = json_decode($salary->data_salary);
              // instantiate and use the dompdf class
-            $month = $luongthang->thang;
+            $month = $salary->month;
             $dompdf = new Dompdf();
             // dd($month);
-             $dompdf->loadHtml(view('pdf', ['luongthang' => $luongthang, 'data' => $data]));
+             $dompdf->loadHtml(view('pdf', ['salary' => $salary, 'dataSalary' => $dataSalary]));
              // (Optional) Setup the paper size and orientation
              $dompdf->setPaper('A4', 'portrait');
              // Render the HTML as PDF
@@ -65,13 +79,18 @@ Route::group(['prefix' => 'admin'], function() {
              // Output the generated PDF to Browser
              $dompdf->stream('Thongbaoluongthang'.$month, ['Attachment' => false]);
         });
+
         Route::get('create', [PDFController::class, 'index']);
         Route::get('/get-sendMail/{id}', [PDFController::class, 'sendMail'])->name('sendmail');
     });
     Route::group(['middleware' => 'auth:nhanvien'], function() {
+
+        // Đăng xuất hệ thống nhân viên
         Route::get('logout-nhanvien',[LoginController::class, 'logout'])->name('nv.logout');
+
         Route::get('get-view-luongthang', [StaffController::class, 'viewLuong'])->name('viewLuong');
         Route::get('get-show-luongthang/{id}', [StaffController::class, 'show'])->name('showLuong');
+
         Route::get('get-view-nhatky', [StaffController::class, 'viewNhatKy'])->name('view.nhatky');
     });
 

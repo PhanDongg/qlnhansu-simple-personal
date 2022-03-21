@@ -1,0 +1,194 @@
+<?php
+
+namespace App\Http\Controllers\Admin;
+
+use App\Http\Controllers\Controller;
+use App\Http\Requests\EmployeeRequest;
+use App\Models\Employee;
+use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Hash;
+
+class EmployeeController extends Controller
+{
+    /**
+     * Display a listing of the resource.
+     *
+     * @return \Illuminate\Http\Response
+     */
+    public function index(Request $request)
+    {
+        //
+        $user = Auth::user();
+        if(!$user->isAdmin() && !$user->isAccountant()){
+            return view('errors.403');
+        }
+        if($request->input())
+        {
+            $listsStaff = Employee::where('name','like','%'.$request->input('name').'%')
+            ->where('status','like','%'.$request->input('status').'%')
+            ->orderby('id','desc')
+            ->paginate(10);
+            return view('admin.employee.list', ['listsStaff' => $listsStaff]);
+        }
+        else {
+            $listsStaff = Employee::orderby('name','asc')->get();
+            return view('admin.employee.list', ['listsStaff' => $listsStaff]);
+        }
+    }
+
+    /**
+     * Show the form for creating a new resource.
+     *
+     * @return \Illuminate\Http\Response
+     */
+    public function create()
+    {
+        $user = Auth::user();
+        if(!$user->isAdmin() && !$user->isAccountant()){
+            return view('errors.403');
+        }
+        return view('admin.employee.add');
+    }
+
+    /**
+     * Store a newly created resource in storage.
+     *
+     * @param  \Illuminate\Http\Request  $request
+     * @return \Illuminate\Http\Response
+     */
+    public function store(EmployeeRequest $request)
+    {
+        $user = Auth::user();
+        if(!$user->isAdmin() && !$user->isAccountant()){
+            return 1;
+            return view('errors.403');
+
+        }
+        $request->validated();
+        try {
+            $data = array();
+            $data = request()->all();
+            $employee = new Employee();
+            $employee->fill($data);
+            $employee->password = Hash::make(request()->input('password')) ;
+            $employee->save();
+            return redirect()->back()->with('success', 'Tạo mới thành công');
+        }
+        catch  (\Exception $e){
+            throw $e;
+            return redirect()->back()->with('errors',  $e);
+        }
+    }
+
+    /**
+     * Display the specified resource.
+     *
+     * @param  int  $id
+     * @return \Illuminate\Http\Response
+     */
+    public function show($id)
+    {
+        $user = Auth::user();
+        if(!$user->isAdmin() && !$user->isAccountant()){
+            return view('errors.403');
+        }
+    }
+
+    /**
+     * Show the form for editing the specified resource.
+     *
+     * @param  int  $id
+     * @return \Illuminate\Http\Response
+     */
+    public function edit($id)
+    {
+        $user = Auth::user();
+        if(!$user->isAdmin() && !$user->isAccountant()){
+            return view('errors.403');
+        }
+        $employee = Employee::find($id);
+        return view('admin.employee.edit', ['employee' => $employee]);
+    }
+
+    /**
+     * Update the specified resource in storage.
+     *
+     * @param  \Illuminate\Http\Request  $request
+     * @param  int  $id
+     * @return \Illuminate\Http\Response
+     */
+    public function update(Request $request, $id)
+    {
+        $user = Auth::user();
+        if(!$user->isAdmin() && !$user->isAccountant()){
+            return view('errors.403');
+        }
+        // dd($request->all());
+        $request->validate(
+            [
+                'name' => 'min:10 | max:50',
+                'phone' => 'regex:/^([0-9\s\-\+\(\)]*)$/|min:10',
+                'account_number' => 'regex:/^([0-9\s\-\+\(\)]*)$/',
+                'password_confirmation' => 'required_with:password|same:password',
+            ],
+            [
+                'name.min' => 'Nhập tối thiểu 10 kí tự',
+                'name.max' => 'Nhập tối đa 50 kí tự',
+                'phone.regex' => 'Chỉ được nhập chữ số',
+                'phone.min' => 'Nhập tối thiểu 10 số',
+                'account_number.regex' => 'Chỉ được nhập chữ số',
+                'same' => 'Mật khẩu không trùng khớp',
+            ]
+        );
+        $employee = Employee::findOrFail($id);
+        try {
+            $data = array();
+            $data = $request->all();
+            $employee->fill($data);
+
+            if($request->input('password')  != null) {
+                $employee->password = Hash::make(request()->input('password'));
+            }
+
+            $employee->save();
+            return redirect()->back()->with('success', 'Cập nhật thành công');
+
+        }
+        catch  (\Exception $e){
+            throw $e;
+            return redirect()->back()->with('errors',  $e);
+        }
+    }
+
+    /**
+     * Remove the specified resource from storage.
+     *
+     * @param  int  $id
+     * @return \Illuminate\Http\Response
+     */
+    public function destroy($id)
+    {
+        $user = Auth::user();
+        if(!$user->isAdmin() && !$user->isAccountant()){
+            return view('errors.403');
+        }
+        $id = intval($id);
+        $nhatky = Employee::find($id)->diary()->get();
+        $luongthang = Employee::find($id)->salary()->get();
+        $chamcong = Employee::find($id)->timekeep()->get();
+        if(count($nhatky)){
+            return Redirect()->back()->with('errors', 'Không thể xóa vì đang được sử dụng ở bảng nhật ký');
+        }
+        else if(count($luongthang)) {
+            return Redirect()->back()->with('errors', 'Không thể xóa vì đang được sử dụng ở bảng lương tháng');
+        }
+        else if(count($chamcong)) {
+            return Redirect()->back()->with('errors', 'Không thể xóa vì đang được sử dụng ở bảng chấm công');
+        }
+         else {
+            Employee::find($id)->delete();
+            return Redirect()->back()->with('success', 'Xóa thành công');
+        }
+    }
+}

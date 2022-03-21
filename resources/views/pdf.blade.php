@@ -62,7 +62,7 @@
                 <tr>
                     <td rowspan="2" colspan="2">
                         <div class="  header-logo">
-                            <img src="{{ ('./assets/image/logo-1.png') }}" style="width: 200px;" alt="">
+                            <img src="{{ './assets/image/logo-1.png' }}" style="width: 200px;" alt="">
                     </td>
 
                     <td rowspan="3" colspan="2" style="text-align: center">
@@ -124,7 +124,7 @@
                     <td colspan="4" style="text-align: center">
                         <h2>
                             <strong>
-                                Thông báo lương tháng {{ $luongthang->thang }} - {{ $luongthang->nam }}
+                                Thông báo lương tháng {{ $salary->month }} - {{ $salary->year }}
                             </strong>
                         </h2>
                     </td>
@@ -132,289 +132,306 @@
                 </tr>
 
 
-                    <tr>
-                        <td></td>
-                        <td></td>
-                        <td></td>
-                        <td></td>
-                    </tr>
-                    <tr>
-                        <td>
-                            <i>
-                                <strong>
-                                    Kính gửi anh:
-                                </strong>
-                            </i>
-                        </td>
-                        <td>
-                            <p>
-                                <strong>
-                                    {{ $luongthang->nhanvien->ho_ten }}
-                                </strong>
-                            </p>
-                        </td>
-                        <td></td>
-                        <td></td>
-                    </tr>
-                    <tr>
-                        <td>
-                            <i>
-                                <strong>
-                                    Vị trí công việc:
-                                </strong>
-                            </i>
-                        </td>
-                        <td>
-                            <p>
-                                {{ $luongthang->nhanvien->loai_nhan_vien }}
-                            </p>
-                        </td>
-                        <td></td>
-                        <td></td>
-                    </tr>
-                    <tr></tr>
-                    <tr>
-                        <td colspan="4">
-                            <p>
-                                <strong>FGC Techlution</strong> xin trân trọng thông báo chi tiết lương tháng {{ $luongthang->thang }} năm {{ $luongthang->nam }}
-                                của anh
-                                như sau:
-                            </p>
-                        </td>
-                    </tr>
-                    <tr></tr>
-                    <tr>
-                        <td colspan="2">
-                            <p>Tổng số ngày công trong tháng: (T)</p>
-                        </td>
-                        <td></td>
-                        <td>
-                            <p>
-                                {{ $data->ngay_cong }}</p>
-                            </p>
-                        </td>
-                    </tr>
-                    <tr>
-                        <td colspan="2">
-                            <p>Ngày nghỉ phép có lương (Tp)</p>
-                        </td>
-                        <td></td>
-                        <td>
-                            <p>
-                                {{ $data->ngay_nghi_co_luong }}
-                            </p>
-                        </td>
-                    </tr>
-                    <tr>
-                        <td colspan="2">
-                            <p>Ngày nghỉ không nhận lương (Tk)</p>
-                        </td>
-                        <td></td>
-                        <td>
-                            <p>
-                                {{ $data->ngay_nghi_khong_luong }}
-                            </p>
-                        </td>
-                    </tr>
-                    <tr>
-                        <td colspan="2">
-                            <p>Mức lương trung bình của năm làm việc trước (Lt)</p>
-                        </td>
-                        <td></td>
-                        <td>
-                            <p>{{number_format($data->luong_tb_nam_truoc, 0,'.',',')}}</p>
-                        </td>
-                    </tr>
-                    <tr style="height: 10px">
-                        <td>
-                            <p>
-                                <strong>
-                                    Chi tiết các mục:
-                                </strong>
-                            </p>
-                        </td>
-                    </tr>
-                    <tr>
-                        <td colspan="4">
-                            <table border="0" width="100%" cellpadding="10" cellspadding="0" class="table"
-                                style="border-collapse:collapse">
+                <tr>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                </tr>
+                <tr>
+                    <td>
+                        <i>
+                            <strong>
+                                Kính gửi anh:
+                            </strong>
+                        </i>
+                    </td>
+                    <td>
+                        <p>
+                            <strong>
+                                {{ $salary->employee->name }}
+                            </strong>
+                        </p>
+                    </td>
+                    <td></td>
+                    <td></td>
+                </tr>
+                <tr>
+                    <td>
+                        <i>
+                            <strong>
+                                Vị trí công việc:
+                            </strong>
+                        </i>
+                    </td>
+                    <td>
+                        <p>
+                            {{ $salary->employee->type_of_employee }}
+                        </p>
+                    </td>
+                    <td></td>
+                    <td></td>
+                </tr>
+                <tr></tr>
+                <tr>
+                    <td colspan="4">
+                        <p>
+                            <strong>FGC Techlution</strong> xin trân trọng thông báo chi tiết lương tháng
+                            {{ $salary->month }} năm {{ $salary->year }}
+                            của anh
+                            như sau:
+                        </p>
+                    </td>
+                </tr>
+                <tr></tr>
+                <tr>
+                    <td colspan="2">
+                        <p>Tổng số ngày công trong tháng: (T)</p>
+                    </td>
+                    <td></td>
+                    <td>
+                        <p>
+                            {{ $dataSalary->work_day }}</p>
+                        </p>
+                    </td>
+                </tr>
+                <tr>
+                    <td colspan="2">
+                        <p>Ngày nghỉ phép có lương (Tp)</p>
+                    </td>
+                    <td></td>
+                    <td>
+                        <p>
+                            {{ $dataSalary->paid_leave }}
+                        </p>
+                    </td>
+                </tr>
+                <tr>
+                    <td colspan="2">
+                        <p>Ngày nghỉ không nhận lương (Tk)</p>
+                    </td>
+                    <td></td>
+                    <td>
+                        <p>
+                            {{ $dataSalary->unpaid_leave }}
+                        </p>
+                    </td>
+                </tr>
+                <tr>
+                    <td colspan="2">
+                        <p>Mức lương trung bình của năm làm việc trước (Lt)</p>
+                    </td>
+                    <td></td>
+                    <td>
+                        <p>{{ number_format($dataSalary->salary_last_year, 0, '.', ',') }}</p>
+                    </td>
+                </tr>
+                <tr style="height: 10px">
+                    <td>
+                        <p>
+                            <strong>
+                                Chi tiết các mục:
+                            </strong>
+                        </p>
+                    </td>
+                </tr>
+                <tr>
+                    <td colspan="4">
+                        <table border="0" width="100%" cellpadding="10" cellspadding="0" class="table"
+                            style="border-collapse:collapse">
+                            <tr>
+                                <th style="text-align: center; width: 50px; border: 1px solid #666666; ">TT</th>
+                                <th style="border: 1px solid #666666;">
+                                    Nội dung
+                                </th>
+                                <th style="border: 1px solid #666666;">
+                                    Số tiền
+                                </th>
+                                <th style="border: 1px solid #666666;">
+                                    Ghi chú
+                                </th>
+                            </tr>
+                            <tbody>
+
                                 <tr>
-                                    <th style="text-align: center; width: 50px; border: 1px solid #666666; ">TT</th>
-                                    <th style="border: 1px solid #666666;">
-                                        Nội dung
-                                    </th>
-                                    <th style="border: 1px solid #666666;">
-                                        Số tiền
-                                    </th>
-                                    <th style="border: 1px solid #666666;">
-                                        Ghi chú
-                                    </th>
+                                    <td width="auto" style="border: 1px solid #666666;">1</td>
+                                    <td style="border: 1px solid #666666;">Lương chuyên môn (L1) (Học Việc)</td>
+                                    <td style="border: 1px solid #666666;">
+                                        <?php
+                                        echo number_format($dataSalary->month_salary, 0, '.', ',');
+                                        ?>
+                                    </td>
+                                    <td style="border: 1px solid #666666;">
+
+                                    </td>
                                 </tr>
-                                <tbody>
+                                <tr>
+                                    <td width="auto" style="border: 1px solid #666666;">2</td>
+                                    <td style="border: 1px solid #666666;">Lương trách nhiệm quản lý</td>
+                                    <td style="border: 1px solid #666666;">
+                                        <?php
+                                        echo number_format($dataSalary->subsidy, 0, '.', ',');
+                                        ?>
+                                    </td>
+                                    <td style="border: 1px solid #666666;">
 
-                                    <tr>
-                                        <td width="auto" style="border: 1px solid #666666;">1</td>
-                                        <td style="border: 1px solid #666666;">Lương chuyên môn (L1) (Học Việc)</td>
-                                        <td style="border: 1px solid #666666;">
-                                            <?php
-                                            echo number_format($data->luong_thang, 0, '.', ',');
-                                            ?>
-                                        </td>
-                                        <td style="border: 1px solid #666666;">
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td width="auto" style="border: 1px solid #666666;">3</td>
+                                    <td style="border: 1px solid #666666;">Lương bị trừ ngày nghỉ </td>
+                                    <td style="border: 1px solid #666666;">
+                                        <?php
+                                        echo number_format($dataSalary->holiday_salary, 0, '.', ',');
+                                        ?>
+                                    </td>
+                                    <td style="border: 1px solid #666666;">
+                                        {{ $dataSalary->unpaid_leave }} ngày nghỉ trên
+                                        {{ $dataSalary->work_day }} ngày công
+                                    </td>
+                                </tr>
+                                <tr class="colspan">
+                                    <td colspan="2"
+                                        style="border: 1px solid #666666; font-weight: 700; text-align: right ">
+                                        Lương làm việc của tháng này (L)</td>
 
-                                        </td>
-                                    </tr>
-                                    <tr>
-                                        <td width="auto" style="border: 1px solid #666666;">2</td>
-                                        <td style="border: 1px solid #666666;">Lương trách nhiệm quản lý</td>
-                                        <td style="border: 1px solid #666666;">
-                                            <?php
-                                            echo number_format($data->tro_cap_quan_ly, 0, '.', ',');
-                                            ?>
-                                        </td>
-                                        <td style="border: 1px solid #666666;">
+                                    <td style="border: 1px solid #666666;  font-weight: 700">
+                                        <?php
+                                        echo number_format($dataSalary->total_salary, 0, '.', ',');
+                                        ?>
+                                    </td>
+                                    <td style="border: 1px solid #666666; font-weight: 700">
+                                        (*)
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td width="auto" style="border: 1px solid #666666;">5</td>
+                                    <td style="border: 1px solid #666666;">Lương các ngày nghỉ phép có lương
+                                        (Lp) </td>
+                                    <td style="border: 1px solid #666666;">
+                                        <?php
+                                        echo number_format($dataSalary->leave_salary, 0, '.', ',');
+                                        ?>
+                                    </td>
+                                    <td style="font-weight: 700;border: 1px solid #666666;">
+                                        (**)
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td width="auto" style="border: 1px solid #666666;">6</td>
+                                    <td style="border: 1px solid #666666;">Lương làm thêm giờ tháng
+                                        <?php
+                                        if ($salary->month == 1) {
+                                            echo 12;
+                                        } else {
+                                            echo $salary->month - 1;
+                                        }
+                                        ?> (H1) </td>
+                                    <td style="border: 1px solid #666666;">
+                                        <?php
+                                        echo number_format($dataSalary->overtime_pay_h1 , 0, '.', ',');
+                                        ?>
+                                    </td>
+                                    <td style="font-weight: 700;border: 1px solid #666666;">
+                                        (**)
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td width="auto" style="border: 1px solid #666666;">7</td>
+                                    <td style="border: 1px solid #666666;">Lương làm thêm giờ tháng
+                                        <?php
+                                        if ($salary->month == 1) {
+                                            echo 11;
+                                        } elseif ($salary->month == 2) {
+                                            echo 12;
+                                        } else {
+                                            echo $salary->month - 2;
+                                        }
+                                        ?>(H2)</td>
+                                    <td style="border: 1px solid #666666;">
+                                        <?php
+                                        echo number_format($dataSalary->overtime_pay_h2 , 0, '.', ',');
+                                        ?>
+                                    </td>
+                                    <td style="font-weight: 700;border: 1px solid #666666;">
+                                        (**)
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td width="auto" style="border: 1px solid #666666;">8</td>
+                                    <td style="border: 1px solid #666666;">Thưởng kết quả làm việc trong kỳ
+                                        làm việc trước (Th)
+                                    </td>
+                                    <td style="border: 1px solid #666666;">
+                                        <?php
+                                        echo number_format($dataSalary->bonus_work_result , 0, '.', ',');
+                                        ?>
+                                    </td>
+                                    <td style="border: 1px solid #666666;">
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td width="auto" style="border: 1px solid #666666;">9</td>
+                                    <td style="border: 1px solid #666666;">Trích nộp bảo hiểm xã hội-y
+                                        tế-thất nghiệp (Bh) </td>
+                                    <td style="border: 1px solid #666666;">
+                                        <?php
+                                        echo number_format($dataSalary->insurance , 0, '.', ',');
+                                        ?>
+                                    </td>
+                                    <td style="border: 1px solid #666666;  font-weight: 700">
+                                        (***)
 
-                                        </td>
-                                    </tr>
-                                    <tr>
-                                        <td width="auto" style="border: 1px solid #666666;">3</td>
-                                        <td style="border: 1px solid #666666;">Lương bị trừ ngày nghỉ </td>
-                                        <td style="border: 1px solid #666666;">
-                                            <?php
-                                            echo number_format($data->luong_tru_ngay_nghi, 0, '.', ',');
-                                            ?>
-                                        </td>
-                                        <td style="border: 1px solid #666666;">
-                                            {{ $data->ngay_nghi_khong_luong }} ngày nghỉ trên
-                                            {{ $data->ngay_cong }} ngày công
-                                        </td>
-                                    </tr>
-                                    <tr class="colspan">
-                                        <td colspan="2"
-                                            style="border: 1px solid #666666; font-weight: 700; text-align: right ">
-                                            Lương làm việc của tháng này (L)</td>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td width="auto" style="border: 1px solid #666666;">10</td>
+                                    <td style="border: 1px solid #666666;">Trích quỹ công đoàn công ty (Cd) </td>
+                                    <td style="border: 1px solid #666666;">
+                                        (
+                                        <?php
+                                        echo number_format($dataSalary->union_fund , 0, '.', ',');
+                                        ?>
+                                        )
+                                    </td>
+                                    <td style="border: 1px solid #666666;  font-weight: 700">
+                                        (***)
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td width="auto" style="border: 1px solid #666666;">11</td>
+                                    <td style="border: 1px solid #666666;">Đã ứng </td>
+                                    <td style="border: 1px solid #666666;">
+                                        (
+                                        <?php
+                                        echo number_format($dataSalary->improvised , 0, '.', ',');
+                                        ?>
+                                        )
+                                    </td>
+                                    <td style="border: 1px solid #666666;">
 
-                                        <td style="border: 1px solid #666666;  font-weight: 700">
-                                            <?php
-                                            echo number_format($data->tong_luong, 0, '.', ',');
-                                            ?>
-                                        </td>
-                                        <td style="border: 1px solid #666666; font-weight: 700">
-                                            (*)
-                                        </td>
-                                    </tr>
-                                    <tr>
-                                        <td width="auto" style="border: 1px solid #666666;">5</td>
-                                        <td style="border: 1px solid #666666;">Lương các ngày nghỉ phép có lương
-                                            (Lp) </td>
-                                        <td style="border: 1px solid #666666;">
-                                            <?php
-                                            echo number_format($data->luong_nghi_phep, 0, '.', ',');
-                                            ?>
-                                        </td>
-                                        <td style="font-weight: 700;border: 1px solid #666666;">
-                                            (**)
-                                        </td>
-                                    </tr>
-                                    <tr>
-                                        <td width="auto" style="border: 1px solid #666666;">6</td>
-                                        <td style="border: 1px solid #666666;">Hoa hồng quản lý dự án tháng 12(H1) </td>
-                                        <td style="border: 1px solid #666666;">
-                                            <?php
-                                            echo number_format($data->hoa_hong_thang_5, 0, '.', ',');
-                                            ?>
-                                        </td>
-                                        <td style="font-weight: 700;border: 1px solid #666666;">
-                                            (**)
-                                        </td>
-                                    </tr>
-                                    <tr>
-                                        <td width="auto" style="border: 1px solid #666666;">7</td>
-                                        <td style="border: 1px solid #666666;">Hoa hồng quản lý dự án tháng 1(H2)</td>
-                                        <td style="border: 1px solid #666666;">
-                                            <?php
-                                            echo number_format($data->hoa_hong_thang_6, 0, '.', ',');
-                                            ?>
-                                        </td>
-                                        <td style="font-weight: 700;border: 1px solid #666666;">
-                                            (**)
-                                        </td>
-                                    </tr>
-                                    <tr>
-                                        <td width="auto" style="border: 1px solid #666666;">8</td>
-                                        <td style="border: 1px solid #666666;">Thưởng kết quả làm việc trong kỳ
-                                            làm việc trước (Th)
-                                        </td>
-                                        <td style="border: 1px solid #666666;">
-                                            <?php
-                                            echo number_format($data->thuong_ky_truoc, 0, '.', ',');
-                                            ?>
-                                        </td>
-                                        <td style="border: 1px solid #666666;">
-                                        </td>
-                                    </tr>
-                                    <tr>
-                                        <td width="auto" style="border: 1px solid #666666;">9</td>
-                                        <td style="border: 1px solid #666666;">Trích nộp bảo hiểm xã hội-y
-                                            tế-thất nghiệp (Bh) </td>
-                                        <td style="border: 1px solid #666666;">
-                                            <?php
-                                            echo number_format($data->bao_hiem, 0, '.', ',');
-                                            ?>
-                                        </td>
-                                        <td style="border: 1px solid #666666;  font-weight: 700">
-                                            (***)
+                                    </td>
+                                </tr>
+                                <tr class="colspan" style="border: 1px solid #666666;">
+                                    <td colspan="2"
+                                        style="border: 1px solid #666666;  font-weight: 700; text-align: right">
+                                        Tổng lương thực nhận</td>
 
-                                        </td>
-                                    </tr>
-                                    <tr>
-                                        <td width="auto" style="border: 1px solid #666666;">10</td>
-                                        <td style="border: 1px solid #666666;">Trích quỹ công đoàn công ty (Cd) </td>
-                                        <td style="border: 1px solid #666666;">
-                                            (
-                                            <?php
-                                            echo number_format($data->quy_cong_doan, 0, '.', ',');
-                                            ?>
-                                            )
-                                        </td>
-                                        <td style="border: 1px solid #666666;  font-weight: 700">
-                                            (***)
-                                        </td>
-                                    </tr>
-                                    <tr>
-                                        <td width="auto" style="border: 1px solid #666666;">11</td>
-                                        <td style="border: 1px solid #666666;">Đã ứng </td>
-                                        <td style="border: 1px solid #666666;">
-                                            (
-                                                <?php
-                                                echo number_format($data->da_ung, 0, '.', ',');
-                                                ?>
-                                                )
-                                        </td>
-                                        <td style="border: 1px solid #666666;">
+                                    <td style="border: 1px solid #666666;  font-weight: 700">
 
-                                        </td>
-                                    </tr>
-                                    <tr class="colspan" style="border: 1px solid #666666;">
-                                        <td colspan="2"
-                                            style="border: 1px solid #666666;  font-weight: 700; text-align: right">
-                                            Tổng lương thực nhận</td>
+                                        <?php
+                                        echo $dataSalary->received_salary ;
+                                        ?>
 
-                                        <td style="border: 1px solid #666666;  font-weight: 700">
+                                    </td>
+                                    <td style="border: 1px solid #666666; font-weight: 700">
 
-                                                <?php
-                                                echo $data->luong_duoc_nhan;
-                                                ?>
-
-                                        </td>
-                                        <td style="border: 1px solid #666666; font-weight: 700">
-
-                                        </td>
-                                    </tr>
-                                </tbody>
-                            </table>
-                        </td>
-                    </tr>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </td>
+                </tr>
 
                 <tfoot class="footer">
                     <tr></tr>
