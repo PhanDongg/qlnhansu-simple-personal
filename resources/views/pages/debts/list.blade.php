@@ -15,13 +15,14 @@
     </script>
 @endsection
 
+
 @section('content')
     <!-- Hero -->
     <div class="bg-body-light">
         <div class="content content-full">
             <div class="d-flex flex-column flex-sm-row justify-content-sm-between align-items-sm-center">
                 <h1 class="flex-sm-fill h3 my-2">
-                    Debts List
+                    Danh sách công nợ
                 </h1>
 
             </div>
@@ -33,44 +34,74 @@
         <!-- Dynamic Table Full -->
         <div class="block block-rounded" style="overflow-x: auto">
             <div class="block-header">
-              <div class="">
+              <div class="" style="width: 100%">
 
-                    <form action="{{route('debt-search')}}" class="tree-most" method="post">
+                    <form action="{{route('debt-search')}}" class="tree-most" method="post" >
                         @csrf
                         <div class="orderby-wrapper">
-                            <label for="">Tên khách hàng:</label>
-                            <select name="customer" id="customer" class="orderby" style="height: 30px">
-                                @foreach ($customers as $customer )
-                                <option value="{{$customer->id}}">{{$customer->name}}</option>
-                                @endforeach
-                            </select>
+                            <div class="row">
 
-                            <label for="">Hình thức thanh toán:</label>
-                            <select name="pay_type" id="potential" class="orderby" style="height: 30px">
-                                <option value="0">Trọn gói</option>
-                                <option value="1">Theo tháng</option>
-                                <option value="2">Theo quý</option>
-                                <option value="3">Theo năm</option>
-                            </select>
-
-                            <label for="">Ngày mua</label>
-                            <input type="date" class="orderby" id="" value="" name="start_date">
-                            <label for="">Ngày kết thúc</label>
-                            <input type="date" class="orderby" id="" value="" name="end_date">
-                            <label for="">Trạng thái</label>
-                            <select name="customer_id" id="potential" class="orderby" style="height: 30px">
-                                <option value="0">Đóng</option>
-                                <option value="1">Mở</option>
-                            </select>
-                            <button class="btn-primary ml-2" id="submit" type="submit"><i class="fas fa-search"></i> Tìm kiếm</button>
-                            <a href="{{route('debt.index')}}" class="btn-secondary ml-2" style="display: inline-block; padding: 3px 8px" id="reset"><i
-                                    class="fas fa-sync-alt"></i> Reset</a>
+                                <div class="col-xs-4 col-sm-4 col-md-4 col-lg-4 mb-2">
+                                    <div class="form-group">
+                                        <label for="">Tên khách hàng:</label> <br>
+                                        <select name="customer" id="customer" class="orderby form-control">
+                                            @foreach ($customers as $customer )
+                                            <option value="{{$customer->id}}">{{$customer->name}}</option>
+                                            @endforeach
+                                        </select>
+                                    </div>
+                                </div>
+                                <div class="col-xs-4 col-sm-4 col-md-4 col-lg-4 mb-2">
+                                    <div class="form-group">
+                                        <label for="">Hình thức thanh toán:</label> <br>
+                                        <select name="pay_type" id="potential" class="orderby form-control" >
+                                            <option value="0">Trọn gói</option>
+                                            <option value="1">Theo tháng</option>
+                                            <option value="2">Theo quý</option>
+                                            <option value="3">Theo năm</option>
+                                        </select>
+                                    </div>
+                                </div>
+                                <div class="col-xs-4 col-sm-4 col-md-4 col-lg-4 mb-2">
+                                    <div class="form-group">
+                                        <label for="">Ngày mua</label><br>
+                                        <input type="date" class="orderby form-control" id="" value="" name="start_date">
+                                    </div>
+                                </div>
+                                <div class="col-xs-4 col-sm-4 col-md-4 col-lg-4 mb-2">
+                                    <div class="form-group">
+                                        <label for="">Ngày kết thúc</label><br>
+                                        <input type="date" class="orderby form-control" id="" value="" name="end_date">
+                                    </div>
+                                </div>
+                                <div class="col-xs-4 col-sm-4 col-md-4 col-lg-4 mb-2">
+                                    <div class="form-group">
+                                        <label for="">Trạng thái</label> <br>
+                                        <select name="customer_id" id="potential" class="orderby form-control">
+                                            <option value="0">Đóng</option>
+                                            <option value="1">Mở</option>
+                                        </select>
+                                    </div>
+                                </div>
+                                <div class="col-xs-4 col-sm-4 col-md-4 col-lg-4 mb-2">
+                                    <div style="display: flex; align-items: center; height: 100%;">
+                                        <button class="btn-primary ml-2" id="submit" type="submit"><i class="fas fa-search"></i> Tìm kiếm</button>
+                                        <a href="{{route('debt.index')}}" class="btn-secondary ml-2" style="display: inline-block; padding: 3px 8px" id="reset"><i
+                                                class="fas fa-sync-alt"></i> Trở lại</a>
+                                    </div>
+                                </div>
+                                <div class="col-xs-4 col-sm-4 col-md-4 col-lg-4 mb-2">
+                                    <div style="display: flex; align-items: center; height: 100%;">
+                                        <a class="dt-button buttons-copy btn btn-html5 btn-sm btn-primary" href="{{ route('debt.create') }}">
+                                            Thêm
+                                        </a>
+                                    </div>
+                                </div>
+                            </div>
                         </div>
                     </form>
                 </div>
-                <a class="dt-button buttons-copy btn btn-html5 btn-sm btn-primary" href="{{ route('debt.create') }}">
-                    Thêm
-                </a>
+
             </div>
             <div class="col-xs-6 col-sm-6 col-md-6 col-lg-6" style="padding: 0px 20px">
                 @if (Session::has('success'))

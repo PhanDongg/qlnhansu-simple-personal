@@ -21,7 +21,7 @@
         <div class="content content-full">
             <div class="d-flex flex-column flex-sm-row justify-content-sm-between align-items-sm-center">
                 <h1 class="flex-sm-fill h3 my-2">
-                    Customers List
+                    Danh sách khách hàng
                 </h1>
 
             </div>
@@ -33,39 +33,67 @@
         <!-- Dynamic Table Full -->
         <div class="block block-rounded" style="overflow-x: auto">
             <div class="block-header">
-                <div class="">
-                    <form action="{{ route('customer-search') }}" class="tree-most" method="post">
+                <div class="" style="width: 100%">
+                    <form action="{{ route('customer-search') }}" class="tree-most" method="post" ">
                         @csrf
                         <div class="orderby-wrapper">
-                            <label for="">Từ khóa:</label>
-                            <input type="text" class="orderby" id="search-key" value="{{ request()->name }}" name="search_key"
-                                placeholder="Nhập từ khóa tìm kiếm">
-                            <label for="">Tìm kiến theo:</label>
-                            <select name="search_for" id="search_for" class="orderby" style="height: 30px">
-                                <option value="name">Tên</option>
-                                <option value="phone">Số điện thoại</option>
-                            </select>
+                            <div class="row">
+                                <div class="col-xs-4 col-sm-4 col-md-4 col-lg-4 mb-2">
+                                    <div class="form-group">
+                                        <label for="">Từ khóa:</label><br>
+                                        <input type="text" class="orderby form-control" id="search-key" value="{{ request()->name }}" name="search_key"
+                                            placeholder="Nhập từ khóa tìm kiếm">
+                                        </div>
+                                    </div>
+                                <div class="col-xs-4 col-sm-4 col-md-4 col-lg-4 mb-2">
+                                    <div class="form-group">
+                                        <label for="">Tìm kiến theo:</label><br>
+                                        <select name="search_for" id="search_for" class="orderby form-control"">
+                                            <option value="name">Tên</option>
+                                            <option value="phone">Số điện thoại</option>
+                                        </select>
+                                    </div>
+                                </div>
 
-                            <label for="">Khách hàng tiềm năng:</label>
-                            <select name="potential" id="potential" class="orderby" style="height: 30px">
-                                <option value="1">Có tiềm năng</option>
-                                <option value="0">Không tiềm năng</option>
-                            </select>
+                                <div class="col-xs-4 col-sm-4 col-md-4 col-lg-4 mb-2">
+                                    <div class="form-group">
+                                        <label for="">Khách hàng tiềm năng:</label><br>
+                                        <select name="potential" id="potential" class="orderby form-control" ">
+                                            <option value="1">Có tiềm năng</option>
+                                            <option value="0">Không tiềm năng</option>
+                                        </select>
+                                    </div>
+                                </div>
 
-                            <label for="">Tệp khách hàng:</label>
-                            <select name="file" id="file" class="orderby" style="height: 30px">
-                                <option value="0">Trong nước</option>
-                                <option value="1">Quốc tế</option>
-                            </select>
-                            <button class="btn-primary ml-2" id="submit"><i class="fas fa-search"></i> Tìm kiếm</button>
-                            <a href="{{route('customer.index')}}" class="btn-secondary ml-2" style="display: inline-block; padding: 3px 8px" id="reset"><i
-                                    class="fas fa-sync-alt"></i> Reset</a>
-                        </div>
+                                <div class="col-xs-4 col-sm-4 col-md-4 col-lg-4 mb-2">
+                                    <div class="form-group">
+                                        <label for="">Tệp khách hàng:</label><br>
+                                        <select name="file" id="file" class="orderby form-control" style="height: auto">
+                                            <option value="0">Trong nước</option>
+                                            <option value="1">Quốc tế</option>
+                                        </select>
+                                    </div>
+                                </div>
+                                <div class="col-xs-4 col-sm-4 col-md-4 col-lg-4 mb-2">
+                                    <div style="height: 100%; display: flex; align-items: center">
+
+                                        <button class="btn-primary ml-2" id="submit"><i class="fas fa-search"></i> Tìm kiếm</button>
+                                        <a href="{{route('customer.index')}}" class="btn-secondary ml-2" style="display: inline-block; padding: 3px 8px" id="reset"><i
+                                                class="fas fa-sync-alt"></i> Reset</a>
+                                        </div>
+                                    </div>
+                                <div class="col-xs-4 col-sm-4 col-md-4 col-lg-4 mb-2">
+                                    <div style="height: 100%; display: flex; align-items: center">
+                                    <a class="dt-button buttons-copy btn btn-html5 btn-sm btn-primary" href="{{ route('customer.create') }}">
+                                        Thêm
+                                    </a>
+                                    </div>
+                                </div>
+                            </div>
+                            </div>
                     </form>
                 </div>
-                <a class="dt-button buttons-copy btn btn-html5 btn-sm btn-primary" href="{{ route('customer.create') }}">
-                    Thêm
-                </a>
+
             </div>
             <div class="col-xs-6 col-sm-6 col-md-6 col-lg-6" style="padding: 0px 20px">
                 @if (Session::has('success'))

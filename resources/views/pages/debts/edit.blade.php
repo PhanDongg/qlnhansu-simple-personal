@@ -26,7 +26,7 @@
         <div class="content content-full">
             <div class="d-flex flex-column flex-sm-row justify-content-sm-between align-items-sm-center">
                 <h1 class="flex-sm-fill h3 my-2">
-                    Debt Update
+                    Chỉnh sửa công nợ
                 </h1>
             </div>
         </div>
@@ -93,12 +93,11 @@
 
                     <div class="mb-3 col-lg-6">
                         <label for="example-email-input">Hình thức thanh toán <span class="text-danger">*</span></label>
-                        <select name="pay_type" tabindex="5" class="form-control" required value="{{$debt->pay_type}}"
-                        id="">
-                        <option value="0">Trọn gói</option>
-                        <option value="1">Theo tháng</option>
-                        <option value="2">Theo quý</option>
-                        <option value="3">Theo năm</option>
+                        <select name="pay_type" tabindex="5" class="form-control">
+                        <option @if($debt->pay_type == 0) selected @endif value="0">Trọn gói</option>
+                        <option @if($debt->pay_type == 1) selected @endif value="1">Theo tháng</option>
+                        <option @if($debt->pay_type == 2) selected @endif value="2">Theo quý</option>
+                        <option @if($debt->pay_type == 3) selected @endif value="3">Theo năm</option>
                         </select>
                     </div>
 
