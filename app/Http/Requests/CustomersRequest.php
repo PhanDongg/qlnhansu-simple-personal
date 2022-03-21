@@ -24,7 +24,7 @@ class CustomersRequest extends FormRequest
     public function rules()
     {
         return [
-            'name' =>  'bail|required|regex:/^([a-zA-Z0-9_ ]*)$/|max: 30',
+            'name' =>  'bail|required|regex:/^([a-zA-Z0-9_ ]*)$/|max: 30|min:10',
             'phone' => 'bail|required|regex:/^([0-9\s\-\+\(\)]*)$/|min:10|max:15',
             'email' => 'bail|unique:customers|required|email',
             'address' => 'required'
@@ -33,9 +33,8 @@ class CustomersRequest extends FormRequest
     public function messages()
     {
         return [
-
             'name.required' => 'Không được để trống trường này.',
-            'name.regex' => 'Tên chỉ chấp nhận các kí tự là chữ và khoảng trắng',
+            'name.regex' => 'Tên chỉ chấp nhận các kí tự là chữ không dấu và khoảng trắng',
             'name.max' => 'Độ dài tên không được vươt quá 30 kí tự',
             'email.required' => 'Không được để trống trường này',
             'email.email' => 'Bạn phải nhập đúng định dạng e-mail',

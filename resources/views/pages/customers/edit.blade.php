@@ -38,11 +38,11 @@
     <div class="content">
         <!-- Dynamic Table Full -->
         <div class="container">
-            @if (Session::has('thanhcong'))
-                <h3 style="color: blue; font-size: 15px !important;">{{ Session::get('thanhcong') }}</h3>
+            @if (Session::has('success'))
+                <h3 style="color: blue; font-size: 15px !important;">{{ Session::get('success') }}</h3>
             @endif
-            @if (Session::has('thatbai'))
-                <h3 style="color: red; font-size: 15px !important;">{{ Session::get('thatbai') }}</h3>
+            @if (Session::has('fail'))
+                <h3 style="color: red; font-size: 15px !important;">{{ Session::get('fail') }}</h3>
             @endif
             <form style="width: 100%" action="{{ route('customer.update', $customer->id) }}" method="post">
                 @csrf

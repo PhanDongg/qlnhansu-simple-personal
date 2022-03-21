@@ -10,6 +10,12 @@ class Customers extends Model
     use HasFactory;
     protected $table = 'customers';
 
+
+    public function debts()
+    {
+        return $this->hasMany('App\Models\Debts');
+    }
+
     protected $fillable = [
         'id',
         'name',

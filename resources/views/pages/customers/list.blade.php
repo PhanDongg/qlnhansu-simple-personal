@@ -34,8 +34,7 @@
         <div class="block block-rounded" style="overflow-x: auto">
             <div class="block-header">
                 <div class="">
-
-                    <form action="{{ route('customer.index') }}" class="tree-most" method="get">
+                    <form action="{{ route('customer-search') }}" class="tree-most" method="post">
                         @csrf
                         <div class="orderby-wrapper">
                             <label for="">Từ khóa:</label>
@@ -69,11 +68,11 @@
                 </a>
             </div>
             <div class="col-xs-6 col-sm-6 col-md-6 col-lg-6" style="padding: 0px 20px">
-                @if (Session::has('thanhcong'))
-                    <h3 style="color: blue; font-size: 15px !important;">{{ Session::get('thanhcong') }}</h3>
+                @if (Session::has('success'))
+                    <h3 style="color: blue; font-size: 15px !important;">{{ Session::get('success') }}</h3>
                 @endif
-                @if (Session::has('thatbai'))
-                    <h3 style="color: red; font-size: 15px !important;">{{ Session::get('thatbai') }}</h3>
+                @if (Session::has('error'))
+                    <h3 style="color: red; font-size: 15px !important;">{{ Session::get('error') }}</h3>
                 @endif
             </div>
             <div class="block-content ">

@@ -4,6 +4,7 @@ use App\Http\Controllers\AuthController;
 use App\Http\Controllers\ChamCongController;
 use App\Http\Controllers\Customer;
 use App\Http\Controllers\CustomerController;
+use App\Http\Controllers\DebtController;
 use App\Http\Controllers\LuongThangController;
 use App\Http\Controllers\NhanVienController;
 use App\Http\Controllers\NhatKyLuongController;
@@ -53,7 +54,13 @@ Route::group(['prefix' => 'admin'], function() {
 
         // BACH START
         Route::resource('customer', CustomerController::class);
-
+        Route::group(['prefix' => 'customer'], function (): void {
+            Route::post('/search', [CustomerController::class, 'search'])->name('customer-search');
+        });
+        Route::resource('debt', DebtController::class);
+        Route::group(['prefix' => 'debt'], function (): void {
+            Route::post('/search', [DebtController::class, 'search'])->name('debt-search');
+        });
         // BACH END
 
         Route::get('create/export/{id}', function($id) {

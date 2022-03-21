@@ -4,21 +4,17 @@ namespace App\Http\Controllers;
 
 use App\Http\Requests\CustomersRequest;
 use App\Models\Customers;
+use App\Models\Debts;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Redirect;
 
 class CustomerController extends Controller
 {
-    /**
-     * Display a listing of the resource.
-     *
-     * @return \Illuminate\Http\Response
-     */
-    public function index(Request $request)
-    {
-        //
 
-        if ($request->input()) {
+    public function search(Request $request)
+    {
+        // dd('ok');
+
             $search_key = $request->search_key;
             $search_for = $request->search_for;
             $potential = $request->potential;
@@ -40,59 +36,41 @@ class CustomerController extends Controller
                     ->get();
                 return view('pages.customers.list')->with(['customers' => $customers]);
             }
-        } else {
-            $customers = Customers::orderBy('id', 'desc')->paginate(20);;
-            return view('pages.customers.list')->with(['customers' => $customers]);
-        }
     }
 
-    /**
-     * Show the form for creating a new resource.
-     *
-     * @return \Illuminate\Http\Response
-     */
+    public function index()
+    {
+        //
+
+        $customers = Customers::orderBy('id', 'desc')->paginate(20);;
+        return view('pages.customers.list')->with(['customers' => $customers]);
+    }
+
     public function create()
     {
         //
         return view('pages.customers.add');
     }
 
-    /**
-     * Store a newly created resource in storage.
-     *
-     * @param  \Illuminate\Http\Request  $request
-     * @return \Illuminate\Http\Response
-     */
     public function store(CustomersRequest $request)
     {
         //
         $request->validated();
-        // @dd($request);
         $data = array();
         $data = $request->all();
-        $customer = new Customers();
-        $customer->fill($data);
-        $customer->save();
-        return Redirect()->back();
+        $customer = Customers::create($data);
+        if ($customer) {
+            return Redirect()->back()->with('success', 'Tạo mới thành công');
+        } else {
+            return Redirect()->back()->with('error', 'Tạo mới thất bại');
+        }
     }
 
-    /**
-     * Display the specified resource.
-     *
-     * @param  int  $id
-     * @return \Illuminate\Http\Response
-     */
     public function show($id)
     {
         //
     }
 
-    /**
-     * Show the form for editing the specified resource.
-     *
-     * @param  int  $id
-     * @return \Illuminate\Http\Response
-     */
     public function edit($id)
     {
         //
@@ -100,13 +78,6 @@ class CustomerController extends Controller
         return view('pages.customers.edit')->with(['customer' => $customer]);
     }
 
-    /**
-     * Update the specified resource in storage.
-     *
-     * @param  \Illuminate\Http\Request  $request
-     * @param  int  $id
-     * @return \Illuminate\Http\Response
-     */
     public function update(Request $request, $id)
     {
         //
@@ -135,23 +106,27 @@ class CustomerController extends Controller
 
         $data = array();
         $data = $request->all();
-        $customer = Customers::findOrFail($id);
-        $customer->fill($data);
-        $customer->save();
-        return Redirect()->back();
+        $customer = Customers::find($id)->update($data);
+        if ($customer) {
+
+            return Redirect()->back()->with('success', 'Cập nhật thành công');
+        } else {
+            return Redirect()->back()->with('error', 'Cập nhật thất bại');
+        }
     }
 
-    /**
-     * Remove the specified resource from storage.
-     *
-     * @param  int  $id
-     * @return \Illuminate\Http\Response
-     */
     public function destroy($id)
     {
         //
-        $customer = Customers::find($id);
-        $customer->delete();
-        return Redirect()->back();
+        // dd($id);
+        $debt = Debts::where('customer_id', $id)->get();
+        // dd(count($debt));
+        if (count($debt) > 0) {
+            return Redirect()->back()->with('error', 'Bản ghi này đang được sử dụng');
+        } else {
+            $customer = Customers::find($id);
+            $customer->delete();
+            return Redirect()->back()->with('success', 'Xóa thành công bản ghi');
+        }
     }
 }

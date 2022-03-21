@@ -1,0 +1,156 @@
+@extends('layouts.backend')
+
+@section('css_before')
+@endsection
+
+@section('js_after')
+    <script type="text/javascript">
+        $(document).ready(function() {
+            $('#reset').click(function() {
+                console.log('hello');
+                $('#name').val("");
+                $('#trang-thai').val("");
+            })
+        });
+    </script>
+@endsection
+
+@section('content')
+    <!-- Hero -->
+    <div class="bg-body-light">
+        <div class="content content-full">
+            <div class="d-flex flex-column flex-sm-row justify-content-sm-between align-items-sm-center">
+                <h1 class="flex-sm-fill h3 my-2">
+                    Debts List
+                </h1>
+
+            </div>
+        </div>
+    </div>
+    <!-- END Hero -->
+    <!-- Page Content -->
+    <div class="content">
+        <!-- Dynamic Table Full -->
+        <div class="block block-rounded" style="overflow-x: auto">
+            <div class="block-header">
+              <div class="">
+
+                    <form action="{{route('debt-search')}}" class="tree-most" method="post">
+                        @csrf
+                        <div class="orderby-wrapper">
+                            <label for="">Tên khách hàng:</label>
+                            <select name="customer" id="customer" class="orderby" style="height: 30px">
+                                @foreach ($customers as $customer )
+                                <option value="{{$customer->id}}">{{$customer->name}}</option>
+                                @endforeach
+                            </select>
+
+                            <label for="">Hình thức thanh toán:</label>
+                            <select name="pay_type" id="potential" class="orderby" style="height: 30px">
+                                <option value="0">Trọn gói</option>
+                                <option value="1">Theo tháng</option>
+                                <option value="2">Theo quý</option>
+                                <option value="3">Theo năm</option>
+                            </select>
+
+                            <label for="">Ngày mua</label>
+                            <input type="date" class="orderby" id="" value="" name="start_date">
+                            <label for="">Ngày kết thúc</label>
+                            <input type="date" class="orderby" id="" value="" name="end_date">
+                            <label for="">Trạng thái</label>
+                            <select name="customer_id" id="potential" class="orderby" style="height: 30px">
+                                <option value="0">Đóng</option>
+                                <option value="1">Mở</option>
+                            </select>
+                            <button class="btn-primary ml-2" id="submit" type="submit"><i class="fas fa-search"></i> Tìm kiếm</button>
+                            <a href="{{route('debt.index')}}" class="btn-secondary ml-2" style="display: inline-block; padding: 3px 8px" id="reset"><i
+                                    class="fas fa-sync-alt"></i> Reset</a>
+                        </div>
+                    </form>
+                </div>
+                <a class="dt-button buttons-copy btn btn-html5 btn-sm btn-primary" href="{{ route('debt.create') }}">
+                    Thêm
+                </a>
+            </div>
+            <div class="col-xs-6 col-sm-6 col-md-6 col-lg-6" style="padding: 0px 20px">
+                @if (Session::has('success'))
+                    <h3 style="color: blue; font-size: 15px !important;">{{ Session::get('success') }}</h3>
+                @endif
+                @if (Session::has('fail'))
+                    <h3 style="color: red; font-size: 15px !important;">{{ Session::get('fail') }}</h3>
+                @endif
+            </div>
+            <div class="block-content ">
+                <!-- DataTables init on table by adding .js-dataTable-full class, functionality is initialized in js/pages/tables_datatables.js -->
+                <table class="table table-bordered table-striped table-vcenter ">
+                    <thead>
+                        <tr>
+                            <th class="text-center">#</th>
+                            <th>Tên khách hàng</th>
+                            <th>Tên mặt hàng</th>
+                            <th>Tổng số tiền</th>
+                            <th>Hình thức thanh toán</th>
+                            <th>Ngày mua</th>
+                            <th>Ngày kết thúc</th>
+                            <th>Ghi chú</th>
+                            <th>Trạng thái</th>
+                            <th>Hành động</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach ($debts as $debt)
+                            <tr>
+                                <td class="text-center">{{ $debt->id }}</td>
+                                <td class="">
+                                    {{ $debt->customer->name }}
+                                </td>
+                                <td class="d-none d-sm-table-cell">
+                                    {{ $debt->product_name }}
+                                </td>
+                                <td>
+                                    {{ $debt->total_price }}
+                                </td>
+                                <td>
+                                    @if($debt->pay_type  == '0') Trọn gói @endif
+                                    @if($debt->pay_type  == '1') Theo quý @endif
+                                    @if($debt->pay_type  == '2') Theo tháng @endif
+                                    @if($debt->pay_type  == '3') Theo năm @endif
+                                </td>
+                                <td>
+                                    {{ $debt->start_date }}
+                                </td>
+                                <td>
+                                    {{ $debt->end_date }}
+                                </td>
+                                <td>
+                                    {{ $debt->note }}
+                                </td>
+                                <td>
+                                    {{ $debt->status == "0" ? "Đóng" : "Mở" }}
+                                </td>
+                                <td>
+                                    <a class="dt-button buttons-copy btn btn-html5 btn-sm btn-primary"
+                                        href="{{ route('debt.edit', $debt->id) }}">
+                                        Edit
+                                    </a>
+                                    <form action="{{ route('debt.destroy', $debt->id) }}" method="post">
+                                        @csrf
+                                        @method("DELETE")
+                                        <button style="margin-top: 5px" type="submit"
+                                            class="dt-button buttons-copy btn btn-html5 btn-sm btn-primary">
+                                            Delete
+                                        </button>
+                                    </form>
+                                </td>
+
+                            </tr>
+                        @endforeach
+                    </tbody>
+                </table>
+            </div>
+        </div>
+        <!-- END Dynamic Table Full -->
+
+    </div>
+    <!-- END Page Content -->
+@endsection

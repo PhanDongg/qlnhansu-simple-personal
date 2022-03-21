@@ -15,7 +15,7 @@ class CreateChamCongsTable extends Migration
     {
         Schema::create('cham_congs', function (Blueprint $table) {
             $table->increments('id');
-            $table->unsignedInteger('nhanvien_id');
+            $table->integer('nhanvien_id');
             $table->date('thoi_gian_nghi');
             $table->string('li_do_nghi');
             $table->string('so_ngay_nghi');
