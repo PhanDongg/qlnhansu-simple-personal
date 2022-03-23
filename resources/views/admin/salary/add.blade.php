@@ -13,18 +13,15 @@
     </script>
     <script type="text/javascript">
         $(document).ready(function() {
-            new Cleave('#overtime_pay_h1', {
+            new Cleave('#project_manager_salary', {
                 numeral: true,
                 numeralThousandsGroupStyle: 'thousand'
             });
-            new Cleave('#overtime_pay_h2', {
+            new Cleave('#overtime_pay', {
                 numeral: true,
                 numeralThousandsGroupStyle: 'thousand'
             });
-            new Cleave('#bonus_work_result', {
-                numeral: true,
-                numeralThousandsGroupStyle: 'thousand'
-            });
+
             new Cleave('#improvised', {
                 numeral: true,
                 numeralThousandsGroupStyle: 'thousand'
@@ -50,15 +47,12 @@
                 var year = $('#year').val();
                 var month = $('#month').val();
                 if (month == 1) {
-                    $('#month-1').html("[11/" + (year - 1) + "]");
-                    $('#month-2').html("[12/" + (year - 1) + "]");
+                    $('#month-1').html("[12/" + (year - 1) + "]");
 
                 } else if (month == 2) {
-                    $('#month-1').html("[12/" + (year - 1) + "]");
-                    $('#month-2').html("[" + (month - 1) + "/" + year + "]");
+                    $('#month-1').html("[" + (month - 1) + "/" + year + "]");
                 } else {
-                    $('#month-1').html("[" + (month - 2) + "/" + year + "]");
-                    $('#month-2').html("[" + (month - 1) + "/" + year + "]");
+                    $('#month-1').html("[" + (month - 1) + "/" + year + "]");
 
                 }
             }
@@ -162,15 +156,15 @@
                         </select>
                     </div>
                     <div class="mb-3 col-lg-6">
-                        <label for="exampleInputEmail1" class="form-label">Lương làm thêm giờ tháng <span
-                                id="month-1"></span>(H1)</label>
-                        <input type="text" class="form-control" tabindex="4" name="overtime_pay_h1" id="overtime_pay_h1"
+                        <label for="exampleInputEmail1" class="form-label">Lương quản lý dự án tháng <span
+                                id="month-1"></span>(Lh)</label>
+                        <input type="text" class="form-control" tabindex="6" name="project_manager_salary" id="project_manager_salary"
                             required value="0" aria-de scribedby="emailHelp">
                     </div>
 
                     <div class="mb-3 col-lg-6">
                         <label for="exampleInputEmail1" class="form-label">Năm</label>
-                        <select name="year" class="form-control" required value="{{ old('year') }}" id="year">
+                        <select name="year" tabindex="2" class="form-control" required value="{{ old('year') }}" id="year">
                             @for ($i = -2; $i <= 2; $i++)
                                 <option value="{{ Carbon::now()->year + $i }}"
                                     @if (Carbon::now()->year + $i == Carbon::now()->year) selected="selected" @endif>
@@ -180,48 +174,46 @@
                         </select>
                     </div>
                     <div class="mb-3 col-lg-6">
-                        <label for="exampleInputEmail1" class="form-label">Lương làm thêm giờ tháng <span
-                                id="month-2"></span> (H2)</label>
-                        <input type="text" tabindex="5" class="form-control" name="overtime_pay_h2" id="overtime_pay_h2"
+                        <label for="exampleInputEmail1" class="form-label">Lương làm thêm giờ (Lt)</label>
+                        <input type="text" tabindex="7" class="form-control" name="overtime_pay" id="overtime_pay"
                             required value="0" aria-describedby="emailHelp">
                     </div>
                     <div class="mb-3 col-lg-6">
                         <label for="exampleInputEmail1" class="form-label">Nhân viên</label>
-                        <select name="employee_id" id="employee_id" class="form-control" required>
+                        <select name="employee_id" tabindex="3" id="employee_id" class="form-control" required>
                             <option value="">--Chọn nhân viên--</option>
                         </select>
                     </div>
-
                     <div class="mb-3 col-lg-6">
+                        <label for="exampleInputEmail1" class="form-label">Đã ứng (VND)</label>
+                        <input type="text" class="form-control" tabindex="8" name="improvised" id="improvised" required
+                            value="0" aria-describedby="emailHelp">
+                    </div>
+                    {{-- <div class="mb-3 col-lg-6">
                         <label for="exampleInputEmail1" class="form-label">Thưởng kết quả làm việc trong kỳ làm việc
                             trước(Th)</label>
                         <input type="text" class="form-control" tabindex="6" name="bonus_work_result"
                             id="bonus_work_result" required value="0" aria-describedby="emailHelp">
-                    </div>
+                    </div> --}}
                     <div class="mb-3 col-lg-6">
                         <label for="exampleInputEmail1" class="form-label">Tổng số ngày công trong tháng (Ngày)</label>
-                        <input type="number" tabindex="1" class="form-control" name="number_days_month" required
+                        <input type="number" tabindex="4" class="form-control" name="number_days_month" required
                             value="{{ old('ngay_cong') }}" aria-describedby="emailHelp">
-                    </div>
-                    <div class="mb-3 col-lg-6">
-                        <label for="exampleInputEmail1" class="form-label">Đã ứng (VND)</label>
-                        <input type="text" class="form-control" tabindex="7" name="improvised" id="improvised" required
-                            value="0" aria-describedby="emailHelp">
-                    </div>
-                    <div class="mb-3 col-lg-6">
-                        <label for="exampleInputEmail1" class="form-label">Ngày nghỉ phép có lương (Ngày)</label>
-                        <input type="number" id="paid_leave" class="form-control" tabindex="2" name="paid_leave" required
-                            value="0" aria-describedby="emailHelp">
                     </div>
                     <div class="mb-3 col-lg-6">
                         <label for="exampleInputEmail1" class="form-label">Ngày nghỉ phép không nhận lương
                             (Ngày)</label>
-                        <input type="text" id="unpaid_leave" class="form-control" tabindex="3" name="unpaid_leave"
+                        <input type="text" id="unpaid_leave" class="form-control" tabindex="9" name="unpaid_leave"
                             required value="0" aria-describedby="emailHelp">
-
                     </div>
+                    <div class="mb-3 col-lg-6">
+                        <label for="exampleInputEmail1" class="form-label">Ngày nghỉ phép có lương (Ngày)</label>
+                        <input type="number" id="paid_leave" class="form-control" tabindex="5" name="paid_leave" required
+                            value="0" aria-describedby="emailHelp">
+                    </div>
+
                     <div class="col-lg-12">
-                        <button type="submit" class="btn btn-primary ">Submit</button>
+                        <button type="submit" tabindex="10" class="btn btn-primary ">Submit</button>
                     </div>
                 </div>
 

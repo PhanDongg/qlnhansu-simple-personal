@@ -71,11 +71,12 @@ class DiaryController extends Controller
         }
 
         $request->validate([
-            'applicable_date' => 'date',
+            'applicable_date' => ' required |date',
             'end_date' => 'date | after_or_equal:applicable_date',
         ],
         [
-            'end_date.after_or_equal' => 'Ngày kết thúc không hợp lệ'
+            'end_date.after_or_equal' => 'Ngày kết thúc không hợp lệ',
+            'applicable_date.required' => 'Không được để trống'
         ]);
 
         $old_date = Diary::latest('applicable_date')->where('employee_id', $request->employee_id)->first('applicable_date');

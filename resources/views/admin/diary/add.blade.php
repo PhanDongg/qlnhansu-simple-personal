@@ -87,7 +87,7 @@
                 <h3 style="color: blue; font-size: 15px !important; text-align: center">{{ Session::get('success') }}</h3>
             @endif
             @if (Session::has('errors'))
-                <h3 style="color: red; font-size: 15px !important;text-align: center">{{ Session::get('errors') }}</h3>
+                <h3 style="color: red; font-size: 15px !important;text-align: center">{{ Session::get('error') }}</h3>
             @endif
         </div>
     </div>
@@ -107,12 +107,21 @@
                     <div class="mb-3 col-lg-6">
                         <label for="exampleInputEmail1" class="form-label">Ngày áp dụng</label>
                         <input type="date" class="form-control" id="applicable_date" tabindex="1" name="applicable_date"
-                            required value="{{ old('applicable_date ') }}" aria-describedby="emailHelp">
+                            value="{{ old('applicable_date') }}" aria-describedby="emailHelp">
+                        <div id="emailHelp" class="form-text">
+                            <div id="emailHelp" class="form-text">
+                                <span style="color: red">
+                                    @error('applicable_date')
+                                        {{ $message }}
+                                    @enderror
+                                </span>
+                            </div>
+                        </div>
                     </div>
                     <div class="mb-3 col-lg-6">
                         <label for="exampleInputEmail1" class="form-label">Lương trung bình năm trước (VNĐ)</label>
-                        <input type="text" class="form-control" tabindex="6" id="salary_last_year"
-                            name="salary_last_year" required value="0" aria-describedby="emailHelp">
+                        <input type="text" class="form-control" tabindex="6" id="salary_last_year" name="salary_last_year"
+                            required value="0" aria-describedby="emailHelp">
                     </div>
 
                     <div class="mb-3 col-lg-6">
@@ -122,7 +131,7 @@
                         <div id="emailHelp" class="form-text">
                             <div id="emailHelp" class="form-text">
                                 <span style="color: red">
-                                    @error('end_date ')
+                                    @error('end_date')
                                         {{ $message }}
                                     @enderror
                                 </span>
@@ -154,8 +163,8 @@
                     </div>
                     <div class="mb-3 col-lg-6">
                         <label for="exampleInputEmail1" class="form-label">Quỹ công đoàn (VNĐ)</label>
-                        <input type="text" class="form-control" tabindex="8" id="union_fund" name="union_fund"
-                            required value="50000" aria-describedby="emailHelp">
+                        <input type="text" class="form-control" tabindex="8" id="union_fund" name="union_fund" required
+                            value="50000" aria-describedby="emailHelp">
                         <div id="emailHelp" class="form-text">
                             <div id="emailHelp" class="form-text">
                                 <span style="color: red">

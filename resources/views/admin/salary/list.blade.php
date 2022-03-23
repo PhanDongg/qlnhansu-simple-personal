@@ -1,15 +1,100 @@
 @extends('layouts.backend')
 
 @section('css_before')
+    <style>
+        .custom-checkbox {
+            position: relative;
+        }
+
+        .custom-checkbox input[type="checkbox"] {
+            opacity: 0;
+            position: absolute;
+            margin: 5px 0 0 3px;
+            z-index: 9;
+        }
+
+        .custom-checkbox label:before {
+            width: 18px;
+            height: 18px;
+        }
+
+        .custom-checkbox label:before {
+            content: '';
+            margin-right: 10px;
+            display: inline-block;
+            vertical-align: text-top;
+            background: white;
+            border: 1px solid #bbb;
+            border-radius: 2px;
+            box-sizing: border-box;
+            z-index: 2;
+        }
+
+        .custom-checkbox input[type="checkbox"]:checked+label:after {
+            content: '';
+            position: absolute;
+            left: 6px;
+            top: 3px;
+            width: 6px;
+            height: 11px;
+            border: solid #000;
+            border-width: 0 3px 3px 0;
+            transform: inherit;
+            z-index: 3;
+            transform: rotateZ(45deg);
+        }
+
+        .custom-checkbox input[type="checkbox"]:checked+label:before {
+            border-color: #03A9F4;
+            background: #03A9F4;
+        }
+
+        .custom-checkbox input[type="checkbox"]:checked+label:after {
+            border-color: #fff;
+        }
+
+        .custom-checkbox input[type="checkbox"]:disabled+label:before {
+            color: #b8b8b8;
+            cursor: auto;
+            box-shadow: none;
+            background: #ddd;
+        }
+
+    </style>
 @endsection
 @section('js_after')
     <script type="text/javascript">
         $(document).ready(function() {
-            $('#reset').click(function() {
-                $('#name').val("");
-                $('#thang').val("");
-                $('#nam').val("");
+            var checkboxAll = $('#selectAll');
+            var checkboxItem = $('input[name="options[]"]')
+            var checkboxSubmit = $('.btn-check-submit');
+
+            // checkbox all checked
+            checkboxAll.change(function() {
+               var isCheckedAll = $(this).prop('checked');
+               checkboxItem.prop('checked', isCheckedAll);
+               renderCheckAllSubmitBtn();
+            });
+
+            // checkbox item checked
+            checkboxItem.change(function() {
+                var isCheckedAll = checkboxItem.length === $('input[name="options[]"]:checked').length
+                checkboxAll.prop('checked', isCheckedAll);
+                renderCheckAllSubmitBtn();
             })
+
+            // render check all submit changed
+            function renderCheckAllSubmitBtn() {
+                var checkedCount = $('input[name="options[]"]:checked').length;
+
+                if(checkedCount > 0) {
+                    checkboxSubmit.removeClass('disabled');
+                }else {
+                    checkboxSubmit.addClass('disabled');
+
+                }
+            }
+            console.log(checkboxSubmit);
         });
     </script>
 @endsection
@@ -39,7 +124,7 @@
     <!-- Page Content -->
     <div class="content">
         <!-- Dynamic Table Full -->
-        <div class="block block-rounded" style="overflow-x: auto">
+        <form class="block block-rounded" style="overflow-x: auto">
             <div class="block-header">
                 <div class="">
                     <form action="{{ route('salary.index') }}" class="tree-most" method="get">
@@ -48,9 +133,9 @@
                             <input type="text" class="orderby" id="name" value="{{ request()->name }}" name="name"
                                 placeholder="Nhập tên">
                             <label for="">Tháng:</label>
-                            <select name="thang" id="thang" style="height: 30px">
-                                @if (request()->thang)
-                                    <option value="{{ request()->thang }}">{{ request()->thang }}</option>
+                            <select name="month" id="month" style="height: 30px">
+                                @if (request()->month)
+                                    <option value="{{ request()->month }}">{{ request()->month }}</option>
                                 @endif
                                 <option value=""></option>
                                 @for ($i = 1; $i <= 12; $i++)
@@ -60,9 +145,9 @@
                                 @endfor
                             </select>
                             <label for="">Năm:</label>
-                            <select name="nam" id="nam" style="height: 30px">
-                                @if (request()->nam)
-                                    <option value="{{ request()->nam }}">{{ request()->nam }}</option>
+                            <select name="year" id="year" style="height: 30px">
+                                @if (request()->year)
+                                    <option value="{{ request()->year }}">{{ request()->year }}</option>
                                 @endif
                                 <option value=""></option>
                                 @for ($i = -2; $i <= 2; $i++)
@@ -73,10 +158,21 @@
                                 @endfor
                             </select>
                             <button class="btn-primary ml-2" id="submit"><i class="fas fa-search"></i> Tìm kiếm</button>
-                            <a class="btn-secondary ml-2" href="{{route('salary.index')}}" style="display: inline-block; padding: 3px 8px" id="reset"><i
-                                    class="fas fa-sync-alt"></i> Reset</a>
+                            <a class="btn-secondary ml-2" href="{{ route('salary.index') }}"
+                                style="display: inline-block; padding: 3px 8px" id="reset"><i class="fas fa-sync-alt"></i>
+                                Reset</a>
                         </div>
                     </form>
+                </div>
+                <div>
+                    <a class="dt-button buttons-copy btn btn-html5 btn-sm btn-primary disabled btn-check-submit"
+                        href="{{ route('salary.create') }}" title="Duyệt">
+                        <i class="fas fa-check"></i>
+                    </a>
+                    <a class="dt-button buttons-copy btn btn-html5 btn-sm btn-primary disabled btn-check-submit"
+                        href="{{ route('salary.create') }}" title="Gửi mail">
+                        <i class="fas fa-envelope"></i>
+                    </a>
                 </div>
                 <a class="dt-button buttons-copy btn btn-html5 btn-sm btn-primary" href="{{ route('salary.create') }}">
                     Thêm
@@ -87,6 +183,12 @@
                 <table class="table table-bordered table-striped table-vcenter ">
                     <thead>
                         <tr>
+                            <th style="text-align: center; align-items: center;">
+                                <span class="custom-checkbox">
+                                    <input type="checkbox" id="selectAll">
+                                    <label for="selectAll"></label>
+                                </span>
+                            </th>
                             <th class="text-center">#</th>
                             <th class="d-none d-sm-table-cell">Nhân viên</th>
                             <th>Tháng</th>
@@ -97,12 +199,18 @@
                             <th>Chi nhánh</th>
                             <th style="text-align: center">Lựa chọn</th>
                             <th style="text-align: center">Export PDF</th>
-                            <th style="text-align: center">Send mail</th>
+                            <th style="text-align: center"></th>
                         </tr>
                     </thead>
                     <tbody>
                         @foreach ($salary as $sal)
                             <tr>
+                                <td style="text-align: center">
+                                    <span class="custom-checkbox">
+                                        <input type="checkbox" name="options[]" value="{{ $sal->id }}">
+                                        <label for="checkbox1"></label>
+                                    </span>
+                                </td>
                                 <td class="text-center">{{ $sal->id }}</td>
 
                                 <td class="">
@@ -147,23 +255,32 @@
                                     </form>
                                 </td>
                                 <td style="text-align: center">
-                                    <a style="margin-top: 5px" href="{{ route('salary.show', $sal->id) }}"
+                                    <a style="margin-top: 5px" href="{{ URL::to('admin/create/export', $sal->id) }}"
                                         class="dt-button buttons-copy btn btn-html5 btn-sm btn-primary">
                                         PDF
                                     </a>
                                 </td>
                                 <td style="text-align: center">
-                                    <a style="text-align: center" href="{{ route('sendmail', $sal->id) }}"
-                                        class="dt-button buttons-copy btn btn-html5 btn-sm btn-primary">
-                                        Send Mail
-                                    </a>
+                                    <div>
+                                        <a style="text-align: center;" href=""
+                                            class="dt-button buttons-copy btn btn-html5 btn-sm btn-primary">
+                                            <i class="fas fa-check"></i>
+                                        </a>
+                                    </div>
+                                    <div>
+                                        <a style="text-align: center; display: inline-block;margin-top: 5px;"
+                                            href="{{ route('sendmail', $sal->id) }}"
+                                            class="dt-button buttons-copy btn btn-html5 btn-sm btn-primary">
+                                            <i class="fas fa-envelope"></i>
+                                        </a>
+                                    </div>
                                 </td>
                             </tr>
                         @endforeach
                     </tbody>
                 </table>
             </div>
-        </div>
+        </form>
         <!-- END Dynamic Table Full -->
 
     </div>

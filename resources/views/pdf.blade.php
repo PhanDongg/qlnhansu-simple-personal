@@ -255,7 +255,7 @@
 
                                 <tr>
                                     <td width="auto" style="border: 1px solid #666666;">1</td>
-                                    <td style="border: 1px solid #666666;">Lương chuyên môn (L1) (Học Việc)</td>
+                                    <td style="border: 1px solid #666666;">Lương chuyên môn (L1)</td>
                                     <td style="border: 1px solid #666666;">
                                         <?php
                                         echo number_format($dataSalary->month_salary, 0, '.', ',');
@@ -267,7 +267,7 @@
                                 </tr>
                                 <tr>
                                     <td width="auto" style="border: 1px solid #666666;">2</td>
-                                    <td style="border: 1px solid #666666;">Lương trách nhiệm quản lý</td>
+                                    <td style="border: 1px solid #666666;">Lương trách nhiệm quản lý (L2)</td>
                                     <td style="border: 1px solid #666666;">
                                         <?php
                                         echo number_format($dataSalary->subsidy, 0, '.', ',');
@@ -279,7 +279,7 @@
                                 </tr>
                                 <tr>
                                     <td width="auto" style="border: 1px solid #666666;">3</td>
-                                    <td style="border: 1px solid #666666;">Lương bị trừ ngày nghỉ </td>
+                                    <td style="border: 1px solid #666666;">Các ngày nghỉ không có lương (L3) </td>
                                     <td style="border: 1px solid #666666;">
                                         <?php
                                         echo number_format($dataSalary->holiday_salary, 0, '.', ',');
@@ -305,7 +305,7 @@
                                     </td>
                                 </tr>
                                 <tr>
-                                    <td width="auto" style="border: 1px solid #666666;">5</td>
+                                    <td width="auto" style="border: 1px solid #666666;">4</td>
                                     <td style="border: 1px solid #666666;">Lương các ngày nghỉ phép có lương
                                         (Lp) </td>
                                     <td style="border: 1px solid #666666;">
@@ -318,18 +318,35 @@
                                     </td>
                                 </tr>
                                 <tr>
-                                    <td width="auto" style="border: 1px solid #666666;">6</td>
-                                    <td style="border: 1px solid #666666;">Lương làm thêm giờ tháng
-                                        <?php
+                                    <td width="auto" style="border: 1px solid #666666;">5</td>
+                                    <td style="border: 1px solid #666666;">Lương quản lý dự án tháng
+                                        [<?php
                                         if ($salary->month == 1) {
                                             echo 12;
                                         } else {
                                             echo $salary->month - 1;
                                         }
-                                        ?> (H1) </td>
+                                        ?>] -
+                                        [
+                                            {{$salary->year}}
+                                        ]
+                                        (Lh) </td>
                                     <td style="border: 1px solid #666666;">
                                         <?php
-                                        echo number_format($dataSalary->overtime_pay_h1 , 0, '.', ',');
+                                        echo number_format($dataSalary->project_manager_salary  , 0, '.', ',');
+                                        ?>
+                                    </td>
+                                    <td style="font-weight: 700;border: 1px solid #666666;">
+                                        (**)
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td width="auto" style="border: 1px solid #666666;">6</td>
+                                    <td style="border: 1px solid #666666;">Tiền lương làm thêm giờ (Lt)
+                                    </td>
+                                    <td style="border: 1px solid #666666;">
+                                        <?php
+                                        echo number_format($dataSalary->overtime_pay , 0, '.', ',');
                                         ?>
                                     </td>
                                     <td style="font-weight: 700;border: 1px solid #666666;">
@@ -338,40 +355,6 @@
                                 </tr>
                                 <tr>
                                     <td width="auto" style="border: 1px solid #666666;">7</td>
-                                    <td style="border: 1px solid #666666;">Lương làm thêm giờ tháng
-                                        <?php
-                                        if ($salary->month == 1) {
-                                            echo 11;
-                                        } elseif ($salary->month == 2) {
-                                            echo 12;
-                                        } else {
-                                            echo $salary->month - 2;
-                                        }
-                                        ?>(H2)</td>
-                                    <td style="border: 1px solid #666666;">
-                                        <?php
-                                        echo number_format($dataSalary->overtime_pay_h2 , 0, '.', ',');
-                                        ?>
-                                    </td>
-                                    <td style="font-weight: 700;border: 1px solid #666666;">
-                                        (**)
-                                    </td>
-                                </tr>
-                                <tr>
-                                    <td width="auto" style="border: 1px solid #666666;">8</td>
-                                    <td style="border: 1px solid #666666;">Thưởng kết quả làm việc trong kỳ
-                                        làm việc trước (Th)
-                                    </td>
-                                    <td style="border: 1px solid #666666;">
-                                        <?php
-                                        echo number_format($dataSalary->bonus_work_result , 0, '.', ',');
-                                        ?>
-                                    </td>
-                                    <td style="border: 1px solid #666666;">
-                                    </td>
-                                </tr>
-                                <tr>
-                                    <td width="auto" style="border: 1px solid #666666;">9</td>
                                     <td style="border: 1px solid #666666;">Trích nộp bảo hiểm xã hội-y
                                         tế-thất nghiệp (Bh) </td>
                                     <td style="border: 1px solid #666666;">
@@ -384,8 +367,22 @@
 
                                     </td>
                                 </tr>
+                                {{-- <tr>
+                                    <td width="auto" style="border: 1px solid #666666;">8</td>
+                                    <td style="border: 1px solid #666666;">Thưởng kết quả làm việc trong kỳ
+                                        làm việc trước (Th)
+                                    </td>
+                                    <td style="border: 1px solid #666666;">
+                                        <?php
+                                        echo number_format($dataSalary->bonus_work_result , 0, '.', ',');
+                                        ?>
+                                    </td>
+                                    <td style="border: 1px solid #666666;">
+                                    </td>
+                                </tr> --}}
+
                                 <tr>
-                                    <td width="auto" style="border: 1px solid #666666;">10</td>
+                                    <td width="auto" style="border: 1px solid #666666;">8</td>
                                     <td style="border: 1px solid #666666;">Trích quỹ công đoàn công ty (Cd) </td>
                                     <td style="border: 1px solid #666666;">
                                         (
@@ -399,8 +396,8 @@
                                     </td>
                                 </tr>
                                 <tr>
-                                    <td width="auto" style="border: 1px solid #666666;">11</td>
-                                    <td style="border: 1px solid #666666;">Đã ứng </td>
+                                    <td width="auto" style="border: 1px solid #666666;">9</td>
+                                    <td style="border: 1px solid #666666;">Đã ứng trước (Lu)</td>
                                     <td style="border: 1px solid #666666;">
                                         (
                                         <?php

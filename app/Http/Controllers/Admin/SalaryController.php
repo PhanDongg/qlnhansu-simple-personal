@@ -23,16 +23,62 @@ class SalaryController extends Controller
         if(!$user->isAdmin() && !$user->isAccountant()){
             return view('errors.403');
         }
+        // dd($request->all());
         if($request->input())
         {
-            $salary = Salary::where('month','like','%'.$request->input('month').'%')
-            ->where('year','like','%'.$request->input('year').'%')
-            ->whereHas('employee', function($q) use($request){
-                $q->where('name','like','%'.$request->input('name').'%');
-            })
-            ->orderby('id','desc')
-            ->paginate(10);
-            return view('admin.salary.list', compact('salary'));
+            $year = Carbon::now()->year;
+
+            // Hiển thị danh sách lương tháng theo tên
+            if($request->name and $request->month == null and $request->year == null) {
+                $salary = Salary::where('year','=', $year)
+                ->whereHas('employee', function($q) use($request){
+                    $q->where('name','like','%'.$request->input('name').'%');
+                })
+                ->orderby('id','desc')
+                ->paginate(10);
+                return view('admin.salary.list', compact('salary'));
+
+            }
+            //Hiển thị theo tên và tháng
+            else if($request->name and $request->month) {
+                $salary = Salary::where('month','=',$request->input('month'))
+                ->where('year','=', $year)
+                ->whereHas('employee', function($q) use($request){
+                    $q->where('name','like','%'.$request->input('name').'%');
+                })
+                ->orderby('id','desc')
+                ->paginate(10);
+                return view('admin.salary.list', compact('salary'));
+            }
+            // Hiển thị theo tên và năm
+            elseif($request->name and $request->year) {
+                $salary = Salary::where('year','=', $year)
+                ->whereHas('employee', function($q) use($request){
+                    $q->where('name','like','%'.$request->input('name').'%');
+                })
+                ->orderby('id','desc')
+                ->paginate(10);
+                return view('admin.salary.list', compact('salary'));
+            }
+            // Hiển thị theo tháng
+            elseif($request->month) {
+                $salary = Salary::where('month','=',$request->input('month'))
+                ->where('year','=', $year)
+                ->orderby('id','desc')
+                ->paginate(10);
+                return view('admin.salary.list', compact('salary'));
+            }
+            // Hiển thị theo năm
+            elseif($request->year) {
+                $salary = Salary::where('year','=', $request->input('year'))
+                ->orderby('id','desc')
+                ->paginate(10);
+                return view('admin.salary.list', compact('salary'));
+            }
+            else {
+                $salary = Salary::orderby('id','desc')->get();
+                return view('admin.salary.list', compact('salary'));
+            }
         }
         else {
             $salary = Salary::orderby('id','desc')->get();
@@ -169,29 +215,29 @@ class SalaryController extends Controller
             return view('errors.403');
         }
 
+        // dd($request->all());
         $id = $request->employee_id;
         $work_day = $request->number_days_month;
         $paid_leave = $request->paid_leave;
         $unpaid_leave  = $request->unpaid_leave ;
-        $overtime_pay_h1  = str_replace(',','', $request->overtime_pay_h1 );
-        $overtime_pay_h2  = str_replace(',','', $request->overtime_pay_h2 );
-        $bonus_work_result  = str_replace(',','', $request->bonus_work_result );
+        $overtime_pay  = str_replace(',','', $request->overtime_pay );
+        $project_manager_salary  = str_replace(',','', $request->project_manager_salary );
         $improvised  = str_replace(',','', $request->improvised );
 
-        $diary = Employee::find($id)->diary()->orderby('id','desc')->get();
-        if(count($diary)) {
-            foreach($diary as $nv) {
-                $month_salary  = str_replace(',','',$nv->month_salary );
-                $subsidy  = str_replace(',','',$nv->subsidy );
-                $insurance  = str_replace(',','',$nv->insurance );
-                $union_fund  = str_replace(',','',$nv->union_fund );
-                $salary_last_year  = str_replace(',','',$nv->salary_last_year );
-            };
+        $diary = Employee::find($id)->diary()->orderby('id','DESC')->first();
+        if($diary) {
+
+                $month_salary  = str_replace(',','',$diary->month_salary );
+                $subsidy  = str_replace(',','',$diary->subsidy );
+                $insurance  = str_replace(',','',$diary->insurance );
+                $union_fund  = str_replace(',','',$diary->union_fund );
+                $salary_last_year  = str_replace(',','',$diary->salary_last_year );
+
 
             $leave_salary = ($paid_leave/$work_day ) * $salary_last_year;
             $holiday_salary = (($month_salary + $subsidy) / $work_day ) * $unpaid_leave;
             $total_salary = ($month_salary + $subsidy) - $holiday_salary;
-            $received_salary = ($total_salary + $leave_salary + $overtime_pay_h1 + $overtime_pay_h2 + $bonus_work_result) - ($insurance  + $union_fund ) - $improvised ;
+            $received_salary = ($total_salary + $leave_salary + $overtime_pay + $project_manager_salary) - ($insurance  + $union_fund ) - $improvised ;
             $received_salary = number_format($received_salary, 0, '.', ',');
 
             $data = array();
@@ -205,9 +251,8 @@ class SalaryController extends Controller
                 'month_salary' => $month_salary,
                 'subsidy' => $subsidy,
                 'leave_salary' => $leave_salary,
-                'overtime_pay_h1' => $overtime_pay_h1 ,
-                'overtime_pay_h2' => $overtime_pay_h2 ,
-                'bonus_work_result' => $bonus_work_result ,
+                'project_manager_salary' => $project_manager_salary ,
+                'overtime_pay' => $overtime_pay ,
                 'improvised' => $improvised,
                 'holiday_salary' => $holiday_salary,
                 'insurance' => $insurance,
@@ -277,33 +322,30 @@ class SalaryController extends Controller
             return view('errors.403');
         }
 
-        $id = $request->employee_id;
+        $employee_id = $request->employee_id;
         $work_day = $request->number_days_month;
         $paid_leave = $request->paid_leave;
         $unpaid_leave  = $request->unpaid_leave ;
-        $overtime_pay_h1  = str_replace(',','', $request->overtime_pay_h1 );
-        $overtime_pay_h2  = str_replace(',','', $request->overtime_pay_h2 );
-        $bonus_work_result  = str_replace(',','', $request->bonus_work_result );
+        $project_manager_salary  = str_replace(',','', $request->project_manager_salary );
+        $overtime_pay  = str_replace(',','', $request->overtime_pay );
         $improvised  = str_replace(',','', $request->improvised );
 
-        $diary = Employee::find($id)->diary()->orderby('id','desc')->get();
-        if(count($diary)) {
-            foreach($diary as $nv) {
-                $month_salary  = str_replace(',','',$nv->month_salary );
-                $subsidy  = str_replace(',','',$nv->subsidy );
-                $insurance  = str_replace(',','',$nv->insurance );
-                $union_fund  = str_replace(',','',$nv->union_fund );
-                $salary_last_year  = str_replace(',','',$nv->salary_last_year );
-            };
+        $diary = Employee::find($employee_id)->diary()->orderby('id','desc')->first();
+        if($diary) {
+                $month_salary  = str_replace(',','',$diary->month_salary );
+                $subsidy  = str_replace(',','',$diary->subsidy );
+                $insurance  = str_replace(',','',$diary->insurance );
+                $union_fund  = str_replace(',','',$diary->union_fund );
+                $salary_last_year  = str_replace(',','',$diary->salary_last_year );
 
             $leave_salary = ($paid_leave/$work_day ) * $salary_last_year;
             $holiday_salary = (($month_salary + $subsidy) / $work_day ) * $unpaid_leave;
             $total_salary = ($month_salary + $subsidy) - $holiday_salary;
-            $received_salary = ($total_salary + $leave_salary + $overtime_pay_h1 + $overtime_pay_h2 + $bonus_work_result) - ($insurance  + $union_fund ) - $improvised ;
+            $received_salary = ($total_salary + $leave_salary + $project_manager_salary + $overtime_pay ) - ($insurance  + $union_fund ) - $improvised ;
             $received_salary = number_format($received_salary, 0, '.', ',');
 
             $data = array();
-            $data['employee_id'] = $id;
+            $data['employee_id'] = $employee_id;
             $data['month'] = $request->month;
             $data['year'] = $request->year;
             $data['data_salary'] = json_encode([
@@ -313,9 +355,8 @@ class SalaryController extends Controller
                 'month_salary' => $month_salary,
                 'subsidy' => $subsidy,
                 'leave_salary' => $leave_salary,
-                'overtime_pay_h1' => $overtime_pay_h1 ,
-                'overtime_pay_h2' => $overtime_pay_h2 ,
-                'bonus_work_result' => $bonus_work_result ,
+                'project_manager_salary' => $project_manager_salary ,
+                'overtime_pay' => $overtime_pay ,
                 'improvised' => $improvised,
                 'holiday_salary' => $holiday_salary,
                 'insurance' => $insurance,
@@ -324,6 +365,7 @@ class SalaryController extends Controller
                 'received_salary' => $received_salary,
                 'salary_last_year' => $salary_last_year,
             ]);
+            // dd($data);
             $db = Salary::find($id)->update($data);
             if ($db) {
                 return redirect()->back()->with('success', 'Cập nhật thành công');

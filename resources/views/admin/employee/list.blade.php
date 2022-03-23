@@ -76,14 +76,14 @@
                             <th>Số điện thoại</th>
                             <th>Ngày sinh</th>
                             <th>Email</th>
-                            <th style="width: 100px">Loại nhân viên</th>
-                            <th>Tài khoản đăng nhập</th>
-                            <th>Ngày học việc</th>
-                            <th>Ngày thử việc</th>
-                            <th>Ngày làm chính thức</th>
+                            <th style="text-align: center" width="120px">Loại nhân viên</th>
+                            <th style="text-align: center">Tài khoản đăng nhập</th>
+                            <th style="text-align: center">Ngày học việc</th>
+                            <th style="text-align: center">Ngày thử việc</th>
+                            <th style="text-align: center">Ngày làm chính thức</th>
                             <th>Trạng thái </th>
-                            <th>Ngày nghỉ việc</th>
-                            <th>Lựa chọn</th>
+                            <th style="text-align: center">Ngày nghỉ việc</th>
+                            <th style="text-align: center" width="100px" >Lựa chọn</th>
                         </tr>
                     </thead>
                     <tbody>
@@ -146,7 +146,7 @@
                                         {{ $ls->quit_job_day }}
                                     @endif
                                 </td>
-                                <td>
+                                <td style="text-align: center">
                                     <a class="dt-button buttons-copy btn btn-html5 btn-sm btn-primary"
                                         href="{{ route('employee.edit', $ls->id) }}">
                                         Sửa
