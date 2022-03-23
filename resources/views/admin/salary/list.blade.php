@@ -124,7 +124,8 @@
     <!-- Page Content -->
     <div class="content">
         <!-- Dynamic Table Full -->
-        <form class="block block-rounded" style="overflow-x: auto">
+        <div class="block block-rounded" style="overflow-x: auto">
+           <form action="">
             <div class="block-header">
                 <div class="">
                     <form action="{{ route('salary.index') }}" class="tree-most" method="get">
@@ -280,7 +281,8 @@
                     </tbody>
                 </table>
             </div>
-        </form>
+           </form>
+        </div>
         <!-- END Dynamic Table Full -->
 
     </div>
