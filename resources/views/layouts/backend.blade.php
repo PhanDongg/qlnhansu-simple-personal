@@ -204,6 +204,27 @@
                             </li>
                             @endif
                             @if($user->isAdmin() || $user->isAccountant())
+                            <li class="nav-main-item {{ request()->is('workday/*', 'workday') ? ' open' : '' }}">
+                                <a class="nav-main-link nav-main-link-submenu" data-toggle="submenu" aria-haspopup="true" aria-expanded="true" href="#">
+                                    <i class="nav-main-link-icon fas fa-calendar-alt"></i>
+                                    <span class="nav-main-link-name">Ngày công trong tháng</span>
+                                </a>
+                                <ul class="nav-main-submenu">
+                                    <li class="nav-main-item">
+                                        <a class="nav-main-link {{\Request::route()->getName() == 'workday.index' ? 'active' : ''}}" href="{{route('workday.index')}}">
+                                            <span class="nav-main-link-name">
+                                                Danh sách </span>
+                                        </a>
+                                    </li>
+                                    <li class="nav-main-item">
+                                        <a class="nav-main-link {{\Request::route()->getName() == 'workday.create' ? 'active' : ''}}" href="{{route('workday.create')}}">
+                                            <span class="nav-main-link-name">Thêm mới</span>
+                                        </a>
+                                    </li>
+                                </ul>
+                            </li>
+                            @endif
+                            @if($user->isAdmin() || $user->isAccountant())
                             <li class="nav-main-item {{ request()->is('employee/*', 'employee') ? ' open' : '' }}">
                                 <a class="nav-main-link nav-main-link-submenu" data-toggle="submenu" aria-haspopup="true" aria-expanded="true" href="#">
                                     <i class="nav-main-link-icon fas fa-user-friends"></i>

@@ -214,8 +214,16 @@
                             (Ngày)</label>
                         <input type="text" id="unpaid_leave" class="form-control" tabindex="5" name="unpaid_leave"
                             required value="{{$dataSalary->unpaid_leave }}" aria-describedby="emailHelp">
-
                     </div>
+                    <div class="mb-3 col-lg-6">
+                        <label for="exampleInputEmail1" class="form-label">Trạng thái</label>
+                        <div class="custom-control custom-switch custom-control-lg mb-2">
+                            <input type="checkbox" class="custom-control-input" id="example-sw-custom-lg1"
+                                name="status" {{ old('status', $salary->status) ? 'checked' : '' }}>
+                            <label class="custom-control-label" for="example-sw-custom-lg1"></label>
+                        </div>
+                    </div>
+
                     <div class="col-lg-12">
                         <button type="submit" tabindex="10" class="btn btn-primary ">Submit</button>
                     </div>

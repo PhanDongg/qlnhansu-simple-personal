@@ -10,7 +10,7 @@ use App\Http\Controllers\Pages\StaffController;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\PDFController;
 use App\Http\Controllers\Admin\UserController;
-use App\Models\LuongThang;
+use App\Http\Controllers\Admin\WorkDayController;
 use App\Models\Salary;
 use Dompdf\Dompdf;
 
@@ -62,6 +62,8 @@ Route::group(['prefix' => 'admin'], function() {
         Route::resource('user', UserController::class);
 
         Route::resource('timekeep', TimekeepController::class);
+
+        Route::resource('workday', WorkDayController::class);
 
 
         Route::get('create/export/{id}', function($id) {

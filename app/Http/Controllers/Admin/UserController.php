@@ -54,6 +54,7 @@ class UserController extends Controller
      */
     public function store(Request $request)
     {
+        // dd($request->all());
         $data = array();
         $data = $request->all();
         $request->validate([
