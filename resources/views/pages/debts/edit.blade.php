@@ -31,7 +31,6 @@
             </div>
         </div>
     </div>
-
     <!-- END Hero -->
 
     <!-- Page Content -->
@@ -53,23 +52,24 @@
                         <div class="form-group">
                             <label>Tên khách hàng <span class="text-danger">*</span></label>
                             <div class="custom-control custom-switch custom-control-lg mb-2">
-                                <select name="customer_id" tabindex="5" class="form-control"
-                                id="">
-                                @foreach ($customers as $customer )
-                                <option @if($debt->customer->id == $customer->id) selected @endif value="{{$customer->id}}">
-                                    {{$customer-> name}}
-                                </option>
-                                @endforeach
+                                <select name="customer_id" tabindex="5" class="form-control" id="">
+                                    @foreach ($customers as $customer)
+                                        <option @if ($debt->customer->id == $customer->id) selected @endif
+                                            value="{{ $customer->id }}">
+                                            {{ $customer->name }}
+                                        </option>
+                                    @endforeach
                                 </select>
                             </div>
                         </div>
                     </div>
 
                     <div class="mb-3 col-lg-6">
-                        <label for="exampleInputEmail1" class="form-label">Tên mặt hàng <span class="text-danger">*</span></label>
+                        <label for="exampleInputEmail1" class="form-label">Tên mặt hàng <span
+                                class="text-danger">*</span></label>
                         <input type="text" tabindex="2" class="form-control" name="product_name" required
                             value="{{ $debt->product_name }}" id="exampleInputEmail1" aria-describedby="emailHelp">
-                         <div id="emailHelp" class="form-text">
+                        <div id="emailHelp" class="form-text">
                             <span style="color: red">
                                 @error('product_name')
                                     {{ $message }}
@@ -79,10 +79,11 @@
                     </div>
 
                     <div class="mb-3 col-lg-6">
-                        <label for="exampleInputEmail1" class="form-label">Tổng tiền <span class="text-danger">*</span></label>
+                        <label for="exampleInputEmail1" class="form-label">Tổng tiền <span
+                                class="text-danger">*</span></label>
                         <input type="text" tabindex="9" name="total_price" required value="{{ $debt->total_price }}"
                             class="form-control" id="exampleInputEmail1" aria-describedby="emailHelp">
-                         <div id="emailHelp" class="form-text">
+                        <div id="emailHelp" class="form-text">
                             <span style="color: red">
                                 @error('total_price')
                                     {{ $message }}
@@ -94,18 +95,17 @@
                     <div class="mb-3 col-lg-6">
                         <label for="example-email-input">Hình thức thanh toán <span class="text-danger">*</span></label>
                         <select name="pay_type" tabindex="5" class="form-control">
-                        <option @if($debt->pay_type == 0) selected @endif value="0">Trọn gói</option>
-                        <option @if($debt->pay_type == 1) selected @endif value="1">Theo tháng</option>
-                        <option @if($debt->pay_type == 2) selected @endif value="2">Theo quý</option>
-                        <option @if($debt->pay_type == 3) selected @endif value="3">Theo năm</option>
+                            <option @if ($debt->pay_type == 0) selected @endif value="0">Trọn gói</option>
+                            <option @if ($debt->pay_type == 1) selected @endif value="1">Theo tháng</option>
+                            <option @if ($debt->pay_type == 2) selected @endif value="2">Theo quý</option>
+                            <option @if ($debt->pay_type == 3) selected @endif value="3">Theo năm</option>
                         </select>
                     </div>
 
                     <div class="mb-3 col-lg-6">
                         <label for="example-text-input">Ngày mua <span class="text-danger">*</span></label>
-                                <input type="date" class="form-control @error('start_date') is-invalid @enderror"
-                                    id="example-text-input" name="start_date" placeholder="Skype"
-                                    value="{{$debt->start_date}}">
+                        <input type="date" class="form-control @error('start_date') is-invalid @enderror"
+                            id="example-text-input" name="start_date" placeholder="Skype" value="{{ $debt->start_date }}">
                         <div id="emailHelp" class="form-text">
                             <span style="color: red">
                                 @error('start_date')
@@ -117,9 +117,8 @@
 
                     <div class="mb-3 col-lg-6">
                         <label for="example-text-input">Ngày kết thúc <span class="text-danger">*</span> </label>
-                                <input type="date" class="form-control @error('end_date') is-invalid @enderror"
-                                    id="example-text-input" name="end_date" placeholder="Skype"
-                                    value="{{$debt->end_date}}">
+                        <input type="date" class="form-control @error('end_date') is-invalid @enderror"
+                            id="example-text-input" name="end_date" placeholder="Skype" value="{{ $debt->end_date }}">
                         <div id="emailHelp" class="form-text">
                             <span style="color: red">
                                 @error('end_date')
@@ -132,8 +131,8 @@
 
                     <div class="mb-3 col-lg-6">
                         <label for="example-email-input">Ghi chú <span class="text-danger">*</span></label>
-                                <input type="text" class="form-control @error('note') is-invalid @enderror"
-                                    id="example-email-input" name="note" value="{{$debt->note}}">
+                        <input type="text" class="form-control @error('note') is-invalid @enderror" id="example-email-input"
+                            name="note" value="{{ $debt->note }}">
                     </div>
 
                     <div class="col-lg-12">

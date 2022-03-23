@@ -13,29 +13,59 @@ class CustomerController extends Controller
 
     public function search(Request $request)
     {
-        // dd('ok');
+        $search_name = $request->search_name;
+        $search_phone = $request->search_phone;
+        $potential = $request->potential;
+        $file = $request->file;
 
-            $search_key = $request->search_key;
-            $search_for = $request->search_for;
-            $potential = $request->potential;
-            $file = $request->file;
-            if ($search_for == "name") {
-                $customers = Customers::where('name', 'like', '%' . $search_key . '%')
-                    ->where('potential', $potential)
-                    ->where('file', $file)
-                    ->take(20)
-                    ->get();
-                return view('pages.customers.list')->with(['customers' => $customers]);
-            }
-            if ($search_for == "phone") {
-                // dd($search_key);
-                $customers = Customers::where('phone', 'like', '%' . $search_key . '%')
-                    ->where('potential', $potential)
-                    ->where('file', $file)
-                    ->take(20)
-                    ->get();
-                return view('pages.customers.list')->with(['customers' => $customers]);
-            }
+        if (
+            $search_name != null && $search_phone != null
+        ) {
+            $customers = Customers::where('name', 'like', '%' . $search_name . '%')
+                ->where('phone', 'like', '%' . $search_phone . '%')
+                ->where('potential', $potential)
+                ->where('file', $file)
+                ->take(20)
+                ->get();
+            return view('pages.customers.list')->with(['customers' => $customers]);
+        }
+        if (
+            $search_name == null && $search_phone == null
+        ) {
+            $customers = Customers::where('name', 'like', '%' . $search_name . '%')
+                ->where('name', '')
+                ->where('phone', '')
+                ->where('potential', $potential)
+                ->where('file', $file)
+                ->take(20)
+                ->get();
+            // return view('pages.customers.list')->with(['customers' => $customers, 'fail' => 'Không tìm thấy kết quả phù hợp']);
+
+            return Redirect()->back()->with('fail', 'Không tìm thấy kết quả phù hợp');
+        }
+        if (
+            $search_name != null && $search_phone == null
+        ) {
+
+            $customers = Customers::where('name', 'like', '%' . $search_name . '%')
+                ->where('potential', $potential)
+                ->where('file', $file)
+                ->take(20)
+                ->get();
+            return view('pages.customers.list')->with(['customers' => $customers]);
+            // return Redirect()->back()->with('fail', 'Không tìm thấy kết quả phù hợp');
+        }
+        if (
+            $search_name == null && $search_phone != null
+        ) {
+            $customers = Customers::where('phone', 'like', '%' . $search_phone . '%')
+                ->where('potential', $potential)
+                ->where('file', $file)
+                ->take(20)
+                ->get();
+            return view('pages.customers.list')->with(['customers ' => $customers]);
+        }
+
     }
 
     public function index()
@@ -75,12 +105,12 @@ class CustomerController extends Controller
     {
         //
         $customer = Customers::find($id);
-        return view('pages.customers.edit')->with(['customer' => $customer]);
+        return view('pages.customers.edit')->with(['customer ' => $customer]);
     }
 
     public function update(Request $request, $id)
     {
-        //
+
         $request->validate(
             [
 
@@ -111,7 +141,7 @@ class CustomerController extends Controller
 
             return Redirect()->back()->with('success', 'Cập nhật thành công');
         } else {
-            return Redirect()->back()->with('error', 'Cập nhật thất bại');
+            return Redirect()->back()->with('fail', 'Cập nhật thất bại');
         }
     }
 
@@ -122,7 +152,7 @@ class CustomerController extends Controller
         $debt = Debts::where('customer_id', $id)->get();
         // dd(count($debt));
         if (count($debt) > 0) {
-            return Redirect()->back()->with('error', 'Bản ghi này đang được sử dụng');
+            return Redirect()->back()->with('fail', 'Bản ghi này đang được sử dụng');
         } else {
             $customer = Customers::find($id);
             $customer->delete();

@@ -24,7 +24,6 @@
                 <h1 class="flex-sm-fill h3 my-2">
                     Danh sách công nợ
                 </h1>
-
             </div>
         </div>
     </div>
@@ -84,14 +83,17 @@
                                     </div>
                                 </div>
                                 <div class="col-xs-4 col-sm-4 col-md-4 col-lg-4 mb-2">
-                                    <div style="display: flex; align-items: center; height: 100%;">
-                                        <button class="btn-primary ml-2" id="submit" type="submit"><i class="fas fa-search"></i> Tìm kiếm</button>
-                                        <a href="{{route('debt.index')}}" class="btn-secondary ml-2" style="display: inline-block; padding: 3px 8px" id="reset"><i
-                                                class="fas fa-sync-alt"></i> Trở lại</a>
+                                    <div class="orderby-wrapper__item" >
+                                        <button class="btn-primary button mr-2" id="submit" type="submit"><i class="fas fa-search"></i> <span>Tìm kiếm</span></button>
+                                        <a href="{{route('debt.index')}}" class="button btn-secondary mr-2" style="display: inline-block; padding: 3px 8px" id="reset"><i
+                                                class="fas fa-sync-alt"></i> <span>Trở lại</span></a>
+                                        <a class="dt-button buttons-copy btn btn-html5 btn-sm btn-primary  btn-add mr-2" href="{{ route('debt.create') }}">
+                                            <i class="fas fa-plus"></i>
+                                        </a>
                                     </div>
                                 </div>
-                                <div class="col-xs-4 col-sm-4 col-md-4 col-lg-4 mb-2">
-                                    <div style="display: flex; align-items: center; height: 100%;">
+                                <div class="col-xs-4 col-sm-4 col-md-4 col-lg-4 mb-2 orderby-wrapper__none">
+                                    <div class="orderby-wrapper__item">
                                         <a class="dt-button buttons-copy btn btn-html5 btn-sm btn-primary" href="{{ route('debt.create') }}">
                                             Thêm
                                         </a>

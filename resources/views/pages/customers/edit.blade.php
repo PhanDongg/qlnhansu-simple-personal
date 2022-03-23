@@ -109,7 +109,7 @@
 
                     <div class="mb-3 col-lg-6">
                         <label for="exampleInputEmail1" class="form-label">Khách hàng tiềm năng</label>
-                            <select name="loai_nhan_vien" tabindex="5" class="form-control" required value="{{ old('') }}"
+                            <select name="potential" tabindex="5" class="form-control" required value="{{ old('') }}"
                                 id="">
                                 <option @if($customer->potential == 0) selected @endif value="0">Không</option>
                                 <option @if($customer->potential == 1) selected @endif  value="1">Có</option>
@@ -119,10 +119,10 @@
 
                     <div class="mb-3 col-lg-6">
                         <label for="exampleInputEmail1" class="form-label">Tệp khách hàng</label>
-                            <select name="loai_nhan_vien" tabindex="5" class="form-control" required value="{{ old('loai_nhan_vien') }}"
+                            <select name="file" tabindex="5" class="form-control" required value="{{ old('loai_nhan_vien') }}"
                                 id="">
-                                <option @if($customer->potential == 0) selected @endif value="0">Trong nước</option>
-                                <option @if($customer->potential == 1) selected @endif  value="1">Quốc tế</option>
+                                <option @if($customer->file == 0) selected @endif value="0">Trong nước</option>
+                                <option @if($customer->file == 1) selected @endif  value="1">Quốc tế</option>
                             </select>
                         <div id="emailHelp" class="form-text"></div>
                     </div>

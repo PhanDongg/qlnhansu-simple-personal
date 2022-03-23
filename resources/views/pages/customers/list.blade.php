@@ -23,7 +23,6 @@
                 <h1 class="flex-sm-fill h3 my-2">
                     Danh sách khách hàng
                 </h1>
-
             </div>
         </div>
     </div>
@@ -40,18 +39,17 @@
                             <div class="row">
                                 <div class="col-xs-4 col-sm-4 col-md-4 col-lg-4 mb-2">
                                     <div class="form-group">
-                                        <label for="">Từ khóa:</label><br>
-                                        <input type="text" class="orderby form-control" id="search-key" value="{{ request()->name }}" name="search_key"
-                                            placeholder="Nhập từ khóa tìm kiếm">
-                                        </div>
+                                        <label for="">Tên khách hàng</label><br>
+                                        <input type="text" class="orderby form-control" value="{{ request()->name }}" name="search_name"
+                                            placeholder="Nhập tên khách hàng">
                                     </div>
+                                </div>
+
                                 <div class="col-xs-4 col-sm-4 col-md-4 col-lg-4 mb-2">
                                     <div class="form-group">
-                                        <label for="">Tìm kiến theo:</label><br>
-                                        <select name="search_for" id="search_for" class="orderby form-control"">
-                                            <option value="name">Tên</option>
-                                            <option value="phone">Số điện thoại</option>
-                                        </select>
+                                        <label for="">Số điện thoại</label><br>
+                                        <input type="text" class="orderby form-control" value="{{ request()->name }}" name="search_phone"
+                                            placeholder="Nhập số điện thoại">
                                     </div>
                                 </div>
 
@@ -74,15 +72,20 @@
                                         </select>
                                     </div>
                                 </div>
-                                <div class="col-xs-4 col-sm-4 col-md-4 col-lg-4 mb-2">
-                                    <div style="height: 100%; display: flex; align-items: center">
 
-                                        <button class="btn-primary ml-2" id="submit"><i class="fas fa-search"></i> Tìm kiếm</button>
-                                        <a href="{{route('customer.index')}}" class="btn-secondary ml-2" style="display: inline-block; padding: 3px 8px" id="reset"><i
-                                                class="fas fa-sync-alt"></i> Reset</a>
-                                        </div>
-                                    </div>
                                 <div class="col-xs-4 col-sm-4 col-md-4 col-lg-4 mb-2">
+                                    <div class="orderby-wrapper__item">
+
+                                        <button class="btn-primary button mr-2" id="submit"><i class="fas fa-search"></i> <span>Tìm kiếm</span></button>
+                                        <a href="{{route('customer.index')}}" class="button btn-secondary mr-2" style="display: inline-block; padding: 3px 8px" id="reset"><i
+                                                class="fas fa-sync-alt"></i> <span>Reset</span></a>
+                                        <a class="dt-button buttons-copy btn btn-html5 btn-sm btn-primary  btn-add mr-2" href="{{ route('customer.create') }}">
+                                            <i class="fas fa-plus"></i>
+                                        </a>
+                                    </div>
+                                </div>
+
+                                <div class="col-xs-4 col-sm-4 col-md-4 col-lg-4 mb-2 orderby-wrapper__none">
                                     <div style="height: 100%; display: flex; align-items: center">
                                     <a class="dt-button buttons-copy btn btn-html5 btn-sm btn-primary" href="{{ route('customer.create') }}">
                                         Thêm
@@ -90,19 +93,19 @@
                                     </div>
                                 </div>
                             </div>
-                            </div>
+                        </div>
                     </form>
                 </div>
-
             </div>
             <div class="col-xs-6 col-sm-6 col-md-6 col-lg-6" style="padding: 0px 20px">
                 @if (Session::has('success'))
                     <h3 style="color: blue; font-size: 15px !important;">{{ Session::get('success') }}</h3>
                 @endif
-                @if (Session::has('error'))
-                    <h3 style="color: red; font-size: 15px !important;">{{ Session::get('error') }}</h3>
+                @if (Session::has('fail'))
+                    <h3 style="color: red; font-size: 15px !important;">{{ Session::get('fail') }}</h3>
                 @endif
             </div>
+
             <div class="block-content ">
                 <!-- DataTables init on table by adding .js-dataTable-full class, functionality is initialized in js/pages/tables_datatables.js -->
                 <table class="table table-bordered table-striped table-vcenter ">

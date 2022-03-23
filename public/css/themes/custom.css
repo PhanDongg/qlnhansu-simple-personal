@@ -2,3 +2,25 @@
 .orderby-wrapper {
     display: flex;
 }
+.orderby-wrapper__item{
+    display: flex;
+    align-items: center;
+    height: 100%;
+}
+
+.btn-add {
+    display: none;
+}
+
+
+@media only screen and (max-width: 1120px) {
+ .orderby-wrapper__item .button span {
+     display: none;
+ }
+ .orderby-wrapper__none {
+     display: none;
+ }
+ .btn-add {
+     display: block;
+ }
+}
