@@ -43,7 +43,7 @@
                                 <div class="col-xs-4 col-sm-4 col-md-4 col-lg-4 mb-2">
                                     <div class="form-group">
                                         <label for="">Tên khách hàng:</label> <br>
-                                        <select name="customer" id="customer" class="orderby form-control">
+                                        <select name="search_customer" id="customer" class="orderby form-control">
                                             @foreach ($customers as $customer )
                                             <option value="{{$customer->id}}">{{$customer->name}}</option>
                                             @endforeach
@@ -53,7 +53,7 @@
                                 <div class="col-xs-4 col-sm-4 col-md-4 col-lg-4 mb-2">
                                     <div class="form-group">
                                         <label for="">Hình thức thanh toán:</label> <br>
-                                        <select name="pay_type" id="potential" class="orderby form-control" >
+                                        <select name="search_pay_type" id="potential" class="orderby form-control" >
                                             <option value="0">Trọn gói</option>
                                             <option value="1">Theo tháng</option>
                                             <option value="2">Theo quý</option>
@@ -64,19 +64,19 @@
                                 <div class="col-xs-4 col-sm-4 col-md-4 col-lg-4 mb-2">
                                     <div class="form-group">
                                         <label for="">Ngày mua</label><br>
-                                        <input type="date" class="orderby form-control" id="" value="" name="start_date">
+                                        <input type="date" class="orderby form-control" id="" value="" name="search_start_date">
                                     </div>
                                 </div>
                                 <div class="col-xs-4 col-sm-4 col-md-4 col-lg-4 mb-2">
                                     <div class="form-group">
                                         <label for="">Ngày kết thúc</label><br>
-                                        <input type="date" class="orderby form-control" id="" value="" name="end_date">
+                                        <input type="date" class="orderby form-control" id="" value="" name="search_end_date">
                                     </div>
                                 </div>
                                 <div class="col-xs-4 col-sm-4 col-md-4 col-lg-4 mb-2">
                                     <div class="form-group">
                                         <label for="">Trạng thái</label> <br>
-                                        <select name="customer_id" id="potential" class="orderby form-control">
+                                        <select name="search_status" id="potential" class="orderby form-control">
                                             <option value="0">Đóng</option>
                                             <option value="1">Mở</option>
                                         </select>
@@ -115,71 +115,75 @@
             </div>
             <div class="block-content ">
                 <!-- DataTables init on table by adding .js-dataTable-full class, functionality is initialized in js/pages/tables_datatables.js -->
-                <table class="table table-bordered table-striped table-vcenter ">
-                    <thead>
-                        <tr>
-                            <th class="text-center">#</th>
-                            <th>Tên khách hàng</th>
-                            <th>Tên mặt hàng</th>
-                            <th>Tổng số tiền</th>
-                            <th>Hình thức thanh toán</th>
-                            <th>Ngày mua</th>
-                            <th>Ngày kết thúc</th>
-                            <th>Ghi chú</th>
-                            <th>Trạng thái</th>
-                            <th>Hành động</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        @foreach ($debts as $debt)
+                <div class="table-responsive">
+                    <table class="table table-bordered table-striped table-vcenter ">
+                        <thead>
                             <tr>
-                                <td class="text-center">{{ $debt->id }}</td>
-                                <td class="">
-                                    {{ $debt->customer->name }}
-                                </td>
-                                <td class="d-none d-sm-table-cell">
-                                    {{ $debt->product_name }}
-                                </td>
-                                <td>
-                                    {{ $debt->total_price }}
-                                </td>
-                                <td>
-                                    @if($debt->pay_type  == '0') Trọn gói @endif
-                                    @if($debt->pay_type  == '1') Theo quý @endif
-                                    @if($debt->pay_type  == '2') Theo tháng @endif
-                                    @if($debt->pay_type  == '3') Theo năm @endif
-                                </td>
-                                <td>
-                                    {{ $debt->start_date }}
-                                </td>
-                                <td>
-                                    {{ $debt->end_date }}
-                                </td>
-                                <td>
-                                    {{ $debt->note }}
-                                </td>
-                                <td>
-                                    {{ $debt->status == "0" ? "Đóng" : "Mở" }}
-                                </td>
-                                <td>
-                                    <a class="dt-button buttons-copy btn btn-html5 btn-sm btn-primary"
-                                        href="{{ route('debt.edit', $debt->id) }}">
-                                        Edit
-                                    </a>
-                                    <form action="{{ route('debt.destroy', $debt->id) }}" method="post">
-                                        @csrf
-                                        @method("DELETE")
-                                        <button style="margin-top: 5px" type="submit"
-                                            class="dt-button buttons-copy btn btn-html5 btn-sm btn-primary">
-                                            Delete
-                                        </button>
-                                    </form>
-                                </td>
-
+                                <th class="text-center">#</th>
+                                <th>Tên khách hàng</th>
+                                <th>Tên mặt hàng</th>
+                                <th>Tổng số tiền</th>
+                                <th>Hình thức thanh toán</th>
+                                <th>Ngày mua</th>
+                                <th>Ngày kết thúc</th>
+                                <th>Ghi chú</th>
+                                <th>Trạng thái</th>
+                                <th>Hành động</th>
                             </tr>
-                        @endforeach
-                    </tbody>
-                </table>
+                        </thead>
+                        <tbody>
+                            @foreach ($debts as $debt)
+                                <tr>
+                                    <td class="text-center">{{ $debt->id }}</td>
+                                    <td class="">
+                                        {{ $debt->customer->name }}
+                                    </td>
+                                    <td class="d-none d-sm-table-cell">
+                                        {{ $debt->product_name }}
+                                    </td>
+                                    <td>
+                                        {{ $debt->total_price }}
+                                    </td>
+                                    <td>
+                                        @if($debt->pay_type  == '0') Trọn gói @endif
+                                        @if($debt->pay_type  == '1') Theo quý @endif
+                                        @if($debt->pay_type  == '2') Theo tháng @endif
+                                        @if($debt->pay_type  == '3') Theo năm @endif
+                                    </td>
+                                    <td>
+                                        {{ $debt->start_date }}
+                                    </td>
+                                    <td>
+                                        {{ $debt->end_date }}
+                                    </td>
+                                    <td>
+                                        {{ $debt->note }}
+                                    </td>
+                                    <td>
+                                        {{ $debt->status == "0" ? "Đóng" : "Mở" }}
+                                    </td>
+                                    <td>
+
+                                            <a class="dt-button buttons-copy btn btn-html5 btn-sm btn-primary table-btn"
+                                                href="{{ route('debt.edit', $debt->id) }}">
+                                                <i class="fas fa-pen"></i>
+                                            </a>
+                                            <form action="{{ route('debt.destroy', $debt->id) }}" method="post">
+                                                @csrf
+                                                @method("DELETE")
+                                                <button style="margin-top: 5px" type="submit"
+                                                    class="dt-button buttons-copy btn btn-html5 btn-sm btn-danger table-btn">
+                                                    <i class="fas fa-trash"></i>
+                                                </button>
+                                            </form>
+
+                                    </td>
+
+                                </tr>
+                            @endforeach
+                        </tbody>
+                    </table>
+                </div>
             </div>
         </div>
         <!-- END Dynamic Table Full -->

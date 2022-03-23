@@ -11,11 +11,13 @@ class DebtController extends Controller
 {
     public function search(Request $request)
     {
-        $customer_id = $request->customer;
-        $pay_type = $request->pay_type;
-        $start_date = $request->start_date;
-        $end_date = $request->end_date;
-        $status = $request->status;
+        $customer_id = $request->search_customer;
+        $pay_type = $request->search_pay_type;
+        $start_date = $request->search_start_date;
+        $end_date = $request->search_end_date;
+        $status = $request->search_status;
+
+        // dd($request->all());
 
         if ($start_date == null && $end_date != null) {
 
@@ -25,7 +27,11 @@ class DebtController extends Controller
                 ->take(20)
                 ->get();
             $customers = Customers::all();
-            return view('pages.debts.list')->with(['debts' => $debts, 'customers' => $customers]);
+            if (count($debts) == 0) {
+                return Redirect()->back()->with('fail', 'Không tìm thấy kết quả phù hợp');
+            } else {
+                return view('pages.debts.list')->with(['debts' => $debts, 'customers' => $customers]);
+            }
         }
         if ($end_date == null && $start_date != null) {
             $debts = Debts::where('customer_id', $customer_id)
@@ -34,7 +40,11 @@ class DebtController extends Controller
                 ->take(20)
                 ->get();
             $customers = Customers::all();
-            return view('pages.debts.list')->with(['debts' => $debts, 'customers' => $customers]);
+            if (count($debts) == 0) {
+                return Redirect()->back()->with('fail', 'Không tìm thấy kết quả phù hợp');
+            } else {
+                return view('pages.debts.list')->with(['debts' => $debts, 'customers' => $customers]);
+            }
         }
         if ($end_date == null && $start_date == null) {
             $debts = Debts::where('customer_id', $customer_id)
@@ -43,7 +53,12 @@ class DebtController extends Controller
                 ->get();
             // dd($debts);
             $customers = Customers::all();
-            return view('pages.debts.list')->with(['debts' => $debts, 'customers' => $customers]);
+            if (count($debts) == 0) {
+                return Redirect()->back()->with('fail', 'Không tìm thấy kết quả phù hợp');
+            } else {
+                return view('pages.debts.list')->with(['debts' => $debts, 'customers' => $customers]);
+            }
+
         }
     }
 

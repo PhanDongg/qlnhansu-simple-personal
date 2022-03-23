@@ -37,7 +37,7 @@
                         @csrf
                         <div class="orderby-wrapper">
                             <div class="row">
-                                <div class="col-xs-4 col-sm-4 col-md-4 col-lg-4 mb-2">
+                                <div class="col-xs-4 col-sm-4 col-md-4 col-lg-4 ">
                                     <div class="form-group">
                                         <label for="">Tên khách hàng</label><br>
                                         <input type="text" class="orderby form-control" value="{{ request()->name }}" name="search_name"
@@ -45,7 +45,7 @@
                                     </div>
                                 </div>
 
-                                <div class="col-xs-4 col-sm-4 col-md-4 col-lg-4 mb-2">
+                                <div class="col-xs-4 col-sm-4 col-md-4 col-lg-4 ">
                                     <div class="form-group">
                                         <label for="">Số điện thoại</label><br>
                                         <input type="text" class="orderby form-control" value="{{ request()->name }}" name="search_phone"
@@ -53,39 +53,41 @@
                                     </div>
                                 </div>
 
-                                <div class="col-xs-4 col-sm-4 col-md-4 col-lg-4 mb-2">
+                                <div class="col-xs-4 col-sm-4 col-md-4 col-lg-4 ">
                                     <div class="form-group">
                                         <label for="">Khách hàng tiềm năng:</label><br>
-                                        <select name="potential" id="potential" class="orderby form-control" ">
+                                        <select name="search_potential" id="potential" class="orderby form-control" ">
                                             <option value="1">Có tiềm năng</option>
                                             <option value="0">Không tiềm năng</option>
                                         </select>
                                     </div>
                                 </div>
 
-                                <div class="col-xs-4 col-sm-4 col-md-4 col-lg-4 mb-2">
+                                <div class="col-xs-4 col-sm-4 col-md-4 col-lg-4 ">
                                     <div class="form-group">
                                         <label for="">Tệp khách hàng:</label><br>
-                                        <select name="file" id="file" class="orderby form-control" style="height: auto">
+                                        <select name="search_file" id="file" class="orderby form-control" style="height: auto">
                                             <option value="0">Trong nước</option>
                                             <option value="1">Quốc tế</option>
                                         </select>
                                     </div>
                                 </div>
 
-                                <div class="col-xs-4 col-sm-4 col-md-4 col-lg-4 mb-2">
+                                <div class="col-xs-4 col-sm-4 col-md-4 col-lg-4 ">
                                     <div class="orderby-wrapper__item">
 
-                                        <button class="btn-primary button mr-2" id="submit"><i class="fas fa-search"></i> <span>Tìm kiếm</span></button>
-                                        <a href="{{route('customer.index')}}" class="button btn-secondary mr-2" style="display: inline-block; padding: 3px 8px" id="reset"><i
-                                                class="fas fa-sync-alt"></i> <span>Reset</span></a>
-                                        <a class="dt-button buttons-copy btn btn-html5 btn-sm btn-primary  btn-add mr-2" href="{{ route('customer.create') }}">
-                                            <i class="fas fa-plus"></i>
-                                        </a>
+                                            <button class="btn-primary button mr-2" id="submit"><i class="fas fa-search"></i> <span>Tìm kiếm</span></button>
+                                            <a href="{{route('customer.index')}}" class="button btn-secondary mr-2" style="display: inline-block; padding: 3px 8px" id="reset"><i
+                                                    class="fas fa-sync-alt"></i> <span>Reset</span></a>
+                                            <a class="dt-button buttons-copy btn btn-html5 btn-sm btn-primary btn-add mr-2" href="{{ route('customer.create') }}">
+                                                <i class="fas fa-plus"></i>
+                                            </a>
+
                                     </div>
                                 </div>
 
-                                <div class="col-xs-4 col-sm-4 col-md-4 col-lg-4 mb-2 orderby-wrapper__none">
+                                <div class="col-xs-4 col-sm-4 col-md-4 col-lg-4  orderby-wrapper__none">
+
                                     <div style="height: 100%; display: flex; align-items: center">
                                     <a class="dt-button buttons-copy btn btn-html5 btn-sm btn-primary" href="{{ route('customer.create') }}">
                                         Thêm
@@ -108,64 +110,66 @@
 
             <div class="block-content ">
                 <!-- DataTables init on table by adding .js-dataTable-full class, functionality is initialized in js/pages/tables_datatables.js -->
-                <table class="table table-bordered table-striped table-vcenter ">
-                    <thead>
-                        <tr>
-                            <th class="text-center">#</th>
-                            <th>Họ tên</th>
-                            <th>Số điện thoại</th>
-                            <th>Email</th>
-                            <th>Skype</th>
-                            <th>Địa chỉ</th>
-                            <th>Khách hàng tiềm năng</th>
-                            <th>Tệp khách hàng</th>
-                            <th>Hành động</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        @foreach ($customers as $customer)
+                <div class="table-responsive">
+                    <table class="table table-bordered table-striped table-vcenter ">
+                        <thead>
                             <tr>
-                                <td class="text-center">{{ $customer->id }}</td>
-                                <td class="">
-                                    {{ $customer->name }}
-                                </td>
-                                <td class="d-none d-sm-table-cell">
-                                    {{ $customer->phone }}
-                                </td>
-                                <td>
-                                    {{ $customer->email }}
-                                </td>
-                                <td>
-                                    {{  $customer->skype}}
-                                </td>
-                                <td>
-                                    {{ $customer->address }}
-                                </td>
-                                <td>
-                                    {{ $customer->potential == 0 ? "Không" : "Có" }}
-                                </td>
-                                <td>
-                                    {{ $customer->file == 0 ? "Trong nước" : "Quốc tế" }}
-                                </td>
-                                <td>
-                                    <a class="dt-button buttons-copy btn btn-html5 btn-sm btn-primary"
-                                        href="{{ route('customer.edit', $customer->id) }}">
-                                        Edit
-                                    </a>
-                                    <form action="{{ route('customer.destroy', $customer->id) }}" method="post">
-                                        @csrf
-                                        @method("DELETE")
-                                        <button style="margin-top: 5px" type="submit"
-                                            class="dt-button buttons-copy btn btn-html5 btn-sm btn-primary">
-                                            Delete
-                                        </button>
-                                    </form>
-                                </td>
-
+                                <th class="text-center">#</th>
+                                <th>Họ tên</th>
+                                <th>Số điện thoại</th>
+                                <th>Email</th>
+                                <th>Skype</th>
+                                <th>Địa chỉ</th>
+                                <th>Khách hàng tiềm năng</th>
+                                <th>Tệp khách hàng</th>
+                                <th>Hành động</th>
                             </tr>
-                        @endforeach
-                    </tbody>
-                </table>
+                        </thead>
+                        <tbody>
+                            @foreach ($customers as $customer)
+                                <tr>
+                                    <td class="text-center">{{ $customer->id }}</td>
+                                    <td class="">
+                                        {{ $customer->name }}
+                                    </td>
+                                    <td class="d-none d-sm-table-cell">
+                                        {{ $customer->phone }}
+                                    </td>
+                                    <td>
+                                        {{ $customer->email }}
+                                    </td>
+                                    <td>
+                                        {{  $customer->skype}}
+                                    </td>
+                                    <td>
+                                        {{ $customer->address }}
+                                    </td>
+                                    <td>
+                                        {{ $customer->potential == 0 ? "Không" : "Có" }}
+                                    </td>
+                                    <td>
+                                        {{ $customer->file == 0 ? "Trong nước" : "Quốc tế" }}
+                                    </td>
+                                    <td>
+                                        <a class="dt-button buttons-copy btn btn-html5 btn-sm btn-primary"
+                                            href="{{ route('customer.edit', $customer->id) }}">
+                                           <i class="fas fa-pen"></i>
+                                        </a>
+                                        <form action="{{ route('customer.destroy', $customer->id) }}" method="post">
+                                            @csrf
+                                            @method("DELETE")
+                                            <button style="margin-top: 5px" type="submit"
+                                                class="dt-button buttons-copy btn btn-html5 btn-sm btn-danger">
+                                                <i class="fas fa-trash"></i>
+                                            </button>
+                                        </form>
+                                    </td>
+
+                                </tr>
+                            @endforeach
+                        </tbody>
+                    </table>
+                </div>
             </div>
         </div>
         <!-- END Dynamic Table Full -->

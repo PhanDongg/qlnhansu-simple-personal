@@ -15,8 +15,8 @@ class CustomerController extends Controller
     {
         $search_name = $request->search_name;
         $search_phone = $request->search_phone;
-        $potential = $request->potential;
-        $file = $request->file;
+        $potential = $request->search_potential;
+        $file = $request->search_file;
 
         if (
             $search_name != null && $search_phone != null
@@ -27,43 +27,50 @@ class CustomerController extends Controller
                 ->where('file', $file)
                 ->take(20)
                 ->get();
-            return view('pages.customers.list')->with(['customers' => $customers]);
+            if (count($customers) == 0) {
+                // dd('ok');
+                return Redirect()->back()->with('fail', 'Không tìm thấy kết quả phù hợp');
+            } else {
+                return view('pages.customers.list')->with(['customers' => $customers]);
+            }
         }
         if (
             $search_name == null && $search_phone == null
         ) {
-            $customers = Customers::where('name', 'like', '%' . $search_name . '%')
-                ->where('name', '')
-                ->where('phone', '')
-                ->where('potential', $potential)
-                ->where('file', $file)
-                ->take(20)
-                ->get();
             // return view('pages.customers.list')->with(['customers' => $customers, 'fail' => 'Không tìm thấy kết quả phù hợp']);
-
             return Redirect()->back()->with('fail', 'Không tìm thấy kết quả phù hợp');
         }
         if (
             $search_name != null && $search_phone == null
         ) {
-
+            // dd($search_name);
             $customers = Customers::where('name', 'like', '%' . $search_name . '%')
                 ->where('potential', $potential)
                 ->where('file', $file)
                 ->take(20)
                 ->get();
-            return view('pages.customers.list')->with(['customers' => $customers]);
+            if (count($customers) == 0) {
+                // dd('ok');
+                return Redirect()->back()->with('fail', 'Không tìm thấy kết quả phù hợp');
+            } else {
+                return view('pages.customers.list')->with(['customers' => $customers]);
+            }
             // return Redirect()->back()->with('fail', 'Không tìm thấy kết quả phù hợp');
         }
         if (
             $search_name == null && $search_phone != null
         ) {
+            // dd($search_phone);
             $customers = Customers::where('phone', 'like', '%' . $search_phone . '%')
                 ->where('potential', $potential)
                 ->where('file', $file)
                 ->take(20)
                 ->get();
-            return view('pages.customers.list')->with(['customers ' => $customers]);
+            if (count($customers) == 0) {
+                return Redirect()->back()->with('fail', 'Không tìm thấy kết quả phù hợp');
+            } else {
+                return view('pages.customers.list')->with(['customers ' => $customers]);
+            }
         }
 
     }
