@@ -55,7 +55,7 @@
                                             <!-- Sign In Form -->
                                             <!-- jQuery Validation (.js-validation-signin class is initialized in js/pages/op_auth_signin.min.js which was auto compiled from _es6/pages/op_auth_signin.js) -->
                                             <!-- For more info and examples you can check out https://github.com/jzaefferer/jquery-validation -->
-                                            <form class="js-validation-signin" action="{{url('admin/login-nhanvien')}}" method="POST">
+                                            <form class="js-validation-signin" action="{{url('admin/login-employee')}}" method="POST">
                                                 {{csrf_field()}}
                                                 <div class="py-3">
                                                     <div class="form-group">

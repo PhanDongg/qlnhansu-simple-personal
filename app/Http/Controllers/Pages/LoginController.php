@@ -22,9 +22,9 @@ class LoginController extends Controller
                 ], [
             'required' => 'Trường này bắt buộc',
         ]);
-        // dd($credentials);
-        if (Auth::guard('nhanvien')->attempt($credentials)) {
-            return redirect()->intended('/admin/get-view-luongthang');
+        // dd(Auth::guard('employee'));
+        if (Auth::guard('employee')->attempt($credentials)) {
+            return redirect()->intended('/admin/get-view-salary');
 
         }
         \Session::flash('warning', 'Thông tin tài khoản không chính xác.');

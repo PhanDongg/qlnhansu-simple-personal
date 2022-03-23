@@ -36,13 +36,13 @@
         <div class="block block-rounded" style="overflow-x: auto">
             <div class="block-header">
                 <div class="">
-                    <form action="{{ route('viewLuong') }}" class="tree-most" method="get">
+                    <form action="{{ route('view.salary') }}" class="tree-most" method="get">
                         @csrf
                         <div class="orderby-wrapper">
                             <label for="">Tháng:</label>
-                            <select name="thang" id="thang" style="height: 30px">
-                                @if (request()->thang)
-                                    <option value="{{ request()->thang }}">{{ request()->thang }}</option>
+                            <select name="month" id="month" style="height: 30px">
+                                @if (request()->month)
+                                    <option value="{{ request()->month }}">{{ request()->month }}</option>
                                 @endif
                                 <option value=""></option>
                                 @for ($i = 1; $i <= 12; $i++)
@@ -52,9 +52,9 @@
                                 @endfor
                             </select>
                             <label for="">Năm:</label>
-                            <select name="nam" id="nam" style="height: 30px">
-                                @if (request()->nam)
-                                    <option value="{{ request()->nam }}">{{ request()->nam }}</option>
+                            <select name="year" id="year" style="height: 30px">
+                                @if (request()->year)
+                                    <option value="{{ request()->year }}">{{ request()->year }}</option>
                                 @endif
                                 <option value=""></option>
                                 @for ($i = -2; $i <= 2; $i++)
@@ -72,11 +72,11 @@
                 </div>
             </div>
             <div class="col-xs-6 col-sm-6 col-md-6 col-lg-6" style="padding: 0px 20px">
-                @if (Session::has('thanhcong'))
-                    <h3 style="color: blue; font-size: 15px !important;">{{ Session::get('thanhcong') }}</h3>
+                @if (Session::has('success'))
+                    <h3 style="color: blue; font-size: 15px !important;">{{ Session::get('success') }}</h3>
                 @endif
-                @if (Session::has('thatbai'))
-                    <h3 style="color: red; font-size: 15px !important;">{{ Session::get('thatbai') }}</h3>
+                @if (Session::has('error'))
+                    <h3 style="color: red; font-size: 15px !important;">{{ Session::get('error') }}</h3>
                 @endif
             </div>
             <div class="block-content block-content-full">
@@ -98,25 +98,25 @@
                                 <td class="text-center">{{ $lt->id }}</td>
 
                                 <td class="">
-                                    <em class="text-muted">{{ $lt->nhanvien->ho_ten }}</em>
+                                    <em class="text-muted">{{ $lt->employee->name }}</em>
                                 </td>
                                 <td>
-                                    <em class="text-muted">{{ $lt->thang }} </em>
+                                    <em class="text-muted">{{ $lt->month }} </em>
                                 </td>
 
                                 <td>
-                                    <em class="text-muted">{{ $lt->nam }} </em>
+                                    <em class="text-muted">{{ $lt->year }} </em>
                                 </td>
                                 <?php
-                                $data = json_decode($lt->data_luong);
+                                $data = json_decode($lt->data_salary);
                                 ?>
                                 <td>
                                     <em class="text-muted">
-                                        {{ $data->luong_duoc_nhan }}
+                                        {{ $data->received_salary  }}
                                     </em>
                                 </td>
                                 <td style="text-align: center">
-                                    <a style="margin-top: 5px" href="{{ route('showLuong', $lt->id) }}"
+                                    <a style="margin-top: 5px" href="{{ URL::to('admin/create/export', $lt->id)}}"
                                         class="dt-button buttons-copy btn btn-html5 btn-sm btn-primary">
                                         Chi tiết
                                     </a>

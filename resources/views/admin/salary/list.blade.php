@@ -64,6 +64,15 @@
 @endsection
 @section('js_after')
     <script type="text/javascript">
+        window.onload = function() {
+            $.ajaxSetup({
+                headers: {
+                    'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
+                }
+            });
+        }
+    </script>
+    <script type="text/javascript">
         $(document).ready(function() {
             var checkboxAll = $('#selectAll');
             var checkboxItem = $('input[name="options[]"]')
@@ -71,9 +80,9 @@
 
             // checkbox all checked
             checkboxAll.change(function() {
-               var isCheckedAll = $(this).prop('checked');
-               checkboxItem.prop('checked', isCheckedAll);
-               renderCheckAllSubmitBtn();
+                var isCheckedAll = $(this).prop('checked');
+                checkboxItem.prop('checked', isCheckedAll);
+                renderCheckAllSubmitBtn();
             });
 
             // checkbox item checked
@@ -87,14 +96,44 @@
             function renderCheckAllSubmitBtn() {
                 var checkedCount = $('input[name="options[]"]:checked').length;
 
-                if(checkedCount > 0) {
+                if (checkedCount > 0) {
                     checkboxSubmit.removeClass('disabled');
-                }else {
+                } else {
                     checkboxSubmit.addClass('disabled');
 
                 }
             }
-            console.log(checkboxSubmit);
+
+            // checkbox all email
+            $('#checkboxAllEmail').click(function() {
+
+                var allids = [];
+                $('input[name="options[]"]:checked').each(function() {
+                    allids.push($(this).val());
+                })
+
+                $.ajax({
+                    type: "GET",
+                    url: "{{ route('sendmailall')}}",
+                    data: {
+                        options: allids,
+                    },
+                    success:function(response) {
+                        $('#success').html(response);
+                    }
+                }).done(function(data) {
+                    var html_option = '';
+                    if (data) {
+
+                        $('#success').html(data);
+                    }
+                })
+
+                // console.log($('input[name="options[]"]:checked').length);
+                console.log(allids);
+
+            })
+            console.log();
         });
     </script>
 @endsection
@@ -111,6 +150,7 @@
                     Danh sách lương tháng
                 </h1>
             </div>
+            <h3 style="color: blue; font-size: 15px !important; text-align: center" id="success"></h3>
             @if (Session::has('success'))
                 <h3 style="color: blue; font-size: 15px !important; text-align: center">{{ Session::get('success') }}</h3>
             @endif
@@ -125,163 +165,166 @@
     <div class="content">
         <!-- Dynamic Table Full -->
         <div class="block block-rounded" style="overflow-x: auto">
-           <form action="">
-            <div class="block-header">
-                <div class="">
-                    <form action="{{ route('salary.index') }}" class="tree-most" method="get">
-                        @csrf
-                        <div class="orderby-wrapper">
-                            <input type="text" class="orderby" id="name" value="{{ request()->name }}" name="name"
-                                placeholder="Nhập tên">
-                            <label for="">Tháng:</label>
-                            <select name="month" id="month" style="height: 30px">
-                                @if (request()->month)
-                                    <option value="{{ request()->month }}">{{ request()->month }}</option>
-                                @endif
-                                <option value=""></option>
-                                @for ($i = 1; $i <= 12; $i++)
-                                    <option value="{{ $i }}" @if (Carbon::now()->month == $i)  @endif>
-                                        {{ $i }}
-                                    </option>
-                                @endfor
-                            </select>
-                            <label for="">Năm:</label>
-                            <select name="year" id="year" style="height: 30px">
-                                @if (request()->year)
-                                    <option value="{{ request()->year }}">{{ request()->year }}</option>
-                                @endif
-                                <option value=""></option>
-                                @for ($i = -2; $i <= 2; $i++)
-                                    <option value="{{ Carbon::now()->year + $i }}"
-                                        @if (Carbon::now()->year + $i == Carbon::now()->year)  @endif>
-                                        {{ Carbon::now()->year + $i }}
-                                    </option>
-                                @endfor
-                            </select>
-                            <button class="btn-primary ml-2" id="submit"><i class="fas fa-search"></i> Tìm kiếm</button>
-                            <a class="btn-secondary ml-2" href="{{ route('salary.index') }}"
-                                style="display: inline-block; padding: 3px 8px" id="reset"><i class="fas fa-sync-alt"></i>
-                                Reset</a>
-                        </div>
-                    </form>
-                </div>
-                <div>
-                    <a class="dt-button buttons-copy btn btn-html5 btn-sm btn-primary disabled btn-check-submit"
-                        href="{{ route('salary.create') }}" title="Duyệt">
-                        <i class="fas fa-check"></i>
+            <form action="">
+                <div class="block-header">
+                    <div class="">
+                        <form action="{{ route('salary.index') }}" class="tree-most" method="get">
+                            @csrf
+                            <div class="orderby-wrapper">
+                                <input type="text" class="orderby" id="name" value="{{ request()->name }}"
+                                    name="name" placeholder="Nhập tên">
+                                <label for="">Tháng:</label>
+                                <select name="month" id="month" style="height: 30px">
+                                    @if (request()->month)
+                                        <option value="{{ request()->month }}">{{ request()->month }}</option>
+                                    @endif
+                                    <option value=""></option>
+                                    @for ($i = 1; $i <= 12; $i++)
+                                        <option value="{{ $i }}" @if (Carbon::now()->month == $i)  @endif>
+                                            {{ $i }}
+                                        </option>
+                                    @endfor
+                                </select>
+                                <label for="">Năm:</label>
+                                <select name="year" id="year" style="height: 30px">
+                                    @if (request()->year)
+                                        <option value="{{ request()->year }}">{{ request()->year }}</option>
+                                    @endif
+                                    <option value=""></option>
+                                    @for ($i = -2; $i <= 2; $i++)
+                                        <option value="{{ Carbon::now()->year + $i }}"
+                                            @if (Carbon::now()->year + $i == Carbon::now()->year)  @endif>
+                                            {{ Carbon::now()->year + $i }}
+                                        </option>
+                                    @endfor
+                                </select>
+                                <button class="btn-primary ml-2" id="submit"><i class="fas fa-search"></i> Tìm
+                                    kiếm</button>
+                                <a class="btn-secondary ml-2" href="{{ route('salary.index') }}"
+                                    style="display: inline-block; padding: 3px 8px" id="reset"><i
+                                        class="fas fa-sync-alt"></i>
+                                    Reset</a>
+                            </div>
+                        </form>
+                    </div>
+                    <div>
+                        <a class="dt-button buttons-copy btn btn-html5 btn-sm btn-primary disabled btn-check-submit"
+                            title="Duyệt">
+                            <i class="fas fa-check"></i>
+                        </a>
+                        <a class="dt-button buttons-copy btn btn-html5 btn-sm btn-primary disabled btn-check-submit"
+                            id="checkboxAllEmail" title="Gửi mail">
+                            <i class="fas fa-envelope"></i>
+                        </a>
+                    </div>
+                    <a class="dt-button buttons-copy btn btn-html5 btn-sm btn-primary"
+                        href="{{ route('salary.create') }}">
+                        Thêm
                     </a>
-                    <a class="dt-button buttons-copy btn btn-html5 btn-sm btn-primary disabled btn-check-submit"
-                        href="{{ route('salary.create') }}" title="Gửi mail">
-                        <i class="fas fa-envelope"></i>
-                    </a>
                 </div>
-                <a class="dt-button buttons-copy btn btn-html5 btn-sm btn-primary" href="{{ route('salary.create') }}">
-                    Thêm
-                </a>
-            </div>
-            <div class="block-content block-content-full">
-                <!-- DataTables init on table by adding .js-dataTable-full class, functionality is initialized in js/pages/tables_datatables.js -->
-                <table class="table table-bordered table-striped table-vcenter ">
-                    <thead>
-                        <tr>
-                            <th style="text-align: center; align-items: center;">
-                                <span class="custom-checkbox">
-                                    <input type="checkbox" id="selectAll">
-                                    <label for="selectAll"></label>
-                                </span>
-                            </th>
-                            <th class="text-center">#</th>
-                            <th class="d-none d-sm-table-cell">Nhân viên</th>
-                            <th>Tháng</th>
-                            <th>Năm</th>
-                            <th>Tổng lương</th>
-                            <th>Tên chủ tài khoản</th>
-                            <th>Số tài khoản</th>
-                            <th>Chi nhánh</th>
-                            <th style="text-align: center">Lựa chọn</th>
-                            <th style="text-align: center">Export PDF</th>
-                            <th style="text-align: center"></th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        @foreach ($salary as $sal)
+                <div class="block-content block-content-full">
+                    <!-- DataTables init on table by adding .js-dataTable-full class, functionality is initialized in js/pages/tables_datatables.js -->
+                    <table class="table table-bordered table-striped table-vcenter ">
+                        <thead>
                             <tr>
-                                <td style="text-align: center">
+                                <th style="text-align: center; align-items: center;">
                                     <span class="custom-checkbox">
-                                        <input type="checkbox" name="options[]" value="{{ $sal->id }}">
-                                        <label for="checkbox1"></label>
+                                        <input type="checkbox" id="selectAll">
+                                        <label for="selectAll"></label>
                                     </span>
-                                </td>
-                                <td class="text-center">{{ $sal->id }}</td>
-
-                                <td class="">
-                                    <em class="text-muted">{{ $sal->employee->name }}</em>
-                                </td>
-                                <td>
-                                    <em class="text-muted">{{ $sal->month }} </em>
-                                </td>
-
-                                <td>
-                                    <em class="text-muted">{{ $sal->year }} </em>
-                                </td>
-                                <?php
-                                $data = json_decode($sal->data_salary);
-                                ?>
-                                <td>
-                                    <em class="text-muted">
-                                        {{ $data->received_salary }}
-                                    </em>
-                                </td>
-                                <td>
-                                    <em class="text-muted">{{ $sal->employee->account_name }} </em>
-                                </td>
-                                <td>
-                                    <em class="text-muted">{{ $sal->employee->account_number }} </em>
-                                </td>
-                                <td>
-                                    <em class="text-muted">{{ $sal->employee->branch }} </em>
-                                </td>
-                                <td style="text-align: center">
-                                    <a class="dt-button buttons-copy btn btn-html5 btn-sm btn-primary"
-                                        href="{{ route('salary.edit', $sal->id) }}">
-                                        Sửa
-                                    </a>
-                                    <form action="{{ route('salary.destroy', $sal->id) }}" method="post">
-                                        @csrf
-                                        @method("DELETE")
-                                        <button style="margin-top: 5px" type="submit"
-                                            class="dt-button buttons-copy btn btn-html5 btn-sm btn-primary">
-                                            Xóa
-                                        </button>
-                                    </form>
-                                </td>
-                                <td style="text-align: center">
-                                    <a style="margin-top: 5px" href="{{ URL::to('admin/create/export', $sal->id) }}"
-                                        class="dt-button buttons-copy btn btn-html5 btn-sm btn-primary">
-                                        PDF
-                                    </a>
-                                </td>
-                                <td style="text-align: center">
-                                    <div>
-                                        <a style="text-align: center;" href=""
-                                            class="dt-button buttons-copy btn btn-html5 btn-sm btn-primary">
-                                            <i class="fas fa-check"></i>
-                                        </a>
-                                    </div>
-                                    <div>
-                                        <a style="text-align: center; display: inline-block;margin-top: 5px;"
-                                            href="{{ route('sendmail', $sal->id) }}"
-                                            class="dt-button buttons-copy btn btn-html5 btn-sm btn-primary">
-                                            <i class="fas fa-envelope"></i>
-                                        </a>
-                                    </div>
-                                </td>
+                                </th>
+                                <th class="text-center">#</th>
+                                <th class="d-none d-sm-table-cell">Nhân viên</th>
+                                <th>Tháng</th>
+                                <th>Năm</th>
+                                <th>Tổng lương</th>
+                                <th>Tên chủ tài khoản</th>
+                                <th>Số tài khoản</th>
+                                <th>Chi nhánh</th>
+                                <th style="text-align: center">Lựa chọn</th>
+                                <th style="text-align: center">Export PDF</th>
+                                <th style="text-align: center"></th>
                             </tr>
-                        @endforeach
-                    </tbody>
-                </table>
-            </div>
-           </form>
+                        </thead>
+                        <tbody>
+                            @foreach ($salary as $sal)
+                                <tr id="sid{{$sal->id}}">
+                                    <td style="text-align: center">
+                                        <span class="custom-checkbox">
+                                            <input type="checkbox" name="options[]" value="{{ $sal->id }}">
+                                            <label for="checkbox1"></label>
+                                        </span>
+                                    </td>
+                                    <td class="text-center">{{ $sal->id }}</td>
+
+                                    <td class="">
+                                        <em class="text-muted">{{ $sal->employee->name }}</em>
+                                    </td>
+                                    <td>
+                                        <em class="text-muted">{{ $sal->month }} </em>
+                                    </td>
+
+                                    <td>
+                                        <em class="text-muted">{{ $sal->year }} </em>
+                                    </td>
+                                    <?php
+                                    $data = json_decode($sal->data_salary);
+                                    ?>
+                                    <td>
+                                        <em class="text-muted">
+                                            {{ $data->received_salary }}
+                                        </em>
+                                    </td>
+                                    <td>
+                                        <em class="text-muted">{{ $sal->employee->account_name }} </em>
+                                    </td>
+                                    <td>
+                                        <em class="text-muted">{{ $sal->employee->account_number }} </em>
+                                    </td>
+                                    <td>
+                                        <em class="text-muted">{{ $sal->employee->branch }} </em>
+                                    </td>
+                                    <td style="text-align: center">
+                                        <a class="dt-button buttons-copy btn btn-html5 btn-sm btn-primary"
+                                            href="{{ route('salary.edit', $sal->id) }}">
+                                            Sửa
+                                        </a>
+                                        <form action="{{ route('salary.destroy', $sal->id) }}" method="post">
+                                            @csrf
+                                            @method("DELETE")
+                                            <button style="margin-top: 5px" type="submit"
+                                                class="dt-button buttons-copy btn btn-html5 btn-sm btn-primary">
+                                                Xóa
+                                            </button>
+                                        </form>
+                                    </td>
+                                    <td style="text-align: center">
+                                        <a style="margin-top: 5px" href="{{ URL::to('admin/create/export', $sal->id) }}"
+                                            class="dt-button buttons-copy btn btn-html5 btn-sm btn-primary">
+                                            PDF
+                                        </a>
+                                    </td>
+                                    <td style="text-align: center">
+                                        <div>
+                                            <a style="text-align: center;" href=""
+                                                class="dt-button buttons-copy btn btn-html5 btn-sm btn-primary">
+                                                <i class="fas fa-check"></i>
+                                            </a>
+                                        </div>
+                                        <div>
+                                            <a style="text-align: center; display: inline-block;margin-top: 5px;"
+                                                href="{{ route('sendmail', $sal->id) }}"
+                                                class="dt-button buttons-copy btn btn-html5 btn-sm btn-primary">
+                                                <i class="fas fa-envelope"></i>
+                                            </a>
+                                        </div>
+                                    </td>
+                                </tr>
+                            @endforeach
+                        </tbody>
+                    </table>
+                </div>
+            </form>
         </div>
         <!-- END Dynamic Table Full -->
 

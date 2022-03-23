@@ -31,7 +31,7 @@
         <script>window.Laravel = {!! json_encode(['csrfToken' => csrf_token(),]) !!};</script>
     </head>
     <body>
-        @php $nhanvien = \Illuminate\Support\Facades\Auth::guard('nhanvien')->user() @endphp
+        @php $employee = \Illuminate\Support\Facades\Auth::guard('employee')->user() @endphp
         <div id="page-container" class="sidebar-o enable-page-overlay sidebar-dark side-scroll page-header-fixed main-content-narrow">
             <!-- Side Overlay-->
             <aside id="side-overlay" class="font-size-sm">
@@ -162,14 +162,13 @@
                     <div class="content-side">
                         <ul class="nav-main">
                             <li class="nav-main-item open">
-                                <a class="nav-main-link" href="{{ route('viewLuong') }}">
+                                <a class="nav-main-link" href="{{ route('view.salary') }}">
                                     <i class="nav-main-link-icon fas fa-list"></i>
                                     <span class="nav-main-link-name">Danh sách lương tháng</span>
                                 </a>
                             </li>
-
                             <li class="nav-main-item open">
-                                <a class="nav-main-link" href="{{route('view.nhatky')}}">
+                                <a class="nav-main-link" href="{{route('view.diary')}}">
                                     <i class="nav-main-link-icon si si-bulb"></i>
                                     <span class="nav-main-link-name">Nhật ký nghỉ</span>
                                 </a>
@@ -211,16 +210,16 @@
                         <div class="dropdown d-inline-block ml-2">
                             <button type="button" class="btn btn-sm btn-dual d-flex align-items-center" id="page-header-user-dropdown" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
                                 <img class="rounded-circle" src="{{ asset('media/avatars/avatar10.jpg') }}" alt="Header Avatar" style="width: 21px;">
-                                <span class="d-none d-sm-inline-block ml-2">{{$nhanvien->ho_ten}}</span>
+                                <span class="d-none d-sm-inline-block ml-2">{{$employee->name}}</span>
                                 <i class="fa fa-fw fa-angle-down d-none d-sm-inline-block ml-1 mt-1"></i>
                             </button>
                             <div class="dropdown-menu dropdown-menu-md dropdown-menu-right p-0 border-0" aria-labelledby="page-header-user-dropdown">
                                 <div class="p-3 text-center bg-primary-dark rounded-top">
                                     <img class="img-avatar img-avatar48 img-avatar-thumb" src="{{ asset('media/avatars/avatar10.jpg') }}" alt="">
-                                    <p class="mt-2 mb-0 text-white font-w500">{{$nhanvien->email}}</p>
+                                    <p class="mt-2 mb-0 text-white font-w500">{{$employee->email}}</p>
                                 </div>
                                 <div class="p-2">
-                                    <a class="dropdown-item d-flex align-items-center justify-content-between" href="{{route('nv.logout')}}">
+                                    <a class="dropdown-item d-flex align-items-center justify-content-between" href="{{route('logout.employee')}}">
                                         <span class="font-size-sm font-w500">Log Out</span>
                                     </a>
                                 </div>

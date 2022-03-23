@@ -41,8 +41,8 @@ Route::group(['prefix' => 'admin'], function() {
         Route::post('/login',[AuthController::class, 'postLogin']);
 
         // Đăng nhập hệ thống nhân viên
-        Route::get('/login-nhanvien',[LoginController::class, 'getLogin'])->name('nv.login');
-        Route::post('/login-nhanvien',[LoginController::class, 'postLogin']);
+        Route::get('/login-employee',[LoginController::class, 'getLogin'])->name('nv.login');
+        Route::post('/login-employee',[LoginController::class, 'postLogin']);
     });
     Route::group(['middleware' => 'auth'], function() {
 
@@ -82,16 +82,18 @@ Route::group(['prefix' => 'admin'], function() {
 
         Route::get('create', [PDFController::class, 'index']);
         Route::get('/get-sendMail/{id}', [PDFController::class, 'sendMail'])->name('sendmail');
+        Route::get('/get-sendMailAll', [PDFController::class, 'sendMailAll'])->name('sendmailall');
+
     });
-    Route::group(['middleware' => 'auth:nhanvien'], function() {
+    Route::group(['middleware' => 'auth:employee'], function() {
 
         // Đăng xuất hệ thống nhân viên
-        Route::get('logout-nhanvien',[LoginController::class, 'logout'])->name('nv.logout');
+        Route::get('logout-employee',[LoginController::class, 'logout'])->name('logout.employee');
 
-        Route::get('get-view-luongthang', [StaffController::class, 'viewLuong'])->name('viewLuong');
-        Route::get('get-show-luongthang/{id}', [StaffController::class, 'show'])->name('showLuong');
+        Route::get('get-view-salary', [StaffController::class, 'viewSalary'])->name('view.salary');
+        Route::get('get-show-salary/{id}', [StaffController::class, 'showSalary'])->name('show.salary');
 
-        Route::get('get-view-nhatky', [StaffController::class, 'viewNhatKy'])->name('view.nhatky');
+        Route::get('get-view-diary', [StaffController::class, 'viewDiary'])->name('view.diary');
     });
 
 });

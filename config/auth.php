@@ -40,9 +40,9 @@ return [
             'driver' => 'session',
             'provider' => 'users',
         ],
-        'nhanvien' => [
+        'employee' => [
             'driver' => 'session',
-            'provider' => 'nhan_viens',
+            'provider' => 'employees',
         ],
     ],
 
@@ -68,9 +68,9 @@ return [
             'driver' => 'eloquent',
             'model' => App\Models\User::class,
         ],
-        'nhan_viens' => [
+        'employees' => [
             'driver' => 'eloquent',
-            'model' => App\Models\NhanVien::class,
+            'model' => App\Models\Employee::class,
         ],
         // 'users' => [
         //     'driver' => 'database',
@@ -100,8 +100,8 @@ return [
             'expire' => 60,
             'throttle' => 60,
         ],
-        'nhan_viens' => [
-            'provider' => 'nhan_viens',
+        'employees' => [
+            'provider' => 'employees',
             'table' => 'password_resets',
             'expire' => 60,
             'throttle' => 60,

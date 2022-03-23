@@ -44,12 +44,12 @@
         <div class="block block-rounded" style="overflow-x: auto">
             <div class="block-header">
                 <div class="">
-                    <form action="{{ route('view.nhatky') }}" class="tree-most" method="get">
+                    <form action="{{ route('view.diary') }}" class="tree-most" method="get">
                         @csrf
                         <div class="orderby-wrapper">
-                            <select name="thang" class="" style="height: 30px"  value="{{ request()->thang }}" id="thang">
-                                @if (request()->thang)
-                                <option value="{{ request()->thang }}">{{ request()->thang }}</option>
+                            <select name="month" class="" style="height: 30px"  value="{{ request()->month }}" id="month">
+                                @if (request()->month)
+                                <option value="{{ request()->month }}">{{ request()->month }}</option>
                             @endif
                             <option value="">--Chọn tháng--</option>
                                 @for ($i = 1; $i <= 12; $i++)
@@ -59,9 +59,9 @@
                                     </option>
                                 @endfor
                             </select>
-                            <select name="nam" class="" style="height: 30px"  value="{{ request()->nam }}" id="nam">
-                                @if (request()->nam)
-                                <option value="{{ request()->nam }}">{{ request()->nam }}</option>
+                            <select name="year" class="" style="height: 30px"  value="{{ request()->year }}" id="year">
+                                @if (request()->year)
+                                <option value="{{ request()->year }}">{{ request()->year }}</option>
                             @endif
                             <option value="">--Chọn năm--</option>
                                 @for ($i = -2; $i <= 2; $i++)
@@ -72,7 +72,7 @@
                                 @endfor
                             </select>
                             <button class="btn-primary ml-2" id="submit"><i class="fas fa-search"></i>Tính</button>
-                            <a class="btn-secondary ml-2" href="{{route('view.nhatky')}}" style="display: inline-block; padding: 3px 8px" id="reset"><i
+                            <a class="btn-secondary ml-2" href="{{route('view.diary')}}" style="display: inline-block; padding: 3px 8px" id="reset"><i
                                     class="fas fa-sync-alt"></i> Reset</a>
                         </div>
                     </form>
@@ -112,17 +112,17 @@
                             <tr>
                                 <td class="text-center">{{ $list->id }}</td>
                                 <td>
-                                    {{ date('d/m/Y', strtotime($list->thoi_gian_nghi)) }}
+                                    {{ date('d/m/Y', strtotime($list->break_time )) }}
 
                                 </td>
                                 <td>
-                                    {{ $list->so_ngay_nghi }}
+                                    {{ $list->number_days_off  }}
                                 </td>
                                 <td>
-                                    {{ $list->che_do_thai_san }}
+                                    {{ $list->maternity  }}
                                 </td>
                                 <td>
-                                    {{ $list->li_do_nghi }}
+                                    {{ $list->reason_for_leave  }}
                                 </td>
                             </tr>
                         @endforeach
