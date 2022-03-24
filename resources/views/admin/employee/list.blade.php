@@ -56,7 +56,7 @@
                                 <option value="Đã nghỉ việc">Đã nghỉ việc</option>
                             </select>
                             <button class="btn-primary ml-2" id="submit"><i class="fas fa-search"></i> Tìm kiếm</button>
-                            <a class="btn-secondary ml-2" style="display: inline-block; padding: 3px 8px" id="reset"><i
+                            <a class="btn-secondary ml-2" style="display: inline-block; padding: 3px 8px" href="{{route('employee.index')}}" id="reset"><i
                                     class="fas fa-sync-alt"></i> Reset</a>
                         </div>
                     </form>

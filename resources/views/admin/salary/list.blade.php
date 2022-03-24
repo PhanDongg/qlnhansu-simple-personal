@@ -241,6 +241,7 @@
                                 <th>Tên chủ tài khoản</th>
                                 <th>Số tài khoản</th>
                                 <th>Chi nhánh</th>
+                                <th style="text-align: center">Trạng thái</th>
                                 <th style="text-align: center">Lựa chọn</th>
                                 <th style="text-align: center">Export PDF</th>
                                 <th style="text-align: center"></th>
@@ -283,6 +284,11 @@
                                     </td>
                                     <td>
                                         <em class="text-muted">{{ $sal->employee->branch }} </em>
+                                    </td>
+                                    <td style="text-align: center">
+                                        <em class="badge @if($sal->status) badge-info @else badge-danger @endif">
+                                                {{$sal->status_name}}
+                                        </em>
                                     </td>
                                     <td style="text-align: center">
                                         <a class="dt-button buttons-copy btn btn-html5 btn-sm btn-primary"

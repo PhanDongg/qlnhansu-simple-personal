@@ -8,6 +8,10 @@ use Illuminate\Database\Eloquent\Model;
 class Salary extends Model
 {
     use HasFactory;
+
+    const STATUS_ACTIVE = 1;
+    const STATUS_NOT_ACTIVE = 0;
+
     public function employee()
     {
         return $this->belongsTo('App\Models\Employee', 'employee_id', 'id');
@@ -18,7 +22,12 @@ class Salary extends Model
         'employee_id',
         'month',
         'year',
+        'status',
         'data_salary',
+    ];
+
+    protected $appends = [
+        'status_name',
     ];
 
     public static function getListEmployeeNeedCreateSalary($month, $year) {
@@ -30,5 +39,14 @@ class Salary extends Model
         } else {
             return [];
         }
+    }
+
+    public function getStatusNameAttribute()
+    {
+        $status = [
+            self::STATUS_ACTIVE => 'Đã duyệt',
+            self::STATUS_NOT_ACTIVE => 'Chưa duyệt',
+        ];
+        return data_get($status, $this->status);
     }
 }

@@ -48,7 +48,7 @@
                     </div>
                     <div class="mb-3 col-lg-6">
                         <label for="exampleInputEmail1" class="form-label">Tên chủ tài khoản</label>
-                        <input type="text" name="account_name" tabindex="9" required
+                        <input type="text" name="account_name" tabindex="10" required
                             value="{{ old('account_name', $employee->account_name) }}" class="form-control"
                             aria-describedby="emailHelp">
                         <div id="emailHelp" class="form-text"></div>
@@ -68,7 +68,7 @@
                     </div>
                     <div class="mb-3 col-lg-6">
                         <label for="exampleInputEmail1" class="form-label">Số tài khoản </label>
-                        <input type="text" name="account_number" tabindex="10" required
+                        <input type="text" name="account_number" tabindex="11" required
                             value="{{ old('account_number', $employee->account_number) }}" class="form-control"
                             aria-describedby="emailHelp">
                         <div id="emailHelp" class="form-text">
@@ -79,8 +79,6 @@
                             </span>
                         </div>
                     </div>
-
-
                     <div class="mb-3 col-lg-6">
                         <label for="exampleInputEmail1" class="form-label">Email </label>
                         <input type="email" tabindex="3" class="form-control" name="email" required
@@ -89,14 +87,28 @@
                     </div>
                     <div class="mb-3 col-lg-6">
                         <label for="exampleInputEmail1" class="form-label">Chi nhánh</label>
-                        <input type="text" name="branch" tabindex="11" required
+                        <input type="text" name="branch" tabindex="12" required
                             value="{{ old('branch', $employee->branch) }}" class="form-control"
                             aria-describedby="emailHelp">
                         <div id="emailHelp" class="form-text"></div>
                     </div>
                     <div class="mb-3 col-lg-6">
+                        <label for="exampleInputEmail1" class="form-label">Tài khoản đăng nhập</label>
+                        <input type="text" name="username" tabindex="4" required
+                            value="{{ old('username', $employee->username) }}" class="form-control"
+                            aria-describedby="emailHelp">
+                        <div id="emailHelp" class="form-text"></div>
+                    </div>
+                    <div class="mb-3 col-lg-6">
+                        <label for="exampleInputEmail1" class="form-label">Ngày học việc</label>
+                        <input type="date" name="apprentice_day" tabindex="13"
+                            value="{{ old('apprentice_day', $employee->apprentice_day) }}" class="form-control"
+                            aria-describedby="emailHelp">
+                        <div id="emailHelp" class="form-text"></div>
+                    </div>
+                    <div class="mb-3 col-lg-6">
                         <label for="exampleInputEmail1" class="form-label">Mật khẩu mới</label>
-                        <input type="text" tabindex="4" name="password" tabindex="8" value="{{ old('password') }}"
+                        <input type="text" tabindex="4" name="password" tabindex="5" value="{{ old('password') }}"
                             class="form-control" aria-describedby="emailHelp">
                         <div id="emailHelp" class="form-text">
                             <span style="color: red">
@@ -107,17 +119,15 @@
                         </div>
                     </div>
                     <div class="mb-3 col-lg-6">
-                        <label for="exampleInputEmail1" class="form-label">Ngày học việc</label>
-                        <input type="date" name="apprentice_day" tabindex="12"
-                            value="{{ old('apprentice_day', $employee->apprentice_day) }}" class="form-control"
+                        <label for="exampleInputEmail1" class="form-label">Ngày thử việc</label>
+                        <input type="date" name="probation_day" tabindex="14"
+                            value="{{ old('probation_day', $employee->probation_day) }}" class="form-control"
                             aria-describedby="emailHelp">
                         <div id="emailHelp" class="form-text"></div>
                     </div>
-
-
                     <div class="mb-3 col-lg-6">
                         <label for="exampleInputEmail1" class="form-label">Nhập lại mật khẩu </label>
-                        <input type="text" tabindex="5" name="password_confirmation" tabindex="8"
+                        <input type="text" tabindex="5" name="password_confirmation" tabindex="6"
                             value="{{ old('password_confirmation') }}" class="form-control"
                             aria-describedby="emailHelp">
                         <div id="emailHelp" class="form-text">
@@ -129,31 +139,32 @@
                         </div>
                     </div>
                     <div class="mb-3 col-lg-6">
-                        <label for="exampleInputEmail1" class="form-label">Ngày thử việc</label>
-                        <input type="date" name="probation_day" tabindex="13"
-                            value="{{ old('probation_day', $employee->probation_day) }}" class="form-control"
-                            aria-describedby="emailHelp">
-                        <div id="emailHelp" class="form-text"></div>
-                    </div>
-
-
-                    <div class="mb-3 col-lg-6">
-                        <label for="exampleInputEmail1" class="form-label">Ngày sinh</label>
-                        <input type="date" tabindex="6" class="form-control" name="date_of_birth" required
-                            value="{{ old('date_of_birth', $employee->date_of_birth) }}" aria-describedby="emailHelp">
-                        <div id="emailHelp" class="form-text"></div>
-                    </div>
-                    <div class="mb-3 col-lg-6">
                         <label for="exampleInputEmail1" class="form-label">Ngày làm chính thức</label>
-                        <input type="date" name="official_day" tabindex="14"
+                        <input type="date" name="official_day" tabindex="15"
                             value="{{ old('official_day', $employee->official_day) }}" class="form-control"
                             aria-describedby="emailHelp">
                         <div id="emailHelp" class="form-text"></div>
                     </div>
-
+                    <div class="mb-3 col-lg-6">
+                        <label for="exampleInputEmail1" class="form-label">Ngày sinh</label>
+                        <input type="date" tabindex="7" class="form-control" name="date_of_birth" required
+                            value="{{ old('date_of_birth', $employee->date_of_birth) }}" aria-describedby="emailHelp">
+                        <div id="emailHelp" class="form-text"></div>
+                    </div>
+                    <div class="mb-3 col-lg-6">
+                        <label for="exampleInputEmail1" class="form-label">Trạng thái nhân viên</label>
+                        <select name="status" required class="form-control" tabindex="16"
+                            value="{{ old('status', $employee->status) }}" id="">
+                            <option value="{{ $employee->status }}">{{ $employee->status }}</option>
+                            <option value="">--Chọn trạng thái--</option>
+                            <option value="Đang làm việc">Đang làm việc</option>
+                            <option value="Đã nghỉ việc">Đã nghỉ việc</option>
+                        </select>
+                        <div id="emailHelp" class="form-text"></div>
+                    </div>
                     <div class="mb-3 col-lg-6">
                         <label for="exampleInputEmail1" class="form-label">Loại nhân viên</label>
-                        <select name="type_of_employee" tabindex="7" class="form-control" required
+                        <select name="type_of_employee" tabindex="8" class="form-control" required
                             value="{{ old('type_of_employee', $employee->type_of_employee) }}" id="">
                             <option value="{{ $employee->type_of_employee }}">{{ $employee->type_of_employee }}</option>
                             <option value=""></option>
@@ -164,32 +175,22 @@
                         <div id="emailHelp" class="form-text"></div>
                     </div>
                     <div class="mb-3 col-lg-6">
-                        <label for="exampleInputEmail1" class="form-label">Trạng thái nhân viên</label>
-                        <select name="status" required class="form-control" tabindex="15"
-                            value="{{ old('status', $employee->status) }}" id="">
-                            <option value="{{ $employee->status }}">{{ $employee->status }}</option>
-                            <option value="">--Chọn trạng thái--</option>
-                            <option value="Đang làm việc">Đang làm việc</option>
-                            <option value="Đã nghỉ việc">Đã nghỉ việc</option>
-                        </select>
-                        <div id="emailHelp" class="form-text"></div>
-                    </div>
-                    <div class="mb-3 col-lg-6">
-                        <label for="exampleInputEmail1" class="form-label">Chức vụ</label>
-                        <input type="text" class="form-control" tabindex="8" name="position" required
-                            value="{{ old('position', $employee->position) }}" aria-describedby="emailHelp">
-                        <div id="emailHelp" class="form-text"></div>
-                    </div>
-                    <div class="mb-3 col-lg-6">
                         <label for="exampleInputEmail1" class="form-label">Ngày nghỉ việc</label>
-                        <input type="date" tabindex="16" name="quit_job_day"
+                        <input type="date" tabindex="17" name="quit_job_day"
                             value="{{ old('quit_job_day', $employee->quit_job_day) }}" class="form-control"
                             id="exampleInputEmail1" aria-describedby="emailHelp">
                         <div id="emailHelp" class="form-text"></div>
                     </div>
+                    <div class="mb-3 col-lg-6">
+                        <label for="exampleInputEmail1" class="form-label">Chức vụ</label>
+                        <input type="text" class="form-control" tabindex="9" name="position" required
+                            value="{{ old('position', $employee->position) }}" aria-describedby="emailHelp">
+                        <div id="emailHelp" class="form-text"></div>
+                    </div>
+
 
                     <div class="col-lg-12">
-                        <button type="submit" tabindex="16" class="btn btn-primary ">Submit</button>
+                        <button type="submit" tabindex="17" class="btn btn-primary ">Submit</button>
                     </div>
                 </div>
             </form>
