@@ -8,4 +8,14 @@ use Illuminate\Database\Eloquent\Model;
 class WorkDay extends Model
 {
     use HasFactory;
+
+    protected $fillable = [
+        'id',
+        'week',
+        'month',
+        'year',
+        'applicable_date',
+        'end_date',
+        'number_day',
+    ];
 }

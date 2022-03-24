@@ -103,6 +103,11 @@
                         Thêm
                     </a>
                 </div>
+                <div class="col-xs-6 col-sm-6 col-md-6 col-lg-6" style="padding: 0px 20px">
+                    @if (request()->input())
+                        <h3 style="color: blue; font-size: 15px !important;"> Tổng số ngày: ({{$count}})</h3>
+                    @endif
+                </div>
                 <div class="block-content block-content-full">
                     <!-- DataTables init on table by adding .js-dataTable-full class, functionality is initialized in js/pages/tables_datatables.js -->
                     <table class="table table-bordered table-striped table-vcenter ">
@@ -157,27 +162,7 @@
                                             </button>
                                         </form>
                                     </td>
-                                    <td style="text-align: center">
-                                        <a style="margin-top: 5px" href="{{ URL::to('admin/create/export', $wk->id) }}"
-                                            class="dt-button buttons-copy btn btn-html5 btn-sm btn-primary">
-                                            PDF
-                                        </a>
-                                    </td>
-                                    <td style="text-align: center">
-                                        <div>
-                                            <a style="text-align: center;" href=""
-                                                class="dt-button buttons-copy btn btn-html5 btn-sm btn-primary">
-                                                <i class="fas fa-check"></i>
-                                            </a>
-                                        </div>
-                                        <div>
-                                            <a style="text-align: center; display: inline-block;margin-top: 5px;"
-                                                href="{{ route('sendmail', $wk->id) }}"
-                                                class="dt-button buttons-copy btn btn-html5 btn-sm btn-primary">
-                                                <i class="fas fa-envelope"></i>
-                                            </a>
-                                        </div>
-                                    </td>
+
                                 </tr>
                             @endforeach
                         </tbody>

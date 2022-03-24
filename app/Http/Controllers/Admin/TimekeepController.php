@@ -95,15 +95,14 @@ class TimekeepController extends Controller
 
             // Hiện thị theo năm, tên
             else if($request->year and $request->name) {
-                return 1;
-                //  $timekeeps = Timekeep::whereYear('break_time', '=', $request->year)
-                // ->whereHas('employee', function($q) use($request){
-                //     $q->where('name','like','%'.$request->input('name').'%');
-                // })
-                // ->orderby('id','desc')
-                // ->get();
-                // $count = $timekeeps->sum('number_days_off');
-                // return view('admin.timekeep.list', compact('timekeeps','employee','count'))->with('count', $count);
+                 $timekeeps = Timekeep::whereYear('break_time', '=', $request->year)
+                ->whereHas('employee', function($q) use($request){
+                    $q->where('name','like','%'.$request->input('name').'%');
+                })
+                ->orderby('id','desc')
+                ->get();
+                $count = $timekeeps->sum('number_days_off');
+                return view('admin.timekeep.list', compact('timekeeps','employee','count'))->with('count', $count);
             }
         }
         else {
