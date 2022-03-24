@@ -16,6 +16,11 @@ class Customers extends Model
         return $this->hasMany('App\Models\Debts');
     }
 
+    public function mails()
+    {
+        return $this->hasMany('App\Models\Mails');
+    }
+
     protected $fillable = [
         'id',
         'name',

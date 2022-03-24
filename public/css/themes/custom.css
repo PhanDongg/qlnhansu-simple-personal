@@ -24,7 +24,13 @@
     background-color: black;
     color: white
 }
+.row__full-width {
+    width: 100%;
+}
 
+.table__button {
+    display: flex;
+}
 
 @media only screen and (max-width: 1120px) {
  .orderby-wrapper__item .button span {

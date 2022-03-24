@@ -6,6 +6,7 @@ use App\Http\Controllers\Customer;
 use App\Http\Controllers\CustomerController;
 use App\Http\Controllers\DebtController;
 use App\Http\Controllers\LuongThangController;
+use App\Http\Controllers\MailController;
 use App\Http\Controllers\NhanVienController;
 use App\Http\Controllers\NhatKyLuongController;
 use Illuminate\Support\Facades\Route;
@@ -60,6 +61,10 @@ Route::group(['prefix' => 'admin'], function() {
         Route::resource('debt', DebtController::class);
         Route::group(['prefix' => 'debt'], function (): void {
             Route::post('/search', [DebtController::class, 'search'])->name('debt-search');
+        });
+        Route::resource('mail', MailController::class);
+        Route::group(['prefix' => 'mail'], function (): void {
+            Route::post('/search', [MailController::class, 'search'])->name('mail-search');
         });
         // BACH END
 

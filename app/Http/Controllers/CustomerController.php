@@ -79,7 +79,7 @@ class CustomerController extends Controller
     {
         //
 
-        $customers = Customers::orderBy('id', 'desc')->paginate(20);;
+        $customers = Customers::orderBy('id', 'desc')->paginate(20);
         return view('pages.customers.list')->with(['customers' => $customers]);
     }
 

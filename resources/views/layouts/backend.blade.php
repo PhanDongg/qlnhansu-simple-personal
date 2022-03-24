@@ -6,7 +6,7 @@
 
         <title>OneUI - Bootstrap 4 Admin Template &amp; UI Framework</title>
 
-        <meta name="description" content="OneUI - Bootstrap 4 Admin Template &amp; UI Framework created by pixelcave and published on Themeforest">
+         <meta name="description" content="OneUI - Bootstrap 4 Admin Template &amp; UI Framework created by pixelcave and published on Themeforest">
         <meta name="author" content="pixelcave">
         <meta name="robots" content="noindex, nofollow">
 
@@ -29,6 +29,7 @@
 
         <!-- Scripts -->
         <script>window.Laravel = {!! json_encode(['csrfToken' => csrf_token(),]) !!};</script>
+
     </head>
     <body>
         @php $user = \Illuminate\Support\Facades\Auth::user() @endphp
@@ -274,6 +275,7 @@
                             </li>
                             @endif
 
+                            <!-- BACH START -->
                             @if($user->isAdmin() )
                             <li class="nav-main-item {{ request()->is('customer/*', 'customer') ? ' open' : '' }}">
                                 <a class="nav-main-link nav-main-link-submenu" data-toggle="submenu" aria-haspopup="true" aria-expanded="true" href="#">
@@ -317,6 +319,29 @@
                                 </ul>
                             </li>
                             @endif
+
+                            @if($user->isAdmin() )
+                            <li class="nav-main-item {{ request()->is('mail/*', 'mail') ? ' open' : '' }}">
+                                <a class="nav-main-link nav-main-link-submenu" data-toggle="submenu" aria-haspopup="true" aria-expanded="true" href="#">
+                                    <i class="nav-main-link-icon fas fa-user"></i>
+                                    <span class="nav-main-link-name">Mails</span>
+                                </a>
+                                <ul class="nav-main-submenu">
+                                    <li class="nav-main-item">
+                                        <a class="nav-main-link {{\Request::route()->getName() == 'mail.index' ? 'active' : ''}}" href="{{route('mail.index')}}">
+                                            <span class="nav-main-link-name">
+                                                List Mails </span>
+                                        </a>
+                                    </li>
+                                    <li class="nav-main-item">
+                                        <a class="nav-main-link {{\Request::route()->getName() == 'mail.create' ? 'active' : ''}}" href="{{route('mail.create')}}">
+                                            <span class="nav-main-link-name">Add New</span>
+                                        </a>
+                                    </li>
+                                </ul>
+                            </li>
+                            @endif
+                            <!-- BACH END -->
 
                         </ul>
                     </div>
@@ -428,8 +453,12 @@
         <!-- OneUI Core JS -->
         <script src="{{ mix('js/oneui.app.js') }}"></script>
 
+        <script src="{{'/js/plugins/ckeditor/ckeditor.js'}}"></script>
+        <script src="{{'/js/plugins/ckeditor5-classic/build/ckeditor.js'}}"></script>
+        <script src="{{'/js/plugins/ckeditor5-inline/build/ckeditor.js'}}"></script>
+
         <!-- Laravel Scaffolding JS -->
-        <!-- <script src="{{ mix('/js/laravel.app.js') }}"></script> -->
+        <script src="{{ mix('/js/laravel.app.js') }}"></script>
 
         @yield('js_after')
     </body>

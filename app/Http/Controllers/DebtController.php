@@ -120,8 +120,8 @@ class DebtController extends Controller
 
     public function destroy($id)
     {
-        $delete = Debts::find($id)->delete();
-        if ($delete) {
+        $debt = Debts::find($id)->delete();
+        if ($debt) {
             return Redirect()->back()->with('success', 'Xóa thành công');
         } else {
             return Redirect()->back()->with('fail', 'Xóa không thành công');
