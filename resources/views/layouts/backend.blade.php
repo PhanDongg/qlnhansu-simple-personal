@@ -452,10 +452,7 @@
 
         <!-- OneUI Core JS -->
         <script src="{{ mix('js/oneui.app.js') }}"></script>
-
-        <script src="{{'/js/plugins/ckeditor/ckeditor.js'}}"></script>
         <script src="{{'/js/plugins/ckeditor5-classic/build/ckeditor.js'}}"></script>
-        <script src="{{'/js/plugins/ckeditor5-inline/build/ckeditor.js'}}"></script>
 
         <!-- Laravel Scaffolding JS -->
         <script src="{{ mix('/js/laravel.app.js') }}"></script>

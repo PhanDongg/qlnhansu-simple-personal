@@ -18,6 +18,13 @@
 
     <!-- Page JS Code -->
     <script src="{{ asset('js/pages/tables_datatables.js') }}"></script>
+    <script>
+    ClassicEditor
+        .create( document.querySelector( '#editor' ) )
+        .catch( error => {
+            console.error( error );
+        } );
+</script>
 @endsection
 
 @section('content')
@@ -44,7 +51,7 @@
                 <h3 style="color: red; font-size: 15px !important;">{{ Session::get('fail') }}</h3>
             @endif
 
-            <form style="width: 100%" action="{{ route('mail.update', $mail->id) }}" method="post">
+            <form style="width: 100%" action="{{ route('mail.update', 3) }}" method="post">
                 @csrf
                 @method('put')
                 <div class="row">
@@ -52,7 +59,7 @@
                     <div class="mb-3 col-lg-6">
                         <label for="exampleInputEmail1" class="form-label"> Tiêu đề </label>
                         <input type="text" tabindex="2" class="form-control" name="title" required
-                            value="{{ $mail->title }}" id="exampleInputEmail1" aria-describedby="emailHelp">
+                            value="" id="exampleInputEmail1" aria-describedby="emailHelp">
                         <div id="emailHelp" class="form-text">
                             <span style="color: red">
                                 @error('title')
@@ -64,8 +71,9 @@
 
                     <div class="mb-3 col-lg-6">
                         <label for="exampleInputEmail1" class="form-label">Nội dung </label>
-                        <input type="text" tabindex="9" name="content" required value="{{ $mail->content }}"
-                            class="form-control" id="exampleInputEmail1" aria-describedby="emailHelp">
+                        <div id="editor">
+                            <p>Nội dung email.</p>
+                        </div>
                         <div id="emailHelp" class="form-text">
                             <span style="color: red">
                                 @error('content')
@@ -80,12 +88,7 @@
                             <label> Tên khách hàng </label>
                             <div class="custom-control custom-switch custom-control-lg mb-2">
                                 <select name="customer_id" tabindex="5" class="form-control" id="">
-                                    @foreach ($customers as $customer)
-                                        <option @if ($mail->customer->id == $customer->id) selected @endif
-                                            value="{{ $customer->id }}">
-                                            {{ $customer->name }}
-                                        </option>
-                                    @endforeach
+                                   
                                 </select>
                             </div>
                         </div>
