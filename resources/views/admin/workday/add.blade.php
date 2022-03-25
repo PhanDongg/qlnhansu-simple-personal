@@ -1,4 +1,44 @@
 @extends('layouts.backend')
+@section('js_after')
+<script type="text/javascript">
+    window.onload = function() {
+        $.ajaxSetup({
+            headers: {
+                'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
+            }
+        });
+    }
+</script>
+<script type="text/javascript">
+    $(document).ready(function() {
+
+        $('#applicable_date').change(function() {
+            loadEmployees();
+        });
+
+        $('#end_date').change(function() {
+            loadEmployees();
+        });
+
+        function loadEmployees() {
+            var applicable_date = $('#applicable_date').val();
+            var end_date = $('#end_date').val();
+            $.ajax({
+                type: "GET",
+                url: "{{ route('get.workday') }}",
+                data: {
+                    applicable_date: applicable_date,
+                    end_date: end_date,
+                },
+            }).done(function(data) {
+                if(data) {
+                    $('#number_day').val(data);
+                }
+            })
+        };
+    });
+</script>
+@endsection
 
 @section('content')
     <div class="bg-body-light">
@@ -10,10 +50,10 @@
             </div>
             <a href="{{ url('admin/workday') }}" style="text-decoration: revert">Black</a>
             @if (Session::has('success'))
-                <h3 style="color: blue; font-size: 15px !important;">{{ Session::get('success') }}</h3>
+                <h3 style="color: blue; font-size: 15px !important; text-align: center">{{ Session::get('success') }}</h3>
             @endif
             @if (Session::has('error'))
-                <h3 style="color: red; font-size: 15px !important;">{{ Session::get('error') }}</h3>
+                <h3 style="color: red; font-size: 15px !important;text-align: center">{{ Session::get('error') }}</h3>
             @endif
         </div>
 
@@ -36,7 +76,7 @@
                                     <option value="">--Chọn tuần--</option>
                                     @for ($i = 1; $i <= 5; $i++)
                                         <option value="{{ $i }}"
-                                            @if (Carbon::now()->week == $i) selected="selected" @endif>
+                                            @if (Carbon::now()->weekOfMonth == $i) selected="selected" @endif>
                                             {{ $i }}
                                         </option>
                                     @endfor
@@ -100,7 +140,7 @@
                             </div>
                             <div class="form-group">
                                 <label for="">Số ngày <span class="text-danger">*</span></label>
-                                <input type="text" required class="form-control " id="" name="number_day"
+                                <input type="text" required class="form-control " id="number_day" name="number_day"
                                     value="{{ old('number_day') }}">
                                 @error('number_day')
                                     <span class="invalid-feedback">

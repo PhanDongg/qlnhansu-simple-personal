@@ -208,7 +208,7 @@ class DiaryController extends Controller
         }
         catch(\Exception $e) {
             throw $e;
-            return redirect()->back()->with('errors',  $e);;
+            return redirect()->back()->with('errors',  $e);
         }
     }
 }

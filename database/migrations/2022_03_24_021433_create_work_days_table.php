@@ -15,12 +15,12 @@ class CreateWorkDaysTable extends Migration
     {
         Schema::create('work_days', function (Blueprint $table) {
             $table->id();
-            $table->string('week');
-            $table->string('month');
-            $table->string('year');
-            $table->string('applicable_date');
-            $table->string('end_date');
-            $table->string('number_day');
+            $table->string('week',11);
+            $table->string('month',11);
+            $table->string('year',11);
+            $table->date('applicable_date');
+            $table->date('end_date');
+            $table->string('number_day',11);
             $table->timestamps();
         });
     }

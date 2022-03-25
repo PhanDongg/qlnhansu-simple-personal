@@ -25,7 +25,7 @@ class StaffController extends Controller
         return view('system.view-salary', compact('list'));
     }
     else {
-        $list = Employee::findOrFail($data->id)->salary()->orderby('id', 'desc')->get();
+        $list = Employee::findOrFail($data->id)->salary()->where('status', 1)->orderby('id', 'desc')->get();
         return view('system.view-salary', compact('list'));
     }
   }

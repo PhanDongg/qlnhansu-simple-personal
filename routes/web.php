@@ -64,6 +64,7 @@ Route::group(['prefix' => 'admin'], function() {
         Route::resource('timekeep', TimekeepController::class);
 
         Route::resource('workday', WorkDayController::class);
+        Route::get('get-workday', [WorkDayController::class, 'getWorkDay'])->name('get.workday');
 
 
         Route::get('create/export/{id}', function($id) {
