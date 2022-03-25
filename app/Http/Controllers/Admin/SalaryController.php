@@ -323,23 +323,6 @@ class SalaryController extends Controller
         $employee_id = $request->employee_id;
         $work_day = $request->number_days_month;
         $paid_leave = $request->paid_leave;
-<<<<<<< HEAD
-        $unpaid_leave  = $request->unpaid_leave;
-        $project_manager_salary  = str_replace(',', '', $request->project_manager_salary);
-        $overtime_pay  = str_replace(',', '', $request->overtime_pay);
-        $improvised  = str_replace(',', '', $request->improvised);
-
-        $diary = Employee::find($employee_id)->diary()->orderby('id', 'desc')->first();
-        if ($diary) {
-            $month_salary  = str_replace(',', '', $diary->month_salary);
-            $subsidy  = str_replace(',', '', $diary->subsidy);
-            $insurance  = str_replace(',', '', $diary->insurance);
-            $union_fund  = str_replace(',', '', $diary->union_fund);
-            $salary_last_year  = str_replace(',', '', $diary->salary_last_year);
-
-            $leave_salary = ($paid_leave / $work_day) * $salary_last_year;
-            $holiday_salary = (($month_salary + $subsidy) / $work_day) * $unpaid_leave;
-=======
         $unpaid_leave  = $request->unpaid_leave ;
         $project_manager_salary  = str_replace(',','', $request->project_manager_salary );
         $overtime_pay  = str_replace(',','', $request->overtime_pay );
@@ -362,7 +345,6 @@ class SalaryController extends Controller
 
             $leave_salary = ($paid_leave/$work_day ) * $salary_last_year;
             $holiday_salary = (($month_salary + $subsidy) / $work_day ) * $unpaid_leave;
->>>>>>> c064b53cd1e362e6cfcd7ade53c2855e03e4abf9
             $total_salary = ($month_salary + $subsidy) - $holiday_salary;
             $received_salary = ($total_salary + $leave_salary + $project_manager_salary + $overtime_pay) - ($insurance  + $union_fund) - $improvised;
             $received_salary = number_format($received_salary, 0, '.', ',');
