@@ -11,6 +11,7 @@ use App\Http\Controllers\NhanVienController;
 use App\Http\Controllers\NhatKyLuongController;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\PDFController;
+use App\Http\Controllers\SendMailController;
 use App\Http\Controllers\UserController;
 use App\Models\LuongThang;
 use Dompdf\Dompdf;
@@ -66,6 +67,7 @@ Route::group(['prefix' => 'admin'], function() {
         Route::group(['prefix' => 'mail'], function (): void {
             Route::post('/search', [MailController::class, 'search'])->name('mail-search');
         });
+        Route::post('send_mail', [SendMailController::class, 'send_mail'])->name('mail_send');
         // BACH END
 
         Route::get('create/export/{id}', function($id) {

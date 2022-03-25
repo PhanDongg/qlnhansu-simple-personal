@@ -18,6 +18,7 @@ class CreateCustomersTable extends Migration
             $table->string('name');
             $table->string('phone');
             $table->string('email');
+            $table->string('skype')->nullable();
             $table->string('address');
             $table->integer('potential')->default(0);
             $table->integer('file')->default(0);

@@ -24,7 +24,11 @@
         .catch( error => {
             console.error( error );
         } );
-</script>
+
+    let editor = document.getElementById('editor');
+
+
+    </script>
 @endsection
 
 @section('content')
@@ -33,7 +37,7 @@
         <div class="content content-full">
             <div class="d-flex flex-column flex-sm-row justify-content-sm-between align-items-sm-center">
                 <h1 class="flex-sm-fill h3 my-2">
-                    Chỉnh sửa công nợ
+                    Chỉnh sửa thư điện tử
                 </h1>
             </div>
         </div>
@@ -51,15 +55,15 @@
                 <h3 style="color: red; font-size: 15px !important;">{{ Session::get('fail') }}</h3>
             @endif
 
-            <form style="width: 100%" action="{{ route('mail.update', 3) }}" method="post">
+            <form style="width: 100%" action="{{ route('mail.update', $mail->id) }}" method="post">
                 @csrf
                 @method('put')
                 <div class="row">
 
-                    <div class="mb-3 col-lg-6">
+                    <div class="mb-3 col-lg-12">
                         <label for="exampleInputEmail1" class="form-label"> Tiêu đề </label>
                         <input type="text" tabindex="2" class="form-control" name="title" required
-                            value="" id="exampleInputEmail1" aria-describedby="emailHelp">
+                            value="{{$mail->title}}" id="exampleInputEmail1" aria-describedby="emailHelp">
                         <div id="emailHelp" class="form-text">
                             <span style="color: red">
                                 @error('title')
@@ -69,11 +73,11 @@
                         </div>
                     </div>
 
-                    <div class="mb-3 col-lg-6">
+                    <div class="mb-3 col-lg-12">
                         <label for="exampleInputEmail1" class="form-label">Nội dung </label>
-                        <div id="editor">
-                            <p>Nội dung email.</p>
-                        </div>
+                       <textarea id="editor" name="content">
+                            {{$mail->content}}
+                       </textarea>
                         <div id="emailHelp" class="form-text">
                             <span style="color: red">
                                 @error('content')
@@ -83,12 +87,16 @@
                         </div>
                     </div>
 
-                    <div class="mb-3 col-lg-6">
+
+                    {{-- đối tượng gửi --}}
+                    <div class="mb-3 col-lg-12">
                         <div class="form-group">
-                            <label> Tên khách hàng </label>
+                            <label> Đối tượng gửi </label>
                             <div class="custom-control custom-switch custom-control-lg mb-2">
                                 <select name="customer_id" tabindex="5" class="form-control" id="">
-                                   
+                                    <option @if($mail->recipients == 0) selected @endif value="0">Tất cả</option>
+                                    <option @if($mail->recipients == 1) selected @endif value="1">Trong nước</option>
+                                    <option @if($mail->recipients == 2) selected @endif value="2">Quốc tế</option>
                                 </select>
                             </div>
                         </div>

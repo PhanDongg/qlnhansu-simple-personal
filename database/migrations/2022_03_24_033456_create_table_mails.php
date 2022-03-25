@@ -4,7 +4,7 @@ use Illuminate\Database\Migrations\Migration;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Support\Facades\Schema;
 
-class DropNoteOnDebt extends Migration
+class CreateTableMails extends Migration
 {
     /**
      * Run the migrations.
@@ -13,9 +13,12 @@ class DropNoteOnDebt extends Migration
      */
     public function up()
     {
-        Schema::table('debts', function (Blueprint $table) {
-            //
-            $table->dropColumn('note');
+        Schema::create('mails', function (Blueprint $table) {
+            $table->increments('id');
+            $table->string('title');
+            $table->string('content')->nullable();
+            $table->integer('recipients')->default(0);
+            $table->timestamps();
         });
     }
 
@@ -26,8 +29,6 @@ class DropNoteOnDebt extends Migration
      */
     public function down()
     {
-        Schema::table('debts', function (Blueprint $table) {
-            //
-        });
+        Schema::dropIfExists('mails');
     }
 }

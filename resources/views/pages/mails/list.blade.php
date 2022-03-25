@@ -49,11 +49,11 @@
 
                                 <div class="col-xs-3 col-sm-4 col-md-3 col-lg-3 ">
                                     <div class="form-group">
-                                        <label for="">Tên khách hàng</label><br>
+                                        <label for="">Đối tượng nhận mail</label><br>
                                         <select name="search_id" class="orderby form-control" style="height: auto">
-                                            @foreach ( $customers as $customer )
-                                            <option value="{{$customer->id}}">{{$customer->name}}</option>
-                                            @endforeach
+                                            <option value="2">Tất cả</option>
+                                            <option value="0">Trong nước</option>
+                                            <option value="1">Quốc tế</option>
                                         </select>
                                     </div>
                                 </div>
@@ -62,9 +62,9 @@
                                     <div class="orderby-wrapper__item">
 
                                             <button class=" btn-primary button mr-2" id="submit"><i class="fas fa-search"></i> <span>Tìm kiếm</span></button>
-                                            <a href="{{route('customer.index')}}" class="button btn-secondary mr-2" style="display: inline-block; padding: 3px 8px" id="reset"><i
+                                            <a href="{{route('mail.index')}}" class="button btn-secondary mr-2" style="display: inline-block; padding: 3px 8px" id="reset"><i
                                                     class="fas fa-sync-alt"></i> <span>Reset</span></a>
-                                            <a class="dt-button buttons-copy btn-sm btn-primary button mr-2" href="{{ route('customer.create') }}">
+                                            <a class="dt-button buttons-copy btn-sm btn-primary button mr-2" href="{{ route('mail.create') }}">
                                                 <i class="fas fa-plus"></i> <span>Thêm</span>
                                             </a>
                                     </div>
@@ -94,7 +94,7 @@
                                 <th class="text-center">#</th>
                                 <th>Tiêu đề</th>
                                 <th>Nội dung</th>
-                                <th>Khách hàng</th>
+                                <th>Nhóm khách hàng</th>
                                 <th>Hành động</th>
                             </tr>
                         </thead>
@@ -109,7 +109,7 @@
                                         {{ $mail->content }}
                                     </td>
                                     <td>
-                                        {{ $mail->customer->name }}
+                                        {{ $mail->recipients == 0 ? 'Trong nước' : "Quốc tế" }}
                                     </td>
                                     <td class="table__button">
                                         <a class="dt-button mr-2 buttons-copy btn btn-html5 btn-sm btn-primary"

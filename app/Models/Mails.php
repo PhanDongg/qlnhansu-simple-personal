@@ -19,6 +19,6 @@ class Mails extends Model
         'id',
         'title',
         'content',
-        'customer_id'
+        'recipients'
     ];
 }

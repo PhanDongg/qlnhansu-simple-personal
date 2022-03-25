@@ -79,7 +79,7 @@
                                 <label>Khách hàng tiềm năng</label>
                                 <div class="custom-control custom-switch custom-control-lg mb-2">
 
-                                <select name="loai_nhan_vien" tabindex="5" class="form-control" required value="{{ old('') }}"
+                                <select name="potential" tabindex="5" class="form-control" required value="{{ old('') }}"
                                 id="">
                                 <option value="1">Có</option>
                                 <option value="0">Không</option>
@@ -88,8 +88,8 @@
                             </div>
 
                             <div class="form-group">
-                                <label>Tệp khách hàng <span class="text-danger">*</span></label>
-                                  <select name="loai_nhan_vien" tabindex="5" class="form-control" required value="{{ old('') }}"
+                                <label>Tệp khách hàng </label>
+                                  <select name="file" tabindex="5" class="form-control" required value="{{ old('') }}"
                                 id="">
                                 <option value="0">Trong nước</option>
                                 <option value="1">Quốc Tế</option>

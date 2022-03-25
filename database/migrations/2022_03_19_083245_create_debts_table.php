@@ -22,7 +22,7 @@ class CreateDebtsTable extends Migration
             $table->integer('pay_type')->default(0);
             $table->date('start_date');
             $table->date('end_date');
-            $table->string('note');
+            $table->string('note')->nullable();
             $table->integer('status')->default(1);
             $table->timestamps();
         });
