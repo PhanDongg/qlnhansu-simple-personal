@@ -40,6 +40,7 @@ class StaffController extends Controller
     $year = Carbon::now();
     $data = Auth::guard('employee')->user();
     if($request->input()) {
+
         // Tổng ngày nghỉ phép của năm
         $employee = Employee::findOrFail($data->id)->diary()->first();
         $offDay = $employee->number_days_leave ;
@@ -87,6 +88,7 @@ class StaffController extends Controller
 
         // lấy ra danh sách nghỉ theo năm
         else {
+
             // Tổng ngày nghỉ của năm
             $lists = Employee::findOrFail($data->id)->timekeep()
             ->whereYear('break_time', $request->year)->orderby('id', 'desc')->get();

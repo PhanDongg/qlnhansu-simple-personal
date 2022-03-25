@@ -5,9 +5,9 @@ namespace App\Http\Controllers\Admin;
 use App\Http\Controllers\Controller;
 use App\Models\WorkDay;
 use Illuminate\Http\Request;
-use Illuminate\Queue\Worker;
 use Illuminate\Support\Facades\Auth;
 use Carbon\Carbon;
+use DateTime;
 
 use function GuzzleHttp\Promise\all;
 
@@ -143,30 +143,144 @@ class WorkDayController extends Controller
             'end_date.after_or_equal' => 'Ngày kết thúc không hợp lệ',
         ]);
 
-        $check = WorkDay::where('week','=', $request->week)
-        ->where('month','=', $request->month)
-        ->where('year','=', $request->year)
-        ->get();
-        // dd($check);
-        if(count($check)) {
-            return redirect()->back()->with('error', 'Tuần này đã được sử dụng');
-        }
-        else {
-            try {
-                $workday = WorkDay::create($request->all());
-                if($workday) {
-                    return redirect()->back()->with('success', 'Tạo thành công');
+        $month = $request->month;
+        $year = $request->year;
+        $newYear = $year + 1;
+        $applicable_date = strtotime($request->applicable_date);
+        $end_date = strtotime($request->end_date);
+
+        // Ngày cuối cùng của tháng
+        $date = new DateTime($year.'-'.$month.'-1');
+        $date->modify('last day of this month');
+        $last_day_this_month = strtotime($date->format('Y-m-d'));
+
+        if($end_date > $last_day_this_month) {
+            if ($month == 12) {
+                $newMonth = 1;
+
+                // Lấy ngày cuối của tháng 12 năm cũ
+                $date = new DateTime($year.'-'.$month.'-1');
+                $date->modify('last day of this month');
+                $last_day_old_month = $date->format('Y-m-d');
+
+                // Lấy ngày đầu tháng 1 năm mới
+                $newDate = new DateTime($newYear.'-'.$newMonth.'-1');
+                $newDate->modify('first day of this month');
+                $first_day_new_month =$newDate->format('Y-m-d');
+
+                // Số ngày tuần 5 tháng cũ
+                $number_old_month = round( strtotime($last_day_old_month)- $applicable_date) /86400;
+
+                // Số ngày tuần 1 tháng mới
+                $number_new_month =  round($end_date - strtotime($first_day_new_month)) / 86400;
+                $data = [
+                     [
+                        'week' => $request->week,
+                        'month' => $request->month,
+                        'year' => $request->year,
+                        'applicable_date' => $request->applicable_date,
+                        'end_date' => $last_day_old_month,
+                        'number_day' =>  $number_old_month,
+                    ],
+                    [
+                        'week' => 1,
+                        'month' => $newMonth,
+                        'year' => $newYear,
+                        'applicable_date' => $first_day_new_month,
+                        'end_date' => $request->end_date,
+                        'number_day' =>   $number_new_month,
+                    ],
+                ];
+
+                foreach($data as $dt) {
+                    $data = json_decode(json_encode($dt), true);
+                    $workday =  WorkDay::create($dt);
                 }
-               else{
+
+                if($workday) {
+                    return redirect()->back()->with('success', 'Dữ liệu vừa nhập vào đã được tách ra thành 2 tuần');
+                }
+                else{
+                    return redirect()->back()->with('error', 'Tạo không thành công');
+                }
+
+            }
+            else {
+
+                $newMonth = $month + 1;
+
+                // Lấy ngày cuối của tháng cũ
+                $date = new DateTime($year.'-'.$month.'-1');
+                $date->modify('last day of this month');
+                $last_day_old_month = $date->format('Y-m-d');
+
+                // Lấy ngày đầu tháng mới
+                $newDate = new DateTime($year.'-'.$newMonth.'-1');
+                $newDate->modify('first day of this month');
+                $first_day_new_month =$newDate->format('Y-m-d');
+
+                // Số ngày tuần 5 tháng cũ
+                $number_old_month = round( strtotime($last_day_old_month)- $applicable_date) /86400;
+
+                // Số ngày tuần 1 tháng mới
+                $number_new_month =  round($end_date - strtotime($first_day_new_month)) / 86400;
+                $data = [
+                     [
+                        'week' => $request->week,
+                        'month' => $request->month,
+                        'year' => $request->year,
+                        'applicable_date' => $request->applicable_date,
+                        'end_date' => $last_day_old_month,
+                        'number_day' =>  $number_old_month,
+                    ],
+                    [
+                        'week' => 1,
+                        'month' => $newMonth,
+                        'year' => $request->year,
+                        'applicable_date' => $first_day_new_month,
+                        'end_date' => $request->end_date,
+                        'number_day' =>   $number_new_month,
+                    ],
+                ];
+
+                foreach($data as $dt) {
+                    $data = json_decode(json_encode($dt), true);
+                    $workday =  WorkDay::create($dt);
+                }
+
+                if($workday) {
+                    return redirect()->back()->with('success', 'Dữ liệu vừa nhập vào đã được tách ra thành 2 tuần');
+                }
+                else{
                     return redirect()->back()->with('error', 'Tạo không thành công');
                 }
             }
-            catch(\Exception $e) {
-                throw $e;
-                return redirect()->back()->with('errors',  $e);
+        }
+        else {
+            $check = WorkDay::where('week','=', $request->week)
+            ->where('month','=', $request->month)
+            ->where('year','=', $request->year)
+            ->get();
+
+            if(count($check)) {
+                return redirect()->back()->with('error', 'Tuần này đã được sử dụng');
+            }
+            else {
+                try {
+                    $workday = WorkDay::create($request->all());
+                    if($workday) {
+                        return redirect()->back()->with('success', 'Tạo thành công');
+                    }
+                    else{
+                        return redirect()->back()->with('error', 'Tạo không thành công');
+                    }
+                }
+                catch(\Exception $e) {
+                    throw $e;
+                    return redirect()->back()->with('errors',  $e);
+                }
             }
         }
-
     }
 
     /**
@@ -227,7 +341,6 @@ class WorkDayController extends Controller
             return redirect()->back()->with('success', 'Cập nhật thành công');
         }
         else {
-            // dd($data);
             $check = WorkDay::where('week','=', $request->week)
             ->where('month','=', $request->month)
             ->where('year','=', $request->year)

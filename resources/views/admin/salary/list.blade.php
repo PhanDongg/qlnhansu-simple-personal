@@ -1,6 +1,7 @@
 @extends('layouts.backend')
 
 @section('css_before')
+    <link href="https://gitcdn.github.io/bootstrap-toggle/2.2.2/css/bootstrap-toggle.min.css" rel="stylesheet">
     <style>
         .custom-checkbox {
             position: relative;
@@ -60,9 +61,26 @@
             background: #ddd;
         }
 
+        .toggle.btn {
+            width: 40px !important;
+            min-width: 0px !important;
+            border: 1px solid #5179d6 !important;
+        }
+
+        .toggle-on {
+            padding:6px 0px !important;
+        }
+        .toggle-off {
+            padding:6px 0px !important;
+        }
+
+        .btn-link-mail {
+            width: 40px !important;
+        }
     </style>
 @endsection
 @section('js_after')
+    <script src="https://gitcdn.github.io/bootstrap-toggle/2.2.2/js/bootstrap-toggle.min.js"></script>
     <script type="text/javascript">
         window.onload = function() {
             $.ajaxSetup({
@@ -114,17 +132,16 @@
 
                 $.ajax({
                     type: "GET",
-                    url: "{{ route('sendmailall')}}",
+                    url: "{{ route('sendmailall') }}",
                     data: {
                         options: allids,
                     },
-                    success:function(response) {
+                    success: function(response) {
                         $('#success').html(response);
                     }
                 }).done(function(data) {
                     var html_option = '';
                     if (data) {
-
                         $('#success').html(data);
                     }
                 })
@@ -133,6 +150,27 @@
                 console.log(allids);
 
             })
+
+            // toggle button change
+            $('.toggle-class').change(function() {
+                var status = $(this).prop('checked') == true ? 1 : 0;
+                var salary_id = $(this).data('id');
+
+                $.ajax({
+                    type: "GET",
+                    url: "{{ route('change.status') }}",
+                    data: {
+                        status: status,
+                        salary_id : salary_id,
+                    },
+                    success: function(response) {
+                        $('#btn-reset').submit();
+                        $('#success').html(response);
+                    }
+                })
+                console.log(status);
+            });
+
             console.log();
         });
     </script>
@@ -200,7 +238,7 @@
                                 </select>
                                 <button class="btn-primary ml-2" id="submit"><i class="fas fa-search"></i> Tìm
                                     kiếm</button>
-                                <a class="btn-secondary ml-2" href="{{ route('salary.index') }}"
+                                <a class="btn-secondary ml-2" id="btn-reset" href="{{ route('salary.index') }}"
                                     style="display: inline-block; padding: 3px 8px" id="reset"><i
                                         class="fas fa-sync-alt"></i>
                                     Reset</a>
@@ -249,7 +287,7 @@
                         </thead>
                         <tbody>
                             @foreach ($salary as $sal)
-                                <tr id="sid{{$sal->id}}">
+                                <tr id="sid{{ $sal->id }}">
                                     <td style="text-align: center">
                                         <span class="custom-checkbox">
                                             <input type="checkbox" name="options[]" value="{{ $sal->id }}">
@@ -286,8 +324,9 @@
                                         <em class="text-muted">{{ $sal->employee->branch }} </em>
                                     </td>
                                     <td style="text-align: center">
-                                        <em class="badge @if($sal->status) badge-info @else badge-danger @endif">
-                                                {{$sal->status_name}}
+                                        <em
+                                            class="badge @if ($sal->status) badge-info @else badge-danger @endif">
+                                            {{ $sal->status_name }}
                                         </em>
                                     </td>
                                     <td style="text-align: center">
@@ -310,19 +349,13 @@
                                             PDF
                                         </a>
                                     </td>
-                                    <td style="text-align: center">
-                                        <div>
-                                            <a style="text-align: center;" href=""
-                                                class="dt-button buttons-copy btn btn-html5 btn-sm btn-primary">
-                                                <i class="fas fa-check"></i>
+                                    <td style="text-align: center;">
+                                        <div style="display: flex; justify-content: center">
+                                            <a style="text-align: center;padding: 2px; margin-right: 8px" href="{{route('sendmail', $sal->id)}}" title="Gủi mail"
+                                                class="dt-button btn-link-mail buttons-copy btn btn-html5 btn-sm btn-primary">
+                                                <i class="fas fa-envelope" style="font-size: 22px !important; margin-top: 5px;"></i>
                                             </a>
-                                        </div>
-                                        <div>
-                                            <a style="text-align: center; display: inline-block;margin-top: 5px;"
-                                                href="{{ route('sendmail', $sal->id) }}"
-                                                class="dt-button buttons-copy btn btn-html5 btn-sm btn-primary">
-                                                <i class="fas fa-envelope"></i>
-                                            </a>
+                                            <input type="checkbox" {{$sal->status ? 'checked' : '' }} class="toggle-class" data-id="{{$sal->id}}" data-toggle="toggle" title="Trạng thái">
                                         </div>
                                     </td>
                                 </tr>

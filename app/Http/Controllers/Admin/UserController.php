@@ -54,7 +54,11 @@ class UserController extends Controller
      */
     public function store(Request $request)
     {
-        // dd($request->all());
+        $user = Auth::user();
+        if(!$user->isAdmin()){
+            return view('errors.403');
+        }
+
         $data = array();
         $data = $request->all();
         $request->validate([
@@ -90,7 +94,10 @@ class UserController extends Controller
      */
     public function show($id)
     {
-        //
+        $user = Auth::user();
+        if(!$user->isAdmin()){
+            return view('errors.403');
+        }
     }
 
     /**
@@ -118,6 +125,10 @@ class UserController extends Controller
      */
     public function update(Request $request, $id)
     {
+        $user = Auth::user();
+        if(!$user->isAdmin()){
+            return view('errors.403');
+        }
 
         $data = array();
         $data = $request->all();
@@ -165,6 +176,7 @@ class UserController extends Controller
      */
     public function destroy($id)
     {
+
         $user = Auth::user();
         if(!$user->isAdmin() && !$user->isAccountant()){
             return view('errors.403');

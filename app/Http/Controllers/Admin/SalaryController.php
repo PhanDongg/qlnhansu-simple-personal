@@ -24,8 +24,9 @@ class SalaryController extends Controller
         if (!$user->isAdmin() && !$user->isAccountant()) {
             return view('errors.403');
         }
-        // dd($request->all());
-        if ($request->input()) {
+
+        if($request->input())
+        {
             $year = Carbon::now()->year;
 
             // Hiển thị danh sách lương tháng theo tên
@@ -212,6 +213,7 @@ class SalaryController extends Controller
             return view('errors.403');
         }
         $employee_id = $request->employee_id;
+
         $work_day = $request->number_days_month;
         $paid_leave = $request->paid_leave;
         $unpaid_leave  = $request->unpaid_leave;
@@ -257,7 +259,7 @@ class SalaryController extends Controller
             }
             $total_salary = $month_salary + $total_subsidy;
             
-            $received_salary = ($total_salary +$total_subsidy+ $leave_salary + $overtime_pay + $project_manager_salary) - ($insurance  + $union_fund) - $improvised;
+            $received_salary = ($total_salary +$total_subsidy+ $leave_salary + $overtime_pay + $project_manager_salary+$bonus_work_result) - ($insurance  + $union_fund) - $improvised;
             $received_salary = number_format($received_salary, 0, '.', ',');
 
             $data = array();
@@ -292,6 +294,7 @@ class SalaryController extends Controller
                 return redirect()->back()->with('errors', 'Thêm mới không thành công');
             }
         } else {
+
             return redirect()->back()->with('errors', 'Chưa có nhật ký lương nhân viên');
         }
     }
@@ -392,7 +395,7 @@ class SalaryController extends Controller
             }
             $total_salary = $month_salary + $total_subsidy;
             
-            $received_salary = ($total_salary +$total_subsidy+ $leave_salary + $overtime_pay + $project_manager_salary) - ($insurance  + $union_fund) - $improvised;
+            $received_salary = ($total_salary +$total_subsidy+ $leave_salary + $overtime_pay + $project_manager_salary+$bonus_work_result) - ($insurance  + $union_fund) - $improvised;
             $received_salary = number_format($received_salary, 0, '.', ',');
 
             $data = array();
@@ -421,8 +424,6 @@ class SalaryController extends Controller
                 'received_salary' => $received_salary,
                 'salary_last_year' => $salary_last_year,
             ]);
-            
-            //dd($data);
             $db = Salary::find($id)->update($data);
             if ($db) {
                 return redirect()->back()->with('success', 'Cập nhật thành công');
@@ -452,5 +453,20 @@ class SalaryController extends Controller
         } else {
             return Redirect()->back()->with('errors', 'Xóa không thành công');
         }
+    }
+
+    // Change status button
+    public function changeStatus(Request $request) {
+        $salary = Salary::find($request->salary_id);
+       try {
+        $salary->status = $request->status;
+        $salary->save();
+        return response()->json("Duyệt thành công");
+       }
+       catch(\Exception $e)
+       {
+           throw $e;
+           return response()->json($e);
+       }
     }
 }

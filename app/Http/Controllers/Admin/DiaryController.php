@@ -46,7 +46,7 @@ class DiaryController extends Controller
         if(!$user->isAdmin() && !$user->isAccountant()){
             return view('errors.403');
         }
-        // dd($request->all());
+
         $employee = Employee::select(['id', 'name'])->whereDoesntHave('diary', function ($q) use($request) {
                     $q->whereDate('applicable_date', '<=' , $request->applicable_date )
                     ->whereDate('end_date','>=' ,$request->end_date );
