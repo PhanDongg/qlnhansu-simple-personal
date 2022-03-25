@@ -124,7 +124,7 @@ class EmployeeController extends Controller
         if(!$user->isAdmin() && !$user->isAccountant()){
             return view('errors.403');
         }
-        // dd($request->all());
+
         $request->validate(
             [
                 'name' => 'min:10 | max:50',

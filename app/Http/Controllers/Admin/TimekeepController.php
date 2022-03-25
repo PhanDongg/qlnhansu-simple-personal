@@ -23,9 +23,8 @@ class TimekeepController extends Controller
             return view('errors.403');
         }
         if($request->input())
-
         {
-            // dd($request->all());
+
             $employee = Employee::all();
             $count = 0;
             $currentYear = Carbon::now();

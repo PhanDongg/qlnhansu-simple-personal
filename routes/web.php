@@ -58,6 +58,7 @@ Route::group(['prefix' => 'admin'], function() {
         Route::resource('salary', SalaryController::class);
         Route::get('salary-employee', [SalaryController::class, 'getEmployee'])->name('getEmployee');
         Route::get('get-number', [SalaryController::class, 'getNumber'])->name('getNumber');
+        Route::get('change-status', [SalaryController::class, 'changeStatus'])->name('change.status');
 
         Route::resource('user', UserController::class);
 

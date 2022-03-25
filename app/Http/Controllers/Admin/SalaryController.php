@@ -23,7 +23,7 @@ class SalaryController extends Controller
         if(!$user->isAdmin() && !$user->isAccountant()){
             return view('errors.403');
         }
-        // dd($request->all());
+
         if($request->input())
         {
             $year = Carbon::now()->year;
@@ -215,7 +215,6 @@ class SalaryController extends Controller
             return view('errors.403');
         }
 
-        // dd($request->all());
         $id = $request->employee_id;
         $work_day = $request->number_days_month;
         $paid_leave = $request->paid_leave;
@@ -274,7 +273,6 @@ class SalaryController extends Controller
             } else {
                 return redirect()->back()->with('errors', 'Thêm mới không thành công');
             }
-
         }
         else {
             return redirect()->back()->with('errors', 'Chưa có nhật ký lương nhân viên');
@@ -380,7 +378,7 @@ class SalaryController extends Controller
                 'received_salary' => $received_salary,
                 'salary_last_year' => $salary_last_year,
             ]);
-            // dd($data);
+
             $db = Salary::find($id)->update($data);
             if ($db) {
                 return redirect()->back()->with('success', 'Cập nhật thành công');
@@ -412,5 +410,20 @@ class SalaryController extends Controller
         } else {
             return Redirect()->back()->with('errors', 'Xóa không thành công');
         }
+    }
+
+    // Change status button
+    public function changeStatus(Request $request) {
+        $salary = Salary::find($request->salary_id);
+       try {
+        $salary->status = $request->status;
+        $salary->save();
+        return response()->json("Duyệt thành công");
+       }
+       catch(\Exception $e)
+       {
+           throw $e;
+           return response()->json($e);
+       }
     }
 }
