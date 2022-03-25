@@ -14,13 +14,13 @@ class CreateWorkDaysTable extends Migration
     public function up()
     {
         Schema::create('work_days', function (Blueprint $table) {
-            $table->id();
-            $table->string('week',11);
-            $table->string('month',11);
-            $table->string('year',11);
+            $table->increments('id');
+            $table->string('week',4);
+            $table->string('month',4);
+            $table->string('year',10);
             $table->date('applicable_date');
             $table->date('end_date');
-            $table->string('number_day',11);
+            $table->integer('number_day');
             $table->timestamps();
         });
     }

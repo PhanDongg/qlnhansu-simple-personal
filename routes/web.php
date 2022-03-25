@@ -56,6 +56,7 @@ Route::group(['prefix' => 'admin'], function() {
         Route::get('get-employee', [DiaryController::class, 'getEmployee'])->name('getEmployee');
 
         Route::resource('salary', SalaryController::class);
+        Route::post('update-salary/{id}',[SalaryController::class, 'update'])->name('salary.update');
         Route::get('salary-employee', [SalaryController::class, 'getEmployee'])->name('getEmployee');
         Route::get('get-number', [SalaryController::class, 'getNumber'])->name('getNumber');
 

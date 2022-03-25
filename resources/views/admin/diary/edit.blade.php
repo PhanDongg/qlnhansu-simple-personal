@@ -121,11 +121,12 @@
                             value="{{ $diary->end_date }}" id="end_date" aria-describedby="emailHelp">
                         <div id="emailHelp" class="form-text">
                             <div id="emailHelp" class="form-text">
+                            @if ($errors->has('end_date'))
                                 <span style="color: red">
-                                    @error('end_date')
-                                        {{ $message }}
-                                    @enderror
+                                    <strong>{{ $errors->first('end_date') }}</strong>
                                 </span>
+                            @endif
+                               
                             </div>
                         </div>
                     </div>
@@ -136,11 +137,12 @@
                             value="{{ $diary->insurance }}" id="insurance" aria-describedby="emailHelp">
                         <div id="emailHelp" class="form-text">
                             <div id="emailHelp" class="form-text">
+                            @if ($errors->has('insurance'))
                                 <span style="color: red">
-                                    @error('insurance')
-                                        {{ $message }}
-                                    @enderror
+                                    <strong>{{ $errors->first('insurance') }}</strong>
                                 </span>
+                            @endif
+                                
                             </div>
                         </div>
                     </div>
@@ -160,11 +162,12 @@
                             value="{{ $diary->union_fund }}" id="union_fund" aria-describedby="emailHelp">
                         <div id="emailHelp" class="form-text">
                             <div id="emailHelp" class="form-text">
+                            @if ($errors->has('union_fund'))
                                 <span style="color: red">
-                                    @error('union_fund')
-                                        {{ $message }}
-                                    @enderror
+                                    <strong>{{ $errors->first('union_fund') }}</strong>
                                 </span>
+                            @endif
+                                
                             </div>
                         </div>
                     </div>
@@ -173,11 +176,12 @@
                         <input type="text" tabindex="4" class="form-control" name="month_salary" required
                             value="{{ $diary->month_salary }}" id="month_salary" aria-describedby="emailHelp">
                         <div id="emailHelp" class="form-text">
-                            <span style="color: red">
-                                @error('month_salary')
-                                    {{ $message }}
-                                @enderror
-                            </span>
+                        @if ($errors->has('month_salary'))
+                                <span style="color: red">
+                                    <strong>{{ $errors->first('month_salary') }}</strong>
+                                </span>
+                            @endif
+                           
                         </div>
                     </div>
 
@@ -193,11 +197,12 @@
                             value="{{ $diary->subsidy }}" id="subsidy" aria-describedby="emailHelp">
                         <div id="emailHelp" class="form-text">
                             <div id="emailHelp" class="form-text">
+                            @if ($errors->has('subsidy'))
                                 <span style="color: red">
-                                    @error('subsidy')
-                                        {{ $message }}
-                                    @enderror
+                                    <strong>{{ $errors->first('subsidy') }}</strong>
                                 </span>
+                            @endif
+                           
                             </div>
                         </div>
                     </div>

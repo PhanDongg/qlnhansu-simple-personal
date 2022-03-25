@@ -7,6 +7,7 @@ use App\Models\Diary;
 use App\Models\Employee;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
+use Validator;
 
 class DiaryController extends Controller
 {
@@ -21,7 +22,7 @@ class DiaryController extends Controller
         if(!$user->isAdmin() && !$user->isAccountant()){
             return view('errors.403');
         }
-        $diary = Diary::orderBy('id', 'desc')->get();
+        $diary = Diary::orderBy('applicable_date', 'desc')->get();
         return view('admin.diary.list', ['diary' => $diary]);
     }
 
@@ -69,27 +70,15 @@ class DiaryController extends Controller
         if(!$user->isAdmin() && !$user->isAccountant()){
             return view('errors.403');
         }
-
-        $request->validate([
-            'applicable_date' => ' required |date',
-            'end_date' => 'date | after_or_equal:applicable_date',
-        ],
-        [
-            'end_date.after_or_equal' => 'Ngày kết thúc không hợp lệ',
-            'applicable_date.required' => 'Không được để trống'
-        ]);
-
-        $old_date = Diary::latest('applicable_date')->where('employee_id', $request->employee_id)->first('applicable_date');
-
-        $flag = true;
-        if($old_date) {
-            $old_date = strtotime($old_date->applicable_date);
-            $new_date = strtotime ( '-1 month' , strtotime ( $request->applicable_date ) ) ;
-
-            if($new_date < $old_date) $flag = false;
+        $this->validator($request->all())->validate();
+        $oldDiary = Diary::where('employee_id', $request->employee_id)->where('applicable_date','>=',$request->applicable_date);
+        if($request->end_date){
+            $oldDiary->where('end_date','<=',$request->end_date);
         }
+        $oldDiary = $oldDiary->get();
+      
 
-        if($flag) {
+        if(!count($oldDiary)) {
             $diary = Diary::create($request->all());
 
             if ($diary) {
@@ -98,7 +87,7 @@ class DiaryController extends Controller
                 return redirect()->back()->with('errors', 'Tạo mới không thành công');
             }
         }
-        return redirect()->back()->with('errors', 'Ngày áp dụng không hợp lệ');
+        return redirect()->back()->with('errors', 'Khoảng lương này đã tồn tại với nhân viên này.');
     }
 
     /**
@@ -145,39 +134,16 @@ class DiaryController extends Controller
             return view('errors.403');
         }
 
-        $request->validate([
-            'applicable_date' => 'date',
-            'end_date' => 'date | after_or_equal:applicable_date',
-        ],
-        [
-            'end_date.after_or_equal' => 'Ngày kết thúc không hợp lệ'
-        ]);
-
-        // Lấy ngày áp dụng gần nhất của nv
-        $old_date = Diary::latest('applicable_date')
-        ->where(
-            [
-                ['employee_id', $request->employee_id],
-                ['id', '<>', $id]
-            ]
-        )
-        ->first('applicable_date');
-
-        $flag = true;
-
-        // Kiểm tra ngày áp dụng nếu tồn tại nhật ký cũ
-        if($old_date) {
-            $old_date = strtotime($old_date->applicable_date);
-            $new_date = strtotime ( '-1 month' , strtotime($request->applicable_date) ) ;
-
-            // kiểm tra thời gian thỏa mãn
-            if($new_date < $old_date) {
-                $flag = false;
-            }
+        $this->validator($request->all())->validate();
+        //dd($request->all());
+        $oldDiary = Diary::where('employee_id', $request->employee_id)->where('applicable_date','>=',$request->applicable_date);
+        if($request->end_date){
+            $oldDiary->where('end_date','<=',$request->end_date);
         }
-
+        $oldDiary = $oldDiary->where('id','!=',$id)->get();
+        
         // Cập nhật nhật ký lương
-        if($flag) {
+        if(!count($oldDiary)) {
             $editDiary = Diary::find($id)->update($request->all());
 
             if($editDiary) {
@@ -186,7 +152,7 @@ class DiaryController extends Controller
                 return redirect()->back()->with('errors', 'Cập nhật không thành công');
             }
         }
-        return redirect()->back()->with('errors', 'Ngày áp dụng không hợp lệ');
+        return redirect()->back()->with('errors', 'Khoảng lương này đã tồn tại với nhân viên này.');
     }
 
     /**
@@ -210,5 +176,16 @@ class DiaryController extends Controller
             throw $e;
             return redirect()->back()->with('errors',  $e);
         }
+    }
+    protected function validator(array $data)
+    {
+        $message = array(
+            'required' => 'Thông tin bắt buộc',
+            'end_date.after_or_equal' => 'Ngày kết thúc không hợp lệ'
+        );
+        return Validator::make($data, [
+            'applicable_date' => ' required |date',
+            'end_date' => 'date | after_or_equal:applicable_date',
+        ],$message);
     }
 }

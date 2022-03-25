@@ -110,11 +110,11 @@
                             value="{{ old('applicable_date') }}" aria-describedby="emailHelp">
                         <div id="emailHelp" class="form-text">
                             <div id="emailHelp" class="form-text">
+                            @if (is_object($errors) && $errors->has('applicable_date'))
                                 <span style="color: red">
-                                    @error('applicable_date')
-                                        {{ $message }}
-                                    @enderror
+                                    <strong>{{ $errors->first('applicable_date') }}</strong>
                                 </span>
+                            @endif
                             </div>
                         </div>
                     </div>
@@ -130,11 +130,11 @@
                             value="{{ old('end_date ') }}" aria-describedby="emailHelp">
                         <div id="emailHelp" class="form-text">
                             <div id="emailHelp" class="form-text">
+                            @if (is_object($errors) && $errors->has('end_date'))
                                 <span style="color: red">
-                                    @error('end_date')
-                                        {{ $message }}
-                                    @enderror
+                                    <strong>{{ $errors->first('end_date') }}</strong>
                                 </span>
+                            @endif
                             </div>
                         </div>
                     </div>
@@ -144,11 +144,11 @@
                             value="0" aria-describedby="emailHelp">
                         <div id="emailHelp" class="form-text">
                             <div id="emailHelp" class="form-text">
+                            @if (is_object($errors) && $errors->has('insurance'))
                                 <span style="color: red">
-                                    @error('insurance ')
-                                        {{ $message }}
-                                    @enderror
+                                    <strong>{{ $errors->first('insurance') }}</strong>
                                 </span>
+                            @endif
                             </div>
                         </div>
                     </div>
@@ -167,11 +167,11 @@
                             value="50000" aria-describedby="emailHelp">
                         <div id="emailHelp" class="form-text">
                             <div id="emailHelp" class="form-text">
+                            @if (is_object($errors) && $errors->has('union_fund'))
                                 <span style="color: red">
-                                    @error('union_fund ')
-                                        {{ $message }}
-                                    @enderror
+                                    <strong>{{ $errors->first('union_fund') }}</strong>
                                 </span>
+                            @endif
                             </div>
                         </div>
                     </div>
@@ -180,11 +180,12 @@
                         <input type="text" class="form-control" tabindex="4" id="month_salary" name="month_salary"
                             required value="{{ old('month_salary') }}" aria-describedby="emailHelp">
                         <div id="emailHelp" class="form-text">
-                            <span style="color: red">
-                                @error('month_salary')
-                                    {{ $message }}
-                                @enderror
-                            </span>
+                        @if (is_object($errors) && $errors->has('month_salary'))
+                                <span style="color: red">
+                                    <strong>{{ $errors->first('month_salary') }}</strong>
+                                </span>
+                            @endif
+                            
                         </div>
                     </div>
 

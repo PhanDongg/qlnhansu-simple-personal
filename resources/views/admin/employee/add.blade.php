@@ -170,7 +170,13 @@
                             class="form-control" id="exampleInputEmail1" aria-describedby="emailHelp">
                         <div id="emailHelp" class="form-text"></div>
                     </div>
-
+                    <div class="mb-3 col-lg-6">
+                        <label for="exampleInputEmail1" class="form-label">Giới tính</label>
+                        <select name="sex" tabindex="7" class="form-control" required id="sex">
+                            <option value="Nam">Nam</option>
+                            <option value="Nu">Nữ</option>
+                        </select>
+                    </div>
                     <div class="col-lg-12">
                         <button type="submit" tabindex="16" class="btn btn-primary ">Submit</button>
                     </div>

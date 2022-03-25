@@ -107,7 +107,7 @@ class SalaryController extends Controller
             return view('errors.403');
         }
         $getEmployee = Employee::select(['id', 'name'])->whereDoesntHave('salary', function ($q) use ($request) {
-            $q->where('month', $request->month)->where('year', $request->year);
+            $q->where('month', $request->month)->where('year', $request->year)->where('employee_id','!=',$request->employee_id);
         })->orderBy('name', 'DESC')->get();
         if ($getEmployee) {
             return response()->json($getEmployee);
@@ -211,53 +211,77 @@ class SalaryController extends Controller
         if (!$user->isAdmin() && !$user->isAccountant()) {
             return view('errors.403');
         }
-
-        // dd($request->all());
-        $id = $request->employee_id;
+        $employee_id = $request->employee_id;
         $work_day = $request->number_days_month;
         $paid_leave = $request->paid_leave;
         $unpaid_leave  = $request->unpaid_leave;
         $overtime_pay  = str_replace(',', '', $request->overtime_pay);
         $project_manager_salary  = str_replace(',', '', $request->project_manager_salary);
         $improvised  = str_replace(',', '', $request->improvised);
+        $bonus_work_result = str_replace(',','',$request->bonus_work_result);
 
-        $diaryList = Diary::getListSalaryOfTheMonthOfEmployee($request->employee_id, $request->month, $request->year); //Employee::find($id)->diary()->orderby('id', 'DESC')->first();
-
-        if ($diaryList) {
+        $diaryList = Diary::getListSalaryOfTheMonthOfEmployee($employee_id , $request->month, $request->year); 
+        $insurance = 0;
+        $union_fund = 0;
+        $salary_last_year = 0;
+        if (count($diaryList)>0) {
             //Tối xử lý thêm ở đây
+            $total_salary_l1 = [];
+            $i = 0;
             foreach ($diaryList as $diary) {
+               
+                $number_working_days = Timekeep::getActualNumberWorkingDaysOfMonth($employee_id,$request->month,$request->year,$diary->applicable_date,$diary->end_date);
                 $month_salary  = str_replace(',', '', $diary->month_salary);
                 $subsidy  = str_replace(',', '', $diary->subsidy);
+                $number_working_day = isset($number_working_days['number_working_day'])?$number_working_days['number_working_day']:0;
+                $number_break_day = isset($number_working_days['number_break_day'])?$number_working_days['number_break_day']:0;
+                $total_salary_l1[$i]['month_salary'] = (($month_salary)/$work_day)* ($number_working_day - $number_break_day);
+                $total_salary_l1[$i]['subsidy'] = (($subsidy)/$work_day)* ($number_working_day - $number_break_day);
+                $total_salary_l1[$i]['note'] = "<p>L1{$i}: Tính cho ($number_working_day - $number_break_day) trên tổng $work_day ngày làm việc. $diary->month_salary</p>";
                 $insurance  = str_replace(',', '', $diary->insurance);
                 $union_fund  = str_replace(',', '', $diary->union_fund);
                 $salary_last_year  = str_replace(',', '', $diary->salary_last_year);
+                $i++;
             }
 
             $leave_salary = ($paid_leave / $work_day) * $salary_last_year;
-            $holiday_salary = (($month_salary + $subsidy) / $work_day) * $unpaid_leave;
-            $total_salary = ($month_salary + $subsidy) - $holiday_salary;
-            $received_salary = ($total_salary + $leave_salary + $overtime_pay + $project_manager_salary) - ($insurance  + $union_fund) - $improvised;
+            //$holiday_salary = (($month_salary + $subsidy) / $work_day) * $unpaid_leave;
+            $total_salary = 0;
+            $total_subsidy = 0;
+            $month_salary = 0;
+            $note_l1 = '';
+            foreach ($total_salary_l1 as $key => $item) {
+                $month_salary += isset($item['month_salary'])?$item['month_salary']:0;
+                $total_subsidy += isset($item['subsidy'])?$item['subsidy']:0;
+                $note_l1 .= isset($item['note'])?$item['note']:'';
+            }
+            $total_salary = $month_salary + $total_subsidy;
+            
+            $received_salary = ($total_salary +$total_subsidy+ $leave_salary + $overtime_pay + $project_manager_salary) - ($insurance  + $union_fund) - $improvised;
             $received_salary = number_format($received_salary, 0, '.', ',');
 
             $data = array();
-            $data['employee_id'] = $id;
+            $data['employee_id'] = $employee_id;
             $data['month'] = $request->month;
             $data['year'] = $request->year;
-            $data['status'] = $status;
+            $data['status'] = isset($request->status)?$request->status:0;
             $data['data_salary'] = json_encode([
+                'total_salary_l1'=>$total_salary_l1,
                 'work_day' => $work_day,
                 'paid_leave' => $paid_leave,
                 'unpaid_leave' => $unpaid_leave,
-                'month_salary' => $month_salary,
-                'subsidy' => $subsidy,
-                'leave_salary' => $leave_salary,
-                'project_manager_salary' => $project_manager_salary,
                 'overtime_pay' => $overtime_pay,
+                'project_manager_salary' => $project_manager_salary,
                 'improvised' => $improvised,
-                'holiday_salary' => $holiday_salary,
+                'bonus_work_result'=>$bonus_work_result,
+                'month_salary'=> $month_salary,
+                'total_salary' => $total_salary,
+                'total_subsidy' => $total_subsidy,
+                'leave_salary' => $leave_salary,
+                'overtime_pay' => $overtime_pay,
+                'note_l1'=>$note_l1,
                 'insurance' => $insurance,
                 'union_fund' => $union_fund,
-                'total_salary' => $total_salary,
                 'received_salary' => $received_salary,
                 'salary_last_year' => $salary_last_year,
             ]);
@@ -323,55 +347,82 @@ class SalaryController extends Controller
         $employee_id = $request->employee_id;
         $work_day = $request->number_days_month;
         $paid_leave = $request->paid_leave;
-        $unpaid_leave  = $request->unpaid_leave ;
-        $project_manager_salary  = str_replace(',','', $request->project_manager_salary );
-        $overtime_pay  = str_replace(',','', $request->overtime_pay );
-        $improvised  = str_replace(',','', $request->improvised );
-        $status = $request->status;
-        if(isset($status)) {
-            $status = Salary::STATUS_ACTIVE;
-        }
-        else {
-            $status = Salary::STATUS_NOT_ACTIVE;
-        }
+        $unpaid_leave  = $request->unpaid_leave;
+        $overtime_pay  = str_replace(',', '', $request->overtime_pay);
+        $project_manager_salary  = str_replace(',', '', $request->project_manager_salary);
+        $improvised  = str_replace(',', '', $request->improvised);
+        $bonus_work_result = str_replace(',','',$request->bonus_work_result);
 
-        $diary = Employee::find($employee_id)->diary()->orderby('id','desc')->first();
-        if($diary) {
-                $month_salary  = str_replace(',','',$diary->month_salary );
-                $subsidy  = str_replace(',','',$diary->subsidy );
-                $insurance  = str_replace(',','',$diary->insurance );
-                $union_fund  = str_replace(',','',$diary->union_fund );
-                $salary_last_year  = str_replace(',','',$diary->salary_last_year );
+        $diaryList = Diary::getListSalaryOfTheMonthOfEmployee($employee_id , $request->month, $request->year); //Employee::find($id)->diary()->orderby('id', 'DESC')->first()
+        $insurance = 0;
+        $union_fund = 0;
+        $salary_last_year = 0;
+        if (count($diaryList)>0) {
+            //Tối xử lý thêm ở đây
+            $total_salary_l1 = [];
+            $i = 0;
+            
+            foreach ($diaryList as $diary) {
+               
+                $number_working_days = Timekeep::getActualNumberWorkingDaysOfMonth($employee_id,$request->month,$request->year,$diary->applicable_date,$diary->end_date);
+                $month_salary  = str_replace(',', '', $diary->month_salary);
+                $subsidy  = str_replace(',', '', $diary->subsidy);
+                $number_working_day = isset($number_working_days['number_working_day'])?$number_working_days['number_working_day']:0;
+                $number_break_day = isset($number_working_days['number_break_day'])?$number_working_days['number_break_day']:0;
+                $numberWork = $number_working_day - $number_break_day;
+                $total_salary_l1[$i]['month_salary'] = (($month_salary)/$work_day)* ($number_working_day - $number_break_day);
+                $total_salary_l1[$i]['subsidy'] = (($subsidy)/$work_day)* ($number_working_day - $number_break_day);
+                $total_salary_l1[$i]['note'] = "<p>L1{$i}: Tính cho $numberWork trên tổng $work_day ngày làm việc với mức lương: $diary->month_salary/tháng</p>";
+                $insurance  = str_replace(',', '', $diary->insurance);
+                $union_fund  = str_replace(',', '', $diary->union_fund);
+                $salary_last_year  = str_replace(',', '', $diary->salary_last_year);
+                $i++;
+            }
 
-            $leave_salary = ($paid_leave/$work_day ) * $salary_last_year;
-            $holiday_salary = (($month_salary + $subsidy) / $work_day ) * $unpaid_leave;
-            $total_salary = ($month_salary + $subsidy) - $holiday_salary;
-            $received_salary = ($total_salary + $leave_salary + $project_manager_salary + $overtime_pay) - ($insurance  + $union_fund) - $improvised;
+            $leave_salary = ($paid_leave / $work_day) * $salary_last_year;
+            //$holiday_salary = (($month_salary + $subsidy) / $work_day) * $unpaid_leave;
+            $total_salary = 0;
+            $total_subsidy = 0;
+            $month_salary = 0;
+            $note_l1 = '';
+            foreach ($total_salary_l1 as $key => $item) {
+                $month_salary += isset($item['month_salary'])?$item['month_salary']:0;
+                $total_subsidy += isset($item['subsidy'])?$item['subsidy']:0;
+                $note_l1 .= isset($item['note'])?$item['note']:'';
+            }
+            $total_salary = $month_salary + $total_subsidy;
+            
+            $received_salary = ($total_salary +$total_subsidy+ $leave_salary + $overtime_pay + $project_manager_salary) - ($insurance  + $union_fund) - $improvised;
             $received_salary = number_format($received_salary, 0, '.', ',');
 
             $data = array();
             $data['employee_id'] = $employee_id;
             $data['month'] = $request->month;
             $data['year'] = $request->year;
-            $data['status'] = $status;
+            $data['status'] = isset($request->status)?$request->status:0;
             $data['data_salary'] = json_encode([
+                'total_salary_l1'=>$total_salary_l1,
                 'work_day' => $work_day,
                 'paid_leave' => $paid_leave,
                 'unpaid_leave' => $unpaid_leave,
-                'month_salary' => $month_salary,
-                'subsidy' => $subsidy,
-                'leave_salary' => $leave_salary,
-                'project_manager_salary' => $project_manager_salary,
                 'overtime_pay' => $overtime_pay,
+                'project_manager_salary' => $project_manager_salary,
                 'improvised' => $improvised,
-                'holiday_salary' => $holiday_salary,
+                'bonus_work_result'=>$bonus_work_result,
+                'month_salary'=> $month_salary,
+                'total_salary' => $total_salary,
+                'total_subsidy' => $total_subsidy,
+                'leave_salary' => $leave_salary,
+                'overtime_pay' => $overtime_pay,
+                //'holiday_salary' => $holiday_salary,
+                'note_l1'=>$note_l1,
                 'insurance' => $insurance,
                 'union_fund' => $union_fund,
-                'total_salary' => $total_salary,
                 'received_salary' => $received_salary,
                 'salary_last_year' => $salary_last_year,
             ]);
-            // dd($data);
+            
+            //dd($data);
             $db = Salary::find($id)->update($data);
             if ($db) {
                 return redirect()->back()->with('success', 'Cập nhật thành công');

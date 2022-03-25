@@ -27,11 +27,19 @@ class Diary extends Model
         'end_date',
     ];
     public static function getLastSalaryOfTheMonthOfEmployee($employee_id,$month,$year){
-        return self::where('employee_id',$employee_id)->where(DB::raw('DATE_FORMAT(applicable_date, "%Y-%m")'),'=',"{$year}-{$month}")->orderBy('applicable_date', 'DESC')->first();
+        if($month<10){
+            $month = '0'.$month;
+        }
+        return self::where('employee_id',$employee_id)->where([[DB::raw('DATE_FORMAT(applicable_date, "%Y-%m")'),'<=',"{$year}-{$month}"],[DB::raw('DATE_FORMAT(end_date, "%Y-%m")'),'>=',"{$year}-{$month}"]])->orderBy('applicable_date', 'DESC')->first();
 
     }
     public static function getListSalaryOfTheMonthOfEmployee($employee_id,$month,$year){
-        return self::where('employee_id',$employee_id)->where(DB::raw('DATE_FORMAT(applicable_date, "%Y-%m")'),'=',"{$year}-{$month}")->orderBy('applicable_date', 'ASC')->get();
-
+        //DB::enableQueryLog();
+        if($month<10){
+            $month = '0'.$month;
+        }
+        $results = self::where('employee_id',$employee_id)->where([[DB::raw('DATE_FORMAT(applicable_date, "%Y-%m")'),'<=',"{$year}-{$month}"],[DB::raw('DATE_FORMAT(end_date, "%Y-%m")'),'>=',"{$year}-{$month}"]])->orderBy('applicable_date', 'ASC')->get();
+        //dd(\DB::getQueryLog());
+        return $results;
     }
 }

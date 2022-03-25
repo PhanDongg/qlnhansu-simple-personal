@@ -27,6 +27,7 @@ class Employee extends Authenticatable
         'phone',
         'date_of_birth',
         'email',
+        'sex',
         'type_of_employee',
         'account_name',
         'account_number',

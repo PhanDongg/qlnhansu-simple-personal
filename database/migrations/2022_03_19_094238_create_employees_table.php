@@ -20,6 +20,7 @@ class CreateEmployeesTable extends Migration
             $table->string('phone');
             $table->date('date_of_birth');
             $table->string('email');
+            $table->string('sex',6);
             $table->string('type_of_employee');
             $table->string('account_name');
             $table->string('account_number');
