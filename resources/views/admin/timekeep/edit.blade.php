@@ -63,10 +63,9 @@
                                 <label>Chỉ chế độ thai sản <span class="text-danger">*</span></label>
                                 <select class="custom-select @error('maternity') is-invalid @enderror" required
                                     id="example-select-custom" name="maternity">
-                                    <option value="{{ $itemTk->maternity }}" selected >{{ $itemTk->maternity }}</option>
                                     <option value="">--Chọn chế độ--</option>
-                                    <option value="yes">yes</option>
-                                    <option value="no">no</option>
+                                    <option value="yes" {{old('maternity', $itemTk->maternity) == 'yes' ? 'selected' : '' }}>yes</option>
+                                    <option value="no" {{old('maternity', $itemTk->maternity) == 'no' ? 'selected' : '' }}>no</option>
                                 </select>
                                 @error('maternity')
                                     <span class="invalid-feedback">

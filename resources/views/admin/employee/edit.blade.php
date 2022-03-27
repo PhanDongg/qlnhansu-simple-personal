@@ -153,24 +153,20 @@
                     </div>
                     <div class="mb-3 col-lg-6">
                         <label for="exampleInputEmail1" class="form-label">Trạng thái nhân viên</label>
-                        <select name="status" required class="form-control" tabindex="16"
-                            value="{{ old('status', $employee->status) }}" id="">
-                            <option value="{{ $employee->status }}">{{ $employee->status }}</option>
+                        <select name="status" required class="form-control" tabindex="16" id="">
                             <option value="">--Chọn trạng thái--</option>
-                            <option value="Đang làm việc">Đang làm việc</option>
-                            <option value="Đã nghỉ việc">Đã nghỉ việc</option>
+                            <option value="Đang làm việc" {{old('status', $employee->status) == 'Đang làm việc' ? 'selected' : '' }}>Đang làm việc</option>
+                            <option value="Đã nghỉ việc" {{old('status', $employee->status) == 'Đã nghỉ việc' ? 'selected' : '' }}>Đã nghỉ việc</option>
                         </select>
                         <div id="emailHelp" class="form-text"></div>
                     </div>
                     <div class="mb-3 col-lg-6">
                         <label for="exampleInputEmail1" class="form-label">Loại nhân viên</label>
-                        <select name="type_of_employee" tabindex="8" class="form-control" required
-                            value="{{ old('type_of_employee', $employee->type_of_employee) }}" id="">
-                            <option value="{{ $employee->type_of_employee }}">{{ $employee->type_of_employee }}</option>
-                            <option value=""></option>
-                            <option value="Học việc">Học việc</option>
-                            <option value="Thử việc">Thử việc</option>
-                            <option value="Chính thức">Chính thức</option>
+                        <select name="type_of_employee" tabindex="8" class="form-control" required  id="">
+                            <option value="">--Chọn loại nhân viên--</option>
+                            <option value="Học việc" {{old('type_of_employee', $employee->type_of_employee) == 'Học việc' ? 'selected' : '' }}>Học việc</option>
+                            <option value="Thử việc"  {{old('type_of_employee', $employee->type_of_employee) == 'Thử việc' ? 'selected' : '' }}>Thử việc</option>
+                            <option value="Chính thức"  {{old('type_of_employee', $employee->type_of_employee) == 'Chính thức' ? 'selected' : '' }}>Chính thức</option>
                         </select>
                         <div id="emailHelp" class="form-text"></div>
                     </div>
