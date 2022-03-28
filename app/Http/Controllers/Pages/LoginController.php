@@ -24,7 +24,7 @@ class LoginController extends Controller
         ]);
         // dd(Auth::guard('employee'));
         if (Auth::guard('employee')->attempt($credentials)) {
-            return redirect()->intended('/admin/get-view-salary');
+            return redirect()->intended('/get-view-salary');
 
         }
         \Session::flash('warning', 'Thông tin tài khoản không chính xác.');
@@ -33,7 +33,7 @@ class LoginController extends Controller
 
     // Logout
     public function logout() {
-        Auth::logout();
+        Auth::guard('employee')->logout();
         return redirect(route('nv.login'));
     }
 }

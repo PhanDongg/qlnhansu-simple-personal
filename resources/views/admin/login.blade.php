@@ -4,7 +4,7 @@
         <meta charset="utf-8">
         <meta name="viewport" content="width=device-width, initial-scale=1.0, shrink-to-fit=no">
 
-        <title>QLNV</title>
+        <title>Quản lý nhân sự</title>
 
         <meta name="description" content="PGS">
         <meta name="author" content="pixelcave">
@@ -47,7 +47,7 @@
                                     </div>
                                     <div class="block-content">
                                         <div class="p-sm-3 px-lg-4 py-lg-5">
-                                            <h1 class="h2 mb-1">QLNV</h1>
+                                            <h1 class="h2 mb-1">Admin QLNV</h1>
                                             <p class="text-muted">
                                                 Xin chào, vui lòng đăng nhập
                                             </p>

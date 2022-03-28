@@ -13,6 +13,7 @@ use App\Http\Controllers\Admin\UserController;
 use App\Http\Controllers\Admin\WorkDayController;
 use App\Models\Salary;
 use Dompdf\Dompdf;
+use Illuminate\Support\Facades\Auth;
 
 /*
 |--------------------------------------------------------------------------
@@ -24,13 +25,13 @@ use Dompdf\Dompdf;
 | contains the "web" middleware group. Now create something great!
 |
 */
+//For admin
 
-// Example Routes
-Route::get('/', function() {
-    return redirect()->route('login');
-});
-Route::get('/nhanvien-login', function() {
-    return redirect()->route('nv.login');
+Route::get('/admin', function() {
+    if(!Auth::check()){
+        return redirect()->route('login');
+    }
+    return redirect()->intended('/admin/employee');
 });
 
 Route::group(['prefix' => 'admin'], function() {
@@ -40,9 +41,6 @@ Route::group(['prefix' => 'admin'], function() {
         Route::get('/login',[AuthController::class, 'getLogin'])->name('login');
         Route::post('/login',[AuthController::class, 'postLogin']);
 
-        // Đăng nhập hệ thống nhân viên
-        Route::get('/login-employee',[LoginController::class, 'getLogin'])->name('nv.login');
-        Route::post('/login-employee',[LoginController::class, 'postLogin']);
     });
     Route::group(['middleware' => 'auth'], function() {
 
@@ -90,18 +88,29 @@ Route::group(['prefix' => 'admin'], function() {
         Route::get('/get-sendMailAll', [PDFController::class, 'sendMailAll'])->name('sendmailall');
 
     });
-    Route::group(['middleware' => 'auth:employee'], function() {
-
-        // Đăng xuất hệ thống nhân viên
-        Route::get('logout-employee',[LoginController::class, 'logout'])->name('logout.employee');
-
-        Route::get('get-view-salary', [StaffController::class, 'viewSalary'])->name('view.salary');
-        Route::get('get-show-salary/{id}', [StaffController::class, 'showSalary'])->name('show.salary');
-
-        Route::get('get-view-diary', [StaffController::class, 'viewDiary'])->name('view.diary');
-    });
-
+    
 });
+// For front-end
+Route::get('/', function() {
+    if(!Auth::guard('employee')->check()){
+        return redirect()->route('nv.login');
+    }
+    return redirect()->route('view.salary');
+});
+
+// Đăng nhập hệ thống nhân viên
+Route::get('/login-employee',[LoginController::class, 'getLogin'])->name('nv.login');
+Route::post('/login-employee',[LoginController::class, 'postLogin']);
+
+Route::group(['middleware' => 'auth:employee'], function() {
+    // Đăng xuất hệ thống nhân viên
+    Route::get('logout-employee',[LoginController::class, 'logout'])->name('logout.employee');
+    Route::get('get-view-salary', [StaffController::class, 'viewSalary'])->name('view.salary');
+    Route::get('get-show-salary/{id}', [StaffController::class, 'showSalary'])->name('show.salary');
+    Route::get('get-view-diary', [StaffController::class, 'viewDiary'])->name('view.diary');
+});
+
+
 
 
 
