@@ -31,7 +31,7 @@ class CustomerController extends Controller
                 // dd('ok');
                 return Redirect()->back()->with('fail', 'Không tìm thấy kết quả phù hợp');
             } else {
-                return view('pages.customers.list')->with(['customers' => $customers]);
+                return view('admin.customers.list')->with(['customers' => $customers]);
             }
         }
         if (
@@ -53,7 +53,7 @@ class CustomerController extends Controller
                 // dd('ok');
                 return Redirect()->back()->with('fail', 'Không tìm thấy kết quả phù hợp');
             } else {
-                return view('pages.customers.list')->with(['customers' => $customers]);
+                return view('admin.customers.list')->with(['customers' => $customers]);
             }
             // return Redirect()->back()->with('fail', 'Không tìm thấy kết quả phù hợp');
         }
@@ -69,7 +69,7 @@ class CustomerController extends Controller
             if (count($customers) == 0) {
                 return Redirect()->back()->with('fail', 'Không tìm thấy kết quả phù hợp');
             } else {
-                return view('pages.customers.list')->with(['customers ' => $customers]);
+                return view('admin.customers.list')->with(['customers ' => $customers]);
             }
         }
 
@@ -80,13 +80,13 @@ class CustomerController extends Controller
         //
 
         $customers = Customers::orderBy('id', 'desc')->paginate(20);
-        return view('pages.customers.list')->with(['customers' => $customers]);
+        return view('admin.customers.list')->with(['customers' => $customers]);
     }
 
     public function create()
     {
         //
-        return view('pages.customers.add');
+        return view('admin.customers.add');
     }
 
     public function store(CustomersRequest $request)
@@ -112,7 +112,7 @@ class CustomerController extends Controller
     {
         //
         $customer = Customers::find($id);
-        return view('pages.customers.edit')->with(['customer ' => $customer]);
+        return view('admin.customers.edit')->with(['customer ' => $customer]);
     }
 
     public function update(Request $request, $id)

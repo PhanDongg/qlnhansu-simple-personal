@@ -36,7 +36,7 @@ class MailController extends Controller
                 return Redirect()->back()->with('fail', 'Không tìm thấy kết quả phù hợp');
             } else {
                 $customers = Customers::all();
-                return view('pages.mails.list')->with(['mails' => $mails, 'customers' => $customers]);
+                return view('admin.mails.list')->with(['mails' => $mails, 'customers' => $customers]);
             }
         } else if ($search_title != null && $search_id == 2) {
             $mails = Mails::where('title', 'like', '%' . $search_title . '%')
@@ -46,7 +46,7 @@ class MailController extends Controller
                 return Redirect()->back()->with('fail', 'Không tìm thấy kết quả phù hợp');
             } else {
                 $customers = Customers::all();
-                return view('pages.mails.list')->with(['mails' => $mails, 'customers' => $customers]);
+                return view('admin.mails.list')->with(['mails' => $mails, 'customers' => $customers]);
             }
         } else if ($search_title != null && $search_id != 2) {
             $mails = Mails::where('recipients', $search_id)
@@ -58,7 +58,7 @@ class MailController extends Controller
                 return Redirect()->back()->with('fail', 'Không tìm thấy kết quả phù hợp');
             } else {
                 $customers = Customers::all();
-                return view('pages.mails.list')->with(['mails' => $mails, 'customers' => $customers]);
+                return view('admin.mails.list')->with(['mails' => $mails, 'customers' => $customers]);
             }
         }
     }
@@ -73,7 +73,7 @@ class MailController extends Controller
         $customers = Customers::all();
         $mails = Mails::orderBy('id', 'desc')->paginate(20);
         // dd($mail[0]->title);
-        return view('pages.mails.list')->with(['mails' => $mails, 'customers' => $customers]);
+        return view('admin.mails.list')->with(['mails' => $mails, 'customers' => $customers]);
     }
 
     public function create()
@@ -82,7 +82,7 @@ class MailController extends Controller
         if (!$user->isAdmin() && !$user->isAccountant()) {
             return view('errors.403');
         }
-        return view('pages.mails.add');
+        return view('admin.mails.add');
     }
 
     public function store(Request $request)
@@ -114,7 +114,7 @@ class MailController extends Controller
         }
         $mail = Mails::find($id);
         $customers = Customers::all();
-        return view('pages.mails.edit')->with(['mail' => $mail, 'customers' => $customers]);
+        return view('admin.mails.edit')->with(['mail' => $mail, 'customers' => $customers]);
     }
 
     public function update(Request $request, $id)
