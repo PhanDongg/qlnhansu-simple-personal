@@ -14,13 +14,13 @@ class MailController extends Controller
 
     public function search(Request $request)
     {
-        $user = Auth::user();
-        if (!$user->isAdmin() && !$user->isAccountant()) {
-            return view('errors.403');
-            // checking account
-            // if account of admin then continue
-            // else return error.403
-        }
+        // $user = Auth::user();
+        // if (!$user->isAdmin() && !$user->isAccountant()) {
+        //     return view('errors.403');
+        //     // checking account
+        //     // if account of admin then continue
+        //     // else return error.403
+        // }
 
         $search_title = $request->search_title;
         $search_id = $request->search_id;
@@ -66,31 +66,19 @@ class MailController extends Controller
     public function index()
     {
         //
-        $user = Auth::user();
-        if (!$user->isAdmin() && !$user->isAccountant()) {
-            return view('errors.403');
-        }
         $customers = Customers::all();
-        $mails = Mails::orderBy('id', 'desc')->paginate(20);
+        $mails = Mails::all();
         // dd($mail[0]->title);
         return view('pages.mails.list')->with(['mails' => $mails, 'customers' => $customers]);
     }
 
     public function create()
     {
-        $user = Auth::user();
-        if (!$user->isAdmin() && !$user->isAccountant()) {
-            return view('errors.403');
-        }
         return view('pages.mails.add');
     }
 
     public function store(Request $request)
     {
-        $user = Auth::user();
-        if (!$user->isAdmin() && !$user->isAccountant()) {
-            return view('errors.403');
-        }
         $data = array();
         $data = $request->all();
         $mail = Mails::create($data);
@@ -108,10 +96,6 @@ class MailController extends Controller
 
     public function edit($id)
     {
-        $user = Auth::user();
-        if (!$user->isAdmin() && !$user->isAccountant()) {
-            return view('errors.403');
-        }
         $mail = Mails::find($id);
         $customers = Customers::all();
         return view('pages.mails.edit')->with(['mail' => $mail, 'customers' => $customers]);
@@ -119,10 +103,6 @@ class MailController extends Controller
 
     public function update(Request $request, $id)
     {
-        $user = Auth::user();
-        if (!$user->isAdmin() && !$user->isAccountant()) {
-            return view('errors.403');
-        }
         $data = array();
         $data = $request->all();
         $mail = Mails::find($id)->update($data);
@@ -137,10 +117,6 @@ class MailController extends Controller
     public function destroy($id)
     {
         //
-        $user = Auth::user();
-        if (!$user->isAdmin() && !$user->isAccountant()) {
-            return view('errors.403');
-        }
         $mail = Mails::find($id)->delete();
         if ($mail) {
             return Redirect()->back()->with('success', 'Xóa thành công');
