@@ -271,8 +271,7 @@
                                 </ul>
                             </li>
                             @endif
-<<<<<<< HEAD
-
+{{--
                             @if($user->isAdmin() || $user->isAccountant())
                             <li class="nav-main-item {{ request()->is('luongthang/*', 'luongthang') ? ' open' : '' }}">
                                 <a class="nav-main-link nav-main-link-submenu" data-toggle="submenu" aria-haspopup="true" aria-expanded="true" href="#">
@@ -293,8 +292,9 @@
                                     </li>
                                 </ul>
                             </li>
-                            @endif
-
+                            @endif --}}
+                            {{-- e xóa đi nhá,  --}}
+{{--
                             @if($user->isAdmin() || $user->isAccountant())
                             <li class="nav-main-item {{ request()->is('chamcong/*', 'chamcong') ? ' open' : '' }}">
                                 <a class="nav-main-link nav-main-link-submenu" data-toggle="submenu" aria-haspopup="true" aria-expanded="true" href="#">
@@ -315,10 +315,9 @@
                                     </li>
                                 </ul>
                             </li>
-                            @endif
+                            @endif --}}
+                            {{-- đây cái ni e xóa nhá --}}
 
-=======
->>>>>>> 00aaa8143ed45cd53a1f876a529f51e6df890f92
                             @if($user->isAdmin() )
                             <li class="nav-main-item {{ request()->is('user/*', 'user') ? ' open' : '' }}">
                                 <a class="nav-main-link nav-main-link-submenu" data-toggle="submenu" aria-haspopup="true" aria-expanded="true" href="#">
@@ -401,6 +400,28 @@
                                     </li>
                                     <li class="nav-main-item">
                                         <a class="nav-main-link {{\Request::route()->getName() == 'mail.create' ? 'active' : ''}}" href="{{route('mail.create')}}">
+                                            <span class="nav-main-link-name">Add New</span>
+                                        </a>
+                                    </li>
+                                </ul>
+                            </li>
+                            @endif
+
+                            @if($user->isAdmin() )
+                            <li class="nav-main-item {{ request()->is('debt-pay/*', 'debt-pay') ? ' open' : '' }}">
+                                <a class="nav-main-link nav-main-link-submenu" data-toggle="submenu" aria-haspopup="true" aria-expanded="true" href="#">
+                                    <i class="nav-main-link-icon fas fa-user"></i>
+                                    <span class="nav-main-link-name">Debt Pay</span>
+                                </a>
+                                <ul class="nav-main-submenu">
+                                    <li class="nav-main-item">
+                                        <a class="nav-main-link {{\Request::route()->getName() == 'debt-pay.index' ? 'active' : ''}}" href="{{route('debt-pay.index')}}">
+                                            <span class="nav-main-link-name">
+                                                List Debts </span>
+                                        </a>
+                                    </li>
+                                    <li class="nav-main-item">
+                                        <a class="nav-main-link {{\Request::route()->getName() == 'debt-pay.create' ? 'active' : ''}}" href="{{route('debt-pay.create')}}">
                                             <span class="nav-main-link-name">Add New</span>
                                         </a>
                                     </li>

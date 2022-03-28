@@ -1,15 +1,13 @@
 <?php
 
-use App\Http\Controllers\AuthController;
+use App\Http\Controllers\Admin\Auth\AuthController;
 use App\Http\Controllers\ChamCongController;
 use App\Http\Controllers\Customer;
 use App\Http\Controllers\CustomerController;
 use App\Http\Controllers\DebtController;
-use App\Http\Controllers\LuongThangController;
+
 use App\Http\Controllers\MailController;
-use App\Http\Controllers\NhanVienController;
-use App\Http\Controllers\NhatKyLuongController;
-use App\Models\LuongThang;
+
 use App\Http\Controllers\Admin\DiaryController;
 use App\Http\Controllers\Admin\EmployeeController;
 use App\Http\Controllers\Admin\SalaryController;
@@ -20,6 +18,7 @@ use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\PDFController;
 use App\Http\Controllers\Admin\UserController;
 use App\Http\Controllers\Admin\WorkDayController;
+use App\Http\Controllers\DebtPayController;
 use App\Models\Salary;
 use Dompdf\Dompdf;
 
@@ -54,13 +53,9 @@ Route::group(['prefix' => 'admin'], function () {
         Route::post('/login-employee', [LoginController::class, 'postLogin']);
     });
 
-
     Route::group(['middleware' => 'auth'], function () {
-
         // Đăng xuất quản trị
         Route::get('logout', [AuthController::class, 'logout'])->name('logout');
-
-        // route resource
 
         // BACH START
         Route::resource('customer', CustomerController::class);
@@ -75,9 +70,23 @@ Route::group(['prefix' => 'admin'], function () {
         Route::group(['prefix' => 'mail'], function (): void {
             Route::post('/search', [MailController::class, 'search'])->name('mail-search');
         });
+        Route::resource('debt-pay', DebtPayController::class);
         Route::post('send_mail', [SendMailController::class, 'send_mail'])->name('mail_send');
         // BACH END
 
+        // route resource
+        Route::resource('employee', EmployeeController::class);
+        Route::resource('diary', DiaryController::class);
+        Route::get('get-employee', [DiaryController::class, 'getEmployee'])->name('getEmployee');
+        Route::resource('salary', SalaryController::class);
+        Route::post('update-salary/{id}', [SalaryController::class, 'update'])->name('salary.update');
+        Route::get('salary-employee', [SalaryController::class, 'getEmployee'])->name('getEmployee');
+        Route::get('get-number', [SalaryController::class, 'getNumber'])->name('getNumber');
+        Route::get('change-status', [SalaryController::class, 'changeStatus'])->name('change.status');
+        Route::resource('user', UserController::class);
+        Route::resource('timekeep', TimekeepController::class);
+        Route::resource('workday', WorkDayController::class);
+        Route::get('get-workday', [WorkDayController::class, 'getWorkDay'])->name('get.workday');
         Route::get('create/export/{id}', function ($id) {
             $salary = Salary::find($id);
             $dataSalary = json_decode($salary->data_salary);
@@ -93,11 +102,11 @@ Route::group(['prefix' => 'admin'], function () {
             // Output the generated PDF to Browser
             $dompdf->stream('Thongbaoluongthang' . $month, ['Attachment' => false]);
         });
-
         Route::get('create', [PDFController::class, 'index']);
         Route::get('/get-sendMail/{id}', [PDFController::class, 'sendMail'])->name('sendmail');
         Route::get('/get-sendMailAll', [PDFController::class, 'sendMailAll'])->name('sendmailall');
     });
+
     Route::group(['middleware' => 'auth:employee'], function () {
 
         // Đăng xuất hệ thống nhân viên
