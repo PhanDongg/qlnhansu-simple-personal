@@ -15,7 +15,7 @@
             </div>
             <div class="content content-full text-muted">
                 <!-- Error Footer -->
-                <a class="link-fx" href="{{route('nhanvien')}}">Go Back to Dashboard</a>
+                <a class="link-fx" href="{{route('employee.index')}}">Go Back to Dashboard</a>
                 <!-- END Error Footer -->
             </div>
         </div>

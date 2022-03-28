@@ -9,7 +9,7 @@
 <body>
     <p>Hi, </p>
     <p>
-        Fgc Techlution trân trọng gửi tới bạn bản thông báo chi tiết lương tháng {{$thang}} năm {{$nam}} của (anh/chị). Vui lòng xem chi tiết trong file đính kèm.
+        Fgc Techlution trân trọng gửi tới bạn bản thông báo chi tiết lương tháng {{$month}} năm {{$year}} của (anh/chị). Vui lòng xem chi tiết trong file đính kèm.
     </p>
 </body>
 </html>
