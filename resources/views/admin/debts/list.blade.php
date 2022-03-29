@@ -35,15 +35,14 @@
             <div class="block-header">
               <div class="" style="width: 100%">
 
-                    <form action="{{route('debt-search')}}" class="tree-most" method="post" >
-                        @csrf
+                    <form action="{{route('debt.index')}}" class="tree-most" method="GET" >
                         <div class="orderby-wrapper">
                             <div class="row">
 
                                 <div class="col-xs-4 col-sm-4 col-md-4 col-lg-4 mb-2">
                                     <div class="form-group">
                                         <label for="">Tên khách hàng:</label> <br>
-                                        <select name="search_customer" id="customer" class="orderby form-control">
+                                        <select name="customer" id="customer" class="orderby form-control">
                                             @foreach ($customers as $customer )
                                             <option value="{{$customer->id}}">{{$customer->name}}</option>
                                             @endforeach
@@ -53,33 +52,27 @@
                                 <div class="col-xs-4 col-sm-4 col-md-4 col-lg-4 mb-2">
                                     <div class="form-group">
                                         <label for="">Hình thức thanh toán:</label> <br>
-                                        <select name="search_pay_type" id="potential" class="orderby form-control" >
-                                            <option value="0">Trọn gói</option>
-                                            <option value="1">Theo tháng</option>
-                                            <option value="2">Theo quý</option>
-                                            <option value="3">Theo năm</option>
-                                        </select>
+                                        <?php echo \App\Helpers\Helper::renderSelectPackage('pay_type',app('request')->pay_type,'','orderby form-control',0);?>
+                                       
                                     </div>
                                 </div>
                                 <div class="col-xs-4 col-sm-4 col-md-4 col-lg-4 mb-2">
                                     <div class="form-group">
                                         <label for="">Ngày mua</label><br>
-                                        <input type="date" class="orderby form-control" id="" value="" name="search_start_date">
+                                        <input type="date" class="orderby form-control" id="" value="{{app('request')->start_date}}" name="start_date">
                                     </div>
                                 </div>
                                 <div class="col-xs-4 col-sm-4 col-md-4 col-lg-4 mb-2">
                                     <div class="form-group">
                                         <label for="">Ngày kết thúc</label><br>
-                                        <input type="date" class="orderby form-control" id="" value="" name="search_end_date">
+                                        <input type="date" class="orderby form-control" id="" value="{{app('request')->start_date}}" name="end_date">
                                     </div>
                                 </div>
                                 <div class="col-xs-4 col-sm-4 col-md-4 col-lg-4 mb-2">
                                     <div class="form-group">
                                         <label for="">Trạng thái</label> <br>
-                                        <select name="search_status" id="potential" class="orderby form-control">
-                                            <option value="0">Đóng</option>
-                                            <option value="1">Mở</option>
-                                        </select>
+                                        <?php echo \App\Helpers\Helper::renderSelectStatus('status',app('request')->status,'','orderby form-control',0);?>
+
                                     </div>
                                 </div>
                                 <div class="col-xs-4 col-sm-4 col-md-4 col-lg-4 mb-2">
@@ -104,14 +97,6 @@
                     </form>
                 </div>
 
-            </div>
-            <div class="col-xs-6 col-sm-6 col-md-6 col-lg-6" style="padding: 0px 20px">
-                @if (Session::has('success'))
-                    <h3 style="color: blue; font-size: 15px !important;">{{ Session::get('success') }}</h3>
-                @endif
-                @if (Session::has('fail'))
-                    <h3 style="color: red; font-size: 15px !important;">{{ Session::get('fail') }}</h3>
-                @endif
             </div>
             <div class="block-content ">
                 <!-- DataTables init on table by adding .js-dataTable-full class, functionality is initialized in js/pages/tables_datatables.js -->
@@ -185,6 +170,7 @@
                     </table>
                 </div>
             </div>
+            {{ $debts->links() }}
         </div>
         <!-- END Dynamic Table Full -->
 

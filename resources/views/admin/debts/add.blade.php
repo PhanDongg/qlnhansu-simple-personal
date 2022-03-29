@@ -64,13 +64,7 @@
 
                             <div class="form-group">
                                 <label for="example-email-input">Hình thức thanh toán<span class="text-danger">*</span></label>
-                                <select name="pay_type" tabindex="5" class="form-control" required value="{{ old('') }}"
-                                id="">
-                                <option value="0">Trọn gói</option>
-                                <option value="1">Theo tháng</option>
-                                <option value="2">Theo quý</option>
-                                <option value="3">Theo năm</option>
-                                </select>
+                                <?php echo \App\Helpers\Helper::renderSelectPackage('pay_type',0,'required','form-control',5);?>
                             </div>
 
                             <div class="form-group">
@@ -108,12 +102,7 @@
                             <div class="form-group">
                                 <label>Trạng thái</label>
                                 <div class="custom-control custom-switch custom-control-lg mb-2">
-
-                                <select name="status" tabindex="5" class="form-control" required value="{{ old('') }}"
-                                id="">
-                                <option value="1">Mở</option>
-                                <option value="0">Đóng</option>
-                                </select>
+                                <?php echo \App\Helpers\Helper::renderSelectStatus('status',1,'required','form-control',5);?>
                                 </div>
                             </div>
 
