@@ -23,6 +23,7 @@ class Salary extends Model
         'month',
         'year',
         'status',
+        'approval_date',
         'data_salary',
     ];
 

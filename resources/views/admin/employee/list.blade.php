@@ -76,6 +76,7 @@
                             <th>Số điện thoại</th>
                             <th>Ngày sinh</th>
                             <th>Email</th>
+                            <th>Giới tính</th>
                             <th style="text-align: center" width="120px">Loại nhân viên</th>
                             <th style="text-align: center">Tài khoản đăng nhập</th>
                             <th style="text-align: center">Ngày học việc</th>
@@ -104,6 +105,9 @@
                                 </td>
                                 <td>
                                     {{ $ls->email }}
+                                </td>
+                                <td>
+                                    {{ $ls->sex }}
                                 </td>
                                 <td>
                                     {{ $ls->type_of_employee }}

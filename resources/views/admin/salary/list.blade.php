@@ -164,8 +164,7 @@
                         salary_id : salary_id,
                     },
                     success: function(response) {
-                        $('#btn-reset').submit();
-                        $('#success').html(response);
+                        location.reload(alert(response));
                     }
                 })
                 console.log(status);
@@ -325,7 +324,7 @@
                                     </td>
                                     <td style="text-align: center">
                                         <em
-                                            class="badge @if ($sal->status) badge-info @else badge-danger @endif">
+                                            class="badge @if ($sal->status) badge-info @else badge-danger @endif" id="status_{{$sal->id}}">
                                             {{ $sal->status_name }}
                                         </em>
                                     </td>

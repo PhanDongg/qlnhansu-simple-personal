@@ -32,12 +32,13 @@ class Timekeep extends Model
     {
        //DB::enableQueryLog();
         //Lấy danh sách số ngày làm việc theo giới hạn của bảng lương
-        $listWorkDay = WorkDay::where([['month', '=', $work_day_month], ['year', '=', $work_day_year], ['applicable_date', '>=', $applicable_date], ['applicable_date', '<=', $end_date]])->orWhere([['end_date','>=',$applicable_date],['end_date','<=',$end_date]])->orderBy('applicable_date','ASC')->get();
+        $listWorkDay = WorkDay::where([['month', '=', $work_day_month], ['year', '=', $work_day_year], ['applicable_date', '>=', $applicable_date], ['applicable_date', '<=', $end_date]])
+        ->Where([['end_date','>=',$applicable_date],['end_date','<=',$end_date]])
+        ->orderBy('applicable_date','ASC')->get();
         //Lấy số buổi nghỉ theo khoảng lương
         $numberTimeKeep = Timekeep::where([['employee_id', '=', $employee_id], ['break_time', '>=', $applicable_date], ['break_time', '<=', $end_date]])->sum('number_days_off');
         //dd(DB::getQueryLog());
         $totalWorkDay = 0;
-        
         if (count($listWorkDay) > 0) {
             foreach ($listWorkDay as $key => $item) {
                 $numberEnd = self::getNumberDate($end_date,$item->end_date);

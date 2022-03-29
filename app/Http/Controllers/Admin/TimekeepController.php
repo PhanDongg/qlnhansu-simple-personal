@@ -30,12 +30,9 @@ class TimekeepController extends Controller
             $currentYear = Carbon::now();
 
             // Hiện thì danh sách theo tháng
-            if($request->month ) {
+            if($request->month and $request->year == null and $request->name == null ) {
                 $timekeeps = Timekeep::whereMonth('break_time' , '=', $request->month)
                 ->whereYear('break_time', '=', $currentYear->year)
-                ->whereHas('employee', function($q) use($request){
-                    $q->where('name','like','%'.$request->input('name').'%');
-                })
                 ->orderby('id','desc')
                 ->get();
                 $count = "Không xác định";
@@ -43,7 +40,7 @@ class TimekeepController extends Controller
             }
 
              // Hiện thì danh sách theo năm
-            else if($request->year ) {
+            else if($request->year and $request->month == null and $request->name == null ) {
                 $timekeeps = Timekeep::whereYear('break_time', '=', $request->year)
                 ->whereHas('employee', function($q) use($request){
                     $q->where('name','like','%'.$request->input('name').'%');

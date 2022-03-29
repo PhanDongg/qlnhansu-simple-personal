@@ -32,7 +32,7 @@ class WorkDayController extends Controller
             if($request->week and $request->month == null and $request->year == null) {
                 $workday = WorkDay::where('week', '=', $request->week)
                 ->where('year', '=', $currentYear->year)
-                ->orderby('id', 'desc')->get();
+                ->orderby('id', 'asc')->get();
                 $count = $workday->sum('number_day');
                 return view('admin.workday.list', compact('workday', 'count'));
             }
@@ -40,50 +40,59 @@ class WorkDayController extends Controller
             elseif($request->month and $request->week == null and $request->year == null) {
                 $workday = WorkDay::where('month', '=', $request->month)
                 ->where('year', '=', $currentYear->year)
-                ->orderby('id', 'desc')->get();
+                ->orderby('id', 'asc')->get();
                 $count = $workday->sum('number_day');
                 return view('admin.workday.list', compact('workday', 'count'));
             }
 
             elseif($request->year and $request->month == null and $request->week == null) {
                 $workday = WorkDay::where('year', '=', $request->year)
-                ->orderby('id', 'desc')->get();
+                ->orderby('id', 'asc')->get();
                 $count = $workday->sum('number_day');
                 return view('admin.workday.list', compact('workday', 'count'));
             }
 
-            elseif($request->year and $request->week) {
+            elseif($request->year and $request->week and $request->month == null) {
                 $workday = WorkDay::where('week', '=', $request->week)
                 ->where('year', '=', $request->year)
-                ->orderby('id', 'desc')->get();
+                ->orderby('id', 'asc')->get();
                 $count = $workday->sum('number_day');
                 return view('admin.workday.list', compact('workday', 'count'));
             }
 
-            elseif($request->year and $request->month) {
+            elseif($request->year and $request->month and $request->week == null) {
                 $workday = WorkDay::where('month', '=', $request->month)
                 ->where('year', '=', $request->year)
-                ->orderby('id', 'desc')->get();
+                ->orderby('id', 'asc')->get();
                 $count = $workday->sum('number_day');
                 return view('admin.workday.list', compact('workday', 'count'));
             }
 
-            elseif($request->month and $request->week ) {
+            elseif($request->month and $request->week and $request->year == null ) {
                 $workday = WorkDay::where('week', '=', $request->week)
                 ->where('month', '=', $request->month)
                 ->where('year', '=', $currentYear->year)
-                ->orderby('id', 'desc')->get();
+                ->orderby('id', 'asc')->get();
+                $count = $workday->sum('number_day');
+                return view('admin.workday.list', compact('workday', 'count'));
+            }
+
+            elseif($request->month and $request->week  and $request->year) {
+                $workday = WorkDay::where('week', '=', $request->week)
+                ->where('month', '=', $request->month)
+                ->where('year', '=',$request->year)
+                ->orderby('id', 'asc')->get();
                 $count = $workday->sum('number_day');
                 return view('admin.workday.list', compact('workday', 'count'));
             }
 
             else {
                 $count = "Không xác định";
-                $workday = WorkDay::orderby('id', 'desc')->get();
+                $workday = WorkDay::orderby('id', 'asc')->get();
                 return view('admin.workday.list', compact('workday','count'));
             }
         }
-        $workday = WorkDay::orderby('id', 'desc')->get();
+        $workday = WorkDay::orderby('id', 'asc')->get();
         return view('admin.workday.list', compact('workday'));
     }
 
@@ -101,7 +110,7 @@ class WorkDayController extends Controller
         // Tính ra số ngày
         $diff = round(  $end_date - $applicable_date ) / 86400;
         if($diff) {
-            return response()->json($diff);
+            return response()->json($diff + 1);
         }
         else {
             return response()->json([]);
@@ -180,7 +189,7 @@ class WorkDayController extends Controller
                         'year' => $request->year,
                         'applicable_date' => $request->applicable_date,
                         'end_date' => $last_day_old_month,
-                        'number_day' =>  $number_old_month,
+                        'number_day' =>  $number_old_month + 1,
                     ],
                     [
                         'week' => 1,
@@ -188,7 +197,7 @@ class WorkDayController extends Controller
                         'year' => $newYear,
                         'applicable_date' => $first_day_new_month,
                         'end_date' => $request->end_date,
-                        'number_day' =>   $number_new_month,
+                        'number_day' =>   $number_new_month + 1,
                     ],
                 ];
 
@@ -231,7 +240,7 @@ class WorkDayController extends Controller
                         'year' => $request->year,
                         'applicable_date' => $request->applicable_date,
                         'end_date' => $last_day_old_month,
-                        'number_day' =>  $number_old_month,
+                        'number_day' =>  $number_old_month + 1,
                     ],
                     [
                         'week' => 1,
@@ -239,7 +248,7 @@ class WorkDayController extends Controller
                         'year' => $request->year,
                         'applicable_date' => $first_day_new_month,
                         'end_date' => $request->end_date,
-                        'number_day' =>   $number_new_month,
+                        'number_day' =>   $number_new_month + 1,
                     ],
                 ];
 

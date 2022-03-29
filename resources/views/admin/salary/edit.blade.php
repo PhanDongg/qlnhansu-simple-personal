@@ -151,7 +151,8 @@
                 <div class="row">
                     <div class="mb-3 col-lg-6">
                         <label for="exampleInputEmail1" class="form-label">Tháng</label>
-                        <select name="month" class="form-control" required value="{{ old('month') }}" id="month">
+                        <select name="month" class="form-control" required id="month">
+                            <option value="{{old('month', $salary->month)}}">{{$salary->month}}</option>
                             @for ($i = 1; $i <= 12; $i++)
                                 <option value="{{ $i }}"
                                     @if ($salary->month == $i) selected="selected" @endif>
@@ -169,8 +170,8 @@
 
                     <div class="mb-3 col-lg-6">
                         <label for="exampleInputEmail1" class="form-label">Năm</label>
-                        <select name="year" tabindex="2" class="form-control" required value="{{ old('year') }}"
-                            id="year">
+                        <select name="year" tabindex="2" class="form-control" required id="year">
+                            <option value="{{old('year', $salary->year)}}">{{$salary->year}}</option>
                             @for ($i = -2; $i <= 2; $i++)
                                 <option value="{{ Carbon::now()->year + $i }}"
                                     @if (Carbon::now()->year + $i == $salary->year) selected="selected" @endif>
@@ -186,7 +187,7 @@
                             id="project_manager_salary" required value="{{$dataSalary->project_manager_salary }}" aria-de scribedby="emailHelp">
                     </div>
 
-                    
+
                     <div class="mb-3 col-lg-6">
                         <label for="exampleInputEmail1" class="form-label">Nhân viên</label>
                         <select name="employee_id" tabindex="3" id="employee_id" class="form-control" required>
@@ -213,7 +214,7 @@
                         <input type="number" id="paid_leave" class="form-control" tabindex="5" name="paid_leave" required
                             value="{{$dataSalary->paid_leave}}" aria-describedby="emailHelp">
                     </div>
-                    
+
                     <div class="mb-3 col-lg-6">
                         <label for="exampleInputEmail1" class="form-label">Đã ứng (VNĐ)</label>
                         <input type="text" class="form-control" tabindex="8" name="improvised" id="improvised" required
@@ -222,7 +223,7 @@
                     <div class="mb-3 col-lg-6">
                         <label for="exampleInputEmail1" class="form-label">Trạng thái</label>
                         <div class="custom-control custom-switch custom-control-lg mb-2">
-                            <input type="checkbox" class="custom-control-input" id="example-sw-custom-lg1" name="status" value='1' {{ old('status', $salary->status) ? 'checked' : '' }}>
+                            <input type="checkbox" class="custom-control-input" id="example-sw-custom-lg1" name="status"  {{ old('status', $salary->status) == 1 ? 'checked' : '' }}>
                             <label class="custom-control-label" for="example-sw-custom-lg1"></label>
                         </div>
                     </div>
@@ -231,7 +232,7 @@
                         <button type="submit" tabindex="10" class="btn btn-primary ">Submit</button>
                     </div>
                 </div>
-                
+
             </form>
 
         </div>

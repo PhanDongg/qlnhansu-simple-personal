@@ -44,9 +44,9 @@
                 loadEmployees();
             });
 
-            $('#employee').click(function() {
-                loadEmployees();
-            });
+            // $('#employee').click(function() {
+            //     loadEmployees();
+            // });
 
             function loadEmployees() {
                 var applicable_date = $('#applicable_date').val();
@@ -126,7 +126,7 @@
                                     <strong>{{ $errors->first('end_date') }}</strong>
                                 </span>
                             @endif
-                               
+
                             </div>
                         </div>
                     </div>
@@ -142,16 +142,15 @@
                                     <strong>{{ $errors->first('insurance') }}</strong>
                                 </span>
                             @endif
-                                
+
                             </div>
                         </div>
                     </div>
 
                     <div class="mb-3 col-lg-6">
                         <label for="" class="form-label">Nhân viên</label>
-                        <select name="nhanvien_id" tabindex="3" class="form-control" required
-                            value="{{ $diary->employee_id }}" id="employee">
-                            <option value="{{ $diary->employee_id }}">{{ $diary->employee->name }} </option>
+                        <select name="employee_id" tabindex="3" class="form-control" required  id="employee">
+                            <option value="{{old('employee_id',$diary->employee_id) }}" selected >{{ $diary->employee->name }} </option>
                         </select>
                         <div id="emailHelp" class="form-text"></div>
                     </div>
@@ -167,7 +166,7 @@
                                     <strong>{{ $errors->first('union_fund') }}</strong>
                                 </span>
                             @endif
-                                
+
                             </div>
                         </div>
                     </div>
@@ -181,7 +180,7 @@
                                     <strong>{{ $errors->first('month_salary') }}</strong>
                                 </span>
                             @endif
-                           
+
                         </div>
                     </div>
 
@@ -202,7 +201,7 @@
                                     <strong>{{ $errors->first('subsidy') }}</strong>
                                 </span>
                             @endif
-                           
+
                             </div>
                         </div>
                     </div>

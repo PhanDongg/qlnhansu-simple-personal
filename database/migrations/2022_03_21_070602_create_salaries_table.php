@@ -19,6 +19,8 @@ class CreateSalariesTable extends Migration
             $table->string('month');
             $table->string('year');
             $table->string('data_salary', 1000);
+            $table->string('status');
+            $table->date('approval_date');
             $table->foreign('employee_id')->references('id')->on('employees');
             $table->timestamps();
         });

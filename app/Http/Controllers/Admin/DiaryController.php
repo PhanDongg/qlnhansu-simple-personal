@@ -76,7 +76,7 @@ class DiaryController extends Controller
             $oldDiary->where('end_date','<=',$request->end_date);
         }
         $oldDiary = $oldDiary->get();
-      
+
 
         if(!count($oldDiary)) {
             $diary = Diary::create($request->all());
@@ -135,13 +135,12 @@ class DiaryController extends Controller
         }
 
         $this->validator($request->all())->validate();
-        //dd($request->all());
         $oldDiary = Diary::where('employee_id', $request->employee_id)->where('applicable_date','>=',$request->applicable_date);
         if($request->end_date){
             $oldDiary->where('end_date','<=',$request->end_date);
         }
         $oldDiary = $oldDiary->where('id','!=',$id)->get();
-        
+
         // Cập nhật nhật ký lương
         if(!count($oldDiary)) {
             $editDiary = Diary::find($id)->update($request->all());
@@ -177,6 +176,7 @@ class DiaryController extends Controller
             return redirect()->back()->with('errors',  $e);
         }
     }
+
     protected function validator(array $data)
     {
         $message = array(

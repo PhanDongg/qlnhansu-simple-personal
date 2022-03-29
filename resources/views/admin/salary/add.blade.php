@@ -100,6 +100,7 @@
                     if (data) {
                         $('#paid_leave').val(data[0]);
                         $('#unpaid_leave').val(data[1]);
+                        $('#number_days_month').val(data[2]);
                     }
                 })
             };
@@ -179,7 +180,7 @@
                             id="project_manager_salary" required value="0" aria-de scribedby="emailHelp">
                     </div>
 
-                    
+
                     <div class="mb-3 col-lg-6">
                         <label for="exampleInputEmail1" class="form-label">Nhân viên</label>
                         <select name="employee_id" tabindex="3" id="employee_id" class="form-control" required>
@@ -193,7 +194,7 @@
                     </div>
                     <div class="mb-3 col-lg-6">
                         <label for="exampleInputEmail1" class="form-label">Tổng số ngày công trong tháng (Ngày)</label>
-                        <input type="number" tabindex="4" class="form-control" name="number_days_month" required
+                        <input type="number" id="number_days_month" tabindex="4" class="form-control" name="number_days_month" required
                             value="" aria-describedby="emailHelp">
                     </div>
                     <div class="mb-3 col-lg-6">
@@ -206,7 +207,7 @@
                         <input type="number" id="paid_leave" class="form-control" tabindex="5" name="paid_leave" required
                             value="0" aria-describedby="emailHelp">
                     </div>
-                    
+
                     <div class="mb-3 col-lg-6">
                         <label for="exampleInputEmail1" class="form-label">Đã ứng (VNĐ)</label>
                         <input type="text" class="form-control" tabindex="8" name="improvised" id="improvised" required
@@ -218,6 +219,11 @@
                             <input type="checkbox" class="custom-control-input" id="example-sw-custom-lg1" name="status" value='1'>
                             <label class="custom-control-label" for="example-sw-custom-lg1"></label>
                         </div>
+                    </div>
+                    <div class="mb-3 col-lg-6">
+                        <label for="exampleInputEmail1" class="form-label">Ngày duyệt</label>
+                        <input type="date" tabindex="4" class="form-control" name="approval_date" required
+                            value="" aria-describedby="emailHelp">
                     </div>
                     <div class="col-lg-12">
                         <button type="submit" tabindex="10" class="btn btn-primary ">Submit</button>
