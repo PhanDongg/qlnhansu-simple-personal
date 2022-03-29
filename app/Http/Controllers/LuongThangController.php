@@ -33,7 +33,6 @@ class LuongThangController extends Controller
             $luongthangs = LuongThang::orderby('id','desc')->get();
             return view('pages.luongthang.list', ['luongthangs' => $luongthangs]);
         }
-
     }
 
 

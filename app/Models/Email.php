@@ -5,14 +5,14 @@ namespace App\Models;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 
-class Mails extends Model
+class Email extends Model
 {
     use HasFactory;
     protected $table = 'mails';
 
     public function customer()
     {
-        return $this->belongsTo('App\Models\Customers');
+        return $this->belongsTo('App\Models\Customer');
     }
 
     protected $fillable = [

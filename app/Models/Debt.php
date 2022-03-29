@@ -5,22 +5,24 @@ namespace App\Models;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 
-class Debt_pay extends Model
+class Debt extends Model
 {
     use HasFactory;
-    protected $table = 'debt_pays';
+    protected $table = 'debts';
 
     public function customer()
     {
-        return $this->belongsTo('App\Models\Customers');
+        return $this->belongsTo('App\Models\Customer');
     }
 
     protected $fillable = [
         'customer_id',
-        'money',
+        'product_name',
+        'total_price',
         'pay_type',
-        'pay_date',
+        'start_date',
+        'end_date',
         'note',
-        'status'
+        'status',
     ];
 }

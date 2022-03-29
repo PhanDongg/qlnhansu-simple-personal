@@ -15,6 +15,11 @@
 .orderby-wrapper .form-group {
     margin-bottom: 10px;
 }
+
+.ck-content {
+    min-height: 200px;
+}
+
 .btn-add {
      display: none;
 }
@@ -30,6 +35,11 @@
 
 .table__button {
     display: flex;
+}
+
+
+.font-medium {
+    display: flex
 }
 
 @media only screen and (max-width: 1120px) {

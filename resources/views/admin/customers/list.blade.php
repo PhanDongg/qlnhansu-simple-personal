@@ -170,6 +170,11 @@
                         </tbody>
                     </table>
                 </div>
+                <nav aria-label="Page navigation">
+                  <ul class="pagination modal-1">
+                    {!!$customers->render('vendor.pagination.bootstrap-4',['elements' => $customers])!!}
+                </ul>
+                </nav>
             </div>
         </div>
         <!-- END Dynamic Table Full -->

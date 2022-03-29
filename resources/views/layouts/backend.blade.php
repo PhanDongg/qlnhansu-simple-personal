@@ -184,6 +184,10 @@
                                 </ul>
                             </li>
                             @endif
+                            <!-- EMPLOYEE START -->
+
+
+
                             @if($user->isAdmin() || $user->isAccountant())
                             <li class="nav-main-item {{ request()->is('timekeep/*', 'timekeep') ? ' open' : '' }}">
                                 <a class="nav-main-link nav-main-link-submenu" data-toggle="submenu" aria-haspopup="true" aria-expanded="true" href="#">
@@ -205,6 +209,7 @@
                                 </ul>
                             </li>
                             @endif
+
                             @if($user->isAdmin() || $user->isAccountant())
                             <li class="nav-main-item {{ request()->is('workday/*', 'workday') ? ' open' : '' }}">
                                 <a class="nav-main-link nav-main-link-submenu" data-toggle="submenu" aria-haspopup="true" aria-expanded="true" href="#">
@@ -226,6 +231,7 @@
                                 </ul>
                             </li>
                             @endif
+
                             @if($user->isAdmin() || $user->isAccountant())
                             <li class="nav-main-item {{ request()->is('employee/*', 'employee') ? ' open' : '' }}">
                                 <a class="nav-main-link nav-main-link-submenu" data-toggle="submenu" aria-haspopup="true" aria-expanded="true" href="#">
@@ -246,10 +252,6 @@
                                 </ul>
                             </li>
                             @endif
-                            <!-- EMPLOYEE START -->
-
-
-
                             @if($user->isAdmin() || $user->isAccountant())
                             <li class="nav-main-item {{ request()->is('diary/*', 'diary') ? ' open' : '' }}">
                                 <a class="nav-main-link nav-main-link-submenu" data-toggle="submenu" aria-haspopup="true" aria-expanded="true" href="#">
@@ -271,52 +273,6 @@
                                 </ul>
                             </li>
                             @endif
-{{--
-                            @if($user->isAdmin() || $user->isAccountant())
-                            <li class="nav-main-item {{ request()->is('luongthang/*', 'luongthang') ? ' open' : '' }}">
-                                <a class="nav-main-link nav-main-link-submenu" data-toggle="submenu" aria-haspopup="true" aria-expanded="true" href="#">
-                                    <i class="nav-main-link-icon  fas fa-calculator"></i>
-                                    <span class="nav-main-link-name">Lương tháng</span>
-                                </a>
-                                <ul class="nav-main-submenu">
-                                    <li class="nav-main-item">
-                                        <a class="nav-main-link {{\Request::route()->getName() == 'luongthang.index' ? 'active' : ''}}" href="{{route('luongthang.index')}}">
-                                            <span class="nav-main-link-name">
-                                                Danh sách </span>
-                                        </a>
-                                    </li>
-                                    <li class="nav-main-item">
-                                        <a class="nav-main-link {{\Request::route()->getName() == 'luongthang.create' ? 'active' : ''}}" href="{{route('luongthang.create')}}">
-                                            <span class="nav-main-link-name">Thêm mới</span>
-                                        </a>
-                                    </li>
-                                </ul>
-                            </li>
-                            @endif --}}
-                            {{-- e xóa đi nhá,  --}}
-{{--
-                            @if($user->isAdmin() || $user->isAccountant())
-                            <li class="nav-main-item {{ request()->is('chamcong/*', 'chamcong') ? ' open' : '' }}">
-                                <a class="nav-main-link nav-main-link-submenu" data-toggle="submenu" aria-haspopup="true" aria-expanded="true" href="#">
-                                    <i class="nav-main-link-icon fas fa-pen"></i>
-                                    <span class="nav-main-link-name">Chấm công</span>
-                                </a>
-                                <ul class="nav-main-submenu">
-                                    <li class="nav-main-item">
-                                        <a class="nav-main-link {{\Request::route()->getName() == 'chamcong.index' ? 'active' : ''}}" href="{{route('chamcong.index')}}">
-                                            <span class="nav-main-link-name">
-                                                Danh sách </span>
-                                        </a>
-                                    </li>
-                                    <li class="nav-main-item">
-                                        <a class="nav-main-link {{\Request::route()->getName() == 'chamcong.create' ? 'active' : ''}}" href="{{route('chamcong.create')}}">
-                                            <span class="nav-main-link-name">Thêm mới</span>
-                                        </a>
-                                    </li>
-                                </ul>
-                            </li>
-                            @endif --}}
-                            {{-- đây cái ni e xóa nhá --}}
 
                             @if($user->isAdmin() )
                             <li class="nav-main-item {{ request()->is('user/*', 'user') ? ' open' : '' }}">
@@ -345,18 +301,18 @@
                             <li class="nav-main-item {{ request()->is('customer/*', 'customer') ? ' open' : '' }}">
                                 <a class="nav-main-link nav-main-link-submenu" data-toggle="submenu" aria-haspopup="true" aria-expanded="true" href="#">
                                     <i class="nav-main-link-icon fas fa-user"></i>
-                                    <span class="nav-main-link-name">Customers</span>
+                                    <span class="nav-main-link-name">Khách hàng</span>
                                 </a>
                                 <ul class="nav-main-submenu">
                                     <li class="nav-main-item">
                                         <a class="nav-main-link {{\Request::route()->getName() == 'customer.index' ? 'active' : ''}}" href="{{route('customer.index')}}">
                                             <span class="nav-main-link-name">
-                                                List Customers </span>
+                                               Danh sách khách hàng </span>
                                         </a>
                                     </li>
                                     <li class="nav-main-item">
                                         <a class="nav-main-link {{\Request::route()->getName() == 'customer.create' ? 'active' : ''}}" href="{{route('customer.create')}}">
-                                            <span class="nav-main-link-name">Add New</span>
+                                            <span class="nav-main-link-name">Thêm mới</span>
                                         </a>
                                     </li>
                                 </ul>
@@ -367,18 +323,18 @@
                             <li class="nav-main-item {{ request()->is('debt/*', 'debt') ? ' open' : '' }}">
                                 <a class="nav-main-link nav-main-link-submenu" data-toggle="submenu" aria-haspopup="true" aria-expanded="true" href="#">
                                     <i class="nav-main-link-icon fas fa-user"></i>
-                                    <span class="nav-main-link-name">Debts</span>
+                                    <span class="nav-main-link-name">Ghi nợ</span>
                                 </a>
                                 <ul class="nav-main-submenu">
                                     <li class="nav-main-item">
                                         <a class="nav-main-link {{\Request::route()->getName() == 'debt.index' ? 'active' : ''}}" href="{{route('debt.index')}}">
                                             <span class="nav-main-link-name">
-                                                List Debts </span>
+                                                Danh sách công nợ </span>
                                         </a>
                                     </li>
                                     <li class="nav-main-item">
                                         <a class="nav-main-link {{\Request::route()->getName() == 'debt.create' ? 'active' : ''}}" href="{{route('debt.create')}}">
-                                            <span class="nav-main-link-name">Add New</span>
+                                            <span class="nav-main-link-name">Thêm mới</span>
                                         </a>
                                     </li>
                                 </ul>
@@ -389,18 +345,18 @@
                             <li class="nav-main-item {{ request()->is('mail/*', 'mail') ? ' open' : '' }}">
                                 <a class="nav-main-link nav-main-link-submenu" data-toggle="submenu" aria-haspopup="true" aria-expanded="true" href="#">
                                     <i class="nav-main-link-icon fas fa-user"></i>
-                                    <span class="nav-main-link-name">Mails</span>
+                                    <span class="nav-main-link-name">E-mail</span>
                                 </a>
                                 <ul class="nav-main-submenu">
                                     <li class="nav-main-item">
                                         <a class="nav-main-link {{\Request::route()->getName() == 'mail.index' ? 'active' : ''}}" href="{{route('mail.index')}}">
                                             <span class="nav-main-link-name">
-                                                List Mails </span>
+                                                Danh sách e-mail </span>
                                         </a>
                                     </li>
                                     <li class="nav-main-item">
                                         <a class="nav-main-link {{\Request::route()->getName() == 'mail.create' ? 'active' : ''}}" href="{{route('mail.create')}}">
-                                            <span class="nav-main-link-name">Add New</span>
+                                            <span class="nav-main-link-name">Thêm mới</span>
                                         </a>
                                     </li>
                                 </ul>
@@ -411,18 +367,18 @@
                             <li class="nav-main-item {{ request()->is('debt-pay/*', 'debt-pay') ? ' open' : '' }}">
                                 <a class="nav-main-link nav-main-link-submenu" data-toggle="submenu" aria-haspopup="true" aria-expanded="true" href="#">
                                     <i class="nav-main-link-icon fas fa-user"></i>
-                                    <span class="nav-main-link-name">Debt Pay</span>
+                                    <span class="nav-main-link-name">Trả nợ</span>
                                 </a>
                                 <ul class="nav-main-submenu">
                                     <li class="nav-main-item">
                                         <a class="nav-main-link {{\Request::route()->getName() == 'debt-pay.index' ? 'active' : ''}}" href="{{route('debt-pay.index')}}">
                                             <span class="nav-main-link-name">
-                                                List Debts </span>
+                                                Danh sách công nợ </span>
                                         </a>
                                     </li>
                                     <li class="nav-main-item">
                                         <a class="nav-main-link {{\Request::route()->getName() == 'debt-pay.create' ? 'active' : ''}}" href="{{route('debt-pay.create')}}">
-                                            <span class="nav-main-link-name">Add New</span>
+                                            <span class="nav-main-link-name">Thêm mới</span>
                                         </a>
                                     </li>
                                 </ul>
@@ -540,10 +496,10 @@
         <!-- OneUI Core JS -->
         <script src="{{ mix('js/oneui.app.js') }}"></script>
         <script src="{{'/js/plugins/ckeditor5-classic/build/ckeditor.js'}}"></script>
-
         <!-- Laravel Scaffolding JS -->
         <script src="{{ mix('/js/laravel.app.js') }}"></script>
-
         @yield('js_after')
+        <script src="{{'/js/plugins/ckeditor/ckeditor.js'}}"></script>
+        <script src="assets/js/plugins/ckeditor5-classic/build/ckeditor.js"></script>
     </body>
 </html>

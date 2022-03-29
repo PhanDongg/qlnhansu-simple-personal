@@ -1,14 +1,12 @@
 <?php
 
-use App\Http\Controllers\Admin\Auth\AuthController;
-use App\Http\Controllers\ChamCongController;
 use App\Http\Controllers\Customer;
 use App\Http\Controllers\CustomerController;
 use App\Http\Controllers\DebtController;
-
 use App\Http\Controllers\MailController;
-
-use App\Http\Controllers\Admin\DiaryController;
+use App\Http\Controllers\SendMailController;
+use App\Http\Controllers\Admin\Auth\AuthController ;
+use App\Http\Controllers\Admin\DiaryController ;
 use App\Http\Controllers\Admin\EmployeeController;
 use App\Http\Controllers\Admin\SalaryController;
 use App\Http\Controllers\Admin\TimekeepController;
@@ -19,6 +17,7 @@ use App\Http\Controllers\PDFController;
 use App\Http\Controllers\Admin\UserController;
 use App\Http\Controllers\Admin\WorkDayController;
 use App\Http\Controllers\DebtPayController;
+use App\Http\Requests\DebtPayRequest;
 use App\Models\Salary;
 use Dompdf\Dompdf;
 
@@ -55,8 +54,9 @@ Route::group(['prefix' => 'admin'], function () {
 
     Route::group(['middleware' => 'auth'], function () {
         // Đăng xuất quản trị
-        Route::get('logout', [AuthController::class, 'logout'])->name('logout');
+        Route::get('logout',[AuthController::class, 'logout'])->name('logout');
 
+        // route resource
         // BACH START
         Route::resource('customer', CustomerController::class);
         Route::group(['prefix' => 'customer'], function (): void {
@@ -71,8 +71,14 @@ Route::group(['prefix' => 'admin'], function () {
             Route::post('/search', [MailController::class, 'search'])->name('mail-search');
         });
         Route::resource('debt-pay', DebtPayController::class);
-        Route::post('send_mail', [SendMailController::class, 'send_mail'])->name('mail_send');
+        Route::group(['prefix' => 'debt-pay'], function (): void {
+            Route::post('/quick-search', [DebtPayController::class, 'searchAjax'])->name('searchAjax');
+            Route::post('/search', [DebtPayController::class, 'search'])->name('paySearch');
+        });
+        Route::post('send-and-save', [SendMailController::class, 'sendAndSave'])->name('sendAndSave');
+        Route::post('send-old-mail/{id}', [SendMailController::class, 'sendOldMail'])->name('sendOldMail');
         // BACH END
+        Route::resource('employee', EmployeeController::class);
 
         // route resource
         Route::resource('employee', EmployeeController::class);
@@ -87,10 +93,10 @@ Route::group(['prefix' => 'admin'], function () {
         Route::resource('timekeep', TimekeepController::class);
         Route::resource('workday', WorkDayController::class);
         Route::get('get-workday', [WorkDayController::class, 'getWorkDay'])->name('get.workday');
+
         Route::get('create/export/{id}', function ($id) {
             $salary = Salary::find($id);
             $dataSalary = json_decode($salary->data_salary);
-            // instantiate and use the dompdf class
             $month = $salary->month;
             $dompdf = new Dompdf();
             // dd($month);

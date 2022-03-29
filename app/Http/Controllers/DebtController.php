@@ -3,8 +3,8 @@
 namespace App\Http\Controllers;
 
 use App\Http\Requests\DebtRequest;
-use App\Models\Customers;
-use App\Models\Debts;
+use App\Models\Customer;
+use App\Models\Debt;
 use Illuminate\Http\Request;
 
 class DebtController extends Controller
@@ -21,42 +21,42 @@ class DebtController extends Controller
 
         if ($start_date == null && $end_date != null) {
 
-            $debts = Debts::where('customer_id', $customer_id)
+            $debts = Debt::where('customer_id', $customer_id)
                 ->where('pay_type', $pay_type)
                 ->where('end_date', $end_date)
                 ->take(20)
                 ->get();
-            $customers = Customers::all();
+            $customers = Customer::all();
             if (count($debts) == 0) {
                 return Redirect()->back()->with('fail', 'Không tìm thấy kết quả phù hợp');
             } else {
-                return view('pages.debts.list')->with(['debts' => $debts, 'customers' => $customers]);
+                return view('admin.debts.list')->with(['debts' => $debts, 'customers' => $customers]);
             }
         }
         if ($end_date == null && $start_date != null) {
-            $debts = Debts::where('customer_id', $customer_id)
+            $debts = Debt::where('customer_id', $customer_id)
                 ->where('pay_type', $pay_type)
                 ->where('start_date', $end_date)
                 ->take(20)
                 ->get();
-            $customers = Customers::all();
+            $customers = Customer::all();
             if (count($debts) == 0) {
                 return Redirect()->back()->with('fail', 'Không tìm thấy kết quả phù hợp');
             } else {
-                return view('pages.debts.list')->with(['debts' => $debts, 'customers' => $customers]);
+                return view('admin.debts.list')->with(['debts' => $debts, 'customers' => $customers]);
             }
         }
         if ($end_date == null && $start_date == null) {
-            $debts = Debts::where('customer_id', $customer_id)
+            $debts = Debt::where('customer_id', $customer_id)
                 ->where('pay_type', $pay_type)
                 ->take(20)
                 ->get();
             // dd($debts);
-            $customers = Customers::all();
+            $customers = Customer::all();
             if (count($debts) == 0) {
                 return Redirect()->back()->with('fail', 'Không tìm thấy kết quả phù hợp');
             } else {
-                return view('pages.debts.list')->with(['debts' => $debts, 'customers' => $customers]);
+                return view('admin.debts.list')->with(['debts' => $debts, 'customers' => $customers]);
             }
 
         }
@@ -64,26 +64,23 @@ class DebtController extends Controller
 
     public function index()
     {
-        //
-        $customers = Customers::all();
-        $debts = Debts::orderBy('id', 'desc')->paginate(20);
-        return view('pages.debts.list')->with(['debts' => $debts, 'customers' => $customers]);
+        $customers = Customer::all();
+        $debts = Debt::orderBy('id', 'desc')->paginate(10);
+        return view('admin.debts.list')->with(['debts' => $debts, 'customers' => $customers]);
     }
 
     public function create()
     {
-        //
-        $customers = Customers::all();
-        return view('pages.debts.add')->with(['customers' => $customers]);;
+        $customers = Customer::all();
+        return view('admin.debts.add')->with(['customers' => $customers]);;
     }
 
     public function store(DebtRequest $request)
     {
-        // dd($request->all());
         $request->validated();
         $data = array();
         $data = $request->all();
-        $debt = Debts::create($data);
+        $debt = Debt::create($data);
         if ($debt) {
             return Redirect()->back()->with('success', 'Tạo mới thành công');
         } else {
@@ -99,9 +96,9 @@ class DebtController extends Controller
     public function edit($id)
     {
         //
-        $customers = Customers::all();
-        $debt = Debts::find($id);
-        return view('pages.debts.edit')->with(['customers' => $customers, 'debt' => $debt]);
+        $customers = Customer::all();
+        $debt = Debt::find($id);
+        return view('admin.debts.edit')->with(['customers' => $customers, 'debt' => $debt]);
     }
 
     public function update(DebtRequest $request, $id)
@@ -109,7 +106,7 @@ class DebtController extends Controller
         $request->validated();
         $data = array();
         $data = $request->all();
-        $debt = Debts::find($id)->update($data);
+        $debt = Debt::find($id)->update($data);
         if ($debt) {
 
             return Redirect()->back()->with('success', 'Cập nhật thành công');
@@ -120,7 +117,7 @@ class DebtController extends Controller
 
     public function destroy($id)
     {
-        $debt = Debts::find($id)->delete();
+        $debt = Debt::find($id)->delete();
         if ($debt) {
             return Redirect()->back()->with('success', 'Xóa thành công');
         } else {

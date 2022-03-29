@@ -93,7 +93,6 @@
                             <tr>
                                 <th class="text-center">#</th>
                                 <th>Tiêu đề</th>
-                                <th>Nội dung</th>
                                 <th>Nhóm khách hàng</th>
                                 <th>Hành động</th>
                             </tr>
@@ -105,9 +104,6 @@
                                     <td class="">
                                         {{ $mail->title }}
                                     </td>
-                                    <td class="d-none d-sm-table-cell">
-                                        {{ $mail->content }}
-                                    </td>
                                     <td>
                                         {{ $mail->recipients == 0 ? 'Trong nước' : "Quốc tế" }}
                                     </td>
@@ -116,6 +112,13 @@
                                             href="{{ route('mail.edit', $mail->id) }}">
                                            <i class="fas fa-pen"></i>
                                         </a>
+                                        <form action="{{ route('sendOldMail', $mail->id)}}" method="post">
+                                            @csrf
+                                            <button class="dt-button mr-2 buttons-copy btn btn-html5 btn-sm btn-primary" title="Gửi mail">
+                                                <i class="fas fa-paper-plane"></i>
+                                            </button>
+                                        </form>
+
                                         <form action="{{ route('mail.destroy', $mail->id) }}" method="post">
                                             @csrf
                                             @method("DELETE")
@@ -130,6 +133,11 @@
                         </tbody>
                     </table>
                 </div>
+                <nav aria-label="Page navigation">
+                  <ul class="pagination modal-1">
+                    {!!$mails->render('vendor.pagination.bootstrap-4',['elements' => $mails])!!}
+                </ul>
+                </nav>
             </div>
         </div>
         <!-- END Dynamic Table Full -->

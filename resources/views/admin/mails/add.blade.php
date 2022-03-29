@@ -9,8 +9,12 @@
     <script src="{{ asset('js/plugins/datatables/buttons/buttons.html5.min.js') }}"></script>
     <script src="{{ asset('js/plugins/datatables/buttons/buttons.flash.min.js') }}"></script>
     <script src="{{ asset('js/plugins/datatables/buttons/buttons.colVis.min.js') }}"></script>
+
+
+
     <!-- Page JS Code -->
     <script src="{{ asset('js/pages/tables_datatables.js') }}"></script>
+
     <script>
           ClassicEditor
             .create( document.querySelector( '#editor' ) )
@@ -46,7 +50,7 @@
                         headers: {
                         'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
                         },
-                        url : '{{ route('mail_send') }}',
+                        url : '{{ route('sendAndSave') }}',
                         type : 'POST',
 
                         dataType:'text',
@@ -57,7 +61,7 @@
                             recipients : recipients
                         },
                         success : function (response){
-                            console.log(response)
+                            alert('Gửi thành công!')
                         }
                     });
                 }
@@ -100,8 +104,8 @@
 
                             <div class="form-group">
                                 <label for="exampleInputEmail1" class="form-label">Nội dung </label>
-                                <textarea name="content" id="editor">
-                                    &lt;p&gt;This is some sample content.&lt;/p&gt;
+                                <textarea name="content" class="" id="editor">
+                                    &lt;p&gt;&lt;/p&gt;
                                 </textarea>
                             </div>
 
@@ -109,9 +113,9 @@
                                 <label>Đối tượng nhận mail <span class="text-danger">*</span></label>
                                   <select name="recipients" tabindex="5" class="form-control" required value="{{ old('') }}"
                                 id="recipients">
-                                    <option value="0">Tất cả</option>
-                                    <option value="1">Trong nước</option>
-                                    <option value="2">Quốc tê</option>
+                                    <option value="0">Trong nước</option>
+                                    <option value="1">Quốc tê</option>
+                                    <option value="2">Tất cả</option>
                                 </select>
                             </div>
                         </div>
