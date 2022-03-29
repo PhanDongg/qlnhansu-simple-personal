@@ -63,9 +63,9 @@ Route::group(['prefix' => 'admin'], function () {
             Route::post('/search', [CustomerController::class, 'search'])->name('customer-search');
         });
         Route::resource('debt', DebtController::class);
-        Route::group(['prefix' => 'debt'], function (): void {
-            Route::post('/search', [DebtController::class, 'search'])->name('debt-search');
-        });
+        /*Route::group(['prefix' => 'debt'], function (): void {
+            Route::get('/', [DebtController::class, 'index'])->name('debt-list');
+        });*/
         Route::resource('mail', MailController::class);
         Route::group(['prefix' => 'mail'], function (): void {
             Route::post('/search', [MailController::class, 'search'])->name('mail-search');

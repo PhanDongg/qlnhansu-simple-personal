@@ -6,66 +6,28 @@ use App\Http\Requests\DebtRequest;
 use App\Models\Customer;
 use App\Models\Debt;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\DB;
 
 class DebtController extends Controller
 {
-    public function search(Request $request)
+
+    public function index(Request $request)
     {
-        $customer_id = $request->search_customer;
-        $pay_type = $request->search_pay_type;
-        $start_date = $request->search_start_date;
-        $end_date = $request->search_end_date;
-        $status = $request->search_status;
-
-        // dd($request->all());
-
-        if ($start_date == null && $end_date != null) {
-
-            $debts = Debt::where('customer_id', $customer_id)
-                ->where('pay_type', $pay_type)
-                ->where('end_date', $end_date)
-                ->take(20)
-                ->get();
-            $customers = Customer::all();
-            if (count($debts) == 0) {
-                return Redirect()->back()->with('fail', 'Không tìm thấy kết quả phù hợp');
-            } else {
-                return view('admin.debts.list')->with(['debts' => $debts, 'customers' => $customers]);
-            }
-        }
-        if ($end_date == null && $start_date != null) {
-            $debts = Debt::where('customer_id', $customer_id)
-                ->where('pay_type', $pay_type)
-                ->where('start_date', $end_date)
-                ->take(20)
-                ->get();
-            $customers = Customer::all();
-            if (count($debts) == 0) {
-                return Redirect()->back()->with('fail', 'Không tìm thấy kết quả phù hợp');
-            } else {
-                return view('admin.debts.list')->with(['debts' => $debts, 'customers' => $customers]);
-            }
-        }
-        if ($end_date == null && $start_date == null) {
-            $debts = Debt::where('customer_id', $customer_id)
-                ->where('pay_type', $pay_type)
-                ->take(20)
-                ->get();
-            // dd($debts);
-            $customers = Customer::all();
-            if (count($debts) == 0) {
-                return Redirect()->back()->with('fail', 'Không tìm thấy kết quả phù hợp');
-            } else {
-                return view('admin.debts.list')->with(['debts' => $debts, 'customers' => $customers]);
-            }
-
-        }
-    }
-
-    public function index()
-    {
+        //
+        $customer_id = $request->customer;
+        $pay_type = $request->pay_type;
+        $start_date = $request->start_date;
+        $end_date = $request->end_date;
+        $status = $request->status;
+        //Where filter được định nghĩa trong đây /app/Models/BaseModel.php. Sử dụng Scope được hỗ trợ trong Laravel
+        //https://viblo.asia/p/scope-trong-laravel-jvElamGAlkw
+        $debts = Debt::filterWhere('customer_id', '=', $customer_id) //filter where thay cho việc check if end_date có giá trị hay ko
+            ->filterWhere('pay_type', '=', $pay_type)
+            ->filterWhere('status', '=', $status)
+            ->filterWhere('start_date', '=', $start_date)
+            ->filterWhere('end_date', '=', $end_date)->orderBy('id', 'desc')
+            ->paginate(20); // Xử lý phân trang
         $customers = Customer::all();
-        $debts = Debt::orderBy('id', 'desc')->paginate(10);
         return view('admin.debts.list')->with(['debts' => $debts, 'customers' => $customers]);
     }
 
