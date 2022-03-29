@@ -1,15 +1,30 @@
 @extends('layouts.backend')
 
 @section('css_before')
+    <link rel="stylesheet" href="{{ asset('assets/css/styles.css') }}">;
+    <link rel="stylesheet" href="{{ asset('assets/css/responsive.css') }}">;
 @endsection
 @section('js_after')
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/sweetalert/2.1.0/sweetalert.min.js"></script>
     <script type="text/javascript">
         $(document).ready(function() {
-            $('#reset').click(function() {
-                console.log('hello');
-                $('#name').val("");
-                $('#month').val("");
-                $('#year').val("");
+            // confirm delete
+            $('#submit_delete').click(function(event) {
+
+                var form = $(this).closest("form");
+                event.preventDefault();
+                swal({
+                        title: `Bạn có chắc chắn muốn xóa bản ghi?`,
+                        text: "Nếu bạn xóa, nó sẽ biến mất.",
+                        icon: "warning",
+                        buttons: true,
+                        dangerMode: true,
+                    })
+                    .then((willDelete) => {
+                        if (willDelete) {
+                            form.submit();
+                        }
+                    });
             })
         });
     </script>
@@ -46,49 +61,59 @@
         <!-- Dynamic Table Full -->
         <div class="block block-rounded" style="overflow-x: auto">
             <div class="block-header">
-                <div class="">
+                <div class="form-search">
                     <form action="{{ route('timekeep.index') }}" class="tree-most" method="get">
                         @csrf
-                        <div class="orderby-wrapper">
-                            <select name="name" id="name" value="{{ request()->name }} " class="orderby"
-                                style="height: 30px">
-                                @if (request()->name)
-                                    <option value="{{ request()->name }}">{{ request()->name }}</option>
-                                @endif
-                                <option value="">--Chọn nhân viên--</option>
-                                @foreach ($employee as $emp)
-                                    <option value="{{ $emp->name }}">{{ $emp->name }}</option>
-                                @endforeach
-                            </select>
-                            <select name="month" class="" style="height: 30px"
-                                value="{{ request()->month }}" id="thang">
-                                @if (request()->month)
-                                    <option value="{{ request()->month }}">{{ request()->month }}</option>
-                                @endif
-                                <option value="">--Chọn tháng--</option>
-                                @for ($i = 1; $i <= 12; $i++)
-                                    <option value="{{ $i }}" @if (Carbon::now()->month == $i)  @endif>
-                                        {{ $i }}
-                                    </option>
-                                @endfor
-                            </select>
-                            <select name="year" class="" style="height: 30px" value="{{ request()->year }}"
-                                id="year">
-                                @if (request()->year)
-                                    <option value="{{ request()->year }}">{{ request()->year }}</option>
-                                @endif
-                                <option value="">--Chọn năm--</option>
-                                @for ($i = -2; $i <= 2; $i++)
-                                    <option value="{{ Carbon::now()->year + $i }}"
-                                        @if (Carbon::now()->year + $i == Carbon::now()->year)  @endif>
-                                        {{ Carbon::now()->year + $i }}
-                                    </option>
-                                @endfor
-                            </select>
-                            <button class="btn-primary ml-2" id="submit"><i class="fas fa-search"></i>Tính</button>
-                            <a class="btn-secondary ml-2" href="{{ route('timekeep.index') }}"
-                                style="display: inline-block; padding: 3px 8px" id="reset"><i class="fas fa-sync-alt"></i>
-                                Reset</a>
+                        <div class="orderby-wrapper row">
+                            <div class="col-lg-6">
+                                <select name="name" id="name" value="{{ request()->name }} "
+                                    class="orderby form-search-select">
+                                    @if (request()->name)
+                                        <option value="{{ request()->name }}">{{ request()->name }}</option>
+                                    @endif
+                                    <option value="">--Chọn nhân viên--</option>
+                                    @foreach ($employee as $emp)
+                                        <option value="{{ $emp->name }}">{{ $emp->name }}</option>
+                                    @endforeach
+                                </select>
+                            </div>
+                            <div class="col-lg-6">
+                                <select name="month" class="form-search-select" value="{{ request()->month }}"
+                                    id="thang">
+                                    @if (request()->month)
+                                        <option value="{{ request()->month }}">{{ request()->month }}</option>
+                                    @endif
+                                    <option value="">--Chọn tháng--</option>
+                                    @for ($i = 1; $i <= 12; $i++)
+                                        <option value="{{ $i }}" @if (Carbon::now()->month == $i)  @endif>
+                                            {{ $i }}
+                                        </option>
+                                    @endfor
+                                </select>
+                            </div>
+                            <div class="col-lg-6">
+                                <select name="year" class="form-search-select" value="{{ request()->year }}" id="year">
+                                    @if (request()->year)
+                                        <option value="{{ request()->year }}">{{ request()->year }}</option>
+                                    @endif
+                                    <option value="">--Chọn năm--</option>
+                                    @for ($i = -2; $i <= 2; $i++)
+                                        <option value="{{ Carbon::now()->year + $i }}"
+                                            @if (Carbon::now()->year + $i == Carbon::now()->year)  @endif>
+                                            {{ Carbon::now()->year + $i }}
+                                        </option>
+                                    @endfor
+                                </select>
+                            </div>
+                            <div class="col-lg-6 form-search-btn">
+                                <button class="btn-primary btn-search ml-2" id="submit"><i class="fas fa-search"></i>
+                                    Tìm kiếm
+                                </button>
+                                <a class="btn-secondary btn-reset ml-2" href="{{ route('timekeep.index') }}" id="reset">
+                                    <i class="fas fa-sync-alt"></i>
+                                    Reset
+                                </a>
+                            </div>
                         </div>
                     </form>
                 </div>
@@ -144,7 +169,7 @@
                                     <form action="{{ route('timekeep.destroy', $tk->id) }}" method="post">
                                         @csrf
                                         @method("DELETE")
-                                        <button style="margin-top: 5px" type="submit"
+                                        <button style="margin-top: 5px" type="submit" id="submit_delete"
                                             class="dt-button buttons-copy btn btn-html5 btn-sm btn-primary">
                                             Xóa
                                         </button>

@@ -1,8 +1,11 @@
 @extends('layouts.backend')
 
 @section('css_before')
+    <link rel="stylesheet" href="{{ asset('assets/css/styles.css') }}">;
+    <link rel="stylesheet" href="{{ asset('assets/css/responsive.css') }}">;
 @endsection
 @section('js_after')
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/sweetalert/2.1.0/sweetalert.min.js"></script>
     <script type="text/javascript">
         window.onload = function() {
             $.ajaxSetup({
@@ -14,7 +17,23 @@
     </script>
     <script type="text/javascript">
         $(document).ready(function() {
-
+            // confirm delete
+            $('#submit_delete').click(function(event) {
+                var form = $(this).closest("form");
+                event.preventDefault();
+                swal({
+                        title: `Bạn có chắc chắn muốn xóa bản ghi?`,
+                        text: "Nếu bạn xóa, nó sẽ biến mất.",
+                        icon: "warning",
+                        buttons: true,
+                        dangerMode: true,
+                    })
+                    .then((willDelete) => {
+                        if (willDelete) {
+                            form.submit();
+                        }
+                    });
+            })
         });
     </script>
 @endsection
@@ -48,53 +67,63 @@
         <div class="block block-rounded" style="overflow-x: auto">
             <form action="">
                 <div class="block-header">
-                    <div class="">
+                    <div class="form-search">
                         <form action="{{ route('workday.index') }}" class="tree-most" method="get">
                             @csrf
-                            <div class="orderby-wrapper">
-                                <label for="">Tuần:</label>
-                                <select name="week" id="week" style="height: 30px">
-                                    @if (request()->week)
-                                        <option value="{{ request()->week }}">{{ request()->week }}</option>
-                                    @endif
-                                    <option value=""></option>
-                                    @for ($i = 1; $i <= 5; $i++)
-                                        <option value="{{ $i }}" @if (Carbon::now()->week == $i)  @endif>
-                                            {{ $i }}
-                                        </option>
-                                    @endfor
-                                </select>
-                                <label for="">Tháng:</label>
-                                <select name="month" id="month" style="height: 30px">
-                                    @if (request()->month)
-                                        <option value="{{ request()->month }}">{{ request()->month }}</option>
-                                    @endif
-                                    <option value=""></option>
-                                    @for ($i = 1; $i <= 12; $i++)
-                                        <option value="{{ $i }}" @if (Carbon::now()->month == $i)  @endif>
-                                            {{ $i }}
-                                        </option>
-                                    @endfor
-                                </select>
-                                <label for="">Năm:</label>
-                                <select name="year" id="year" style="height: 30px">
-                                    @if (request()->year)
-                                        <option value="{{ request()->year }}">{{ request()->year }}</option>
-                                    @endif
-                                    <option value=""></option>
-                                    @for ($i = -2; $i <= 2; $i++)
-                                        <option value="{{ Carbon::now()->year + $i }}"
-                                            @if (Carbon::now()->year + $i == Carbon::now()->year)  @endif>
-                                            {{ Carbon::now()->year + $i }}
-                                        </option>
-                                    @endfor
-                                </select>
-                                <button class="btn-primary ml-2" id="submit"><i class="fas fa-search"></i> Tìm
-                                    kiếm</button>
-                                <a class="btn-secondary ml-2" href="{{ route('workday.index') }}"
-                                    style="display: inline-block; padding: 3px 8px" id="reset"><i
-                                        class="fas fa-sync-alt"></i>
-                                    Reset</a>
+                            <div class="orderby-wrapper row">
+                                <div class="col-lg-6">
+                                    <select name="week" id="week" class="form-search-select">
+                                        @if (request()->week)
+                                            <option value="{{ request()->week }}">{{ request()->week }}</option>
+                                        @endif
+                                        <option value="">--Chọn tuần--</option>
+                                        @for ($i = 1; $i <= 5; $i++)
+                                            <option value="{{ $i }}" @if (Carbon::now()->week == $i)  @endif>
+                                                {{ $i }}
+                                            </option>
+                                        @endfor
+                                    </select>
+                                </div>
+
+                                <div class="col-lg-6">
+                                    <select name="month" id="month" class="form-search-select">
+                                        @if (request()->month)
+                                            <option value="{{ request()->month }}">{{ request()->month }}</option>
+                                        @endif
+                                        <option value="">--Chọn tháng--</option>
+                                        @for ($i = 1; $i <= 12; $i++)
+                                            <option value="{{ $i }}" @if (Carbon::now()->month == $i)  @endif>
+                                                {{ $i }}
+                                            </option>
+                                        @endfor
+                                    </select>
+                                </div>
+
+                                <div class="col-lg-6">
+                                    <select name="year" id="year" class="form-search-select">
+                                        @if (request()->year)
+                                            <option value="{{ request()->year }}">{{ request()->year }}</option>
+                                        @endif
+                                        <option value="">--Chọn năm-- </option>
+                                        @for ($i = -2; $i <= 2; $i++)
+                                            <option value="{{ Carbon::now()->year + $i }}"
+                                                @if (Carbon::now()->year + $i == Carbon::now()->year)  @endif>
+                                                {{ Carbon::now()->year + $i }}
+                                            </option>
+                                        @endfor
+                                    </select>
+                                </div>
+                                <div class="col-lg-6 form-search-btn">
+                                    <button class="btn-primary btn-search ml-2" id="submit">
+                                        <i class="fas fa-search"></i>
+                                        Tìm kiếm
+                                    </button>
+                                    <a class="btn-secondary btn-reset ml-2" href="{{ route('workday.index') }}"
+                                        id="reset">
+                                        <i class="fas fa-sync-alt"></i>
+                                        Reset
+                                    </a>
+                                </div>
                             </div>
                         </form>
                     </div>
@@ -105,7 +134,7 @@
                 </div>
                 <div class="col-xs-6 col-sm-6 col-md-6 col-lg-6" style="padding: 0px 20px">
                     @if (request()->input())
-                        <h3 style="color: blue; font-size: 15px !important;"> Tổng số ngày: ({{$count}})</h3>
+                        <h3 style="color: blue; font-size: 15px !important;"> Tổng số ngày: ({{ $count }})</h3>
                     @endif
                 </div>
                 <div class="block-content block-content-full">
@@ -125,7 +154,7 @@
                         </thead>
                         <tbody>
                             @foreach ($workday as $wk)
-                                <tr id="sid{{$wk->id}}">
+                                <tr id="sid{{ $wk->id }}">
                                     <td class="text-center">{{ $wk->id }}</td>
                                     <td>
                                         <em class="text-muted">{{ $wk->week }} </em>
@@ -138,10 +167,10 @@
                                         <em class="text-muted">{{ $wk->year }} </em>
                                     </td>
                                     <td>
-                                        <em class="text-muted">{{ $wk->applicable_date  }} </em>
+                                        <em class="text-muted">{{ $wk->applicable_date }} </em>
                                     </td>
                                     <td>
-                                        <em class="text-muted">{{ $wk->end_date  }} </em>
+                                        <em class="text-muted">{{ $wk->end_date }} </em>
                                     </td>
 
                                     <td>
@@ -156,7 +185,7 @@
                                         <form action="{{ route('workday.destroy', $wk->id) }}" method="post">
                                             @csrf
                                             @method("DELETE")
-                                            <button style="margin-top: 5px" type="submit"
+                                            <button style="margin-top: 5px" type="submit" id="submit_delete"
                                                 class="dt-button buttons-copy btn btn-html5 btn-sm btn-primary">
                                                 Xóa
                                             </button>

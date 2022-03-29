@@ -3,12 +3,26 @@
 @section('css_before')
 @endsection
 @section('js_after')
-
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/sweetalert/2.1.0/sweetalert.min.js"></script>
     <script type="text/javascript">
         $(document).ready(function() {
-            $('#reset').click(function() {
-                $('#name').val("");
-                $('#trang-thai').val("");
+            // confirm delete
+            $('#submit_delete').click(function(event) {
+
+                var form = $(this).closest("form");
+                event.preventDefault();
+                swal({
+                        title: `Bạn có chắc chắn muốn xóa bản ghi?`,
+                        text: "Nếu bạn xóa, nó sẽ biến mất.",
+                        icon: "warning",
+                        buttons: true,
+                        dangerMode: true,
+                    })
+                    .then((willDelete) => {
+                        if (willDelete) {
+                            form.submit();
+                        }
+                    });
             })
         });
     </script>
@@ -82,7 +96,7 @@
                             <th>Số điện thoại</th>
                             <th>Nhóm</th>
                             <th>Trạng thái</th>
-                            <th style="text-align: center" width="10%" >Lựa chọn</th>
+                            <th style="text-align: center" width="10%">Lựa chọn</th>
                         </tr>
                     </thead>
                     <tbody>
@@ -103,7 +117,9 @@
                                     <em class="text-muted">{{ $user->group_name }} </em>
                                 </td>
                                 <td>
-                                    <em class="badge @if($user->status) badge-info @else badge-danger @endif">{{$user->status_name}} </em>
+                                    <em
+                                        class="badge @if ($user->status) badge-info @else badge-danger @endif">{{ $user->status_name }}
+                                    </em>
                                 </td>
 
 
@@ -115,7 +131,7 @@
                                     <form action="{{ route('user.destroy', $user->id) }}" method="post">
                                         @csrf
                                         @method("DELETE")
-                                        <button style="margin-top: 5px" type="submit"
+                                        <button style="margin-top: 5px" type="submit" id="submit_delete"
                                             class="dt-button buttons-copy btn btn-html5 btn-sm btn-primary">
                                             Xóa
                                         </button>

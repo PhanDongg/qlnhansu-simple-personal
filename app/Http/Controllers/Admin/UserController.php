@@ -77,11 +77,11 @@ class UserController extends Controller
             $user->save();
 
             DB::commit();
-            return redirect()->back()->with('thanhcong', 'Tạo mới thành công');;
+            return redirect()->back()->with('seccess', 'Tạo mới thành công');;
         }catch (\Exception $e){
             DB::rollBack();
             throw $e;
-            return redirect()->back()->with('thatbai',  $e);;
+            return redirect()->back()->with('error',  $e);;
         }
 
     }
@@ -160,11 +160,11 @@ class UserController extends Controller
             $user->save();
 
             DB::commit();
-            return redirect()->back()->with('thanhcong', 'Cập nhật thành công');;
+            return redirect()->back()->with('seccess', 'Cập nhật thành công');;
         }catch (\Exception $e){
             DB::rollBack();
             throw $e;
-            return redirect()->back()->with('thatbai', 'Cập nhật không thành công');;
+            return redirect()->back()->with('error', 'Cập nhật không thành công');;
         }
     }
 
@@ -183,11 +183,11 @@ class UserController extends Controller
         }
         try {
             User::find($id)->delete();
-        return Redirect()->back()->with('thanhcong', 'Xóa thành công');
+        return Redirect()->back()->with('success', 'Xóa thành công');
         }
         catch (\Exception $e) {
 
-            return Redirect()->back()->with('thatbai', 'Xóa không thành công');
+            return Redirect()->back()->with('error', 'Xóa không thành công');
 
         }
     }

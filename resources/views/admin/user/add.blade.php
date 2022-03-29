@@ -9,10 +9,10 @@
                 </h1>
             </div>
             <a href="{{ url('admin/user') }}" style="text-decoration: revert">Black</a>
-            @if (Session::has('thanhcong'))
+            @if (Session::has('seccess'))
                 <h3 style="color: blue; font-size: 15px !important;">{{ Session::get('thanhcong') }}</h3>
             @endif
-            @if (Session::has('thatbai'))
+            @if (Session::has('error'))
                 <h3 style="color: red; font-size: 15px !important;">{{ Session::get('thatbai') }}</h3>
             @endif
         </div>

@@ -77,7 +77,7 @@ class EmployeeController extends Controller
         }
         catch  (\Exception $e){
             throw $e;
-            return redirect()->back()->with('errors',  $e);
+            return redirect()->back()->with('error',  $e);
         }
     }
 
@@ -157,7 +157,7 @@ class EmployeeController extends Controller
         }
         catch  (\Exception $e){
             throw $e;
-            return redirect()->back()->with('errors',  $e);
+            return redirect()->back()->with('error',  $e);
         }
     }
 
@@ -178,13 +178,13 @@ class EmployeeController extends Controller
         $luongthang = Employee::find($id)->salary()->get();
         $chamcong = Employee::find($id)->timekeep()->get();
         if(count($nhatky)){
-            return Redirect()->back()->with('errors', 'Không thể xóa vì đang được sử dụng ở bảng nhật ký');
+            return Redirect()->back()->with('error', 'Không thể xóa vì đang được sử dụng ở bảng nhật ký');
         }
         else if(count($luongthang)) {
-            return Redirect()->back()->with('errors', 'Không thể xóa vì đang được sử dụng ở bảng lương tháng');
+            return Redirect()->back()->with('error', 'Không thể xóa vì đang được sử dụng ở bảng lương tháng');
         }
         else if(count($chamcong)) {
-            return Redirect()->back()->with('errors', 'Không thể xóa vì đang được sử dụng ở bảng chấm công');
+            return Redirect()->back()->with('error', 'Không thể xóa vì đang được sử dụng ở bảng chấm công');
         }
          else {
             Employee::find($id)->delete();

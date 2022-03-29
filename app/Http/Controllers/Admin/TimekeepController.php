@@ -145,7 +145,7 @@ class TimekeepController extends Controller
         }
         catch(\Exception $e) {
             throw $e;
-            return redirect()->back()->with('errors', $e);
+            return redirect()->back()->with('error', $e);
         }
     }
 
@@ -199,7 +199,7 @@ class TimekeepController extends Controller
         }
         catch(\Exception $e) {
             throw $e;
-            return redirect()->back()->with('errors', $e);;
+            return redirect()->back()->with('error', $e);;
         }
     }
 
@@ -221,7 +221,7 @@ class TimekeepController extends Controller
         }
         catch(\Exception $e) {
             throw $e;
-            return redirect()->back()->with('errors', $e );;
+            return redirect()->back()->with('error', $e );;
         }
     }
 }

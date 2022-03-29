@@ -84,10 +84,10 @@ class DiaryController extends Controller
             if ($diary) {
                 return redirect()->back()->with('success', 'Tạo mới thành công');
             } else {
-                return redirect()->back()->with('errors', 'Tạo mới không thành công');
+                return redirect()->back()->with('error', 'Tạo mới không thành công');
             }
         }
-        return redirect()->back()->with('errors', 'Khoảng lương này đã tồn tại với nhân viên này.');
+        return redirect()->back()->with('error', 'Khoảng lương này đã tồn tại với nhân viên này.');
     }
 
     /**
@@ -148,10 +148,10 @@ class DiaryController extends Controller
             if($editDiary) {
                 return redirect()->back()->with('success', 'Cập nhật thành công');
             } else {
-                return redirect()->back()->with('errors', 'Cập nhật không thành công');
+                return redirect()->back()->with('error', 'Cập nhật không thành công');
             }
         }
-        return redirect()->back()->with('errors', 'Khoảng lương này đã tồn tại với nhân viên này.');
+        return redirect()->back()->with('error', 'Khoảng lương này đã tồn tại với nhân viên này.');
     }
 
     /**
@@ -173,7 +173,7 @@ class DiaryController extends Controller
         }
         catch(\Exception $e) {
             throw $e;
-            return redirect()->back()->with('errors',  $e);
+            return redirect()->back()->with('error',  $e);
         }
     }
 

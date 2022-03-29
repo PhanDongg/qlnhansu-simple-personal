@@ -55,7 +55,7 @@
                                             <!-- Sign In Form -->
                                             <!-- jQuery Validation (.js-validation-signin class is initialized in js/pages/op_auth_signin.min.js which was auto compiled from _es6/pages/op_auth_signin.js) -->
                                             <!-- For more info and examples you can check out https://github.com/jzaefferer/jquery-validation -->
-                                            <form class="js-validation-signin" action="{{url('admin/login-employee')}}" method="POST">
+                                            <form class="js-validation-signin" action="{{url('login-employee')}}" method="POST">
                                                 {{csrf_field()}}
                                                 <div class="py-3">
                                                     <div class="form-group">
@@ -76,7 +76,7 @@
                                                      @enderror
                                                 </div>
                                                 <div class="form-group row">
-                                                    <div class="col-md-6 col-xl-5">
+                                                    <div class="col-md-6 col-xl-6">
                                                         <button type="submit" class="btn btn-block btn-alt-primary">
                                                             <i class="fa fa-fw fa-sign-in-alt mr-1"></i> Đăng nhập
                                                         </button>

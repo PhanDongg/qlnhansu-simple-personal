@@ -4,13 +4,25 @@
 @endsection
 
 @section('js_after')
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/sweetalert/2.1.0/sweetalert.min.js"></script>
     <script type="text/javascript">
-        $(document).ready(function() {
-            $('#reset').click(function() {
-                console.log('hello');
-                $('#name').val("");
-                $('#trang-thai').val("");
-            })
+        // confirm delete
+        $('#submit_delete').click(function(event) {
+
+            var form = $(this).closest("form");
+            event.preventDefault();
+            swal({
+                    title: `Bạn có chắc chắn muốn xóa bản ghi?`,
+                    text: "Nếu bạn xóa, nó sẽ biến mất.",
+                    icon: "warning",
+                    buttons: true,
+                    dangerMode: true,
+                })
+                .then((willDelete) => {
+                    if (willDelete) {
+                        form.submit();
+                    }
+                });
         });
     </script>
 @endsection
@@ -38,26 +50,35 @@
         <!-- Dynamic Table Full -->
         <div class="block block-rounded" style="overflow-x: auto">
             <div class="block-header">
-                <div class="">
+                <div class="form-search">
                     <form action="{{ route('employee.index') }}" class="tree-most" method="get">
                         @csrf
-                        <div class="orderby-wrapper">
-                            <label for="">Họ tên:</label>
-                            <input type="text" class="orderby" id="name" value="{{ request()->name }}" name="name"
-                                placeholder="Nhập tên">
-                            <label for="">Trạng thái:</label>
-                            <select name="status" id="trang-thai" value="{{ request()->status }} " class="orderby"
-                                style="height: 30px">
-                                @if (request()->status)
-                                    <option value="{{ request()->status }}">{{ request()->status }}</option>
-                                @endif
-                                <option value="">Mặc định</option>
-                                <option value="Đang làm việc">Đang làm việc</option>
-                                <option value="Đã nghỉ việc">Đã nghỉ việc</option>
-                            </select>
-                            <button class="btn-primary ml-2" id="submit"><i class="fas fa-search"></i> Tìm kiếm</button>
-                            <a class="btn-secondary ml-2" style="display: inline-block; padding: 3px 8px" href="{{route('employee.index')}}" id="reset"><i
-                                    class="fas fa-sync-alt"></i> Reset</a>
+                        <div class="orderby-wrapper row">
+                            <div class="col-lg-6">
+                                <input type="text" class="orderby form-search-input" id="name"
+                                    value="{{ request()->name }}" name="name" placeholder="Nhập tên">
+                            </div>
+                            <div class="col-lg-6">
+                                <select name="status" id="trang-thai" value="{{ request()->status }} "
+                                    class="orderby form-search-select">
+                                    @if (request()->status)
+                                        <option value="{{ request()->status }}">{{ request()->status }}</option>
+                                    @endif
+                                    <option value="">--Mặc định--</option>
+                                    <option value="Đang làm việc">Đang làm việc</option>
+                                    <option value="Đã nghỉ việc">Đã nghỉ việc</option>
+                                </select>
+                            </div>
+
+                            <div class="col-lg-6 form-search-btn">
+                                <button class="btn-primary btn-search ml-2" id="submit"><i class="fas fa-search"></i>
+                                    Tìm kiếm
+                                </button>
+                                <a class="btn-secondary btn-reset ml-2" href="{{ route('employee.index') }}" id="reset">
+                                    <i class="fas fa-sync-alt"></i>
+                                    Đặt lại
+                                </a>
+                            </div>
                         </div>
                     </form>
                 </div>
@@ -84,7 +105,7 @@
                             <th style="text-align: center">Ngày làm chính thức</th>
                             <th>Trạng thái </th>
                             <th style="text-align: center">Ngày nghỉ việc</th>
-                            <th style="text-align: center" width="100px" >Lựa chọn</th>
+                            <th style="text-align: center" width="100px">Lựa chọn</th>
                         </tr>
                     </thead>
                     <tbody>
@@ -158,7 +179,7 @@
                                     <form action="{{ route('employee.destroy', $ls->id) }}" method="post">
                                         @csrf
                                         @method("DELETE")
-                                        <button style="margin-top: 5px" type="submit"
+                                        <button style="margin-top: 5px" type="submit" id="submit_delete"
                                             class="dt-button buttons-copy btn btn-html5 btn-sm btn-primary">
                                             Xóa
                                         </button>

@@ -55,6 +55,7 @@
 <body>
     <?php
     use Carbon\Carbon;
+    $date = Carbon::create($salary->approval_date);
     ?>
     <div class="app">
         <div class="container">
@@ -100,20 +101,14 @@
                                 <i>
                                     Vinh, ngày
                                     <span>
-                                        <?php
-                                        echo Carbon::now()->day;
-                                        ?>
+                                        {{$date->day}}
                                     </span>
                                     tháng
                                     <span>
-                                        <?php
-                                        echo Carbon::now()->month;
-                                        ?>
+                                        {{$date->month}}
                                     </span>
                                     năm
-                                    <?php
-                                    echo Carbon::now()->year;
-                                    ?>
+                                    {{$date->year}}
                                 </i>
                             </div>
                         </div>
@@ -467,20 +462,11 @@
                         <td colspan="2" style="text-align: center;">
                             <p>
                                 Vinh, ngày
-                                <?php
-
-                                echo Carbon::now()->day;
-                                ?>
+                                {{$date->day}}
                                 tháng
-                                <?php
-
-                                echo Carbon::now()->month;
-                                ?>
+                                {{$date->month}}
                                 năm
-                                <?php
-
-                                echo Carbon::now()->year;
-                                ?>
+                                {{$date->year}}
                             </p>
                             <p>
                                 Tổng giám đốc

@@ -133,7 +133,7 @@
             @if (Session::has('success'))
                 <h3 style="color: blue; font-size: 15px !important; text-align: center">{{ Session::get('success') }}</h3>
             @endif
-            @if (Session::has('errors'))
+            @if (Session::has('error'))
                 <h3 style="color: red; font-size: 15px !important;text-align: center">{{ Session::get('errors') }}</h3>
             @endif
         </div>
@@ -223,9 +223,14 @@
                     <div class="mb-3 col-lg-6">
                         <label for="exampleInputEmail1" class="form-label">Trạng thái</label>
                         <div class="custom-control custom-switch custom-control-lg mb-2">
-                            <input type="checkbox" class="custom-control-input" id="example-sw-custom-lg1" name="status"  {{ old('status', $salary->status) == 1 ? 'checked' : '' }}>
+                            <input type="checkbox" value="1" class="custom-control-input" id="example-sw-custom-lg1" name="status"  {{ old('status', $salary->status) == 1 ? 'checked' : '' }}>
                             <label class="custom-control-label" for="example-sw-custom-lg1"></label>
                         </div>
+                    </div>
+                    <div class="mb-3 col-lg-6">
+                        <label for="exampleInputEmail1" class="form-label">Ngày duyệt</label>
+                        <input type="date" tabindex="4" class="form-control" name="approval_date" required
+                            value="{{old('approval_date', $salary->approval_date)}}" aria-describedby="emailHelp">
                     </div>
                     <input type="hidden" id="input_employee_id" name="input_employee_id" value="{{$salary->employee_id}}"/>
                     <div class="col-lg-12">

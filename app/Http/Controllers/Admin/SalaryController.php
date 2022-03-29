@@ -100,6 +100,31 @@ class SalaryController extends Controller
         return view('admin.salary.add', compact('employeeList'));
     }
 
+    // Duyệt lương tháng
+    public function checkArticles(Request $request) {
+        $user = Auth::user();
+        if(!$user->isAdmin() && !$user->isAccountant()){
+            return view('errors.403');
+        }
+
+        $ids = $request->options;
+
+        $salary = Salary::find($ids);
+        try {
+            foreach($salary as $sa) {
+                if($sa->status == 0) {
+                    $sa->status = 1;
+                    $sa->save();
+                }
+            }
+            return response()->json("Duyệt thành công");
+        }
+        catch(\Exception $e) {
+            throw $e;
+            return response()->json("Duyệt thành công");
+        }
+
+    }
 
     //Lấy ra danh sách nhân viên chưa tính lương trong khoảng thời gian
     public function getEmployee(Request $request)
@@ -312,11 +337,11 @@ class SalaryController extends Controller
             if ($db) {
                 return redirect()->back()->with('success', 'Thêm mới thành công');
             } else {
-                return redirect()->back()->with('errors', 'Thêm mới không thành công');
+                return redirect()->back()->with('error', 'Thêm mới không thành công');
             }
         } else {
 
-            return redirect()->back()->with('errors', 'Chưa có nhật ký lương nhân viên');
+            return redirect()->back()->with('error', 'Chưa có nhật ký lương nhân viên');
         }
     }
 
@@ -376,6 +401,7 @@ class SalaryController extends Controller
         $project_manager_salary  = str_replace(',', '', $request->project_manager_salary);
         $improvised  = str_replace(',', '', $request->improvised);
         $bonus_work_result = str_replace(',','',$request->bonus_work_result);
+        $approval_date = $request->approval_date;
 
         $diaryList = Diary::getListSalaryOfTheMonthOfEmployee($employee_id , $request->month, $request->year); //Employee::find($id)->diary()->orderby('id', 'DESC')->first()
         $insurance = 0;
@@ -424,6 +450,7 @@ class SalaryController extends Controller
             $data['month'] = $request->month;
             $data['year'] = $request->year;
             $data['status'] = isset($request->status)?$request->status:0;
+            $data['approval_date'] = $approval_date;
             $data['data_salary'] = json_encode([
                 'total_salary_l1'=>$total_salary_l1,
                 'work_day' => $work_day,
@@ -445,14 +472,15 @@ class SalaryController extends Controller
                 'received_salary' => $received_salary,
                 'salary_last_year' => $salary_last_year,
             ]);
+            // dd($data);
             $db = Salary::find($id)->update($data);
             if ($db) {
                 return redirect()->back()->with('success', 'Cập nhật thành công');
             } else {
-                return redirect()->back()->with('errors', 'Cập nhật không thành công');
+                return redirect()->back()->with('error', 'Cập nhật không thành công');
             }
         } else {
-            return redirect()->back()->with('errors', 'Chưa có nhật ký lương nhân viên');
+            return redirect()->back()->with('error', 'Chưa có nhật ký lương nhân viên');
         }
     }
 
@@ -472,7 +500,7 @@ class SalaryController extends Controller
         if ($delete) {
             return Redirect()->back()->with('success', 'Xóa thành công');
         } else {
-            return Redirect()->back()->with('errors', 'Xóa không thành công');
+            return Redirect()->back()->with('error', 'Xóa không thành công');
         }
     }
 

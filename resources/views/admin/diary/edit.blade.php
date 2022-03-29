@@ -90,7 +90,7 @@
                 <h3 style="color: blue; font-size: 15px !important; text-align: center">{{ Session::get('success') }}
                 </h3>
             @endif
-            @if (Session::has('errors'))
+            @if (Session::has('error'))
                 <h3 style="color: red; font-size: 15px !important;text-align: center">{{ Session::get('errors') }}</h3>
             @endif
         </div>

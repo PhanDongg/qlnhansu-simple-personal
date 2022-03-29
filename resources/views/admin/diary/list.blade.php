@@ -1,4 +1,29 @@
 @extends('layouts.backend')
+@section('js_after')
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/sweetalert/2.1.0/sweetalert.min.js"></script>
+    <script type="text/javascript">
+        $(document).ready(function() {
+            // confirm delete
+            $('#submit_delete').click(function(event) {
+                var form = $(this).closest("form");
+                event.preventDefault();
+                swal({
+                        title: `Bạn có chắc chắn muốn xóa bản ghi?`,
+                        text: "Nếu bạn xóa, nó sẽ biến mất.",
+                        icon: "warning",
+                        buttons: true,
+                        dangerMode: true,
+                    })
+                    .then((willDelete) => {
+                        if (willDelete) {
+                            form.submit();
+                        }
+                    });
+            })
+        });
+    </script>
+@endsection
+
 @section('content')
     <!-- Hero -->
     <div class="bg-body-light">
@@ -84,7 +109,7 @@
                                     <form action="{{ route('diary.destroy', $dry->id) }}" method="post">
                                         @csrf
                                         @method("DELETE")
-                                        <button style="margin-top: 5px" type="submit"
+                                        <button style="margin-top: 5px" type="submit" id="submit_delete"
                                             class="dt-button buttons-copy btn btn-html5 btn-sm btn-primary">
                                             Xóa
                                         </button>
