@@ -32,7 +32,9 @@
 
 @section('content')
     <?php
-    use Carbon\Carbon;
+
+use App\Helpers\Helper;
+use Carbon\Carbon;
     ?>
     <!-- Hero -->
     <div class="bg-body-light">
@@ -63,43 +65,26 @@
             <div class="block-header">
                 <div class="form-search">
                     <form action="{{ route('timekeep.index') }}" class="tree-most" method="get">
-                        @csrf
                         <div class="orderby-wrapper row">
                             <div class="col-lg-6">
-                                <select name="name" id="name" value="{{ request()->name }} "
-                                    class="orderby form-search-select">
-                                    @if (request()->name)
-                                        <option value="{{ request()->name }}">{{ request()->name }}</option>
-                                    @endif
-                                    <option value="">--Chọn nhân viên--</option>
-                                    @foreach ($employee as $emp)
-                                        <option value="{{ $emp->name }}">{{ $emp->name }}</option>
-                                    @endforeach
-                                </select>
+                                <?php echo Helper::renderSelectEmployee('name',$employee,app('request')->name,'','orderby form-search-select',0);?>
                             </div>
                             <div class="col-lg-6">
-                                <select name="month" class="form-search-select" value="{{ request()->month }}"
-                                    id="thang">
-                                    @if (request()->month)
-                                        <option value="{{ request()->month }}">{{ request()->month }}</option>
-                                    @endif
+                                <select name="month" class="form-search-select" id="thang">
                                     <option value="">--Chọn tháng--</option>
                                     @for ($i = 1; $i <= 12; $i++)
-                                        <option value="{{ $i }}" @if (Carbon::now()->month == $i)  @endif>
+                                        <option value="{{ $i }}" @if (app('request')->month == $i) selected="selected"  @endif>
                                             {{ $i }}
                                         </option>
                                     @endfor
                                 </select>
                             </div>
                             <div class="col-lg-6">
-                                <select name="year" class="form-search-select" value="{{ request()->year }}" id="year">
-                                    @if (request()->year)
-                                        <option value="{{ request()->year }}">{{ request()->year }}</option>
-                                    @endif
+                                <select name="year" class="form-search-select" id="year">
                                     <option value="">--Chọn năm--</option>
                                     @for ($i = -2; $i <= 2; $i++)
                                         <option value="{{ Carbon::now()->year + $i }}"
-                                            @if (Carbon::now()->year + $i == Carbon::now()->year)  @endif>
+                                            @if (Carbon::now()->year + $i == app('request')->year) selected="selected" @endif>
                                             {{ Carbon::now()->year + $i }}
                                         </option>
                                     @endfor

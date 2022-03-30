@@ -8,7 +8,7 @@ use Illuminate\Support\Facades\DB;
 
 class Timekeep extends Model
 {
-    use HasFactory;
+    use HasFactory, BaseModel;
 
     public function employee()
     {
