@@ -18,7 +18,7 @@
     <script type="text/javascript">
         $(document).ready(function() {
             // confirm delete
-            $('#submit_delete').click(function(event) {
+            $('.submit_delete').click(function(event) {
                 var form = $(this).closest("form");
                 event.preventDefault();
                 swal({
@@ -43,6 +43,7 @@
     <?php
     use Carbon\Carbon;
     ?>
+    @include('sweetalert::alert');
     <div class="bg-body-light">
         <div class="content content-full">
             <div class="d-flex flex-column flex-sm-row justify-content-sm-between align-items-sm-center">
@@ -51,12 +52,6 @@
                 </h1>
             </div>
             <h3 style="color: blue; font-size: 15px !important; text-align: center" id="success"></h3>
-            @if (Session::has('success'))
-                <h3 style="color: blue; font-size: 15px !important; text-align: center">{{ Session::get('success') }}</h3>
-            @endif
-            @if (Session::has('errors'))
-                <h3 style="color: red; font-size: 15px !important;text-align: center">{{ Session::get('errors') }}</h3>
-            @endif
         </div>
     </div>
     <!-- END Hero -->
@@ -69,45 +64,35 @@
                 <div class="block-header">
                     <div class="form-search">
                         <form action="{{ route('workday.index') }}" class="tree-most" method="get">
-                            @csrf
                             <div class="orderby-wrapper row">
                                 <div class="col-lg-6">
                                     <select name="week" id="week" class="form-search-select">
-                                        @if (request()->week)
-                                            <option value="{{ request()->week }}">{{ request()->week }}</option>
-                                        @endif
                                         <option value="">--Chọn tuần--</option>
                                         @for ($i = 1; $i <= 5; $i++)
-                                            <option value="{{ $i }}" @if (Carbon::now()->week == $i)  @endif>
+                                            <option value="{{ $i }}"
+                                                @if (app('request')->week == $i) selected="selected" @endif>
                                                 {{ $i }}
                                             </option>
                                         @endfor
                                     </select>
                                 </div>
-
                                 <div class="col-lg-6">
                                     <select name="month" id="month" class="form-search-select">
-                                        @if (request()->month)
-                                            <option value="{{ request()->month }}">{{ request()->month }}</option>
-                                        @endif
                                         <option value="">--Chọn tháng--</option>
                                         @for ($i = 1; $i <= 12; $i++)
-                                            <option value="{{ $i }}" @if (Carbon::now()->month == $i)  @endif>
+                                            <option value="{{ $i }}"
+                                                @if (app('request')->month == $i) selected="selected" @endif>
                                                 {{ $i }}
                                             </option>
                                         @endfor
                                     </select>
                                 </div>
-
                                 <div class="col-lg-6">
                                     <select name="year" id="year" class="form-search-select">
-                                        @if (request()->year)
-                                            <option value="{{ request()->year }}">{{ request()->year }}</option>
-                                        @endif
                                         <option value="">--Chọn năm-- </option>
                                         @for ($i = -2; $i <= 2; $i++)
                                             <option value="{{ Carbon::now()->year + $i }}"
-                                                @if (Carbon::now()->year + $i == Carbon::now()->year)  @endif>
+                                                @if (Carbon::now()->year + $i == app('request')->year) selected="selected" @endif>
                                                 {{ Carbon::now()->year + $i }}
                                             </option>
                                         @endfor
@@ -185,8 +170,9 @@
                                         <form action="{{ route('workday.destroy', $wk->id) }}" method="post">
                                             @csrf
                                             @method("DELETE")
-                                            <button style="margin-top: 5px" type="submit" id="submit_delete"
-                                                class="dt-button buttons-copy btn btn-html5 btn-sm btn-primary">
+                                            <button
+                                                class="dt-button buttons-copy btn btn-html5 btn-sm btn-primary submit_delete submit_delete"
+                                                style="margin-top: 5px" type="submit" id="">
                                                 Xóa
                                             </button>
                                         </form>

@@ -24,76 +24,14 @@ class WorkDayController extends Controller
         if(!$user->isAdmin() && !$user->isAccountant()){
             return view('errors.403');
         }
+        //sử dụng filterWhere đã được định nghĩa scope trong BaseModel
+        $builder = WorkDay::filterWhere('week','=', $request->week) //lọc theo tuần
+        ->filterWhere('month','=', $request->month) //lọc theo tháng
+        ->filterWhere('year', '=', $request->year); //lọc theo năm
 
-        if($request->input()) {
-            $count = '';
-            $currentYear = Carbon::now();
-
-            if($request->week and $request->month == null and $request->year == null) {
-                $workday = WorkDay::where('week', '=', $request->week)
-                ->where('year', '=', $currentYear->year)
-                ->orderby('id', 'asc')->get();
-                $count = $workday->sum('number_day');
-                return view('admin.workday.list', compact('workday', 'count'));
-            }
-
-            elseif($request->month and $request->week == null and $request->year == null) {
-                $workday = WorkDay::where('month', '=', $request->month)
-                ->where('year', '=', $currentYear->year)
-                ->orderby('id', 'asc')->get();
-                $count = $workday->sum('number_day');
-                return view('admin.workday.list', compact('workday', 'count'));
-            }
-
-            elseif($request->year and $request->month == null and $request->week == null) {
-                $workday = WorkDay::where('year', '=', $request->year)
-                ->orderby('id', 'asc')->get();
-                $count = $workday->sum('number_day');
-                return view('admin.workday.list', compact('workday', 'count'));
-            }
-
-            elseif($request->year and $request->week and $request->month == null) {
-                $workday = WorkDay::where('week', '=', $request->week)
-                ->where('year', '=', $request->year)
-                ->orderby('id', 'asc')->get();
-                $count = $workday->sum('number_day');
-                return view('admin.workday.list', compact('workday', 'count'));
-            }
-
-            elseif($request->year and $request->month and $request->week == null) {
-                $workday = WorkDay::where('month', '=', $request->month)
-                ->where('year', '=', $request->year)
-                ->orderby('id', 'asc')->get();
-                $count = $workday->sum('number_day');
-                return view('admin.workday.list', compact('workday', 'count'));
-            }
-
-            elseif($request->month and $request->week and $request->year == null ) {
-                $workday = WorkDay::where('week', '=', $request->week)
-                ->where('month', '=', $request->month)
-                ->where('year', '=', $currentYear->year)
-                ->orderby('id', 'asc')->get();
-                $count = $workday->sum('number_day');
-                return view('admin.workday.list', compact('workday', 'count'));
-            }
-
-            elseif($request->month and $request->week  and $request->year) {
-                $workday = WorkDay::where('week', '=', $request->week)
-                ->where('month', '=', $request->month)
-                ->where('year', '=',$request->year)
-                ->orderby('id', 'asc')->get();
-                $count = $workday->sum('number_day');
-                return view('admin.workday.list', compact('workday', 'count'));
-            }
-
-            else {
-                $count = "Không xác định";
-                $workday = WorkDay::orderby('id', 'asc')->get();
-                return view('admin.workday.list', compact('workday','count'));
-            }
-        }
-        $workday = WorkDay::orderby('id', 'asc')->get();
-        return view('admin.workday.list', compact('workday'));
+        $workday = $builder->orderby('id', 'asc')->get();
+        $count = $workday->sum('number_day');
+        return view('admin.workday.list', compact('workday','count'));
     }
 
 

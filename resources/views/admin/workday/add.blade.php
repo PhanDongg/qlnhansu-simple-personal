@@ -1,46 +1,47 @@
 @extends('layouts.backend')
 @section('js_after')
-<script type="text/javascript">
-    window.onload = function() {
-        $.ajaxSetup({
-            headers: {
-                'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
-            }
-        });
-    }
-</script>
-<script type="text/javascript">
-    $(document).ready(function() {
-
-        $('#applicable_date').change(function() {
-            loadEmployees();
-        });
-
-        $('#end_date').change(function() {
-            loadEmployees();
-        });
-
-        function loadEmployees() {
-            var applicable_date = $('#applicable_date').val();
-            var end_date = $('#end_date').val();
-            $.ajax({
-                type: "GET",
-                url: "{{ route('get.workday') }}",
-                data: {
-                    applicable_date: applicable_date,
-                    end_date: end_date,
-                },
-            }).done(function(data) {
-                if(data) {
-                    $('#number_day').val(data);
+    <script type="text/javascript">
+        window.onload = function() {
+            $.ajaxSetup({
+                headers: {
+                    'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
                 }
-            })
-        };
-    });
-</script>
+            });
+        }
+    </script>
+    <script type="text/javascript">
+        $(document).ready(function() {
+
+            $('#applicable_date').change(function() {
+                loadEmployees();
+            });
+
+            $('#end_date').change(function() {
+                loadEmployees();
+            });
+
+            function loadEmployees() {
+                var applicable_date = $('#applicable_date').val();
+                var end_date = $('#end_date').val();
+                $.ajax({
+                    type: "GET",
+                    url: "{{ route('get.workday') }}",
+                    data: {
+                        applicable_date: applicable_date,
+                        end_date: end_date,
+                    },
+                }).done(function(data) {
+                    if (data) {
+                        $('#number_day').val(data);
+                    }
+                })
+            };
+        });
+    </script>
 @endsection
 
 @section('content')
+    @include('sweetalert::alert');
     <div class="bg-body-light">
         <div class="content content-full">
             <div class="d-flex flex-column flex-sm-row justify-content-sm-between align-items-sm-center">
@@ -49,12 +50,12 @@
                 </h1>
             </div>
             <a href="{{ url('admin/workday') }}" style="text-decoration: revert">Black</a>
-            @if (Session::has('success'))
+            {{-- @if (Session::has('success'))
                 <h3 style="color: blue; font-size: 15px !important; text-align: center">{{ Session::get('success') }}</h3>
             @endif
             @if (Session::has('error'))
                 <h3 style="color: red; font-size: 15px !important;text-align: center">{{ Session::get('error') }}</h3>
-            @endif
+            @endif --}}
         </div>
 
     </div>

@@ -116,6 +116,7 @@
 
     use Carbon\Carbon;
     ?>
+    @include('sweetalert::alert');
     <div class="bg-body-light">
         <div class="content content-full">
             <div class="d-flex flex-column flex-sm-row justify-content-sm-between align-items-sm-center">
@@ -123,13 +124,7 @@
                     Thêm lương tháng
                 </h1>
             </div>
-            <a href="{{ url('admin/salary') }}" style="text-decoration: revert">Black</a>
-            @if (Session::has('success'))
-                <h3 style="color: blue; font-size: 15px !important; text-align: center">{{ Session::get('success') }}</h3>
-            @endif
-            @if (Session::has('error'))
-                <h3 style="color: red; font-size: 15px !important;text-align: center">{{ Session::get('error') }}</h3>
-            @endif
+            <a href="{{ route('salary.index') }}" style="text-decoration: revert">Black</a>
         </div>
     </div>
     <!-- END Hero -->

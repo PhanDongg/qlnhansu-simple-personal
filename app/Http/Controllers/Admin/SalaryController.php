@@ -26,63 +26,18 @@ class SalaryController extends Controller
             return view('errors.403');
         }
 
-        if($request->input())
-        {
-            $year = Carbon::now()->year;
+        // dd($request->all());
+        $builder = Salary::filterWhere('month', '=', $request->month)
+        ->filterWhere('year', '=', $request->year);
 
-            // Hiển thị danh sách lương tháng theo tên
-            if ($request->name and $request->month == null and $request->year == null) {
-                $salary = Salary::where('year', '=', $year)
-                    ->whereHas('employee', function ($q) use ($request) {
-                        $q->where('name', 'like', '%' . $request->input('name') . '%');
-                    })
-                    ->orderby('id', 'desc')
-                    ->paginate(10);
-                return view('admin.salary.list', compact('salary'));
-            }
-            //Hiển thị theo tên và tháng
-            else if ($request->name and $request->month) {
-                $salary = Salary::where('month', '=', $request->input('month'))
-                    ->where('year', '=', $year)
-                    ->whereHas('employee', function ($q) use ($request) {
-                        $q->where('name', 'like', '%' . $request->input('name') . '%');
-                    })
-                    ->orderby('id', 'desc')
-                    ->paginate(10);
-                return view('admin.salary.list', compact('salary'));
-            }
-            // Hiển thị theo tên và năm
-            elseif ($request->name and $request->year) {
-                $salary = Salary::where('year', '=', $year)
-                    ->whereHas('employee', function ($q) use ($request) {
-                        $q->where('name', 'like', '%' . $request->input('name') . '%');
-                    })
-                    ->orderby('id', 'desc')
-                    ->paginate(10);
-                return view('admin.salary.list', compact('salary'));
-            }
-            // Hiển thị theo tháng
-            elseif ($request->month) {
-                $salary = Salary::where('month', '=', $request->input('month'))
-                    ->where('year', '=', $year)
-                    ->orderby('id', 'desc')
-                    ->paginate(10);
-                return view('admin.salary.list', compact('salary'));
-            }
-            // Hiển thị theo năm
-            elseif ($request->year) {
-                $salary = Salary::where('year', '=', $request->input('year'))
-                    ->orderby('id', 'desc')
-                    ->paginate(10);
-                return view('admin.salary.list', compact('salary'));
-            } else {
-                $salary = Salary::orderby('id', 'desc')->get();
-                return view('admin.salary.list', compact('salary'));
-            }
-        } else {
-            $salary = Salary::orderby('id', 'desc')->get();
-            return view('admin.salary.list', compact('salary'));
+        if($request->name) {
+            $builder->whereHas('employee', function($q) use ($request) {
+                $q->where('name', 'like', '%'.$request->name.'%');
+            });
         }
+
+        $salary = $builder->orderby('id', 'desc')->get();
+        return view('admin.salary.list', compact('salary'));
     }
 
     /**

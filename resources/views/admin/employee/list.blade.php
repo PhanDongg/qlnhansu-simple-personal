@@ -7,7 +7,7 @@
     <script src="https://cdnjs.cloudflare.com/ajax/libs/sweetalert/2.1.0/sweetalert.min.js"></script>
     <script type="text/javascript">
         // confirm delete
-        $('#submit_delete').click(function(event) {
+        $('.submit_delete').click(function(event) {
 
             var form = $(this).closest("form");
             event.preventDefault();
@@ -28,6 +28,10 @@
 @endsection
 
 @section('content')
+    <?php
+    use App\Helpers\Helper;
+    ?>
+    @include('sweetalert::alert');
     <!-- Hero -->
     <div class="bg-body-light">
         <div class="content content-full">
@@ -36,12 +40,6 @@
                     Danh sách nhân viên
                 </h1>
             </div>
-            @if (Session::has('success'))
-                <h3 style="color: blue; font-size: 15px !important; text-align: center">{{ Session::get('success') }}</h3>
-            @endif
-            @if (Session::has('errors'))
-                <h3 style="color: red; font-size: 15px !important;text-align: center">{{ Session::get('errors') }}</h3>
-            @endif
         </div>
     </div>
     <!-- END Hero -->
@@ -52,22 +50,13 @@
             <div class="block-header">
                 <div class="form-search">
                     <form action="{{ route('employee.index') }}" class="tree-most" method="get">
-                        @csrf
                         <div class="orderby-wrapper row">
                             <div class="col-lg-6">
                                 <input type="text" class="orderby form-search-input" id="name"
-                                    value="{{ request()->name }}" name="name" placeholder="Nhập tên">
+                                    value="{{ old('name', request()->name) }}" name="name" placeholder="Nhập tên">
                             </div>
                             <div class="col-lg-6">
-                                <select name="status" id="trang-thai" value="{{ request()->status }} "
-                                    class="orderby form-search-select">
-                                    @if (request()->status)
-                                        <option value="{{ request()->status }}">{{ request()->status }}</option>
-                                    @endif
-                                    <option value="">--Mặc định--</option>
-                                    <option value="Đang làm việc">Đang làm việc</option>
-                                    <option value="Đã nghỉ việc">Đã nghỉ việc</option>
-                                </select>
+                                <?php echo Helper::renderStatusEmployee('status', app('request')->status, '', 'orderby form-search-select', 0); ?>
                             </div>
 
                             <div class="col-lg-6 form-search-btn">
@@ -179,8 +168,9 @@
                                     <form action="{{ route('employee.destroy', $ls->id) }}" method="post">
                                         @csrf
                                         @method("DELETE")
-                                        <button style="margin-top: 5px" type="submit" id="submit_delete"
-                                            class="dt-button buttons-copy btn btn-html5 btn-sm btn-primary">
+                                        <button
+                                            class="dt-button buttons-copy btn btn-html5 btn-sm btn-primary submit_delete"
+                                            style="margin-top: 5px" type="submit">
                                             Xóa
                                         </button>
                                     </form>

@@ -1,6 +1,7 @@
 @extends('layouts.backend')
 
 @section('content')
+    @include('sweetalert::alert');
     <!-- Hero -->
     <div class="bg-body-light">
         <div class="content content-full">
@@ -10,12 +11,6 @@
                 </h1>
             </div>
             <a href="{{ url('admin/employee') }}" style="text-decoration: revert">Black</a>
-            @if (Session::has('success'))
-                <h3 style="color: blue; font-size: 15px !important; text-align: center">{{ Session::get('success') }}</h3>
-            @endif
-            @if (Session::has('error'))
-                <h3 style="color: red; font-size: 15px !important;text-align: center">{{ Session::get('errors') }}</h3>
-            @endif
         </div>
     </div>
     <!-- END Hero -->
@@ -139,8 +134,7 @@
 
                     <div class="mb-3 col-lg-6">
                         <label for="exampleInputEmail1" class="form-label">Loại nhân viên</label>
-                        <select name="type_of_employee" tabindex="7" class="form-control" required
-                             id="">
+                        <select name="type_of_employee" tabindex="7" class="form-control" required id="">
                             <option value="{{ old('type_of_employee') }}">{{ old('type_of_employee') }}</option>
                             <option value="">--Loại nhân viên--</option>
                             <option value="Học việc">Học việc</option>
@@ -151,8 +145,7 @@
                     </div>
                     <div class="mb-3 col-lg-6">
                         <label for="exampleInputEmail1" class="form-label">Trạng thái nhân viên</label>
-                        <select name="status" required class="form-control" tabindex="15"
-                            id="">
+                        <select name="status" required class="form-control" tabindex="15" id="">
                             <option value="{{ old('status') }}">{{ old('status') }}</option>
                             <option value="">--Trạng thái nhân viên--</option>
                             <option value="Đang làm việc">Đang làm việc</option>
@@ -175,7 +168,6 @@
                     <div class="mb-3 col-lg-6">
                         <label for="exampleInputEmail1" class="form-label">Giới tính</label>
                         <select name="sex" tabindex="7" class="form-control" required id="sex">
-                            <option value="{{old('sex')}}">{{old('sex')}}</option>
                             <option value="Nam" selected>Nam</option>
                             <option value="Nu">Nữ</option>
                         </select>

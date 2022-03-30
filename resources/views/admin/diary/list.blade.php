@@ -25,6 +25,7 @@
 @endsection
 
 @section('content')
+    @include('sweetalert::alert');
     <!-- Hero -->
     <div class="bg-body-light">
         <div class="content content-full">
@@ -33,12 +34,6 @@
                     Nhật ký lương nhân viên
                 </h1>
             </div>
-            @if (Session::has('success'))
-                <h3 style="color: blue; font-size: 15px !important; text-align: center">{{ Session::get('success') }}</h3>
-            @endif
-            @if (Session::has('errors'))
-                <h3 style="color: red; font-size: 15px !important;text-align: center">{{ Session::get('errors') }}</h3>
-            @endif
         </div>
     </div>
     <!-- END Hero -->
@@ -81,25 +76,26 @@
                                     <em class="text-muted">{{ $dry->month_salary }}</em>
                                 </td>
                                 <td>
-                                    <em class="text-muted">{{ $dry->subsidy  }} </em>
+                                    <em class="text-muted">{{ $dry->subsidy }} </em>
                                 </td>
                                 <td>
-                                    <em class="text-muted">{{ $dry->union_fund  }} </em>
+                                    <em class="text-muted">{{ $dry->union_fund }} </em>
                                 </td>
                                 <td>
-                                    <em class="text-muted">{{ $dry->insurance  }} </em>
+                                    <em class="text-muted">{{ $dry->insurance }} </em>
                                 </td>
                                 <td>
-                                    <em class="text-muted">{{ $dry->number_days_leave  }} </em>
+                                    <em class="text-muted">{{ $dry->number_days_leave }} </em>
                                 </td>
                                 <td>
-                                    <em class="text-muted">{{ $dry->salary_last_year  }} </em>
+                                    <em class="text-muted">{{ $dry->salary_last_year }} </em>
                                 </td>
                                 <td>
-                                    <em class="text-muted">{{ date('d/m/Y', strtotime($dry->applicable_date )) }} </em>
+                                    <em class="text-muted">{{ date('d/m/Y', strtotime($dry->applicable_date)) }}
+                                    </em>
                                 </td>
                                 <td>
-                                    <em class="text-muted">{{ date('d/m/Y', strtotime($dry->end_date )) }} </em>
+                                    <em class="text-muted">{{ date('d/m/Y', strtotime($dry->end_date)) }} </em>
                                 </td>
                                 <td style="text-align: center">
                                     <a class="dt-button buttons-copy btn btn-html5 btn-sm btn-primary"

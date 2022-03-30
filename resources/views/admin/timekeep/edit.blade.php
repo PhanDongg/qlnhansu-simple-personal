@@ -1,6 +1,7 @@
 @extends('layouts.backend')
 
 @section('content')
+    @include('sweetalert::alert');
     <div class="bg-body-light">
         <div class="content content-full">
             <div class="d-flex flex-column flex-sm-row justify-content-sm-between align-itemTks-sm-center">
@@ -9,12 +10,6 @@
                 </h1>
             </div>
             <a href="{{ url('admin/timekeep') }}" style="text-decoration: revert">Black</a>
-            @if (Session::has('success'))
-                <h3 style="color: blue; font-size: 15px !important; text-align: center">{{ Session::get('success') }}</h3>
-            @endif
-            @if (Session::has('error'))
-                <h3 style="color: red; font-size: 15px !important;text-align: center">{{ Session::get('errors') }}</h3>
-            @endif
         </div>
     </div>
     <div class="content">
@@ -38,8 +33,7 @@
                             </div>
                             <div class="form-group">
                                 <label for="example-text-input">Thời gian nghỉ <span class="text-danger">*</span></label>
-                                <input type="date" required
-                                    class="form-control @error('break_time') is-invalid @enderror"
+                                <input type="date" required class="form-control @error('break_time') is-invalid @enderror"
                                     id="example-text-input" name="break_time" placeholder="Thời gian nghỉ"
                                     value="{{ old('break_time', $itemTk->break_time) }}">
                                 @error('break_time')
@@ -50,7 +44,8 @@
                             </div>
                             <div class="form-group">
                                 <label for="example-email-input">Số ngày nghỉ <span class="text-danger">*</span></label>
-                                <input type="text" required class="form-control @error('number_days_off') is-invalid @enderror"
+                                <input type="text" required
+                                    class="form-control @error('number_days_off') is-invalid @enderror"
                                     id="example-email-input" name="number_days_off" placeholder="Số ngày nghỉ"
                                     value="{{ old('number_days_off', $itemTk->number_days_off) }}">
                                 @error('number_days_off')
@@ -64,8 +59,10 @@
                                 <select class="custom-select @error('maternity') is-invalid @enderror" required
                                     id="example-select-custom" name="maternity">
                                     <option value="">--Chọn chế độ--</option>
-                                    <option value="yes" {{old('maternity', $itemTk->maternity) == 'yes' ? 'selected' : '' }}>yes</option>
-                                    <option value="no" {{old('maternity', $itemTk->maternity) == 'no' ? 'selected' : '' }}>no</option>
+                                    <option value="yes"
+                                        {{ old('maternity', $itemTk->maternity) == 'yes' ? 'selected' : '' }}>yes</option>
+                                    <option value="no"
+                                        {{ old('maternity', $itemTk->maternity) == 'no' ? 'selected' : '' }}>no</option>
                                 </select>
                                 @error('maternity')
                                     <span class="invalid-feedback">
@@ -75,7 +72,8 @@
                             </div>
                             <div class="form-group">
                                 <label for="example-email-input">Lí do nghỉ <span class="text-danger">*</span></label>
-                                <input type="text" required class="form-control @error('reason_for_leave') is-invalid @enderror"
+                                <input type="text" required
+                                    class="form-control @error('reason_for_leave') is-invalid @enderror"
                                     id="example-email-input" name="reason_for_leave" placeholder="Lí do nghỉ"
                                     value="{{ old('reason_for_leave', $itemTk->reason_for_leave) }}">
                                 @error('reason_for_leave')

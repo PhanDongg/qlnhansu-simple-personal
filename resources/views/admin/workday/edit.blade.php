@@ -1,45 +1,46 @@
 @extends('layouts.backend')
 @section('js_after')
-<script type="text/javascript">
-    window.onload = function() {
-        $.ajaxSetup({
-            headers: {
-                'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
-            }
-        });
-    }
-</script>
-<script type="text/javascript">
-    $(document).ready(function() {
-
-        $('#applicable_date').change(function() {
-            loadEmployees();
-        });
-
-        $('#end_date').change(function() {
-            loadEmployees();
-        });
-
-        function loadEmployees() {
-            var applicable_date = $('#applicable_date').val();
-            var end_date = $('#end_date').val();
-            $.ajax({
-                type: "GET",
-                url: "{{ route('get.workday') }}",
-                data: {
-                    applicable_date: applicable_date,
-                    end_date: end_date,
-                },
-            }).done(function(data) {
-                if(data) {
-                    $('#number_day').val(data);
+    <script type="text/javascript">
+        window.onload = function() {
+            $.ajaxSetup({
+                headers: {
+                    'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
                 }
-            })
-        };
-    });
-</script>
+            });
+        }
+    </script>
+    <script type="text/javascript">
+        $(document).ready(function() {
+
+            $('#applicable_date').change(function() {
+                loadEmployees();
+            });
+
+            $('#end_date').change(function() {
+                loadEmployees();
+            });
+
+            function loadEmployees() {
+                var applicable_date = $('#applicable_date').val();
+                var end_date = $('#end_date').val();
+                $.ajax({
+                    type: "GET",
+                    url: "{{ route('get.workday') }}",
+                    data: {
+                        applicable_date: applicable_date,
+                        end_date: end_date,
+                    },
+                }).done(function(data) {
+                    if (data) {
+                        $('#number_day').val(data);
+                    }
+                })
+            };
+        });
+    </script>
 @endsection
 @section('content')
+    @include('sweetalert::alert');
     <div class="bg-body-light">
         <div class="content content-full">
             <div class="d-flex flex-column flex-sm-row justify-content-sm-between align-items-sm-center">
@@ -48,12 +49,6 @@
                 </h1>
             </div>
             <a href="{{ url('admin/workday') }}" style="text-decoration: revert">Black</a>
-            @if (Session::has('success'))
-                <h3 style="color: blue; font-size: 15px !important; text-align: center">{{ Session::get('success') }}</h3>
-            @endif
-            @if (Session::has('error'))
-                <h3 style="color: red; font-size: 15px !important;text-align: center">{{ Session::get('error') }}</h3>
-            @endif
         </div>
 
     </div>
@@ -72,8 +67,8 @@
                         <div class="col-lg-8 col-xl-5">
                             <div class="form-group">
                                 <label for="example-text-input">Tuần<span class="text-danger">*</span></label>
-                                <select name="week" class="form-control" required  id="week">
-                                    <option value="{{$workday->week}}">{{$workday->week}}</option>
+                                <select name="week" class="form-control" required id="week">
+                                    <option value="{{ $workday->week }}">{{ $workday->week }}</option>
                                     <option value="">--Chọn tuần--</option>
                                     @for ($i = 1; $i <= 5; $i++)
                                         <option value="{{ $i }}"
@@ -87,7 +82,7 @@
                             <div class="form-group">
                                 <label for="example-text-input">Tháng<span class="text-danger">*</span></label>
                                 <select name="month" class="form-control" required id="month">
-                                    <option value="{{$workday->month}}">{{$workday->month}}</option>
+                                    <option value="{{ $workday->month }}">{{ $workday->month }}</option>
                                     <option value="">--Chọn tháng--</option>
                                     @for ($i = 1; $i <= 12; $i++)
                                         <option value="{{ $i }}"
@@ -99,8 +94,8 @@
                             </div>
                             <div class="form-group">
                                 <label for="example-email-input">Năm <span class="text-danger">*</span></label>
-                                <select name="year" tabindex="2" class="form-control" required   id="year">
-                                    <option value="{{$workday->year}}">{{$workday->year}}</option>
+                                <select name="year" tabindex="2" class="form-control" required id="year">
+                                    <option value="{{ $workday->year }}">{{ $workday->year }}</option>
                                     <option value="">--Chọn năm--</option>
                                     @for ($i = -2; $i <= 2; $i++)
                                         <option value="{{ Carbon::now()->year + $i }}"
@@ -113,7 +108,7 @@
                             <div class="form-group">
                                 <label for="example-email-input">Ngày bắt đầu <span class="text-danger">*</span></label>
                                 <input type="date" class="form-control" id="applicable_date" tabindex="1"
-                                    name="applicable_date" value="{{ old('applicable_date',$workday->applicable_date) }}"
+                                    name="applicable_date" value="{{ old('applicable_date', $workday->applicable_date) }}"
                                     aria-describedby="emailHelp">
                                 <div id="emailHelp" class="form-text">
                                     <div id="emailHelp" class="form-text">
@@ -128,7 +123,8 @@
                             <div class="form-group">
                                 <label for="example-email-input">Ngày kết thúc<span class="text-danger">*</span></label>
                                 <input type="date" class="form-control" id="end_date" tabindex="2" name="end_date"
-                                    required value="{{ old('end_date', $workday->end_date) }}" aria-describedby="emailHelp">
+                                    required value="{{ old('end_date', $workday->end_date) }}"
+                                    aria-describedby="emailHelp">
                                 <div id="emailHelp" class="form-text">
                                     <div id="emailHelp" class="form-text">
                                         <span style="color: red">

@@ -80,8 +80,8 @@
                         html_option = '<option value="">--Chọn nhân viên--</option>';
                         data.forEach(function(item, index) {
                             html_option += '<option value="' + item.id + '"'
-                            if(item.id==employee_id){
-                                html_option +=  ' selected="selected" '
+                            if (item.id == employee_id) {
+                                html_option += ' selected="selected" '
                             }
                             html_option += '>' + item.name +
                                 '</option>';
@@ -122,6 +122,7 @@
 
     use Carbon\Carbon;
     ?>
+    @include('sweetalert::alert');
     <div class="bg-body-light">
         <div class="content content-full">
             <div class="d-flex flex-column flex-sm-row justify-content-sm-between align-items-sm-center">
@@ -130,12 +131,6 @@
                 </h1>
             </div>
             <a href="{{ url('admin/salary') }}" style="text-decoration: revert">Black</a>
-            @if (Session::has('success'))
-                <h3 style="color: blue; font-size: 15px !important; text-align: center">{{ Session::get('success') }}</h3>
-            @endif
-            @if (Session::has('error'))
-                <h3 style="color: red; font-size: 15px !important;text-align: center">{{ Session::get('errors') }}</h3>
-            @endif
         </div>
     </div>
     <!-- END Hero -->
@@ -146,13 +141,13 @@
         <!-- END Info -->
         <!-- Dynamic Table Full -->
         <div class="container">
-            <form style="width: 100%" action="{{ route('salary.update',$salary->id) }}" method="POST">
+            <form style="width: 100%" action="{{ route('salary.update', $salary->id) }}" method="POST">
                 @csrf
                 <div class="row">
                     <div class="mb-3 col-lg-6">
                         <label for="exampleInputEmail1" class="form-label">Tháng</label>
                         <select name="month" class="form-control" required id="month">
-                            <option value="{{old('month', $salary->month)}}">{{$salary->month}}</option>
+                            <option value="{{ old('month', $salary->month) }}">{{ $salary->month }}</option>
                             @for ($i = 1; $i <= 12; $i++)
                                 <option value="{{ $i }}"
                                     @if ($salary->month == $i) selected="selected" @endif>
@@ -165,13 +160,13 @@
                         <label for="exampleInputEmail1" class="form-label">Ngày nghỉ không lương
                             (Ngày)</label>
                         <input type="text" id="unpaid_leave" class="form-control" tabindex="9" name="unpaid_leave"
-                            required value="{{$dataSalary->unpaid_leave }}" aria-describedby="emailHelp">
+                            required value="{{ $dataSalary->unpaid_leave }}" aria-describedby="emailHelp">
                     </div>
 
                     <div class="mb-3 col-lg-6">
                         <label for="exampleInputEmail1" class="form-label">Năm</label>
                         <select name="year" tabindex="2" class="form-control" required id="year">
-                            <option value="{{old('year', $salary->year)}}">{{$salary->year}}</option>
+                            <option value="{{ old('year', $salary->year) }}">{{ $salary->year }}</option>
                             @for ($i = -2; $i <= 2; $i++)
                                 <option value="{{ Carbon::now()->year + $i }}"
                                     @if (Carbon::now()->year + $i == $salary->year) selected="selected" @endif>
@@ -184,7 +179,8 @@
                         <label for="exampleInputEmail1" class="form-label">Lương quản lý dự án tháng <span
                                 id="month-1"></span>(Lh)</label>
                         <input type="text" class="form-control" tabindex="6" name="project_manager_salary"
-                            id="project_manager_salary" required value="{{$dataSalary->project_manager_salary }}" aria-de scribedby="emailHelp">
+                            id="project_manager_salary" required value="{{ $dataSalary->project_manager_salary }}" aria-de
+                            scribedby="emailHelp">
                     </div>
 
 
@@ -197,7 +193,7 @@
                     <div class="mb-3 col-lg-6">
                         <label for="exampleInputEmail1" class="form-label">Lương làm thêm giờ (Lt)</label>
                         <input type="text" tabindex="7" class="form-control" name="overtime_pay" id="overtime_pay"
-                            required value="{{$dataSalary->overtime_pay}}" aria-describedby="emailHelp">
+                            required value="{{ $dataSalary->overtime_pay }}" aria-describedby="emailHelp">
                     </div>
                     <div class="mb-3 col-lg-6">
                         <label for="exampleInputEmail1" class="form-label">Tổng số ngày công trong tháng (Ngày)</label>
@@ -205,34 +201,39 @@
                             value="{{ $dataSalary->work_day }}" aria-describedby="emailHelp">
                     </div>
                     <div class="mb-3 col-lg-6">
-                        <label for="exampleInputEmail1" class="form-label">Thưởng kết quả làm việc của kỳ trước(Th)</label>
+                        <label for="exampleInputEmail1" class="form-label">Thưởng kết quả làm việc của kỳ
+                            trước(Th)</label>
                         <input type="text" class="form-control" tabindex="6" name="bonus_work_result"
-                            id="bonus_work_result" required value="{{isset($dataSalary->bonus_work_result)?$dataSalary->bonus_work_result:0 }}" aria-describedby="emailHelp">
+                            id="bonus_work_result" required
+                            value="{{ isset($dataSalary->bonus_work_result) ? $dataSalary->bonus_work_result : 0 }}"
+                            aria-describedby="emailHelp">
                     </div>
                     <div class="mb-3 col-lg-6">
                         <label for="exampleInputEmail1" class="form-label">Ngày nghỉ phép có lương (Ngày)</label>
                         <input type="number" id="paid_leave" class="form-control" tabindex="5" name="paid_leave" required
-                            value="{{$dataSalary->paid_leave}}" aria-describedby="emailHelp">
+                            value="{{ $dataSalary->paid_leave }}" aria-describedby="emailHelp">
                     </div>
 
                     <div class="mb-3 col-lg-6">
                         <label for="exampleInputEmail1" class="form-label">Đã ứng (VNĐ)</label>
                         <input type="text" class="form-control" tabindex="8" name="improvised" id="improvised" required
-                            value="{{$dataSalary->improvised}}" aria-describedby="emailHelp">
+                            value="{{ $dataSalary->improvised }}" aria-describedby="emailHelp">
                     </div>
                     <div class="mb-3 col-lg-6">
                         <label for="exampleInputEmail1" class="form-label">Trạng thái</label>
                         <div class="custom-control custom-switch custom-control-lg mb-2">
-                            <input type="checkbox" value="1" class="custom-control-input" id="example-sw-custom-lg1" name="status"  {{ old('status', $salary->status) == 1 ? 'checked' : '' }}>
+                            <input type="checkbox" value="1" class="custom-control-input" id="example-sw-custom-lg1"
+                                name="status" {{ old('status', $salary->status) == 1 ? 'checked' : '' }}>
                             <label class="custom-control-label" for="example-sw-custom-lg1"></label>
                         </div>
                     </div>
                     <div class="mb-3 col-lg-6">
                         <label for="exampleInputEmail1" class="form-label">Ngày duyệt</label>
                         <input type="date" tabindex="4" class="form-control" name="approval_date" required
-                            value="{{old('approval_date', $salary->approval_date)}}" aria-describedby="emailHelp">
+                            value="{{ old('approval_date', $salary->approval_date) }}" aria-describedby="emailHelp">
                     </div>
-                    <input type="hidden" id="input_employee_id" name="input_employee_id" value="{{$salary->employee_id}}"/>
+                    <input type="hidden" id="input_employee_id" name="input_employee_id"
+                        value="{{ $salary->employee_id }}" />
                     <div class="col-lg-12">
                         <button type="submit" tabindex="10" class="btn btn-primary ">Submit</button>
                     </div>

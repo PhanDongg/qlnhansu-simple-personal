@@ -9,7 +9,7 @@
     <script type="text/javascript">
         $(document).ready(function() {
             // confirm delete
-            $('#submit_delete').click(function(event) {
+            $('.submit_delete').click(function(event) {
 
                 var form = $(this).closest("form");
                 event.preventDefault();
@@ -36,6 +36,7 @@
 use App\Helpers\Helper;
 use Carbon\Carbon;
     ?>
+    @include('sweetalert::alert');
     <!-- Hero -->
     <div class="bg-body-light">
         <div class="content content-full">
@@ -44,12 +45,6 @@ use Carbon\Carbon;
                     Danh sách nghỉ
                 </h1>
             </div>
-            @if (Session::has('success'))
-                <h3 style="color: blue; font-size: 15px !important; text-align: center">{{ Session::get('success') }}</h3>
-            @endif
-            @if (Session::has('errors'))
-                <h3 style="color: red; font-size: 15px !important;text-align: center">{{ Session::get('errors') }}</h3>
-            @endif
         </div>
     </div>
     <!-- END Hero -->
@@ -154,8 +149,7 @@ use Carbon\Carbon;
                                     <form action="{{ route('timekeep.destroy', $tk->id) }}" method="post">
                                         @csrf
                                         @method("DELETE")
-                                        <button style="margin-top: 5px" type="submit" id="submit_delete"
-                                            class="dt-button buttons-copy btn btn-html5 btn-sm btn-primary">
+                                        <button class="dt-button buttons-copy btn btn-html5 btn-sm btn-primary submit_delete"  style="margin-top: 5px" type="submit" >
                                             Xóa
                                         </button>
                                     </form>

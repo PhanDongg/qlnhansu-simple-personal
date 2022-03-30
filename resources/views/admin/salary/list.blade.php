@@ -23,6 +23,7 @@
             var checkboxItem = $('input[name="options[]"]')
             var checkboxSubmit = $('.btn-check-submit');
 
+
             // checkbox all checked
             checkboxAll.change(function() {
                 var isCheckedAll = $(this).prop('checked');
@@ -123,8 +124,7 @@
             });
 
             // confirm delete
-            $('#submit_delete').click(function(event) {
-
+            $('.submit_delete').click(function(event) {
                 var form = $(this).closest("form");
                 event.preventDefault();
                 swal({
@@ -140,6 +140,7 @@
                         }
                     });
             })
+
         });
     </script>
 @endsection
@@ -149,6 +150,7 @@
     <?php
     use Carbon\Carbon;
     ?>
+    @include('sweetalert::alert');
     <div class="bg-body-light">
         <div class="content content-full">
             <div class="d-flex flex-column flex-sm-row justify-content-sm-between align-items-sm-center">
@@ -157,12 +159,6 @@
                 </h1>
             </div>
             <h3 style="color: blue; font-size: 15px !important; text-align: center" id="success"></h3>
-            @if (Session::has('success'))
-                <h3 style="color: blue; font-size: 15px !important; text-align: center">{{ Session::get('success') }}</h3>
-            @endif
-            @if (Session::has('errors'))
-                <h3 style="color: red; font-size: 15px !important;text-align: center">{{ Session::get('errors') }}</h3>
-            @endif
         </div>
     </div>
     <!-- END Hero -->
@@ -175,22 +171,17 @@
                 <div class="block-header">
                     <div class="form-search">
                         <form action="{{ route('salary.index') }}" class="tree-most" method="get">
-                            @csrf
                             <div class="orderby-wrapper row">
                                 <div class="col-lg-6">
                                     <input type="text" class="orderby form-search-input" id="name"
-                                        value="{{ request()->name }}" name="name" placeholder="Nhập tên">
+                                        value="{{ old('name', request()->name) }}" name="name" placeholder="Nhập tên">
                                 </div>
                                 <div class="col-lg-6">
                                     <select name="month" class="form-search-select" id="month">
                                         <option value="">--Chọn tháng--</option>
-                                        @if (request()->month)
-                                            <option value="{{ request()->month }}" selected>{{ request()->month }}
-                                            </option>
-                                        @endif
-                                        <option value=""></option>
                                         @for ($i = 1; $i <= 12; $i++)
-                                            <option value="{{ $i }}" @if (Carbon::now()->month == $i)  @endif>
+                                            <option value="{{ $i }}"
+                                                @if (app('request')->month == $i) selected="selected" @endif>
                                                 {{ $i }}
                                             </option>
                                         @endfor
@@ -199,13 +190,9 @@
                                 <div class="col-lg-6">
                                     <select name="year" class="form-search-select" id="year">
                                         <option value="">--Chọn năm--</option>
-                                        @if (request()->year)
-                                            <option value="{{ request()->year }}">{{ request()->year }}</option>
-                                        @endif
-                                        <option value=""></option>
                                         @for ($i = -2; $i <= 2; $i++)
                                             <option value="{{ Carbon::now()->year + $i }}"
-                                                @if (Carbon::now()->year + $i == Carbon::now()->year)  @endif>
+                                                @if (Carbon::now()->year + $i == app('request')->year) selected="selected" @endif>
                                                 {{ Carbon::now()->year + $i }}
                                             </option>
                                         @endfor
@@ -315,9 +302,10 @@
                                         </a>
                                         <form action="{{ route('salary.destroy', $sal->id) }}" method="post">
                                             @csrf
-                                            @method("DELETE")
-                                            <button style="margin-top: 5px" type="submit" id="submit_delete"
-                                                class="dt-button buttons-copy btn btn-html5 btn-sm btn-primary">
+                                            <input name="_method" type="hidden" value="DELETE">
+                                            <button
+                                                class="dt-button buttons-copy btn btn-html5 btn-sm btn-primary submit_delete"
+                                                data-toggle="tooltip" style="margin-top: 5px">
                                                 Xóa
                                             </button>
                                         </form>

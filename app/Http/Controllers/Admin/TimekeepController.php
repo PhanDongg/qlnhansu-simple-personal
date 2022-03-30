@@ -8,6 +8,7 @@ use App\Models\Timekeep;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Carbon\Carbon;
+use RealRashid\SweetAlert\Facades\Alert;
 
 class TimekeepController extends Controller
 {
@@ -37,7 +38,7 @@ class TimekeepController extends Controller
             });
         }
        $timekeeps = $builder->orderby('id', 'desc')->get();
-       
+
         $count = $builder->sum('number_days_off');
 
         return view('admin.timekeep.list', compact('timekeeps', 'employee', 'count'))->with('count', $count);
@@ -75,8 +76,14 @@ class TimekeepController extends Controller
             return view('errors.403');
         }
         try {
-            Timekeep::create($request->all());
-            return redirect()->back()->with('success', 'Tạo mới thành công');
+            $timekeep =  Timekeep::create($request->all());
+            if($timekeep) {
+                return redirect()->back()->with('success', 'Tạo thành công');
+            }
+            else {
+                return redirect()->back()->with('error', 'Tạo thất bại');
+            }
+
         }
         catch(\Exception $e) {
             throw $e;
