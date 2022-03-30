@@ -3,9 +3,10 @@
 
 @section('css_before')
 @endsection
-
 @section('js_after')
+
     <script type="text/javascript">
+
         $(document).ready(function() {
             $('#reset').click(function() {
                 console.log('hello');
@@ -63,8 +64,8 @@
 
             <div class="block-header">
                 <div class="" style="width: 100%">
-                     <form action="{{ route('paySearch') }}" class="tree-most" method="post" ">
-                        @csrf
+                     <form action="{{ route('debt-pay.index') }}" class="tree-most" method="GET" ">
+                        {{-- @csrf --}}
                         <div class="orderby-wrapper">
                             <div class="row">
                                 <div class="col-xs-4 col-sm-4 col-md-4 col-lg-4 ">
@@ -90,7 +91,7 @@
                                 <div class="col-xs-4 col-sm-4 col-md-4 col-lg-4 ">
                                     <div class="form-group">
                                         <label for="">Ngày thanh toán</label><br>
-                                        <input type="date" class="orderby form-control" name="pay_date">
+                                        <input type="date" class="orderby form-control" name="search_pay_date">
                                     </div>
                                 </div>
                                 <div class="col-xs-4 col-sm-4 col-md-4 col-lg-4 ">
@@ -153,13 +154,13 @@
                                         {{ $pay->name }}
                                     </td>
                                     <td class="d-none d-sm-table-cell">
-                                        {{number_format($pay->money) }} VNĐ
+                                        {{$pay->money}}
                                     </td>
                                     <td>
-                                        {{ $pay->pay_type == 0 ? 'Trực tiếp' : "Trực tuyến" }}
+                                        {{ $pay->pay_type == 1 ? 'Trực tuyến' : 'Trực tiếp' }}
                                     </td>
                                     <td>
-                                        {{  $pay->pay_date}}
+                                        {{$pay->pay_date}}
                                     </td>
                                     <td>
                                         {{ $pay->note }}

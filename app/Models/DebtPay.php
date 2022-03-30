@@ -7,7 +7,8 @@ use Illuminate\Database\Eloquent\Model;
 
 class DebtPay extends Model
 {
-    use HasFactory;
+    use HasFactory, BaseModel;
+
     protected $table = 'debt_pays';
 
     public function customer()

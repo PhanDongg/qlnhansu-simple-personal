@@ -28,7 +28,7 @@ trait BaseModel
     public function scopeFilterWhere($query, $column, $operator, $value)
     {
         /*
-         * Neu $value != null va $perator khong phai where like => ok
+         * Neu $value != null va $operator khong phai where like => ok
          * Hoac
          * Neu $value != null va $value != '%%' => 0k (tranh truong hop $value cua scopeWhereFullLike null)
          * */
@@ -41,7 +41,7 @@ trait BaseModel
     public function scopeFilterOrWhere($query, $column, $operator, $value)
     {
         /*
-         * Neu $value != null va $perator khong phai where like => ok
+         * Neu $value != null va $operator khong phai where like => ok
          * Hoac
          * Neu $value != null va $value != '%%' => 0k (tranh truong hop $value cua scopeWhereFullLike null)
          * */
@@ -54,7 +54,7 @@ trait BaseModel
     public function scopeFilterWhereIn($query, $column, $value)
     {
         /*
-         * Neu $value != null va $perator khong phai where like => ok
+         * Neu $value != null va $operator khong phai where like => ok
          * Hoac
          * Neu $value != null va $value != '%%' => 0k (tranh truong hop $value cua scopeWhereFullLike null)
          * */

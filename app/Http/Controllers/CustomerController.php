@@ -73,9 +73,21 @@ class CustomerController extends Controller
 
     }
 
-    public function index()
+    public function index(Request $request)
     {
-        $customers = Customer::paginate(10);
+        // dd($request->all());
+
+        $customer_name = $request->search_name;
+        $customer_phone = $request->search_phone;
+        $customer_potential = $request->search_potential;
+        $customer_file = $request->search_file;
+        $customers = Customer::whereFullLike('name', $customer_name)
+            ->whereFullLike('phone', $customer_phone)
+            ->filterWhere('potential', '=', $customer_potential)
+            ->filterWhere('file', '=', $customer_file)
+            ->orderBy('id', 'desc')
+            ->paginate(10);
+        // dd($customers);
         return view('admin.customers.list')->with(['customers' => $customers]);
     }
 

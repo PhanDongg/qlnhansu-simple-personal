@@ -34,15 +34,15 @@
             {{-- SEARCH FORM START --}}
             <div class="block-header">
                 <div class="" style="width: 100%">
-                    <form action="{{ route('mail-search') }}" class="tree-most" method="post" ">
-                        @csrf
+                    <form action="{{ route('mail.index') }}" class="tree-most" method="GET" ">
+                        {{-- @csrf --}}
                         <div class="orderby-wrapper">
                             <div class="row row__full-width" >
 
                                 <div class="col-xs-3 col-sm-4 col-md-3 col-lg-3 ">
                                     <div class="form-group">
                                         <label for="">Tiêu đề</label><br>
-                                        <input type="text" class="orderby form-control" value="{{ request()->name }}" name="search_title"
+                                        <input type="text" class="orderby form-control" name="search_title"
                                             placeholder="Nhập tiêu đề thông báo">
                                     </div>
                                 </div>
@@ -50,8 +50,8 @@
                                 <div class="col-xs-3 col-sm-4 col-md-3 col-lg-3 ">
                                     <div class="form-group">
                                         <label for="">Đối tượng nhận mail</label><br>
-                                        <select name="search_id" class="orderby form-control" style="height: auto">
-                                            <option value="2">Tất cả</option>
+                                        <select name="search_recipients" class="orderby form-control" style="height: auto">
+                                            <option value="">Tất cả</option>
                                             <option value="0">Trong nước</option>
                                             <option value="1">Quốc tế</option>
                                         </select>

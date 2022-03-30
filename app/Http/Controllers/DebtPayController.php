@@ -23,26 +23,59 @@ class DebtPayController extends Controller
         }
     }
 
-    public function search(Request $request)
-    {
-        $search_data = DB::table('debt_pays')
-            ->join('customers', 'customer_id', '=', 'customers.id')
-            ->where('name', 'like', "%$request->search_name%")
-            ->where('pay_type', $request->search_pay_type)
-            ->where('pay_date', $request->pay_date)
-            ->paginate(10);
-        // $customers = Customer::all();
-        return view('admin.debt-pay.list')->with(['list_pay' => $search_data]);
-    }
+    // public function search(Request $request)
+    // {
+    //     $search_data = DB::table('debt_pays')
+    //         ->join('customers', 'customer_id', '=', 'customers.id')
+    //         ->where('name', 'like', "%$request->search_name%")
+    //         ->where('pay_type', $request->search_pay_type)
+    //         ->where('pay_date', $request->pay_date)
+    //         ->paginate(10);
+    //     return view('admin.debt-pay.list')->with(['list_pay' => $search_data]);
+    // }
 
-    public function index()
+    public function index(Request $request)
     {
-        // $customers = Customer::all();
+        $customer_name = $request->search_name;
+        $pay_type = $request->search_pay_type;
+        $pay_date = $request->search_pay_date;
+        // dd($request->search_pay_date);
+        //     $data = Customer::with('debtPay');
+        //     if ($customer_name) {
+        //         $data = $data->where('name', 'like', '%' . $customer_name . '%');
+        //     }
+        //     if ($request->search_pay_type != null) {
+        //         $data = $data->whereHas('debtPay', function ($q) use ($request) {
+        //             $q->where('pay_type', $request->search_pay_type);
+        //         });
+        //     }
+        //     if ($request->pay_date) {
+        //         $data = $data->whereHas('debtPay', function ($q) use ($request) {
+        //             $q->where('pay_date', $request->pay_date);
+        //         });
+        //     }
+        //     $data = $data->paginate(10);
+        //     // @dd($data);
+
         $search_data = DB::table('debt_pays')
-        ->join('customers', 'customer_id', '=', 'customers.id')
-        ->select('*')
-            ->paginate(10);
-        // dd($search_data);
+        ->join(
+            'customers',
+            'customer_id',
+            '=',
+            'customers.id'
+        );
+        if ($customer_name) {
+            $search_data = $search_data->where('name', 'like', "%$customer_name%");
+        }
+        if ($pay_type != null) {
+            // dd('cós');
+            $search_data = $search_data->where('pay_type', $pay_type);
+        }
+        if ($pay_date != null) {
+            $search_data = $search_data->where('pay_date', $pay_date);
+        }
+
+        $search_data = $search_data->paginate(10);
         return view('admin.debt-pay.list')->with(['list_pay' => $search_data]);
     }
 
@@ -60,7 +93,7 @@ class DebtPayController extends Controller
         if ($pay) {
             return Redirect()->back()->with('success', 'Tạo mới thành công');
         } else {
-            return Redirect()->back()->with('error', 'Tạo mới thất bại');
+            return Redirect()->back()->with('error', 'Tạo mới thất bại ');
         }
 
     }
@@ -74,6 +107,7 @@ class DebtPayController extends Controller
     public function edit($id)
     {
         $customers = Customer::all();
+        // dd($customers);
         $pay = DebtPay::find($id);
         return view('admin.debt-pay.edit')->with(['pay' => $pay, 'customers' => $customers]);
     }

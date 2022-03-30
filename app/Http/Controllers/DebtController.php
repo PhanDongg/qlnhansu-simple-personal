@@ -21,12 +21,14 @@ class DebtController extends Controller
         $status = $request->status;
         //Where filter được định nghĩa trong đây /app/Models/BaseModel.php. Sử dụng Scope được hỗ trợ trong Laravel
         //https://viblo.asia/p/scope-trong-laravel-jvElamGAlkw
+
         $debts = Debt::filterWhere('customer_id', '=', $customer_id) //filter where thay cho việc check if end_date có giá trị hay ko
             ->filterWhere('pay_type', '=', $pay_type)
             ->filterWhere('status', '=', $status)
             ->filterWhere('start_date', '=', $start_date)
-            ->filterWhere('end_date', '=', $end_date)->orderBy('id', 'desc')
-            ->paginate(20); // Xử lý phân trang
+        ->filterWhere('end_date', '=', $end_date)
+        ->orderBy('id', 'desc')
+        ->paginate(20); // Xử lý phân trang
         $customers = Customer::all();
         return view('admin.debts.list')->with(['debts' => $debts, 'customers' => $customers]);
     }

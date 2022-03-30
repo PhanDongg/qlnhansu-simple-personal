@@ -53,6 +53,7 @@
                             <label>Tên khách hàng <span class="text-danger">*</span></label>
                             <div class="custom-control custom-switch custom-control-lg mb-2">
                                 <select name="customer_id" tabindex="5" class="form-control" id="">
+                                    {{-- @dd($pay->customer->id) --}}
                                     @foreach ($customers as $customer)
                                         <option @if ($pay->customer->id == $customer->id) selected @endif
                                             value="{{ $customer->id }}">

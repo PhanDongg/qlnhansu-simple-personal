@@ -12,3 +12,5 @@ Cột trạng thái (status): 0 = đóng || 1 = mở
 bảng debt_pay:
 Cột pay_type: 0 - tiền mặt || 1 - chuyển khoản
 cột status: 0 - chưa duyệt || 1 - Đã duyệt
+
+Trong model, muốn apply scope vào các truy vấn, ở class của model, ta use thêm 1 tham số là BaseModel 

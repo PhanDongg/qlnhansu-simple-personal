@@ -33,8 +33,8 @@
         <div class="block block-rounded" style="overflow-x: auto">
             <div class="block-header">
                 <div class="" style="width: 100%">
-                    <form action="{{ route('customer-search') }}" class="tree-most" method="post" ">
-                        @csrf
+                    <form action="{{ route('customer.index') }}" class="tree-most" method="GET" ">
+                        {{-- @csrf --}}
                         <div class="orderby-wrapper">
                             <div class="row">
                                 <div class="col-xs-4 col-sm-4 col-md-4 col-lg-4 ">

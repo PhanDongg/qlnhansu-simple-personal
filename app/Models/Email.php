@@ -7,7 +7,7 @@ use Illuminate\Database\Eloquent\Model;
 
 class Email extends Model
 {
-    use HasFactory;
+    use HasFactory, BaseModel;
     protected $table = 'mails';
 
     public function customer()

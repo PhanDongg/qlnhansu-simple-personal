@@ -9,7 +9,7 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Redirect;
 
-class MailController extends Controller
+class EmailController extends Controller
 {
 
     public function search(Request $request)
@@ -52,13 +52,18 @@ class MailController extends Controller
         }
     }
 
-    public function index()
+    public function index(Request $request)
     {
         //
+        $email_title = $request->search_title;
+        $email_recipients = $request->search_recipients;
+        $emails = Email::whereFullLike('title', $email_title)
+            ->filterWhere('recipients', '=', $email_recipients)
+            ->orderBy('id', 'desc')
+            ->paginate(10);
         $customers = Customer::all();
-        $mails = Email::paginate(20);
         // dd($mail[0]->title);
-        return view('admin.mails.list')->with(['mails' => $mails, 'customers' => $customers]);
+        return view('admin.mails.list')->with(['mails' => $emails, 'customers' => $customers]);
     }
 
     public function create()

@@ -17,6 +17,7 @@ use App\Http\Controllers\PDFController;
 use App\Http\Controllers\Admin\UserController;
 use App\Http\Controllers\Admin\WorkDayController;
 use App\Http\Controllers\DebtPayController;
+use App\Http\Controllers\EmailController;
 use App\Http\Requests\DebtPayRequest;
 use App\Models\Salary;
 use Dompdf\Dompdf;
@@ -66,11 +67,12 @@ Route::group(['prefix' => 'admin'], function () {
         /*Route::group(['prefix' => 'debt'], function (): void {
             Route::get('/', [DebtController::class, 'index'])->name('debt-list');
         });*/
-        Route::resource('mail', MailController::class);
+        Route::resource('mail', EmailController::class);
         Route::group(['prefix' => 'mail'], function (): void {
-            Route::post('/search', [MailController::class, 'search'])->name('mail-search');
+            Route::post('/search', [EmailController::class, 'search'])->name('mail-search');
         });
         Route::resource('debt-pay', DebtPayController::class);
+
         Route::group(['prefix' => 'debt-pay'], function (): void {
             Route::post('/quick-search', [DebtPayController::class, 'searchAjax'])->name('searchAjax');
             Route::post('/search', [DebtPayController::class, 'search'])->name('paySearch');
