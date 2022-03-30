@@ -34,7 +34,7 @@ class Timekeep extends Model
 
         //Lấy danh sách số ngày làm việc theo giới hạn của bảng lương
         $listWorkDay = WorkDay::where([['month', '=', $work_day_month], ['year', '=', $work_day_year], ['applicable_date', '>=', $applicable_date], ['applicable_date', '<=', $end_date]])
-        ->Where([['end_date','>=', $applicable_date],['end_date','<=', $end_date]])
+        ->orWhere([['end_date','>=', $applicable_date],['end_date','<=', $end_date]])
         ->orderBy('applicable_date','ASC')->get();
 
         //Lấy số buổi nghỉ theo khoảng lương
@@ -57,7 +57,7 @@ class Timekeep extends Model
                 }
             }
         }
-        // ($totalWorkDay);
+        //dd($totalWorkDay);
         return array('number_working_day' => $totalWorkDay, 'number_break_day' => $numberTimeKeep);
     }
     public static function getNumberDate($start_date, $end_date)
