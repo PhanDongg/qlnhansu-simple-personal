@@ -10,6 +10,7 @@ use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Hash;
 use App\Rules\CheckPhoneNumber;
 use Illuminate\Validation\Rule;
+
 class UserController extends Controller
 {
     /**
@@ -21,12 +22,15 @@ class UserController extends Controller
     {
         //
         $user = Auth::user();
-        if(!$user->isAdmin()){
+
+        if (!$user->isAdmin()) {
             return view('errors.403');
         }
 
-        $users = User::orderBy('id','desc')->paginate(20);
-        return view('admin.user.list')->with([
+        $users = User::orderBy('id', 'desc')->paginate(20);
+        // get all record of userTable
+
+        return view('pages.user.list')->with([
             'users' => $users
         ]);
     }
@@ -40,7 +44,7 @@ class UserController extends Controller
     {
         //
         $user = Auth::user();
-        if(!$user->isAdmin()){
+        if (!$user->isAdmin()) {
             return view('errors.403');
         }
         return view('admin.user.add');
@@ -55,24 +59,26 @@ class UserController extends Controller
     public function store(Request $request)
     {
         $user = Auth::user();
-        if(!$user->isAdmin()){
+        if (!$user->isAdmin()) {
             return view('errors.403');
         }
 
         $data = array();
         $data = $request->all();
-        $request->validate([
-            'username' => 'unique:users',
-            'phone' => [ 'min:10', new CheckPhoneNumber()],
-        ],
-        [
-            'username.unique' => 'Tên đăng nhập đã tồn tại',
-        ]);
+        $request->validate(
+            [
+                'username' => 'unique:users',
+                'phone' => ['min:10', new CheckPhoneNumber()],
+            ],
+            [
+                'username.unique' => 'Tên đăng nhập đã tồn tại',
+            ]
+        );
         try {
             DB::beginTransaction();
             $user = new User();
             $user->fill($data);
-            if(isset($data['status'])) $user->status = User::STATUS_ACTIVE;
+            if (isset($data['status'])) $user->status = User::STATUS_ACTIVE;
             $user->password = Hash::make($request->input('password'));
             $user->save();
 
@@ -83,7 +89,6 @@ class UserController extends Controller
             throw $e;
             return redirect()->back()->with('error',  $e);;
         }
-
     }
 
     /**
@@ -95,7 +100,7 @@ class UserController extends Controller
     public function show($id)
     {
         $user = Auth::user();
-        if(!$user->isAdmin()){
+        if (!$user->isAdmin()) {
             return view('errors.403');
         }
     }
@@ -109,7 +114,7 @@ class UserController extends Controller
     public function edit($id)
     {
         $user = Auth::user();
-        if(!$user->isAdmin() && !$user->isAccountant()){
+        if (!$user->isAdmin() && !$user->isAccountant()) {
             return view('errors.403');
         }
         $user = User::findOrFail($id);
@@ -126,35 +131,36 @@ class UserController extends Controller
     public function update(Request $request, $id)
     {
         $user = Auth::user();
-        if(!$user->isAdmin()){
+        if (!$user->isAdmin()) {
             return view('errors.403');
         }
 
         $data = array();
         $data = $request->all();
 
-        $request->validate([
+        $request->validate(
+            [
 
-            'username' => [Rule::unique('users')->ignore($id)],
-            'phone' => [ 'min:10', new CheckPhoneNumber()],
-            'password_confirmation' => 'required_with:password|same:password',
-        ],
-        [
-            'unique' => 'Tên đăng nhập đã tồn tại',
-            'same' => 'Mật khẩu không trùng khớp',
-        ]);
+                'username' => [Rule::unique('users')->ignore($id)],
+                'phone' => ['min:10', new CheckPhoneNumber()],
+                'password_confirmation' => 'required_with:password|same:password',
+            ],
+            [
+                'unique' => 'Tên đăng nhập đã tồn tại',
+                'same' => 'Mật khẩu không trùng khớp',
+            ]
+        );
         $user = User::findOrFail($id);
         try {
             DB::beginTransaction();
 
             $user->fill($data);
-            if(isset($data['status'])) {
+            if (isset($data['status'])) {
                 $user->status = User::STATUS_ACTIVE;
-            }
-            else{
+            } else {
                 $user->status = User::STATUS_NOT_ACTIVE;
             }
-            if($request->input('password') != null){
+            if ($request->input('password') != null) {
                 $user->password = Hash::make($request->input('password'));
             }
             $user->save();
@@ -162,6 +168,7 @@ class UserController extends Controller
             DB::commit();
             return redirect()->back()->with('seccess', 'Cập nhật thành công');;
         }catch (\Exception $e){
+
             DB::rollBack();
             throw $e;
             return redirect()->back()->with('error', 'Cập nhật không thành công');;
@@ -178,7 +185,7 @@ class UserController extends Controller
     {
 
         $user = Auth::user();
-        if(!$user->isAdmin() && !$user->isAccountant()){
+        if (!$user->isAdmin() && !$user->isAccountant()) {
             return view('errors.403');
         }
         try {
