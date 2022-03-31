@@ -30,7 +30,7 @@ use Illuminate\Support\Facades\Auth;
 
 Route::get('/admin', function() {
     if(!Auth::check()){
-        return redirect()->route('login');
+        return redirect()->route('login-admin');
     }
     return redirect()->intended('/admin/employee');
 });
@@ -39,7 +39,7 @@ Route::group(['prefix' => 'admin'], function() {
     Route::group(['middleware' => 'guest'], function() {
 
         // Đăng nhập hệ thống quản trị
-        Route::get('/login',[AuthController::class, 'getLogin'])->name('login');
+        Route::get('/login',[AuthController::class, 'getLogin'])->name('login-admin');
         Route::post('/login',[AuthController::class, 'postLogin']);
 
     });
@@ -107,9 +107,9 @@ Route::post('/login-employee',[LoginController::class, 'postLogin']);
 Route::group(['middleware' => 'auth:employee'], function() {
     // Đăng xuất hệ thống nhân viên
     Route::get('logout-employee',[LoginController::class, 'logout'])->name('logout.employee');
-    Route::get('get-view-salary', [StaffController::class, 'viewSalary'])->name('view.salary');
-    Route::get('get-show-salary/{id}', [StaffController::class, 'showSalary'])->name('show.salary');
-    Route::get('get-view-diary', [StaffController::class, 'viewDiary'])->name('view.diary');
+    Route::get('view-salary', [StaffController::class, 'viewSalary'])->name('view.salary');
+    Route::get('show-salary/{id}', [StaffController::class, 'showSalary'])->name('show.salary');
+    Route::get('view-diary', [StaffController::class, 'viewDiary'])->name('view.diary');
 });
 
 
