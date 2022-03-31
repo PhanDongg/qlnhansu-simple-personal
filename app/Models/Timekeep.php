@@ -57,11 +57,6 @@ class Timekeep extends Model
                 }
             }
         }
-<<<<<<< .mine
-
-=======
-        //dd($totalWorkDay);
->>>>>>> .theirs
         return array('number_working_day' => $totalWorkDay, 'number_break_day' => $numberTimeKeep);
     }
     public static function getNumberDate($start_date, $end_date)
