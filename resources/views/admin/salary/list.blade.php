@@ -93,11 +93,6 @@
                     success: function(response) {
                         location.reload(alert(response));
                     }
-                }).done(function(data) {
-                    var html_option = '';
-                    if (data) {
-                        $('#success').html(data);
-                    }
                 })
 
                 // console.log($('input[name="options[]"]:checked').length);
@@ -140,6 +135,7 @@
                         }
                     });
             })
+
 
         });
     </script>
@@ -222,8 +218,8 @@
                         </a>
                     </div>
                     <a class="dt-button buttons-copy btn btn-html5 btn-sm btn-primary"
-                        href="{{ route('salary.create') }}">
-                        Thêm
+                        href="{{ route('salary.create') }}" title="Thêm mới">
+                        <i class="fas fa-plus"></i>
                     </a>
                 </div>
                 <div class="block-content block-content-full">
@@ -296,37 +292,37 @@
                                         </em>
                                     </td>
                                     <td style="text-align: center">
-                                        <a class="dt-button buttons-copy btn btn-html5 btn-sm btn-primary"
+                                        <a class="dt-button buttons-copy btn btn-html5 btn-sm btn-primary" title="Sửa"
+                                            style="width: 40px; height: 32px;"
                                             href="{{ route('salary.edit', $sal->id) }}">
-                                            Sửa
+                                            <i class="fas fa-edit " style="font-size: 14px"></i>
                                         </a>
                                         <form action="{{ route('salary.destroy', $sal->id) }}" method="post">
                                             @csrf
                                             <input name="_method" type="hidden" value="DELETE">
                                             <button
                                                 class="dt-button buttons-copy btn btn-html5 btn-sm btn-primary submit_delete"
-                                                data-toggle="tooltip" style="margin-top: 5px">
-                                                Xóa
+                                                data-toggle="tooltip" title="Xóa"
+                                                style="margin-top: 5px;width: 40px; height: 32px;">
+                                                <i class="fas fa-trash-alt text-danger"></i>
                                             </button>
                                         </form>
                                     </td>
                                     <td style="text-align: center">
-                                        <a style="margin-top: 5px" href="{{ URL::to('admin/create/export', $sal->id) }}"
-                                            class="dt-button buttons-copy btn btn-html5 btn-sm btn-primary">
-                                            PDF
+                                        <a style="margin-top: 5px" href="{{ URL::to('admin/create/export', $sal->id) }}" title="Xuất pdf"
+                                            class="dt-button buttons-copy btn-link-pdf btn btn-html5 btn-sm btn-primary">
+                                            <i class="fas fa-file-export"></i>
                                         </a>
                                     </td>
                                     <td style="text-align: center;">
-                                        <div style="display: flex; justify-content: center">
-                                            <a style="text-align: center;padding: 2px; margin-right: 8px"
-                                                href="{{ route('sendmail', $sal->id) }}" title="Gủi mail"
+                                        <div style="display: flex; justify-content: center; align-items: center">
+                                            <a  href="{{ route('sendmail', $sal->id) }}" title="Gủi mail"
                                                 class="dt-button btn-link-mail buttons-copy btn btn-html5 btn-sm btn-primary">
-                                                <i class="fas fa-envelope"
-                                                    style="font-size: 22px !important; margin-top: 5px;"></i>
+                                                <i class="fas fa-envelope" style="font-size: 16px"></i>
                                             </a>
                                             <input type="checkbox" {{ $sal->status ? 'checked' : '' }}
-                                                class="toggle-class" data-id="{{ $sal->id }}" data-toggle="toggle"
-                                                title="Trạng thái">
+                                                class="toggle-class" data-id="{{ $sal->id }}" style="width: 40px; height: 32px;"
+                                                data-toggle="toggle" title="Trạng thái" data-on="<i class='fas fa-power-off text-success'></i>" data-off="<i class='fas fa-power-off text-danger'></i>" >
                                         </div>
                                     </td>
                                 </tr>

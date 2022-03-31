@@ -71,8 +71,9 @@
                         </div>
                     </form>
                 </div>
-                <a class="dt-button buttons-copy btn btn-html5 btn-sm btn-primary" href="{{ route('employee.create') }}">
-                    Thêm
+                <a class="dt-button buttons-copy btn btn-html5 btn-sm btn-primary" href="{{ route('employee.create') }}"
+                    title="Thêm mới">
+                    <i class="fas fa-plus"></i>
                 </a>
             </div>
             <div class="block-content ">
@@ -161,17 +162,17 @@
                                     @endif
                                 </td>
                                 <td style="text-align: center">
-                                    <a class="dt-button buttons-copy btn btn-html5 btn-sm btn-primary"
-                                        href="{{ route('employee.edit', $ls->id) }}">
-                                        Sửa
+                                    <a class="dt-button buttons-copy btn btn-html5 btn-sm btn-primary" title="Sửa"
+                                        style="width: 40px; height: 32px;" href="{{ route('employee.edit', $ls->id) }}">
+                                        <i class="fas fa-edit " style="font-size: 14px"></i>
                                     </a>
                                     <form action="{{ route('employee.destroy', $ls->id) }}" method="post">
                                         @csrf
                                         @method("DELETE")
                                         <button
                                             class="dt-button buttons-copy btn btn-html5 btn-sm btn-primary submit_delete"
-                                            style="margin-top: 5px" type="submit">
-                                            Xóa
+                                            title="Xóa" style="margin-top: 5px;width: 40px; height: 32px;" type="submit" >
+                                            <i class="fas fa-trash-alt text-danger"></i>
                                         </button>
                                     </form>
                                 </td>

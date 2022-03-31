@@ -1,6 +1,7 @@
 @extends('layouts.backend')
 
 @section('content')
+    @include('sweetalert::alert');
     <div class="bg-body-light">
         <div class="content content-full">
             <div class="d-flex flex-column flex-sm-row justify-content-sm-between align-items-sm-center">
@@ -8,13 +9,9 @@
                     Thêm người dùng
                 </h1>
             </div>
-            <a href="{{ url('admin/user') }}" style="text-decoration: revert">Black</a>
-            @if (Session::has('seccess'))
-                <h3 style="color: blue; font-size: 15px !important;">{{ Session::get('thanhcong') }}</h3>
-            @endif
-            @if (Session::has('error'))
-                <h3 style="color: red; font-size: 15px !important;">{{ Session::get('thatbai') }}</h3>
-            @endif
+            <a href="{{ url('admin/user') }}" style="text-decoration: revert">
+                <i class="fas fa-caret-left"></i>  Trở về
+            </a>
         </div>
 
     </div>
@@ -80,9 +77,9 @@
                                 <label>Nhóm <span class="text-danger">*</span></label>
                                 <select class="custom-select @error('group') is-invalid @enderror" required
                                     id="example-select-custom" name="group">
-                                    <option value="">Please select</option>
-                                    <option value="1">Admin</option>
-                                    <option value="2">Kế toán</option>
+                                    <option value="">--Chọn nhóm--</option>
+                                    <option value="1" {{old('group') == 1 ? 'selected' : '' }}>Admin</option>
+                                    <option value="2" {{old('group') == 2 ? 'selected' : '' }}>Kế toán</option>
                                 </select>
                                 @error('group')
                                     <span class="invalid-feedback">

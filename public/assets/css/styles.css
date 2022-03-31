@@ -92,16 +92,43 @@
 
 .btn-search {
     padding-right: 8px;
-    margin: 0px  !important;
+    margin: 0px !important;
     width: 45%;
 }
 
 .btn-reset {
     display: inline-block;
-    padding:6px 0px;
+    padding: 6px 0px;
     margin: 0px !important;
     text-align: center;
     width: 45%;
+}
+
+.toggle.btn {
+    width: 40px !important;
+    height: 32px !important;
+    margin: 0 !important;
+    padding: 0px !important;
+}
+
+.toggle-on,
+.toggle-off {
+    width: 40px !important;
+    padding: 4px 8px !important;
+    border: 0px !important;
+}
+
+.btn-link-mail {
+    text-align: center;
+    margin-right: 8px;
+    width: 40px;
+    height: 34px;
+    padding: 6px 8px !important;
+}
+
+.btn-link-pdf {
+    width: 40px;
+    height: 34px;
 }
 
 /*# sourceMappingURL=styles.css.map */

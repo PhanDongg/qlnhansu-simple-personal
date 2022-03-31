@@ -75,6 +75,7 @@ class TimekeepController extends Controller
         if(!$user->isAdmin() && !$user->isAccountant()){
             return view('errors.403');
         }
+
         try {
             $timekeep =  Timekeep::create($request->all());
             if($timekeep) {

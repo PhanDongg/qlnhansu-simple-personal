@@ -26,17 +26,17 @@ class SalaryController extends Controller
             return view('errors.403');
         }
 
-        // dd($request->all());
         $builder = Salary::filterWhere('month', '=', $request->month)
         ->filterWhere('year', '=', $request->year);
 
         if($request->name) {
             $builder->whereHas('employee', function($q) use ($request) {
-                $q->where('name', 'like', '%'.$request->name.'%');
+                $q->where('name', 'like', '%'.$request->name.'%')
+                ->orderby('name', 'desc');
             });
         }
 
-        $salary = $builder->orderby('id', 'desc')->get();
+        $salary = $builder->get();
         return view('admin.salary.list', compact('salary'));
     }
 
@@ -72,11 +72,11 @@ class SalaryController extends Controller
                     $sa->save();
                 }
             }
-            return response()->json("Duyệt thành công");
+            return response()->json("Duyệt thành công lương của một nhóm nhân viên được chọn");
         }
         catch(\Exception $e) {
             throw $e;
-            return response()->json("Duyệt thành công");
+            return response()->json($e);
         }
 
     }
@@ -462,15 +462,17 @@ class SalaryController extends Controller
     // Change status button
     public function changeStatus(Request $request) {
         $salary = Salary::find($request->salary_id);
-        // dd($request->status);
+        $month = $salary->month;
+        $year = $salary->year;
+        $employee = $salary->employee->name;
        try {
         $salary->status = $request->status;
         $salary->save();
         if($request->status == 1) {
-            return response()->json("Bạn vừa duyệt bài!");
+            return response()->json("Lương tháng [$month]/[$year] của $employee đã được duyệt");
         }
         else {
-            return response()->json("Bạn vừa tắt duyệt!");
+            return response()->json("Lương tháng [$month]/[$year] của $employee đã tắt duyệt");
         }
        }
        catch(\Exception $e)

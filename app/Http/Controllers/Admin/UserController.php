@@ -25,7 +25,7 @@ class UserController extends Controller
             return view('errors.403');
         }
 
-        $users = User::orderBy('id','desc')->paginate(20);
+        $users = User::orderBy('name','asc')->paginate(20);
         return view('admin.user.list')->with([
             'users' => $users
         ]);
@@ -77,7 +77,7 @@ class UserController extends Controller
             $user->save();
 
             DB::commit();
-            return redirect()->back()->with('seccess', 'Tạo mới thành công');;
+            return redirect()->back()->with('success', 'Tạo mới thành công');;
         }catch (\Exception $e){
             DB::rollBack();
             throw $e;
@@ -160,7 +160,7 @@ class UserController extends Controller
             $user->save();
 
             DB::commit();
-            return redirect()->back()->with('seccess', 'Cập nhật thành công');;
+            return redirect()->back()->with('success', 'Cập nhật thành công');;
         }catch (\Exception $e){
             DB::rollBack();
             throw $e;
@@ -183,7 +183,7 @@ class UserController extends Controller
         }
         try {
             User::find($id)->delete();
-        return Redirect()->back()->with('success', 'Xóa thành công');
+            return Redirect()->back()->with('success', 'Xóa thành công');
         }
         catch (\Exception $e) {
 

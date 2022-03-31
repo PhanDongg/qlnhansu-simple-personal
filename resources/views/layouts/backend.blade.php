@@ -330,9 +330,10 @@
                                 <div class="p-3 text-center bg-primary-dark rounded-top">
                                     <img class="img-avatar img-avatar48 img-avatar-thumb" src="{{ asset('media/avatars/avatar10.jpg') }}" alt="">
                                     <p class="mt-2 mb-0 text-white font-w500">{{$user->email}}</p>
+                                    <p class="mt-2 mb-0 text-white font-w500" >{{$user->group_name}}</p>
                                 </div>
                                 <div class="p-2">
-                                    <a class="dropdown-item d-flex align-items-center justify-content-between" href="{{route('logout')}}">
+                                    <a class="dropdown-item d-flex align-items-center justify-content-between" href="{{route('logout.admin')}}">
                                         <span class="font-size-sm font-w500">Log Out</span>
                                     </a>
                                 </div>

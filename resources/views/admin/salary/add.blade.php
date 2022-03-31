@@ -124,7 +124,9 @@
                     Thêm lương tháng
                 </h1>
             </div>
-            <a href="{{ route('salary.index') }}" style="text-decoration: revert">Black</a>
+            <a href="{{ route('salary.index') }}" style="text-decoration: revert">
+                <i class="fas fa-caret-left"></i> Trở về
+            </a>
         </div>
     </div>
     <!-- END Hero -->
@@ -211,7 +213,7 @@
                     <div class="mb-3 col-lg-6">
                         <label for="exampleInputEmail1" class="form-label">Trạng thái</label>
                         <div class="custom-control custom-switch custom-control-lg mb-2">
-                            <input type="checkbox" class="custom-control-input" id="example-sw-custom-lg1" name="status" value='1'>
+                            <input type="checkbox" class="custom-control-input" id="example-sw-custom-lg1" name="status" {{old('status') == 1 ? 'checked' : '' }} >
                             <label class="custom-control-label" for="example-sw-custom-lg1"></label>
                         </div>
                     </div>

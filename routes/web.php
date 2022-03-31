@@ -39,14 +39,14 @@ Route::group(['prefix' => 'admin'], function() {
     Route::group(['middleware' => 'guest'], function() {
 
         // Đăng nhập hệ thống quản trị
-        Route::get('/login',[AuthController::class, 'getLogin'])->name('login');
+        Route::get('/login',[AuthController::class, 'getLogin'])->name('login.admin');
         Route::post('/login',[AuthController::class, 'postLogin']);
 
     });
     Route::group(['middleware' => 'auth'], function() {
 
         // Đăng xuất quản trị
-        Route::get('logout',[AuthController::class, 'logout'])->name('logout');
+        Route::get('admin-logout',[AuthController::class, 'logout'])->name('logout.admin');
 
         // route resource
         Route::resource('employee', EmployeeController::class);
@@ -108,8 +108,23 @@ Route::group(['middleware' => 'auth:employee'], function() {
     // Đăng xuất hệ thống nhân viên
     Route::get('logout-employee',[LoginController::class, 'logout'])->name('logout.employee');
     Route::get('get-view-salary', [StaffController::class, 'viewSalary'])->name('view.salary');
-    Route::get('get-show-salary/{id}', [StaffController::class, 'showSalary'])->name('show.salary');
     Route::get('get-view-diary', [StaffController::class, 'viewDiary'])->name('view.diary');
+    Route::get('view-salary-pdf/{id}', function($id) {
+        $salary = Salary::find($id);
+        $dataSalary = json_decode($salary->data_salary);
+
+         // instantiate and use the dompdf class
+        $month = $salary->month;
+        $dompdf = new Dompdf();
+        // dd($month);
+         $dompdf->loadHtml(view('pdf', ['salary' => $salary, 'dataSalary' => $dataSalary]));
+         // (Optional) Setup the paper size and orientation
+         $dompdf->setPaper('A4', 'portrait');
+         // Render the HTML as PDF
+         $dompdf->render();
+         // Output the generated PDF to Browser
+         $dompdf->stream('Thongbaoluongthang'.$month, ['Attachment' => false]);
+    });
 });
 
 

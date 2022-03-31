@@ -4,7 +4,7 @@
     <script type="text/javascript">
         $(document).ready(function() {
             // confirm delete
-            $('#submit_delete').click(function(event) {
+            $('.submit_delete').click(function(event) {
                 var form = $(this).closest("form");
                 event.preventDefault();
                 swal({
@@ -43,8 +43,8 @@
         <!-- Dynamic Table Full -->
         <div class="block block-rounded" style="overflow-x: auto">
             <div class="block-header" style="display: flex; justify-content: flex-end">
-                <a class="dt-button buttons-copy btn btn-html5 btn-sm btn-primary" href="{{ route('diary.create') }}">
-                    Thêm
+                <a class="dt-button buttons-copy btn btn-html5 btn-sm btn-primary" href="{{ route('diary.create') }}"  title="Thêm mới" >
+                    <i class="fas fa-plus"></i>
                 </a>
             </div>
             <div class="block-content block-content-full">
@@ -98,16 +98,15 @@
                                     <em class="text-muted">{{ date('d/m/Y', strtotime($dry->end_date)) }} </em>
                                 </td>
                                 <td style="text-align: center">
-                                    <a class="dt-button buttons-copy btn btn-html5 btn-sm btn-primary"
+                                    <a class="dt-button buttons-copy btn btn-html5 btn-sm btn-primary" title="Sửa" style="width: 40px; height: 32px;"
                                         href="{{ route('diary.edit', $dry->id) }}">
-                                        Sửa
+                                        <i class="fas fa-edit " style="font-size: 14px"></i>
                                     </a>
                                     <form action="{{ route('diary.destroy', $dry->id) }}" method="post">
                                         @csrf
                                         @method("DELETE")
-                                        <button style="margin-top: 5px" type="submit" id="submit_delete"
-                                            class="dt-button buttons-copy btn btn-html5 btn-sm btn-primary">
-                                            Xóa
+                                        <button class="dt-button buttons-copy btn btn-html5 btn-sm btn-primary submit_delete" title="Xóa"  style="margin-top: 5px;width: 40px; height: 32px;" type="submit"  >
+                                            <i class="fas fa-trash-alt text-danger"></i>
                                         </button>
                                     </form>
                                 </td>

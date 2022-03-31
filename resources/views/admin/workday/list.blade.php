@@ -113,8 +113,8 @@
                         </form>
                     </div>
                     <a class="dt-button buttons-copy btn btn-html5 btn-sm btn-primary"
-                        href="{{ route('workday.create') }}">
-                        Thêm
+                        href="{{ route('workday.create') }}" title="Thêm mới">
+                        <i class="fas fa-plus"></i>
                     </a>
                 </div>
                 <div class="col-xs-6 col-sm-6 col-md-6 col-lg-6" style="padding: 0px 20px">
@@ -134,7 +134,7 @@
                                 <th>Ngày bắt đầu</th>
                                 <th>Ngày kết thúc</th>
                                 <th>Số ngày</th>
-                                <th style="text-align: center">Lựa chọn</th>
+                                <th style="text-align: center" width="10%">Lựa chọn</th>
                             </tr>
                         </thead>
                         <tbody>
@@ -163,17 +163,19 @@
                                     </td>
 
                                     <td style="text-align: center">
-                                        <a class="dt-button buttons-copy btn btn-html5 btn-sm btn-primary"
+                                        <a class="dt-button buttons-copy btn btn-html5 btn-sm btn-primary" title="Sửa"
+                                            style="width: 40px; height: 32px;"
                                             href="{{ route('workday.edit', $wk->id) }}">
-                                            Sửa
+                                            <i class="fas fa-edit " style="font-size: 14px"></i>
                                         </a>
                                         <form action="{{ route('workday.destroy', $wk->id) }}" method="post">
                                             @csrf
                                             @method("DELETE")
                                             <button
                                                 class="dt-button buttons-copy btn btn-html5 btn-sm btn-primary submit_delete submit_delete"
-                                                style="margin-top: 5px" type="submit" id="">
-                                                Xóa
+                                                title="Xóa" style="margin-top: 5px;width: 40px; height: 32px;"
+                                                type="submit">
+                                                <i class="fas fa-trash-alt text-danger"></i>
                                             </button>
                                         </form>
                                     </td>

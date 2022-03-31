@@ -48,7 +48,9 @@
                     Cập nhật ngày công
                 </h1>
             </div>
-            <a href="{{ url('admin/workday') }}" style="text-decoration: revert">Black</a>
+            <a href="{{ url('admin/workday') }}" style="text-decoration: revert">
+                <i class="fas fa-caret-left"></i> Trở về
+            </a>
         </div>
 
     </div>
@@ -68,11 +70,10 @@
                             <div class="form-group">
                                 <label for="example-text-input">Tuần<span class="text-danger">*</span></label>
                                 <select name="week" class="form-control" required id="week">
-                                    <option value="{{ $workday->week }}">{{ $workday->week }}</option>
                                     <option value="">--Chọn tuần--</option>
                                     @for ($i = 1; $i <= 5; $i++)
                                         <option value="{{ $i }}"
-                                            @if (Carbon::now()->week == $i) selected="selected" @endif>
+                                            @if (old('week', $workday->week) == $i) selected="selected" @endif>
                                             {{ $i }}
                                         </option>
                                     @endfor
@@ -82,11 +83,10 @@
                             <div class="form-group">
                                 <label for="example-text-input">Tháng<span class="text-danger">*</span></label>
                                 <select name="month" class="form-control" required id="month">
-                                    <option value="{{ $workday->month }}">{{ $workday->month }}</option>
                                     <option value="">--Chọn tháng--</option>
                                     @for ($i = 1; $i <= 12; $i++)
                                         <option value="{{ $i }}"
-                                            @if (Carbon::now()->month == $i) selected="selected" @endif>
+                                            @if (old('month',$workday->month) == $i) selected="selected" @endif>
                                             {{ $i }}
                                         </option>
                                     @endfor
@@ -95,11 +95,10 @@
                             <div class="form-group">
                                 <label for="example-email-input">Năm <span class="text-danger">*</span></label>
                                 <select name="year" tabindex="2" class="form-control" required id="year">
-                                    <option value="{{ $workday->year }}">{{ $workday->year }}</option>
                                     <option value="">--Chọn năm--</option>
                                     @for ($i = -2; $i <= 2; $i++)
                                         <option value="{{ Carbon::now()->year + $i }}"
-                                            @if (Carbon::now()->year + $i == Carbon::now()->year) selected="selected" @endif>
+                                            @if (Carbon::now()->year + $i == old('year',$workday->year)) selected="selected" @endif>
                                             {{ Carbon::now()->year + $i }}
                                         </option>
                                     @endfor
@@ -149,7 +148,7 @@
                     </div>
                     <div class="row items-push">
                         <div class="col-lg-7 offset-lg-4">
-                            <button type="submit" class="btn btn-alt-primary">Thêm mới</button>
+                            <button type="submit" class="btn btn-alt-primary">Cập nhật</button>
                         </div>
                     </div>
                 </form>

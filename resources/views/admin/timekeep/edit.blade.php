@@ -9,7 +9,9 @@
                     Cập nhật ngày nghỉ
                 </h1>
             </div>
-            <a href="{{ url('admin/timekeep') }}" style="text-decoration: revert">Black</a>
+            <a href="{{ url('admin/timekeep') }}" style="text-decoration: revert">
+                <i class="fas fa-caret-left"></i> Trở về
+            </a>
         </div>
     </div>
     <div class="content">
@@ -23,11 +25,12 @@
                         <div class="col-lg-8 col-xl-5">
                             <div class="form-group">
                                 <label for="example-text-input">Nhân viên <span class="text-danger">*</span></label>
-                                <select name="nhanvien_id" id="nhanvien" required class="form-control" required>
-                                    <option value="{{ $itemTk->employee_id }}">{{ $itemTk->employee->name }}</option>
+                                <select name="employee_id" id="employee" required class="form-control" required>
                                     <option value="">--Chọn nhân viên--</option>
                                     @foreach ($employee as $emp)
-                                        <option value="{{ $emp->id }}">{{ $emp->name }}</option>
+                                        <option value="{{ $emp->id }}"
+                                            {{ old('nhanvien_id', $itemTk->employee_id) == $emp->id ? 'selected' : '' }}>
+                                            {{ $emp->name }}</option>
                                     @endforeach
                                 </select>
                             </div>
@@ -56,13 +59,16 @@
                             </div>
                             <div class="form-group">
                                 <label>Chỉ chế độ thai sản <span class="text-danger">*</span></label>
+                                <?php $arrayMaternity = ['yes' => 'có', 'no' => 'không']; ?>
                                 <select class="custom-select @error('maternity') is-invalid @enderror" required
                                     id="example-select-custom" name="maternity">
                                     <option value="">--Chọn chế độ--</option>
-                                    <option value="yes"
-                                        {{ old('maternity', $itemTk->maternity) == 'yes' ? 'selected' : '' }}>yes</option>
-                                    <option value="no"
-                                        {{ old('maternity', $itemTk->maternity) == 'no' ? 'selected' : '' }}>no</option>
+                                    @foreach ($arrayMaternity as $key => $item)
+                                        <option value="{{ $key }}"
+                                            @if ($key == $itemTk->maternity) selected="selected" @endif;>
+                                            {{ $item }}
+                                        </option>
+                                    @endforeach;
                                 </select>
                                 @error('maternity')
                                     <span class="invalid-feedback">

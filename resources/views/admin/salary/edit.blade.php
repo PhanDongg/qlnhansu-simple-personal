@@ -130,7 +130,9 @@
                     Cập nhật lương tháng
                 </h1>
             </div>
-            <a href="{{ url('admin/salary') }}" style="text-decoration: revert">Black</a>
+            <a href="{{ url('admin/salary') }}" style="text-decoration: revert">
+                <i class="fas fa-caret-left"></i> Trở về
+            </a>
         </div>
     </div>
     <!-- END Hero -->
