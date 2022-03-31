@@ -1,11 +1,12 @@
 <?php
+
 namespace App\Models;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 /**
  * @method filterWhere($column, $operator, $value)
  * @method filterWhereYear($column, $operator, $value)
- *  @method filterWhereMonth($column, $operator, $value)
+ * @method filterWhereMonth($column, $operator, $value)
  * @method whereFullLike($name = null, $value = null)
  * @method filterOrWhere($column, $operator, $value)
  * @method filterWhereIn($column, $operator, $value)
@@ -17,6 +18,7 @@ trait BaseModel
     {
         return $this->scopeFilterWhere($query, $name, 'like', '%'.$value.'%');
     }
+
     /**
      * @param $query
      * @param $column
@@ -27,7 +29,7 @@ trait BaseModel
     public function scopeFilterWhere($query, $column, $operator, $value)
     {
         /*
-         * Neu $value != null va $perator khong phai where like => ok
+         * Neu $value != null va $operator khong phai where like => ok
          * Hoac
          * Neu $value != null va $value != '%%' => 0k (tranh truong hop $value cua scopeWhereFullLike null)
          * */
@@ -36,6 +38,10 @@ trait BaseModel
         }
         return $query;
     }
+
+    /**
+     *  @method filterWhereYear($column, $operator, $value)
+     */
     public function scopeFilterWhereYear($query, $column, $operator, $value)
     {
         /*
@@ -48,6 +54,9 @@ trait BaseModel
         }
         return $query;
     }
+    /**
+     *  @method filterWhereMonth($column, $operator, $value)
+     */
     public function scopeFilterWhereMonth($query, $column, $operator, $value)
     {
         /*
@@ -60,10 +69,11 @@ trait BaseModel
         }
         return $query;
     }
+
     public function scopeFilterOrWhere($query, $column, $operator, $value)
     {
         /*
-         * Neu $value != null va $perator khong phai where like => ok
+         * Neu $value != null va $operator khong phai where like => ok
          * Hoac
          * Neu $value != null va $value != '%%' => 0k (tranh truong hop $value cua scopeWhereFullLike null)
          * */
@@ -72,10 +82,11 @@ trait BaseModel
         }
         return $query;
     }
+
     public function scopeFilterWhereIn($query, $column, $value)
     {
         /*
-         * Neu $value != null va $perator khong phai where like => ok
+         * Neu $value != null va $operator khong phai where like => ok
          * Hoac
          * Neu $value != null va $value != '%%' => 0k (tranh truong hop $value cua scopeWhereFullLike null)
          * */
@@ -85,3 +96,4 @@ trait BaseModel
         return $query;
     }
 }
+

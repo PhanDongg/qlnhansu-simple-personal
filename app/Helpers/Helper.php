@@ -1,4 +1,5 @@
 <?php
+
 namespace App\Helpers;
 class Helper
 {
@@ -13,6 +14,7 @@ class Helper
         <?php
         return ob_get_clean();
     }
+
     /**
      * Render select package
      */
@@ -26,9 +28,10 @@ class Helper
         ];
         return self::renderSelect($name,$arrayPackage,$valueSelected,$validate,$tabIndex,$class);
     }
+
     /**
      * Render select status
-     */
+    */
     public static function renderSelectStatus($name,$valueSelected,$validate,$class,$tabIndex=0){
         $arrayStatus = [
             ['value'=>'','title'=>'----'],
