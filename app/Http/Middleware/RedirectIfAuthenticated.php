@@ -19,10 +19,9 @@ class RedirectIfAuthenticated
      */
     public function handle(Request $request, Closure $next,$guard = null)
     {
-        // if (Auth::guard($guard)->check()) {
-        //     dd(Auth::guard($guard)->check());
-        //     return redirect('admin/nhanvien');
-        // }
+        if (Auth::guard($guard)->check()) {
+            return redirect('admin/employee');
+        }
 
         return $next($request);
     }

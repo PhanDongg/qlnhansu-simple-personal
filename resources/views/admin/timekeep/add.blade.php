@@ -1,7 +1,7 @@
 @extends('layouts.backend')
 
 @section('content')
-    @include('sweetalert::alert');
+    @include('sweetalert::alert')
     <div class="bg-body-light">
         <div class="content content-full">
             <div class="d-flex flex-column flex-sm-row justify-content-sm-between align-items-sm-center">
@@ -17,7 +17,6 @@
 
     </div>
     <div class="content">
-
         <div class="block block-rounded">
             <div class="block-content block-content-full">
                 <form action="{{ route('timekeep.store') }}" method="POST" enctype="multipart/form-data">

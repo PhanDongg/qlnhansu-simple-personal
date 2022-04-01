@@ -39,10 +39,12 @@ return [
         'web' => [
             'driver' => 'session',
             'provider' => 'users',
+            'hash'      => false,
         ],
         'employee' => [
             'driver' => 'session',
             'provider' => 'employees',
+            'hash'      => false,
         ],
     ],
 

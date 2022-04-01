@@ -129,26 +129,34 @@ Route::get('/', function() {
 Route::get('/login-employee',[LoginController::class, 'getLogin'])->name('nv.login');
 Route::post('/login-employee',[LoginController::class, 'postLogin']);
 
-Route::group(['middleware' => 'auth:employee'], function() {
+Route::group(['middleware' => 'employee'], function() {
     // Đăng xuất hệ thống nhân viên
     Route::get('logout-employee',[LoginController::class, 'logout'])->name('logout.employee');
-    Route::get('get-view-salary', [StaffController::class, 'viewSalary'])->name('view.salary');
-    Route::get('get-view-diary', [StaffController::class, 'viewDiary'])->name('view.diary');
+    Route::get('view-salary', [StaffController::class, 'viewSalary'])->name('view.salary');
+    Route::get('view-diary', [StaffController::class, 'viewDiary'])->name('view.diary');
+    // Route::get('view-diary', [StaffController::class, 'viewDiary'])->name('view.diary');
     Route::get('view-salary-pdf/{id}', function($id) {
-        $salary = Salary::find($id);
-        $dataSalary = json_decode($salary->data_salary);
 
-         // instantiate and use the dompdf class
-        $month = $salary->month;
-        $dompdf = new Dompdf();
-        // dd($month);
-         $dompdf->loadHtml(view('pdf', ['salary' => $salary, 'dataSalary' => $dataSalary]));
-         // (Optional) Setup the paper size and orientation
-         $dompdf->setPaper('A4', 'portrait');
-         // Render the HTML as PDF
-         $dompdf->render();
-         // Output the generated PDF to Browser
-         $dompdf->stream('Thongbaoluongthang'.$month, ['Attachment' => false]);
+        $data = Auth::guard('employee')->user()->salary->where('id', $id);
+        if( count($data)) {
+            $salary = Salary::find($id);
+           $dataSalary = json_decode($salary->data_salary);
+
+           // instantiate and use the dompdf class
+           $month = $salary->month;
+           $dompdf = new Dompdf();
+           // dd($month);
+           $dompdf->loadHtml(view('pdf', ['salary' => $salary, 'dataSalary' => $dataSalary]));
+           // (Optional) Setup the paper size and orientation
+           $dompdf->setPaper('A4', 'portrait');
+           // Render the HTML as PDF
+           $dompdf->render();
+           // Output the generated PDF to Browser
+           $dompdf->stream('Thongbaoluongthang'.$month, ['Attachment' => false]);
+       }
+        else {
+            return redirect()->route('nv.login');
+        }
     });
 });
 Auth::routes();

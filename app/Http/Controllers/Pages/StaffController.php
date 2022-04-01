@@ -11,13 +11,26 @@ use Illuminate\Support\Facades\Auth;
 
 class StaffController extends Controller
 {
+
+    /**
+     * create a new controller instance.
+     *
+     * @return void
+     */
+
+     public function __construct()
+     {
+         $this->middleware('employee');
+     }
+
   public function viewSalary(Request $request) {
 
     $data = Auth::guard('employee')->user();
 
         $builder = Employee::findOrFail($data->id)->salary()
         ->filterWhere('month', '=', $request->month)
-        ->filterWhere('year', '=', $request->year);
+        ->filterWhere('year', '=', $request->year)
+        ->where('status', 1);
 
         $list = $builder->orderby('id','asc')->paginate(10);
 
@@ -30,11 +43,11 @@ class StaffController extends Controller
         $year = Carbon::now();
         $data = Auth::guard('employee')->user();
 
-        if($request->input()) {
+        // Tổng ngày nghỉ phép của năm
+        $employee = Employee::findOrFail($data->id)->diary()->first();
+        $offDay = $employee->number_days_leave ;
 
-            // Tổng ngày nghỉ phép của năm
-            $employee = Employee::findOrFail($data->id)->diary()->first();
-            $offDay = $employee->number_days_leave ;
+        if($request->input()) {
 
             // Lấy danh sách nghỉ
             // Tổng ngày nghỉ thường ứng với tháng năm
@@ -74,7 +87,7 @@ class StaffController extends Controller
             $lists = Employee::findOrFail($data->id)->timekeep()
             ->whereYear('break_time', $year->year)
             ->orderby('id', 'desc')->get();
-            return view('system.view-diary', compact('lists'));
+            return view('system.view-diary', compact('lists','offDay'));
         }
   }
 }

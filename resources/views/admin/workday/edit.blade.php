@@ -40,7 +40,7 @@
     </script>
 @endsection
 @section('content')
-    @include('sweetalert::alert');
+    @include('sweetalert::alert')
     <div class="bg-body-light">
         <div class="content content-full">
             <div class="d-flex flex-column flex-sm-row justify-content-sm-between align-items-sm-center">

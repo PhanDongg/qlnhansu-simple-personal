@@ -32,11 +32,10 @@
 
 @section('content')
     <?php
-
     use App\Helpers\Helper;
     use Carbon\Carbon;
     ?>
-    @include('sweetalert::alert');
+    @include('sweetalert::alert')
     <!-- Hero -->
     <div class="bg-body-light">
         <div class="content content-full">

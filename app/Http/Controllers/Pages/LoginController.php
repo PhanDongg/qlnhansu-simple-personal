@@ -14,7 +14,6 @@ class LoginController extends Controller
     }
 
     public function postLogin(Request $request) {
-        // dd($request->all());
         $credentials = $request->only('username', 'password');
         $request->validate([
             'username' => 'required',

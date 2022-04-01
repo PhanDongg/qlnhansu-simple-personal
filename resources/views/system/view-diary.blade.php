@@ -42,7 +42,6 @@
             <div class="block-header">
                 <div class="">
                     <form action="{{ route('view.diary') }}" class="tree-most" method="get">
-                        @csrf
                         <div class="orderby-wrapper row">
                             <div class="col-lg-6">
                                 <select name="month" class="form-search-select" id="month">
@@ -81,9 +80,9 @@
             </div>
             <div class="row" style="padding: 10px 20px">
                 <div class="col-xs-3 col-sm-3 col-md-3 col-lg-3" style="padding: 0px 20px">
-                    @if (request()->input())
+
                         <h3 style="color: blue; font-size: 15px !important;"> Tổng số ngày được nghỉ phép: ({{ $offDay }})</h3>
-                    @endif
+
                 </div>
                 <div class="col-xs-3 col-sm-3 col-md-3 col-lg-3" style="padding: 0px 20px">
                     @if (request()->input())

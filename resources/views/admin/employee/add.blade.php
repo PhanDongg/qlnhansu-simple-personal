@@ -1,7 +1,7 @@
 @extends('layouts.backend')
 
 @section('content')
-    @include('sweetalert::alert');
+    @include('sweetalert::alert')
     <!-- Hero -->
     <div class="bg-body-light">
         <div class="content content-full">
