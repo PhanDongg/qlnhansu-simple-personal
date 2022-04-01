@@ -34,7 +34,7 @@ class Timekeep extends Model
 
         //Lấy danh sách số ngày làm việc theo giới hạn của bảng lương
         $listWorkDay = WorkDay::where([['month', '=', $work_day_month], ['year', '=', $work_day_year], ['applicable_date', '>=', $applicable_date], ['applicable_date', '<=', $end_date]])
-        ->orWhere([['end_date','>=', $applicable_date],['end_date','<=', $end_date]])
+        ->orWhere([['month', '=', $work_day_month], ['year', '=', $work_day_year],['end_date','>=', $applicable_date],['end_date','<=', $end_date]])
         ->orderBy('applicable_date','ASC')->get();
 
         //Lấy số buổi nghỉ theo khoảng lương
@@ -46,6 +46,8 @@ class Timekeep extends Model
             foreach ($listWorkDay as $key => $item) {
                 $numberEnd = self::getNumberDate($end_date, $item->end_date);
                 $numberStart = self::getNumberDate($applicable_date, $item->applicable_date);
+                //echo "Start:".$numberStart."|End:".$numberEnd."<br/>";
+                //echo "applicable_date:".$applicable_date."|End_date: ".$end_date."<br/>";
                 if ($numberEnd >= 0 && $numberStart <= 0) {
                     $totalWorkDay += $item->number_day;
                 } else {
@@ -57,7 +59,7 @@ class Timekeep extends Model
                 }
             }
         }
-        //dd($totalWorkDay);
+        dd($totalWorkDay);
         return array('number_working_day' => $totalWorkDay, 'number_break_day' => $numberTimeKeep);
     }
     public static function getNumberDate($start_date, $end_date)
