@@ -26,6 +26,11 @@
                 numeral: true,
                 numeralThousandsGroupStyle: 'thousand'
             });
+            new Cleave('#bonus_work_result', {
+                numeral: true,
+                numeralThousandsGroupStyle: 'thousand'
+            });
+            
             loadEmployees();
 
             $('#month').change(function() {

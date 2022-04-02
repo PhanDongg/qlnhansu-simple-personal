@@ -38,7 +38,10 @@ class Timekeep extends Model
         ->orderBy('applicable_date','ASC')->get();
 
         //Lấy số buổi nghỉ theo khoảng lương
-        $numberTimeKeep = Timekeep::where([['employee_id', '=', $employee_id], ['break_time', '>=', $applicable_date], ['break_time', '<=', $end_date]])->sum('number_days_off');
+        if($work_day_month<10){
+            $work_day_month = '0'.$work_day_month;
+        }
+        $numberTimeKeep = Timekeep::where([['employee_id', '=', $employee_id],[\DB::raw('DATE_FORMAT(break_time, "%Y-%m")'),'=',"$work_day_year-$work_day_month"], ['break_time', '>=', $applicable_date], ['break_time', '<=', $end_date]])->sum('number_days_off');
         //dd(DB::getQueryLog());
 
         $totalWorkDay = 0;

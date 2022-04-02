@@ -25,6 +25,10 @@
                 numeral: true,
                 numeralThousandsGroupStyle: 'thousand'
             });
+             new Cleave('#bonus_work_result', {
+                numeral: true,
+                numeralThousandsGroupStyle: 'thousand'
+            });
             loadEmployees();
 
             $('#month').change(function() {
@@ -205,7 +209,7 @@
                     <div class="mb-3 col-lg-6">
                         <label for="exampleInputEmail1" class="form-label">Thưởng kết quả làm việc của kỳ
                             trước(Th)</label>
-                        <input type="text" class="form-control" tabindex="6" name="bonus_work_result"
+                        <input type="number" class="form-control" tabindex="6" name="bonus_work_result"
                             id="bonus_work_result" required
                             value="{{ isset($dataSalary->bonus_work_result) ? $dataSalary->bonus_work_result : 0 }}"
                             aria-describedby="emailHelp">
@@ -231,7 +235,7 @@
                     </div>
                     <div class="mb-3 col-lg-6">
                         <label for="exampleInputEmail1" class="form-label">Ngày duyệt</label>
-                        <input type="date" tabindex="4" class="form-control" name="approval_date" required
+                        <input type="date" tabindex="4" class="form-control" name="approval_date" 
                             value="{{ old('approval_date', $salary->approval_date) }}" aria-describedby="emailHelp">
                     </div>
                     <input type="hidden" id="input_employee_id" name="input_employee_id"
