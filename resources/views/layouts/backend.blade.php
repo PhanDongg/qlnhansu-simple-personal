@@ -4,9 +4,9 @@
         <meta charset="utf-8">
         <meta name="viewport" content="width=device-width, initial-scale=1.0, shrink-to-fit=no">
 
-        <title>OneUI - Bootstrap 4 Admin Template &amp; UI Framework</title>
+        <title>Quản lý nhân sự</title>
 
-        <meta name="description" content="OneUI - Bootstrap 4 Admin Template &amp; UI Framework created by pixelcave and published on Themeforest">
+         <meta name="description" content="OneUI - Bootstrap 4 Admin Template &amp; UI Framework created by pixelcave and published on Themeforest">
         <meta name="author" content="pixelcave">
         <meta name="robots" content="noindex, nofollow">
 
@@ -22,13 +22,14 @@
         @yield('css_before')
         <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap">
         <link rel="stylesheet" id="css-main" href="{{ mix('/css/oneui.css') }}">
-
+        <link rel="stylesheet" href="{{asset('assets/css/styles.css')}}">;
         <!-- You can include a specific file from public/css/themes/ folder to alter the default color theme of the template. eg: -->
-        <!-- <link rel="stylesheet" id="css-theme" href="{{ mix('/css/themes/amethyst.css') }}"> -->
+        <link rel="stylesheet" id="css-theme" href="{{'/css/themes/custom.css'}}">
         @yield('css_after')
 
         <!-- Scripts -->
         <script>window.Laravel = {!! json_encode(['csrfToken' => csrf_token(),]) !!};</script>
+
     </head>
     <body>
         @php $user = \Illuminate\Support\Facades\Auth::user() @endphp
@@ -161,20 +162,90 @@
                     <!-- Side Navigation -->
                     <div class="content-side">
                         <ul class="nav-main">
+                            <!-- EMPLOYEE START -->
                             @if($user->isAdmin() || $user->isAccountant())
-                            <li class="nav-main-item {{ request()->is('nhanvien/*', 'nhanvien') ? ' open' : '' }}">
+                            <li class="nav-main-item {{ request()->is('salary/*', 'salary') ? ' open' : '' }}">
+                                <a class="nav-main-link nav-main-link-submenu" data-toggle="submenu" aria-haspopup="true" aria-expanded="true" href="#">
+                                    <i class="nav-main-link-icon  fas fa-calculator"></i>
+                                    <span class="nav-main-link-name">Lương tháng</span>
+                                </a>
+                                <ul class="nav-main-submenu">
+                                    <li class="nav-main-item">
+                                        <a class="nav-main-link {{\Request::route()->getName() == 'salary.index' ? 'active' : ''}}" href="{{route('salary.index')}}">
+                                            <span class="nav-main-link-name">
+                                                Danh sách </span>
+                                        </a>
+                                    </li>
+                                    <li class="nav-main-item">
+                                        <a class="nav-main-link {{\Request::route()->getName() == 'salary.create' ? 'active' : ''}}" href="{{route('salary.create')}}">
+                                            <span class="nav-main-link-name">Thêm mới</span>
+                                        </a>
+                                    </li>
+                                </ul>
+                            </li>
+                            @endif
+                            <!-- EMPLOYEE START -->
+
+
+
+                            @if($user->isAdmin() || $user->isAccountant())
+                            <li class="nav-main-item {{ request()->is('timekeep/*', 'timekeep') ? ' open' : '' }}">
+                                <a class="nav-main-link nav-main-link-submenu" data-toggle="submenu" aria-haspopup="true" aria-expanded="true" href="#">
+                                    <i class="nav-main-link-icon fas fa-pen"></i>
+                                    <span class="nav-main-link-name">Chấm công</span>
+                                </a>
+                                <ul class="nav-main-submenu">
+                                    <li class="nav-main-item">
+                                        <a class="nav-main-link {{\Request::route()->getName() == 'timekeep.index' ? 'active' : ''}}" href="{{route('timekeep.index')}}">
+                                            <span class="nav-main-link-name">
+                                                Danh sách </span>
+                                        </a>
+                                    </li>
+                                    <li class="nav-main-item">
+                                        <a class="nav-main-link {{\Request::route()->getName() == 'timekeep.create' ? 'active' : ''}}" href="{{route('timekeep.create')}}">
+                                            <span class="nav-main-link-name">Thêm mới</span>
+                                        </a>
+                                    </li>
+                                </ul>
+                            </li>
+                            @endif
+
+                            @if($user->isAdmin() || $user->isAccountant())
+                            <li class="nav-main-item {{ request()->is('workday/*', 'workday') ? ' open' : '' }}">
+                                <a class="nav-main-link nav-main-link-submenu" data-toggle="submenu" aria-haspopup="true" aria-expanded="true" href="#">
+                                    <i class="nav-main-link-icon fas fa-calendar-alt"></i>
+                                    <span class="nav-main-link-name">Ngày công trong tháng</span>
+                                </a>
+                                <ul class="nav-main-submenu">
+                                    <li class="nav-main-item">
+                                        <a class="nav-main-link {{\Request::route()->getName() == 'workday.index' ? 'active' : ''}}" href="{{route('workday.index')}}">
+                                            <span class="nav-main-link-name">
+                                                Danh sách </span>
+                                        </a>
+                                    </li>
+                                    <li class="nav-main-item">
+                                        <a class="nav-main-link {{\Request::route()->getName() == 'workday.create' ? 'active' : ''}}" href="{{route('workday.create')}}">
+                                            <span class="nav-main-link-name">Thêm mới</span>
+                                        </a>
+                                    </li>
+                                </ul>
+                            </li>
+                            @endif
+
+                            @if($user->isAdmin() || $user->isAccountant())
+                            <li class="nav-main-item {{ request()->is('employee/*', 'employee') ? ' open' : '' }}">
                                 <a class="nav-main-link nav-main-link-submenu" data-toggle="submenu" aria-haspopup="true" aria-expanded="true" href="#">
                                     <i class="nav-main-link-icon fas fa-user-friends"></i>
                                     <span class="nav-main-link-name">Quản lý nhân viên</span>
                                 </a>
                                 <ul class="nav-main-submenu">
                                     <li class="nav-main-item">
-                                        <a class="nav-main-link {{\Request::route()->getName() == 'nhanvien.index' ? 'active' : ''}}" href="{{route('nhanvien.index')}}">
+                                        <a class="nav-main-link {{\Request::route()->getName() == 'employee.index' ? 'active' : ''}}" href="{{route('employee.index')}}">
                                             <span class="nav-main-link-name">Danh sách nhân</span>
                                         </a>
                                     </li>
                                     <li class="nav-main-item">
-                                        <a class="nav-main-link {{\Request::route()->getName() == 'nhanvien.create' ? 'active' : ''}}" href="{{route('nhanvien.create')}}">
+                                        <a class="nav-main-link {{\Request::route()->getName() == 'employee.create' ? 'active' : ''}}" href="{{route('employee.create')}}">
                                             <span class="nav-main-link-name">Thêm nhân viên</span>
                                         </a>
                                     </li>
@@ -182,89 +253,139 @@
                             </li>
                             @endif
                             @if($user->isAdmin() || $user->isAccountant())
-                            <li class="nav-main-item {{ request()->is('nhatkyluong/*', 'nhatkyluong') ? ' open' : '' }}">
+                            <li class="nav-main-item {{ request()->is('diary/*', 'diary') ? ' open' : '' }}">
                                 <a class="nav-main-link nav-main-link-submenu" data-toggle="submenu" aria-haspopup="true" aria-expanded="true" href="#">
                                     <i class="nav-main-link-icon si si-bulb"></i>
                                     <span class="nav-main-link-name">Nhật ký lương</span>
                                 </a>
                                 <ul class="nav-main-submenu">
                                     <li class="nav-main-item">
-                                        <a class="nav-main-link {{\Request::route()->getName() == 'nhatkyluong.index' ? 'active' : ''}}" href="{{route('nhatkyluong.index')}}">
+                                        <a class="nav-main-link {{\Request::route()->getName() == 'diary.index' ? 'active' : ''}}" href="{{route('diary.index')}}">
                                             <span class="nav-main-link-name">
                                                 Danh sách nhật ký lương</span>
                                         </a>
                                     </li>
                                     <li class="nav-main-item">
-                                        <a class="nav-main-link {{\Request::route()->getName() == 'nhatkyluong.create' ? 'active' : ''}}" href="{{route('nhatkyluong.create')}}">
+                                        <a class="nav-main-link {{\Request::route()->getName() == 'diary.create' ? 'active' : ''}}" href="{{route('diary.create')}}">
                                             <span class="nav-main-link-name">Thêm nhật ký lương</span>
                                         </a>
                                     </li>
                                 </ul>
                             </li>
                             @endif
-                            @if($user->isAdmin() || $user->isAccountant())
-                            <li class="nav-main-item {{ request()->is('luongthang/*', 'luongthang') ? ' open' : '' }}">
-                                <a class="nav-main-link nav-main-link-submenu" data-toggle="submenu" aria-haspopup="true" aria-expanded="true" href="#">
-                                    <i class="nav-main-link-icon  fas fa-calculator"></i>
-                                    <span class="nav-main-link-name">Lương tháng</span>
-                                </a>
-                                <ul class="nav-main-submenu">
-                                    <li class="nav-main-item">
-                                        <a class="nav-main-link {{\Request::route()->getName() == 'luongthang.index' ? 'active' : ''}}" href="{{route('luongthang.index')}}">
-                                            <span class="nav-main-link-name">
-                                                Danh sách </span>
-                                        </a>
-                                    </li>
-                                    <li class="nav-main-item">
-                                        <a class="nav-main-link {{\Request::route()->getName() == 'luongthang.create' ? 'active' : ''}}" href="{{route('luongthang.create')}}">
-                                            <span class="nav-main-link-name">Thêm mới</span>
-                                        </a>
-                                    </li>
-                                </ul>
-                            </li>
-                            @endif
-                            @if($user->isAdmin() || $user->isAccountant())
-                            <li class="nav-main-item {{ request()->is('chamcong/*', 'chamcong') ? ' open' : '' }}">
-                                <a class="nav-main-link nav-main-link-submenu" data-toggle="submenu" aria-haspopup="true" aria-expanded="true" href="#">
-                                    <i class="nav-main-link-icon fas fa-pen"></i>
-                                    <span class="nav-main-link-name">Chấm công</span>
-                                </a>
-                                <ul class="nav-main-submenu">
-                                    <li class="nav-main-item">
-                                        <a class="nav-main-link {{\Request::route()->getName() == 'chamcong.index' ? 'active' : ''}}" href="{{route('chamcong.index')}}">
-                                            <span class="nav-main-link-name">
-                                                Danh sách </span>
-                                        </a>
-                                    </li>
-                                    <li class="nav-main-item">
-                                        <a class="nav-main-link {{\Request::route()->getName() == 'chamcong.create' ? 'active' : ''}}" href="{{route('chamcong.create')}}">
-                                            <span class="nav-main-link-name">Thêm mới</span>
-                                        </a>
-                                    </li>
-                                </ul>
-                            </li>
-                            @endif
+
                             @if($user->isAdmin() )
-                            <li class="nav-main-item {{ request()->is('nguoidung/*', 'nguoidung') ? ' open' : '' }}">
+                            <li class="nav-main-item {{ request()->is('user/*', 'user') ? ' open' : '' }}">
                                 <a class="nav-main-link nav-main-link-submenu" data-toggle="submenu" aria-haspopup="true" aria-expanded="true" href="#">
                                     <i class="nav-main-link-icon fas fa-user"></i>
                                     <span class="nav-main-link-name">Người dùng</span>
                                 </a>
                                 <ul class="nav-main-submenu">
                                     <li class="nav-main-item">
-                                        <a class="nav-main-link {{\Request::route()->getName() == 'nguoidung.index' ? 'active' : ''}}" href="{{route('nguoidung.index')}}">
+                                        <a class="nav-main-link {{\Request::route()->getName() == 'user.index' ? 'active' : ''}}" href="{{route('user.index')}}">
                                             <span class="nav-main-link-name">
                                                 Danh sách </span>
                                         </a>
                                     </li>
                                     <li class="nav-main-item">
-                                        <a class="nav-main-link {{\Request::route()->getName() == 'nguoidung.create' ? 'active' : ''}}" href="{{route('nguoidung.create')}}">
+                                        <a class="nav-main-link {{\Request::route()->getName() == 'user.create' ? 'active' : ''}}" href="{{route('user.create')}}">
                                             <span class="nav-main-link-name">Thêm mới</span>
                                         </a>
                                     </li>
                                 </ul>
                             </li>
                             @endif
+
+                            <!-- BACH START -->
+                            @if($user->isAdmin() )
+                            <li class="nav-main-item {{ request()->is('customer/*', 'customer') ? ' open' : '' }}">
+                                <a class="nav-main-link nav-main-link-submenu" data-toggle="submenu" aria-haspopup="true" aria-expanded="true" href="#">
+                                    <i class="nav-main-link-icon fas fa-user"></i>
+                                    <span class="nav-main-link-name">Khách hàng</span>
+                                </a>
+                                <ul class="nav-main-submenu">
+                                    <li class="nav-main-item">
+                                        <a class="nav-main-link {{\Request::route()->getName() == 'customer.index' ? 'active' : ''}}" href="{{route('customer.index')}}">
+                                            <span class="nav-main-link-name">
+                                               Danh sách khách hàng </span>
+                                        </a>
+                                    </li>
+                                    <li class="nav-main-item">
+                                        <a class="nav-main-link {{\Request::route()->getName() == 'customer.create' ? 'active' : ''}}" href="{{route('customer.create')}}">
+                                            <span class="nav-main-link-name">Thêm mới</span>
+                                        </a>
+                                    </li>
+                                </ul>
+                            </li>
+                            @endif
+
+                            @if($user->isAdmin() )
+                            <li class="nav-main-item {{ request()->is('debt/*', 'debt') ? ' open' : '' }}">
+                                <a class="nav-main-link nav-main-link-submenu" data-toggle="submenu" aria-haspopup="true" aria-expanded="true" href="#">
+                                    <i class="nav-main-link-icon fas fa-user"></i>
+                                    <span class="nav-main-link-name">Ghi nợ</span>
+                                </a>
+                                <ul class="nav-main-submenu">
+                                    <li class="nav-main-item">
+                                        <a class="nav-main-link {{\Request::route()->getName() == 'debt.index' ? 'active' : ''}}" href="{{route('debt.index')}}">
+                                            <span class="nav-main-link-name">
+                                                Danh sách công nợ </span>
+                                        </a>
+                                    </li>
+                                    <li class="nav-main-item">
+                                        <a class="nav-main-link {{\Request::route()->getName() == 'debt.create' ? 'active' : ''}}" href="{{route('debt.create')}}">
+                                            <span class="nav-main-link-name">Thêm mới</span>
+                                        </a>
+                                    </li>
+                                </ul>
+                            </li>
+                            @endif
+
+                            @if($user->isAdmin() )
+                            <li class="nav-main-item {{ request()->is('mail/*', 'mail') ? ' open' : '' }}">
+                                <a class="nav-main-link nav-main-link-submenu" data-toggle="submenu" aria-haspopup="true" aria-expanded="true" href="#">
+                                    <i class="nav-main-link-icon fas fa-user"></i>
+                                    <span class="nav-main-link-name">E-mail</span>
+                                </a>
+                                <ul class="nav-main-submenu">
+                                    <li class="nav-main-item">
+                                        <a class="nav-main-link {{\Request::route()->getName() == 'mail.index' ? 'active' : ''}}" href="{{route('mail.index')}}">
+                                            <span class="nav-main-link-name">
+                                                Danh sách e-mail </span>
+                                        </a>
+                                    </li>
+                                    <li class="nav-main-item">
+                                        <a class="nav-main-link {{\Request::route()->getName() == 'mail.create' ? 'active' : ''}}" href="{{route('mail.create')}}">
+                                            <span class="nav-main-link-name">Thêm mới</span>
+                                        </a>
+                                    </li>
+                                </ul>
+                            </li>
+                            @endif
+
+                            @if($user->isAdmin() )
+                            <li class="nav-main-item {{ request()->is('debt-pay/*', 'debt-pay') ? ' open' : '' }}">
+                                <a class="nav-main-link nav-main-link-submenu" data-toggle="submenu" aria-haspopup="true" aria-expanded="true" href="#">
+                                    <i class="nav-main-link-icon fas fa-user"></i>
+                                    <span class="nav-main-link-name">Trả nợ</span>
+                                </a>
+                                <ul class="nav-main-submenu">
+                                    <li class="nav-main-item">
+                                        <a class="nav-main-link {{\Request::route()->getName() == 'debt-pay.index' ? 'active' : ''}}" href="{{route('debt-pay.index')}}">
+                                            <span class="nav-main-link-name">
+                                                Danh sách công nợ </span>
+                                        </a>
+                                    </li>
+                                    <li class="nav-main-item">
+                                        <a class="nav-main-link {{\Request::route()->getName() == 'debt-pay.create' ? 'active' : ''}}" href="{{route('debt-pay.create')}}">
+                                            <span class="nav-main-link-name">Thêm mới</span>
+                                        </a>
+                                    </li>
+                                </ul>
+                            </li>
+                            @endif
+                            <!-- BACH END -->
+
                         </ul>
                     </div>
                     <!-- END Side Navigation -->
@@ -309,9 +430,10 @@
                                 <div class="p-3 text-center bg-primary-dark rounded-top">
                                     <img class="img-avatar img-avatar48 img-avatar-thumb" src="{{ asset('media/avatars/avatar10.jpg') }}" alt="">
                                     <p class="mt-2 mb-0 text-white font-w500">{{$user->email}}</p>
+                                    <p class="mt-2 mb-0 text-white font-w500" >{{$user->group_name}}</p>
                                 </div>
                                 <div class="p-2">
-                                    <a class="dropdown-item d-flex align-items-center justify-content-between" href="{{route('logout')}}">
+                                    <a class="dropdown-item d-flex align-items-center justify-content-between" href="{{route('logout.admin')}}">
                                         <span class="font-size-sm font-w500">Log Out</span>
                                     </a>
                                 </div>
@@ -374,10 +496,11 @@
 
         <!-- OneUI Core JS -->
         <script src="{{ mix('js/oneui.app.js') }}"></script>
-
+        <script src="{{'/js/plugins/ckeditor5-classic/build/ckeditor.js'}}"></script>
         <!-- Laravel Scaffolding JS -->
-        <!-- <script src="{{ mix('/js/laravel.app.js') }}"></script> -->
-
+        <script src="{{ mix('/js/laravel.app.js') }}"></script>
         @yield('js_after')
+        <script src="{{'/js/plugins/ckeditor/ckeditor.js'}}"></script>
+        <script src="assets/js/plugins/ckeditor5-classic/build/ckeditor.js"></script>
     </body>
 </html>

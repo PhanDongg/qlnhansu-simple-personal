@@ -1,0 +1,57 @@
+/* written by Bach-dev */
+.orderby-wrapper {
+    display: flex;
+}
+.orderby-wrapper__item{
+    display: flex;
+    align-items: flex-end;
+    height: 100%;
+    padding-bottom: 15px;
+}
+
+.orderby-wrapper.btn-add {
+    display: none;
+}
+.orderby-wrapper .form-group {
+    margin-bottom: 10px;
+}
+
+.ck-content {
+    min-height: 200px;
+}
+
+.btn-add {
+     display: none;
+}
+
+.table th {
+    font-weight: 700 !important;
+    background-color: black;
+    color: white
+}
+.row__full-width {
+    width: 100%;
+}
+
+.table__button {
+    display: flex;
+}
+
+
+.font-medium {
+    display: flex
+}
+
+@media only screen and (max-width: 1120px) {
+ .orderby-wrapper__item .button span {
+     display: none;
+ }
+ .orderby-wrapper__none {
+     display: none;
+ }
+ .btn-add {
+     display: block;
+ }
+
+
+}

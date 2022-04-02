@@ -1,0 +1,147 @@
+@extends('layouts.backend')
+
+@section('css_before')
+@endsection
+
+@section('js_after')
+    <script type="text/javascript">
+        $(document).ready(function() {
+            $('#reset').click(function() {
+                console.log('hello');
+                $('#name').val("");
+                $('#trang-thai').val("");
+            })
+        });
+    </script>
+@endsection
+
+@section('content')
+    <!-- Hero -->
+    <div class="bg-body-light">
+        <div class="content content-full">
+            <div class="d-flex flex-column flex-sm-row justify-content-sm-between align-items-sm-center">
+                <h1 class="flex-sm-fill h3 my-2">
+                    Danh sách thư điện tử
+                </h1>
+            </div>
+        </div>
+    </div>
+    <!-- END Hero -->
+    <!-- Page Content -->
+    <div class="content">
+        <!-- Dynamic Table Full -->
+        <div class="block block-rounded" style="overflow-x: auto">
+            {{-- SEARCH FORM START --}}
+            <div class="block-header">
+                <div class="" style="width: 100%">
+                    <form action="{{ route('mail.index') }}" class="tree-most" method="GET" ">
+                        {{-- @csrf --}}
+                        <div class="orderby-wrapper">
+                            <div class="row row__full-width" >
+
+                                <div class="col-xs-3 col-sm-4 col-md-3 col-lg-3 ">
+                                    <div class="form-group">
+                                        <label for="">Tiêu đề</label><br>
+                                        <input type="text" class="orderby form-control" name="search_title"
+                                            placeholder="Nhập tiêu đề thông báo">
+                                    </div>
+                                </div>
+
+                                <div class="col-xs-3 col-sm-4 col-md-3 col-lg-3 ">
+                                    <div class="form-group">
+                                        <label for="">Đối tượng nhận mail</label><br>
+                                        <select name="search_recipients" class="orderby form-control" style="height: auto">
+                                            <option value="">Tất cả</option>
+                                            <option value="0">Trong nước</option>
+                                            <option value="1">Quốc tế</option>
+                                        </select>
+                                    </div>
+                                </div>
+
+                                <div class="col-xs-3 col-sm-4 col-md-3 col-lg-3 ">
+                                    <div class="orderby-wrapper__item">
+
+                                            <button class=" btn-primary button mr-2" id="submit"><i class="fas fa-search"></i> <span>Tìm kiếm</span></button>
+                                            <a href="{{route('mail.index')}}" class="button btn-secondary mr-2" style="display: inline-block; padding: 3px 8px" id="reset"><i
+                                                    class="fas fa-sync-alt"></i> <span>Reset</span></a>
+                                            <a class="dt-button buttons-copy btn-sm btn-primary button mr-2" href="{{ route('mail.create') }}">
+                                                <i class="fas fa-plus"></i> <span>Thêm</span>
+                                            </a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+            </div>
+            {{-- SEARCH FORM END --}}
+
+            <div class="col-xs-6 col-sm-6 col-md-6 col-lg-6" style="padding: 0px 20px">
+                @if (Session::has('success'))
+                    <h3 style="color: blue; font-size: 15px !important;">{{ Session::get('success') }}</h3>
+                @endif
+                @if (Session::has('fail'))
+                    <h3 style="color: red; font-size: 15px !important;">{{ Session::get('fail') }}</h3>
+                @endif
+            </div>
+
+            <div class="block-content ">
+                <!-- DataTables init on table by adding .js-dataTable-full class, functionality is initialized in js/pages/tables_datatables.js -->
+                <div class="table-responsive">
+                    <table class="table table-bordered table-striped table-vcenter ">
+                        <thead>
+                            <tr>
+                                <th class="text-center">#</th>
+                                <th>Tiêu đề</th>
+                                <th>Nhóm khách hàng</th>
+                                <th>Hành động</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach ($mails as $mail)
+                                <tr>
+                                    <td class="text-center">{{ $mail->id }}</td>
+                                    <td class="">
+                                        {{ $mail->title }}
+                                    </td>
+                                    <td>
+                                        {{ $mail->recipients == 0 ? 'Trong nước' : "Quốc tế" }}
+                                    </td>
+                                    <td class="table__button">
+                                        <a class="dt-button mr-2 buttons-copy btn btn-html5 btn-sm btn-primary"
+                                            href="{{ route('mail.edit', $mail->id) }}">
+                                           <i class="fas fa-pen"></i>
+                                        </a>
+                                        <form action="{{ route('sendOldMail', $mail->id)}}" method="post">
+                                            @csrf
+                                            <button class="dt-button mr-2 buttons-copy btn btn-html5 btn-sm btn-primary" title="Gửi mail">
+                                                <i class="fas fa-paper-plane"></i>
+                                            </button>
+                                        </form>
+
+                                        <form action="{{ route('mail.destroy', $mail->id) }}" method="post">
+                                            @csrf
+                                            @method("DELETE")
+                                            <button type="submit"
+                                                class="dt-button buttons-copy btn btn-html5 btn-sm btn-danger">
+                                                <i class="fas fa-trash"></i>
+                                            </button>
+                                        </form>
+                                    </td>
+                                </tr>
+                            @endforeach
+                        </tbody>
+                    </table>
+                </div>
+                <nav aria-label="Page navigation">
+                  <ul class="pagination modal-1">
+                    {!!$mails->render('vendor.pagination.bootstrap-4',['elements' => $mails])!!}
+                </ul>
+                </nav>
+            </div>
+        </div>
+        <!-- END Dynamic Table Full -->
+
+    </div>
+    <!-- END Page Content -->
+@endsection

@@ -2,7 +2,7 @@
 
 namespace App\Http\Controllers;
 
-use App\Models\LuongThang;
+use App\Models\Salary;
 use Barryvdh\DomPDF\Facade\Pdf;
 use Illuminate\Http\Request;
 
@@ -31,47 +31,109 @@ class PDFController extends Controller
     }
 
     public function sendMail($id) {
-        $luongthang = LuongThang::find($id);
-        $data_luong = json_decode($luongthang->data_luong);
-        $data["email"] = $luongthang->nhanvien->email;
-        $data["thang"] = $luongthang->thang;
-        $data["ho_ten"] = $luongthang->nhanvien->ho_ten;
-        $data["loai_nhan_vien"] = $luongthang->nhanvien->loai_nhan_vien;
-        $data["nam"] = $luongthang->nam;
-        $data["ngay_cong"] = $data_luong->ngay_cong;
-        $data["ngay_nghi_co_luong"] = $data_luong->ngay_nghi_co_luong;
-        $data["ngay_nghi_khong_luong"] = $data_luong->ngay_nghi_khong_luong;
-        $data["luong_thang"] = $data_luong->luong_thang;
-        $data["tro_cap_quan_ly"] = $data_luong->tro_cap_quan_ly;
-        $data["luong_nghi_phep"] = $data_luong->luong_nghi_phep;
-        $data["hoa_hong_thang_5"] = $data_luong->hoa_hong_thang_5;
-        $data["hoa_hong_thang_6"] = $data_luong->hoa_hong_thang_6;
-        $data["thuong_ky_truoc"] = $data_luong->thuong_ky_truoc;
-        $data["da_ung"] = $data_luong->da_ung;
-        $data["luong_tru_ngay_nghi"] = $data_luong->luong_tru_ngay_nghi;
-        $data["bao_hiem"] = $data_luong->bao_hiem;
-        $data["quy_cong_doan"] = $data_luong->quy_cong_doan;
-        $data["tong_luong"] = $data_luong->tong_luong;
-        $data["luong_duoc_nhan"] = $data_luong->luong_duoc_nhan;
-        $data["luong_tb_nam_truoc"] = $data_luong->luong_tb_nam_truoc;
-        $data["body"] = "This is Demo";
-        $thang = $luongthang->thang;
-        $nam = $luongthang->nam;
-        $ho_ten = $luongthang->nhanvien->ho_ten;
+        $user = Auth::user();
+        if(!$user->isAdmin() && !$user->isAccountant()){
+            return view('errors.403');
+        }
+        $salary = Salary::find($id);
+        $data_salary = json_decode($salary->data_salary);
+        $data["email"] = $salary->employee->email;
+        $data["month"] = $salary->month;
+        $data["name"] = $salary->employee->name;
+        $data["sex"] = $salary->employee->sex;
+        $data['approval_date'] = $salary->approval_date;
+        $data["type_of_employee"] = $salary->employee->type_of_employee ;
+        $data["year"] = $salary->year;
+        $data["work_day"] = $data_salary->work_day;
+        $data["paid_leave"] = $data_salary->paid_leave ;
+        $data["unpaid_leave"] = $data_salary->unpaid_leave ;
+        $data["overtime_pay"] = $data_salary->overtime_pay ;
+        $data["project_manager_salary"] = $data_salary->project_manager_salary ;
+        $data["improvised"] = $data_salary->improvised ;
+        $data['bonus_work_result'] = $data_salary->bonus_work_result;
+        $data["month_salary"] = $data_salary->month_salary;
+        $data["total_salary"] = $data_salary->total_salary ;
+        $data["total_subsidy"] = $data_salary->total_subsidy ;
+        $data["leave_salary"] = $data_salary->leave_salary ;
+        $data['note_l1'] = $data_salary->note_l1;
+        $data["insurance"] = $data_salary->insurance ;
+        $data["union_fund"] = $data_salary->union_fund ;
+        $data["received_salary"] = $data_salary->received_salary;
+        $data["salary_last_year"] = $data_salary->salary_last_year;
+        $month = $salary->month;
+        $year = $salary->year;
+        $name = $salary->employee->name;
         $pdf = PDF::loadView('mails.mail',  $data)->setOptions(['defaultFont' => 'sans-serif']);
-        $title = "Thông báo lương tháng $thang/$nam";
-        $noti = "thong-bao-luong.$thang$nam-$ho_ten.pdf";
+        $title = "Thông báo lương tháng $month/$year";
+        $noti = "thong-bao-luong.$month$year-$name.pdf";
         try {
             Mail::send('sendMails',$data,function($message)  use($data, $pdf,$noti,$title) {
                 $message->to($data['email'])
                         ->subject($title)
                         ->attachData($pdf->output(), "$noti");
             });
-            return redirect()->back()->with('thanhcong', 'Gửi mail thành công');
+            return redirect()->back()->with('success', 'Gửi mail thành công');
         }
         catch (\Exception $e){
             throw $e;
-            return redirect()->back()->with('thanhcong', 'Gửi mail không thành công');;
+            return redirect()->back()->with('error', $e);;
         }
+    }
+
+    public function sendMailAll(Request $request) {
+        $user = Auth::user();
+        if(!$user->isAdmin() && !$user->isAccountant()){
+            return view('errors.403');
+        }
+
+        $ids = $request->options;
+
+        $salary = Salary::find($ids);
+        try {
+            foreach($salary as $sa) {
+            $data_salary= json_decode($sa->data_salary);
+            $data["email"] = $sa->employee->email;
+            $data["month"] = $sa->month;
+            $data["name"] = $sa->employee->name;
+            $data["sex"] = $sa->employee->sex;
+            $data['approval_date'] = $sa->approval_date;
+            $data["type_of_employee"] = $sa->employee->type_of_employee ;
+            $data["year"] = $sa->year;
+            $data["work_day"] = $data_salary->work_day;
+            $data["paid_leave"] = $data_salary->paid_leave ;
+            $data["unpaid_leave"] = $data_salary->unpaid_leave ;
+            $data["overtime_pay"] = $data_salary->overtime_pay ;
+            $data["project_manager_salary"] = $data_salary->project_manager_salary ;
+            $data["improvised"] = $data_salary->improvised ;
+            $data['bonus_work_result'] = $data_salary->bonus_work_result;
+            $data["month_salary"] = $data_salary->month_salary;
+            $data["total_salary"] = $data_salary->total_salary ;
+            $data["total_subsidy"] = $data_salary->total_subsidy ;
+            $data["leave_salary"] = $data_salary->leave_salary ;
+            $data['note_l1'] = $data_salary->note_l1;
+            $data["insurance"] = $data_salary->insurance ;
+            $data["union_fund"] = $data_salary->union_fund ;
+            $data["received_salary"] = $data_salary->received_salary;
+            $data["salary_last_year"] = $data_salary->salary_last_year;
+            // dd($data);
+            $month = $sa->month;
+            $year = $sa->year;
+            $name = $sa->employee->name;
+            $pdf = PDF::loadView('mails.mail',  $data)->setOptions(['defaultFont' => 'sans-serif']);
+            $title = "Thông báo lương tháng $month/$year";
+            $noti = "thong-bao-luong.$month$year-$name.pdf";
+                Mail::send('sendMails',$data,function($message)  use($data, $pdf,$noti,$title) {
+                    $message->to($data['email'])
+                            ->subject($title)
+                            ->attachData($pdf->output(), "$noti");
+                });
+            }
+            return response()->json(['Gửi mail thành công']);
+        }
+        catch (\Exception $e){
+            throw $e;
+            return response()->json([$e]);
+        }
+
     }
 }
