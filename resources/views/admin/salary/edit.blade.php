@@ -183,7 +183,7 @@
                     </div>
                     <div class="mb-3 col-lg-6">
                         <label for="exampleInputEmail1" class="form-label">Lương quản lý dự án tháng <span
-                                id="month-1"></span>(Lh)</label>
+                                id="month-1"></span>(Lh) - (VNĐ)</label>
                         <input type="text" class="form-control" tabindex="6" name="project_manager_salary"
                             id="project_manager_salary" required value="{{ $dataSalary->project_manager_salary }}" aria-de
                             scribedby="emailHelp">
@@ -197,7 +197,7 @@
                         </select>
                     </div>
                     <div class="mb-3 col-lg-6">
-                        <label for="exampleInputEmail1" class="form-label">Lương làm thêm giờ (Lt)</label>
+                        <label for="exampleInputEmail1" class="form-label">Lương làm thêm giờ (Lt) - (VNĐ)</label>
                         <input type="text" tabindex="7" class="form-control" name="overtime_pay" id="overtime_pay"
                             required value="{{ $dataSalary->overtime_pay }}" aria-describedby="emailHelp">
                     </div>
@@ -208,8 +208,8 @@
                     </div>
                     <div class="mb-3 col-lg-6">
                         <label for="exampleInputEmail1" class="form-label">Thưởng kết quả làm việc của kỳ
-                            trước(Th)</label>
-                        <input type="number" class="form-control" tabindex="6" name="bonus_work_result"
+                            trước(Th) - (VNĐ)</label>
+                        <input type="text" class="form-control" tabindex="6" name="bonus_work_result"
                             id="bonus_work_result" required
                             value="{{ isset($dataSalary->bonus_work_result) ? $dataSalary->bonus_work_result : 0 }}"
                             aria-describedby="emailHelp">
