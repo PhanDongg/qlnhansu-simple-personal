@@ -25,7 +25,7 @@ class AuthController extends Controller
                 ], [
             'required' => 'Trường này bắt buộc',
         ]);
-        if (Auth::attempt($credentials)) {
+        if (Auth::guard('web')->attempt($credentials)) {
             if (Auth::user()->status == User::STATUS_NOT_ACTIVE) {
                 Auth::logout();
                 \Session::flash('warning', 'Tài khoản này đang bị khoá');
@@ -33,8 +33,10 @@ class AuthController extends Controller
             }
             return redirect()->intended('/admin/employee');
         }
-        \Session::flash('warning', 'Thông tin tài khoản không chính xác.');
-        return redirect(route('login'));
+        \Session::flash('warning', 'Tài khoản hoặc mật khẩu không chính xác.');
+        return redirect()->route('login-admin');
+
+
     }
 
     public function logout() {

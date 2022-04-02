@@ -21,12 +21,12 @@ class LoginController extends Controller
                 ], [
             'required' => 'Trường này bắt buộc',
         ]);
-        // dd(Auth::guard('employee'));
+
         if (Auth::guard('employee')->attempt($credentials)) {
             return redirect()->intended('/view-salary');
 
         }
-        \Session::flash('warning', 'Thông tin tài khoản không chính xác.');
+        \Session::flash('warning', 'Tài khoản hoặc mật khẩu không chính xác.');
         return redirect(route('nv.login'));
     }
 

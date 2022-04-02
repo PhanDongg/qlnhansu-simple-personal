@@ -103,9 +103,10 @@
         <script src="{{asset('js/pages/op_auth_signin.min.js')}}"></script>
         <script src="{{asset("js/plugins/bootstrap-notify/bootstrap-notify.min.js")}}"></script>
         <script>
-            jQuery(function () {
-                @if(session()->has('warning'))
-                    One.helpers('notify', {type: 'danger', icon: 'fa fa-exclamation mr-1', message: '{{session()->get("warning")}}'});
+            jQuery(function() {
+                @if (session()->has('warning'))
+                    One.helpers('notify', {type: 'danger', icon: 'fa fa-exclamation mr-1', message:
+                    '{{ session()->get('warning') }}'});
                 @endif
             });
         </script>

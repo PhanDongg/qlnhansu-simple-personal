@@ -44,7 +44,8 @@ class StaffController extends Controller
         $data = Auth::guard('employee')->user();
 
         // Tổng ngày nghỉ phép của năm
-        $employee = Employee::findOrFail($data->id)->diary()->first();
+        $employee = Employee::findOrFail($data->id)->diary()->orderby('applicable_date', 'desc')->first();
+        dd($employee);
         $offDay = $employee->number_days_leave ;
 
         if($request->input()) {

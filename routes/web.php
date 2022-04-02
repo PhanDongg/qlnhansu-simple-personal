@@ -45,12 +45,9 @@ Route::get('/admin', function() {
 });
 
 Route::group(['prefix' => 'admin'], function () {
-    Route::group(['middleware' => 'guest'], function () {
-        // Đăng nhập hệ thống quản trị
-        Route::get('/login',[AuthController::class, 'getLogin'])->name('login-admin');
-        Route::post('/login',[AuthController::class, 'postLogin']);
-
-    });
+    Route::get('/login',[AuthController::class, 'getLogin'])->name('login-admin');
+    // Đăng nhập hệ thống quản trị
+    Route::post('/login',[AuthController::class, 'postLogin']);
 
     Route::group(['middleware' => 'auth'], function () {
         // Đăng xuất quản trị
