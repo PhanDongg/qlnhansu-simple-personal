@@ -6,7 +6,7 @@
 
         <title>Quản lý nhân sự</title>
 
-         <meta name="description" content="OneUI - Bootstrap 4 Admin Template &amp; UI Framework created by pixelcave and published on Themeforest">
+        <meta name="description" content="OneUI - Bootstrap 4 Admin Template &amp; UI Framework created by pixelcave and published on Themeforest">
         <meta name="author" content="pixelcave">
         <meta name="robots" content="noindex, nofollow">
 
@@ -30,6 +30,8 @@
         <!-- Scripts -->
         <script>window.Laravel = {!! json_encode(['csrfToken' => csrf_token(),]) !!};</script>
 
+        <script src="{{'/assets/ckeditor/ckeditor.js'}}"></script>
+        <script src="{{'/assets/ckeditor/ckfinder/ckfinder.js'}}"></script>
     </head>
     <body>
         @php $user = \Illuminate\Support\Facades\Auth::user() @endphp
@@ -495,11 +497,9 @@
 
         <!-- OneUI Core JS -->
         <script src="{{ mix('js/oneui.app.js') }}"></script>
-        <script src="{{'/js/plugins/ckeditor5-classic/build/ckeditor.js'}}"></script>
         <!-- Laravel Scaffolding JS -->
         <script src="{{ mix('/js/laravel.app.js') }}"></script>
         @yield('js_after')
-        <script src="{{'/js/plugins/ckeditor/ckeditor.js'}}"></script>
-        <script src="assets/js/plugins/ckeditor5-classic/build/ckeditor.js"></script>
+        {{-- <script src="{{'/assets/ckeditor/ckeditor.js'}}"></script> --}}
     </body>
 </html>

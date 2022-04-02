@@ -1,5 +1,21 @@
 @extends('layouts.backend')
 
+@section('js_after')
+<script src="{{ asset('js/plugins/datatables/jquery.dataTables.min.js') }}"></script>
+
+<!-- CLEAVE -->
+<script src="{{'/assets/cleave/dist/cleave.min.js'}}"></script>
+<script type="text/javascript">
+    $(document).ready(function () {
+        var cleave = new Cleave('#total-money', {
+            numeral: true,
+            numeralThousandsGroupStyle: 'thousand'
+        });
+    });
+</script>
+
+@endsection
+
 @section('content')
     <div class="bg-body-light">
         <div class="content content-full">
@@ -7,12 +23,21 @@
                 <h1 class="flex-sm-fill h3 my-2">
                     Khách hàng trả nợ
                 </h1>
+                <a class="dt-button buttons-copy btn btn-html5 btn-sm btn-primary"
+                href="{{ route('debt-pay.index') }}">
+                Trở về trang chủ
+                <i class="fas fa-undo"></i>
+                </a>
             </div>
             @if (Session::has('success'))
-                <h3 style="color: blue; font-size: 15px !important;">{{ Session::get('success') }}</h3>
+                <script>
+                    alert('Thêm thanh toán thành công');
+                </script>
             @endif
-            @if (Session::has('fail'))
-                <h3 style="color: red; font-size: 15px !important;">{{ Session::get('fail') }}</h3>
+            @if (Session::has('error'))
+                <script>
+                    alert('Thêm thanh toán thất bại');
+                </script>
             @endif
         </div>
     </div>
@@ -39,9 +64,9 @@
 
                             <div class="form-group">
                                 <label for="example-text-input">Số tiền<span class="text-danger">*</span></label>
-                                <input type="number" required min="1000" class="form-control @error('money') is-invalid @enderror"
-                                    id="example-text-input" name="money" placeholder="Nhập số tiền"
-                                    value="{{ old('money') }}">
+                                <input type="text" required min="1000" class="form-control @error('money') is-invalid @enderror"
+                                    id="total-money" name="money" placeholder="Nhập số tiền"
+                                    value="">
                                 @error('money')
                                     <span class="invalid-feedback">
                                         <strong>{{ $message }}</strong>

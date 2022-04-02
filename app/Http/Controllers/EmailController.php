@@ -11,47 +11,6 @@ use Illuminate\Support\Facades\Redirect;
 
 class EmailController extends Controller
 {
-
-    public function search(Request $request)
-    {
-        $search_title = $request->search_title;
-        $search_id = $request->search_id;
-        if ($search_title == null && $search_id == 2) {
-            $mails = Email::orderBy('id', 'desc')->paginate(20);
-            return Redirect()->back();
-        } else if ($search_title == null && $search_id != 2) {
-
-            $mails = Email::where('recipients', $search_id)
-                ->paginate(20);
-            if (count($mails) == 0) {
-                return Redirect()->back()->with('fail', 'Không tìm thấy kết quả phù hợp');
-            } else {
-                $customers = Customer::all();
-                return view('admin.mails.list')->with(['mails' => $mails, 'customers' => $customers]);
-            }
-        } else if ($search_title != null && $search_id == 2) {
-            $mails = Email::where('title', 'like', '%' . $search_title . '%')
-                ->paginate(20);
-            if (count($mails) == 0) {
-                return Redirect()->back()->with('fail', 'Không tìm thấy kết quả phù hợp');
-            } else {
-                $customers = Customer::all();
-                return view('admin.mails.list')->with(['mails' => $mails, 'customers' => $customers]);
-            }
-        } else if ($search_title != null && $search_id != 2) {
-            $mails = Email::where('recipients', $search_id)
-                ->where('title', 'like', '%' . $search_title . '%')
-                ->where('recipients', $search_id)
-                ->paginate(20);
-            if (count($mails) == 0) {
-                return Redirect()->back()->with('fail', 'Không tìm thấy kết quả phù hợp');
-            } else {
-                $customers = Customer::all();
-                return view('admin.mails.list')->with(['mails' => $mails, 'customers' => $customers]);
-            }
-        }
-    }
-
     public function index(Request $request)
     {
         //
@@ -61,9 +20,7 @@ class EmailController extends Controller
             ->filterWhere('recipients', '=', $email_recipients)
             ->orderBy('id', 'desc')
             ->paginate(10);
-        $customers = Customer::all();
-        // dd($mail[0]->title);
-        return view('admin.mails.list')->with(['mails' => $emails, 'customers' => $customers]);
+        return view('admin.mails.list')->with(['mails' => $emails]);
     }
 
     public function create()

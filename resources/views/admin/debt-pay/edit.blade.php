@@ -4,6 +4,7 @@
     <!-- Page JS Plugins CSS -->
     <link rel="stylesheet" href="{{ asset('js/plugins/datatables/dataTables.bootstrap4.css') }}">
     <link rel="stylesheet" href="{{ asset('js/plugins/datatables/buttons-bs4/buttons.bootstrap4.min.css') }}">
+
 @endsection
 
 @section('js_after')
@@ -18,6 +19,17 @@
 
     <!-- Page JS Code -->
     <script src="{{ asset('js/pages/tables_datatables.js') }}"></script>
+    <script src="{{ asset('js/plugins/datatables/jquery.dataTables.min.js') }}"></script>
+    <!-- CLEAVE -->
+    <script src="{{'/assets/cleave/dist/cleave.min.js'}}"></script>
+    <script type="text/javascript">
+        $(document).ready(function () {
+            var cleave = new Cleave('#money', {
+                numeral: true,
+                numeralThousandsGroupStyle: 'thousand'
+            });
+        });
+    </script>
 @endsection
 
 @section('content')
@@ -28,6 +40,11 @@
                 <h1 class="flex-sm-fill h3 my-2">
                     Chỉnh sửa công nợ
                 </h1>
+                <a class="dt-button buttons-copy btn btn-html5 btn-sm btn-primary"
+                href="{{ route('debt-pay.index') }}">
+                Trở về trang chủ
+                <i class="fas fa-undo"></i>
+                </a>
             </div>
         </div>
     </div>
@@ -38,12 +55,15 @@
         <!-- Dynamic Table Full -->
         <div class="container">
             @if (Session::has('success'))
-                <h3 style="color: blue; font-size: 15px !important;">{{ Session::get('success') }}</h3>
+            <script>
+                alert('Cập nhật bản ghi thành công');
+            </script>
             @endif
-            @if (Session::has('fail'))
-                <h3 style="color: red; font-size: 15px !important;">{{ Session::get('fail') }}</h3>
+            @if (Session::has('error'))
+            <script>
+                alert('Cập nhật bản ghi thất bại');
+            </script>
             @endif
-
             <form style="width: 100%" action="{{ route('debt-pay.update', $pay->id) }}" method="post">
                 @csrf
                 @method('put')
@@ -68,7 +88,7 @@
                     <div class="mb-3 col-lg-6">
                         <label for="exampleInputEmail1" class="form-label">Số tiền (VNĐ) <span
                                 class="text-danger">*</span></label>
-                        <input type="number" tabindex="2" class="form-control" name="money" required min="1000"
+                        <input type="text" tabindex="2" class="form-control" id="money" name="money" required min="1000"
                             value="{{$pay->money }}" id="exampleInputEmail1" aria-describedby="emailHelp">
                         <div id="emailHelp" class="form-text">
                             <span style="color: red">
@@ -83,7 +103,7 @@
                         <label for="exampleInputEmail1" class="form-label"> Hình thức thanh toán <span
                                 class="text-danger">*</span></label>
                         <select name="pay_type" tabindex="5" class="form-control">
-                            <option @if ($pay->pay_type == 0) selected @endif value="0">Thanh toán tiền mặt</option>
+                            <option @if ($pay->pay_type == 0) selected @endif value="0">Thanh toán trực tiếp</option>
                             <option @if ($pay->pay_type == 1) selected @endif value="1">Thanh toán trực tuyến </option>
                         </select>
                         <div id="emailHelp" class="form-text">
@@ -111,11 +131,11 @@
 
 
                     <div class="mb-3 col-lg-6">
-                        <label for="exampleInputEmail1" class="form-label"> Hình thức thanh toán <span
+                        <label for="exampleInputEmail1" class="form-label"> Trạng thái <span
                                 class="text-danger">*</span></label>
-                        <select name="pay_type" tabindex="5" class="form-control">
-                            <option @if ($pay->pay_status == 0) selected @endif value="0"> Chưa duyệt</option>
-                            <option @if ($pay->pay_status == 1) selected @endif value="1"> Đã duyệt </option>
+                        <select name="status" tabindex="5" class="form-control">
+                            <option @if ($pay->status == 0) selected @endif value="0"> Chưa duyệt</option>
+                            <option @if ($pay->status == 1) selected @endif value="1"> Đã duyệt </option>
                         </select>
                         <div id="emailHelp" class="form-text">
                             <span style="color: red">

@@ -60,22 +60,11 @@ Route::group(['prefix' => 'admin'], function () {
         // route resource
         // BACH START
         Route::resource('customer', CustomerController::class);
-        Route::group(['prefix' => 'customer'], function (): void {
-            Route::post('/search', [CustomerController::class, 'search'])->name('customer-search');
-        });
         Route::resource('debt', DebtController::class);
-        /*Route::group(['prefix' => 'debt'], function (): void {
-            Route::get('/', [DebtController::class, 'index'])->name('debt-list');
-        });*/
         Route::resource('mail', EmailController::class);
-        Route::group(['prefix' => 'mail'], function (): void {
-            Route::post('/search', [EmailController::class, 'search'])->name('mail-search');
-        });
         Route::resource('debt-pay', DebtPayController::class);
-
         Route::group(['prefix' => 'debt-pay'], function (): void {
             Route::post('/quick-search', [DebtPayController::class, 'searchAjax'])->name('searchAjax');
-            Route::post('/search', [DebtPayController::class, 'search'])->name('paySearch');
         });
         Route::post('send-and-save', [SendMailController::class, 'sendAndSave'])->name('sendAndSave');
         Route::post('send-old-mail/{id}', [SendMailController::class, 'sendOldMail'])->name('sendOldMail');

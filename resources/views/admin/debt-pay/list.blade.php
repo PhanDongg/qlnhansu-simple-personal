@@ -71,7 +71,7 @@
                                 <div class="col-xs-4 col-sm-4 col-md-4 col-lg-4 ">
                                     <div class="form-group">
                                         <label for="">Tên khách hàng</label><br>
-                                        <input type="text" class="orderby form-control" list="datalist-customer" id="search_name" name="search_name"
+                                        <input type="text" class="orderby form-control" list="datalist-customer" value="{{ old('search_name',request()->search_name) }}" id="search_name" name="search_name"
                                             placeholder="Nhập tên khách hàng">
                                             <datalist id="datalist-customer">
                                             </datalist>
@@ -82,8 +82,9 @@
                                     <div class="form-group">
                                         <label for="">Hình thức thanh toán</label><br>
                                         <select name="search_pay_type" id="potential" class="orderby form-control" ">
-                                            <option value="0">Trực tiếp</option>
-                                            <option value="1">Trực tuyến</option>
+                                            <option @if( old('search_pay_type',request()->search_pay_type) == null) selected @endif value="">---Lựa chọn hình thức thanh toán ---</option>
+                                            <option @if( old('search_pay_type',request()->search_pay_type) != null && old('search_pay_type',request()->search_pay_type) == 0) selected @endif value="0">Trực tiếp</option>
+                                            <option @if(old('search_pay_type',request()->search_pay_type) == 1) selected @endif value="1">Trực tuyến</option>
                                         </select>
                                     </div>
                                 </div>
@@ -91,9 +92,10 @@
                                 <div class="col-xs-4 col-sm-4 col-md-4 col-lg-4 ">
                                     <div class="form-group">
                                         <label for="">Ngày thanh toán</label><br>
-                                        <input type="date" class="orderby form-control" name="search_pay_date">
+                                        <input type="date" value="{{ old('search_pay_date',request()->search_pay_date) }}" class="orderby form-control" name="search_pay_date">
                                     </div>
                                 </div>
+
                                 <div class="col-xs-4 col-sm-4 col-md-4 col-lg-4 ">
                                     <div class="orderby-wrapper__item">
 
@@ -123,10 +125,14 @@
 
             <div class="col-xs-6 col-sm-6 col-md-6 col-lg-6" style="padding: 0px 20px">
                 @if (Session::has('success'))
-                    <h3 style="color: blue; font-size: 15px !important;">{{ Session::get('success') }}</h3>
+                    <script>
+                        alert('Xóa bản ghi thành công');
+                    </script>
                 @endif
                 @if (Session::has('fail'))
-                    <h3 style="color: red; font-size: 15px !important;">{{ Session::get('fail') }}</h3>
+                     <script>
+                        alert('Xóa bản ghi thất bại');
+                    </script>
                 @endif
             </div>
 
@@ -147,14 +153,16 @@
                             </tr>
                         </thead>
                         <tbody>
-                            @foreach ($list_pay as $pay)
+
+                            @foreach ($list_pay as $index => $pay)
                                 <tr>
-                                    <td class="text-center">{{ $pay->id }}</td>
+                                    <td class="text-center">{{ number_format($index + 1) }}</td>
+
                                     <td class="">
                                         {{ $pay->name }}
                                     </td>
                                     <td class="d-none d-sm-table-cell">
-                                        {{$pay->money}}
+                                      {{ number_format($pay->money) . " VND"}}
                                     </td>
                                     <td>
                                         {{ $pay->pay_type == 1 ? 'Trực tuyến' : 'Trực tiếp' }}
@@ -178,7 +186,8 @@
                                             @csrf
                                             @method("DELETE")
                                             <button style="margin-top: 5px" type="submit"
-                                                class="dt-button buttons-copy btn btn-html5 btn-sm btn-danger">
+                                                class="dt-button buttons-copy btn btn-html5 btn-sm btn-danger"
+                                                onclick="return confirm('bạn chắc chắn muốn xóa bản ghi này')">
                                                 <i class="fas fa-trash"></i>
                                             </button>
                                         </form>

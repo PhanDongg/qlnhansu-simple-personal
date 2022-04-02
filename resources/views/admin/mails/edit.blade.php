@@ -39,6 +39,11 @@
                 <h1 class="flex-sm-fill h3 my-2">
                     Chỉnh sửa thư điện tử
                 </h1>
+                <a class="dt-button buttons-copy btn btn-html5 btn-sm btn-primary"
+                href="{{ route('mail.index') }}">
+                Trở về trang chủ
+                <i class="fas fa-undo"></i>
+                </a>
             </div>
         </div>
     </div>

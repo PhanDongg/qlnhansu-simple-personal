@@ -4,11 +4,12 @@ namespace App\Http\Controllers;
 
 use App\Mail\SendMail;
 use App\Models\Customer;
-use Illuminate\Support\Facades\Mail;
+// use Illuminate\Mail;
 use Illuminate\Http\Request;
 use App\Models\Email;
 use Illuminate\Support\Facades\Session;
 // use Illuminate\Support\Facades\Mail;
+use Illuminate\Support\Facades\Mail;
 use Illuminate\Support\Facades\Redirect;
 
 class SendMailController extends Controller
@@ -35,12 +36,10 @@ class SendMailController extends Controller
             $data['content'] = $request->content;
             $data['title'] = $request->title;
             $data['recipients'] = $request->recipients;
-            $mail = Mail::create($data);
+            $mail = Email::create($data);
             foreach ($customers as $customer) {
                 $data['mails'] = $customer->email;
                 $data['name'] = $customer->name;
-                // $data['content'] = $request->content;
-                // $data['title'] = $request->title;
                 Mail::send('admin.mails.send', $data, function ($message) use ($customer) {
                     $message->from('hoangbachdeveloper@gmail.com', 'Fgct Mail')
                         ->to($customer->email)
@@ -48,9 +47,10 @@ class SendMailController extends Controller
                 });
             }
             return Redirect()->back()->with('success', 'Email sent successfully');
+
         } catch (\Exception $e) {
             throw $e;
-            return Redirect()->back()->with('fail', 'Email sent fail');
+            return Redirect()->back()->with('error', 'Email sent fail');
         }
     }
 

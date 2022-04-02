@@ -19,6 +19,7 @@ class DebtController extends Controller
         $start_date = $request->start_date;
         $end_date = $request->end_date;
         $status = $request->status;
+
         //Where filter được định nghĩa trong đây /app/Models/BaseModel.php. Sử dụng Scope được hỗ trợ trong Laravel
         //https://viblo.asia/p/scope-trong-laravel-jvElamGAlkw
 
@@ -28,7 +29,7 @@ class DebtController extends Controller
             ->filterWhere('start_date', '=', $start_date)
         ->filterWhere('end_date', '=', $end_date)
         ->orderBy('id', 'desc')
-        ->paginate(20); // Xử lý phân trang
+        ->paginate(10); // Xử lý phân trang
         $customers = Customer::all();
         return view('admin.debts.list')->with(['debts' => $debts, 'customers' => $customers]);
     }
@@ -42,13 +43,28 @@ class DebtController extends Controller
     public function store(DebtRequest $request)
     {
         $request->validated();
-        $data = array();
-        $data = $request->all();
-        $debt = Debt::create($data);
-        if ($debt) {
-            return Redirect()->back()->with('success', 'Tạo mới thành công');
+        $exist = Debt::where('customer_id', $request->customer_id)
+        ->where('product_name', $request->product_name)
+        ->where('total_price', $request->total_price)
+        ->where('pay_type', $request->pay_type)
+        ->where('start_date', $request->start_date)
+        ->where('end_date', $request->end_date)
+        ->where('note', $request->note)
+        ->where('status', $request->status)
+        ->get();
+        if (count($exist) == 0) {
+            $data = array();
+            $data = $request->all();
+            $request->total_price =  str_replace(',', "", $request->total_price);
+            $data['total_price'] = str_replace(',', "", $request->total_price);
+            $debt = Debt::create($data);
+            if ($debt) {
+                return Redirect()->back()->with('success', 'Tạo mới thành công');
+            } else {
+                return Redirect()->back()->with('error', 'Tạo mới thất bại');
+            }
         } else {
-            return Redirect()->back()->with('error', 'Tạo mới thất bại');
+            return Redirect()->back()->with('exist', 'Bản ghi đã tồn tại');
         }
     }
 
@@ -70,6 +86,7 @@ class DebtController extends Controller
         $request->validated();
         $data = array();
         $data = $request->all();
+        $data['total_price'] = str_replace(',', "", $request->total_price);
         $debt = Debt::find($id)->update($data);
         if ($debt) {
 

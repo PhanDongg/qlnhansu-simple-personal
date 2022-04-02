@@ -18,6 +18,7 @@
 
 @section('content')
     <!-- Hero -->
+    {{-- @dd($debts); --}}
     <div class="bg-body-light">
         <div class="content content-full">
             <div class="d-flex flex-column flex-sm-row justify-content-sm-between align-items-sm-center">
@@ -49,32 +50,35 @@
                                         </select>
                                     </div>
                                 </div>
+
                                 <div class="col-xs-4 col-sm-4 col-md-4 col-lg-4 mb-2">
                                     <div class="form-group">
                                         <label for="">Hình thức thanh toán:</label> <br>
                                         <?php echo \App\Helpers\Helper::renderSelectPackage('pay_type',app('request')->pay_type,'','orderby form-control',0);?>
-                                       
                                     </div>
                                 </div>
+
                                 <div class="col-xs-4 col-sm-4 col-md-4 col-lg-4 mb-2">
                                     <div class="form-group">
                                         <label for="">Ngày mua</label><br>
-                                        <input type="date" class="orderby form-control" id="" value="{{app('request')->start_date}}" name="start_date">
+                                        <input type="date" class="orderby form-control" id="" value=" value="{{ old('end_date',request()->end_date) }}" name="start_date">
                                     </div>
                                 </div>
+
                                 <div class="col-xs-4 col-sm-4 col-md-4 col-lg-4 mb-2">
                                     <div class="form-group">
                                         <label for="">Ngày kết thúc</label><br>
-                                        <input type="date" class="orderby form-control" id="" value="{{app('request')->start_date}}" name="end_date">
+                                        <input type="date" class="orderby form-control" id=""  value="{{ old('search_name',request()->end_date) }}" name="end_date">
                                     </div>
                                 </div>
+
                                 <div class="col-xs-4 col-sm-4 col-md-4 col-lg-4 mb-2">
                                     <div class="form-group">
                                         <label for="">Trạng thái</label> <br>
                                         <?php echo \App\Helpers\Helper::renderSelectStatus('status',app('request')->status,'','orderby form-control',0);?>
-
                                     </div>
                                 </div>
+
                                 <div class="col-xs-4 col-sm-4 col-md-4 col-lg-4 mb-2">
                                     <div class="orderby-wrapper__item" >
                                         <button class="btn-primary button mr-2" id="submit" type="submit"><i class="fas fa-search"></i> <span>Tìm kiếm</span></button>
@@ -85,6 +89,7 @@
                                         </a>
                                     </div>
                                 </div>
+
                                 <div class="col-xs-4 col-sm-4 col-md-4 col-lg-4 mb-2 orderby-wrapper__none">
                                     <div class="orderby-wrapper__item">
                                         <a class="dt-button buttons-copy btn btn-html5 btn-sm btn-primary" href="{{ route('debt.create') }}">
@@ -92,12 +97,26 @@
                                         </a>
                                     </div>
                                 </div>
+
                             </div>
                         </div>
                     </form>
                 </div>
-
             </div>
+
+            <div class="col-xs-6 col-sm-6 col-md-6 col-lg-6" style="padding: 0px 20px">
+                @if (Session::has('success'))
+                    <script>
+                        alert('Xóa bản ghi thành công');
+                    </script>
+                @endif
+                @if (Session::has('fail'))
+                     <script>
+                        alert('Xóa bản ghi thất bại');
+                    </script>
+                @endif
+            </div>
+
             <div class="block-content ">
                 <!-- DataTables init on table by adding .js-dataTable-full class, functionality is initialized in js/pages/tables_datatables.js -->
                 <div class="table-responsive">
@@ -117,9 +136,9 @@
                             </tr>
                         </thead>
                         <tbody>
-                            @foreach ($debts as $debt)
+                            @foreach ($debts as $index => $debt)
                                 <tr>
-                                    <td class="text-center">{{ $debt->id }}</td>
+                                    <td class="text-center">{{ number_format($index + 1) }}</td>
                                     <td class="">
                                         {{ $debt->customer->name }}
                                     </td>
@@ -127,12 +146,13 @@
                                         {{ $debt->product_name }}
                                     </td>
                                     <td>
-                                        {{ $debt->total_price }}
+                                        {{ number_format($debt->total_price)." VNĐ" }}
                                     </td>
                                     <td>
+                                        {{-- {{$debt->pay_type}} --}}
                                         @if($debt->pay_type  == '0') Trọn gói @endif
-                                        @if($debt->pay_type  == '1') Theo quý @endif
-                                        @if($debt->pay_type  == '2') Theo tháng @endif
+                                        @if($debt->pay_type  == '1') Theo tháng @endif
+                                        @if($debt->pay_type  == '2') Theo quý @endif
                                         @if($debt->pay_type  == '3') Theo năm @endif
                                     </td>
                                     <td>
@@ -148,7 +168,6 @@
                                         {{ $debt->status == "0" ? "Đóng" : "Mở" }}
                                     </td>
                                     <td>
-
                                             <a class="dt-button buttons-copy btn btn-html5 btn-sm btn-primary table-btn"
                                                 href="{{ route('debt.edit', $debt->id) }}">
                                                 <i class="fas fa-pen"></i>
@@ -157,7 +176,8 @@
                                                 @csrf
                                                 @method("DELETE")
                                                 <button style="margin-top: 5px" type="submit"
-                                                    class="dt-button buttons-copy btn btn-html5 btn-sm btn-danger table-btn">
+                                                    class="dt-button buttons-copy btn btn-html5 btn-sm btn-danger table-btn"
+                                                    onclick="return confirm('bạn chắc chắn muốn xóa bản ghi này')">
                                                     <i class="fas fa-trash"></i>
                                                 </button>
                                             </form>

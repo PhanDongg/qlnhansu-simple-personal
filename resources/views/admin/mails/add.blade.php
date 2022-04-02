@@ -9,66 +9,52 @@
     <script src="{{ asset('js/plugins/datatables/buttons/buttons.html5.min.js') }}"></script>
     <script src="{{ asset('js/plugins/datatables/buttons/buttons.flash.min.js') }}"></script>
     <script src="{{ asset('js/plugins/datatables/buttons/buttons.colVis.min.js') }}"></script>
-
-
-
     <!-- Page JS Code -->
     <script src="{{ asset('js/pages/tables_datatables.js') }}"></script>
 
-    <script>
-          ClassicEditor
-            .create( document.querySelector( '#editor' ) )
-            .then (editor => {
-                console.log( 'Editor was initialized', editor );
-                contentEditor = editor;
-            } )
-            .catch( error => {
-                console.error( error );
-            } );
+    <script type="text/javascript">
 
-                $(document).ready(function () {
-                    const content =  contentEditor.getData()
-                    console.log(content)
-                });
-
-                $('#send').click(function (e) {
-                var _token =  document.querySelector('input[name="_token"]').value
-                console.log(_token)
-                var title =  document.querySelector('#title').value
+        $(function () {
+            $('#send').click(function (e) {
+                e.preventDefault();
+                var token = $('input[name="_token"]').val()
+                var title = $('#title').val()
+                var recipients = $('#recipients').val()
+                var content = editor.getData();
+                console.log(token)
                 console.log(title)
-                var recipients =  document.querySelector('#recipients').value
                 console.log(recipients)
-                const content =  contentEditor.getData()
                 console.log(content)
-                console.log(_token)
 
                 if(title == "") {
-                    alert('Hãy nhập tiêu đề')
-                }
-                else {
-                    $.ajax({
-                        headers: {
-                        'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
-                        },
-                        url : '{{ route('sendAndSave') }}',
-                        type : 'POST',
-
-                        dataType:'text',
-                        data : {
-                            _token: _token,
-                            title : title,
-                            content: content,
-                            recipients : recipients
-                        },
-                        success : function (response){
-                            alert('Gửi thành công!')
+                            alert('Hãy nhập tiêu đề')
                         }
-                    });
-                }
-            })
+                        else {
+                            $.ajax({
+                                headers: {
+                                'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
+                                },
+                                url : '{{ route('sendAndSave') }}',
+                                type : 'POST',
 
-
+                                dataType:'text',
+                                data : {
+                                    _token: token,
+                                    title : title,
+                                    content: content,
+                                    recipients : recipients
+                                },
+                                success : function (response){
+                                    alert('Gửi thành công!')
+                                }
+                            });
+                        }
+            });
+        });
     </script>
+
+
+
 @endsection
 @section('content')
     <div class="bg-body-light">
@@ -77,12 +63,21 @@
                 <h1 class="flex-sm-fill h3 my-2">
                     Tạo E-mail
                 </h1>
+                  <a class="dt-button buttons-copy btn btn-html5 btn-sm btn-primary"
+                href="{{ route('mail.index') }}">
+                Trở về trang chủ
+                <i class="fas fa-undo"></i>
+                </a>
             </div>
             @if (Session::has('success'))
-                <h3 style="color: blue; font-size: 15px !important;">{{ Session::get('success') }}</h3>
+                <script>
+                    alert('Tạo E-mail thành công');
+                </>
             @endif
             @if (Session::has('fail'))
-                <h3 style="color: red; font-size: 15px !important;">{{ Session::get('fail') }}</h3>
+                <script>
+                    alert('Tạo E-mail thất bại');
+                </scrit>
             @endif
         </div>
 
@@ -104,9 +99,21 @@
 
                             <div class="form-group">
                                 <label for="exampleInputEmail1" class="form-label">Nội dung </label>
-                                <textarea name="content" class="" id="editor">
+                             <textarea name="content" class="" id="js-ckeditor">
                                     &lt;p&gt;&lt;/p&gt;
                                 </textarea>
+                                <script type="text/javascript">
+
+                                    var editor = CKEDITOR.replace('js-ckeditor', {
+                                    filebrowserBrowseUrl: '/ckfinder/ckfinder.html',
+                                    filebrowserImageBrowseUrl: '/ckfinder/ckfinder.html?Type=Images',
+                                    filebrowserUploadUrl: '/ckfinder/core/connector/php/connector.php?command=QuickUpload&type=Files',
+                                    filebrowserImageUploadUrl: '/ckfinder/core/connector/php/connector.php?command=QuickUpload&type=Images',
+                                    filebrowserWindowWidth : '1000',
+                                    filebrowserWindowHeight : '700'
+                                    })
+
+                                </script>
                             </div>
 
                             <div class="form-group">
@@ -122,7 +129,7 @@
                     </div>
                     <div class="row items-push">
                         <div class="col-lg-7 offset-lg-4">
-                            <a id="send" class="btn btn-alt-primary">Gửi</a>
+                            <div id="send" class="btn btn-alt-primary">Gửi</div>
                             <button type="submit" class="btn btn-alt-success">Lưu lại</button>
                         </div>
                     </div>

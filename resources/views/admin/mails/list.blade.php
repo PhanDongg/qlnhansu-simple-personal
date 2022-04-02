@@ -43,6 +43,7 @@
                                     <div class="form-group">
                                         <label for="">Tiêu đề</label><br>
                                         <input type="text" class="orderby form-control" name="search_title"
+                                         value="{{ old('search_title',request()->search_title) }}"
                                             placeholder="Nhập tiêu đề thông báo">
                                     </div>
                                 </div>
@@ -51,9 +52,9 @@
                                     <div class="form-group">
                                         <label for="">Đối tượng nhận mail</label><br>
                                         <select name="search_recipients" class="orderby form-control" style="height: auto">
-                                            <option value="">Tất cả</option>
-                                            <option value="0">Trong nước</option>
-                                            <option value="1">Quốc tế</option>
+                                            <option @if( old('search_recipients',request()->search_recipients) == null) selected @endif value="">Tất cả</option>
+                                            <option @if( old('search_recipients',request()->search_recipients) != null && old('search_recipients',request()->search_recipients) == 0) selected @endif value="0">Trong nước</option>
+                                            <option @if(old('search_recipients',request()->search_recipients) == 1) selected @endif value="1">Quốc tế</option>
                                         </select>
                                     </div>
                                 </div>
@@ -76,12 +77,16 @@
             </div>
             {{-- SEARCH FORM END --}}
 
-            <div class="col-xs-6 col-sm-6 col-md-6 col-lg-6" style="padding: 0px 20px">
+             <div class="col-xs-6 col-sm-6 col-md-6 col-lg-6" style="padding: 0px 20px">
                 @if (Session::has('success'))
-                    <h3 style="color: blue; font-size: 15px !important;">{{ Session::get('success') }}</h3>
+                    <script>
+                        alert('Xóa bản ghi thành công');
+                    </script>
                 @endif
                 @if (Session::has('fail'))
-                    <h3 style="color: red; font-size: 15px !important;">{{ Session::get('fail') }}</h3>
+                     <script>
+                        alert('Xóa bản ghi thất bại');
+                    </script>
                 @endif
             </div>
 
@@ -98,9 +103,9 @@
                             </tr>
                         </thead>
                         <tbody>
-                            @foreach ($mails as $mail)
+                            @foreach ($mails as $index => $mail)
                                 <tr>
-                                    <td class="text-center">{{ $mail->id }}</td>
+                                    <td class="text-center">{{ number_format($index + 1) }}</td>
                                     <td class="">
                                         {{ $mail->title }}
                                     </td>
@@ -123,7 +128,8 @@
                                             @csrf
                                             @method("DELETE")
                                             <button type="submit"
-                                                class="dt-button buttons-copy btn btn-html5 btn-sm btn-danger">
+                                                class="dt-button buttons-copy btn btn-html5 btn-sm btn-danger"
+                                                onclick="return confirm('bạn chắc chắn muốn xóa bản ghi này')">
                                                 <i class="fas fa-trash"></i>
                                             </button>
                                         </form>

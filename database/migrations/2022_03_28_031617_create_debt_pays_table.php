@@ -17,7 +17,7 @@ class CreateDebtPaysTable extends Migration
             $table->increments('id');
             $table->unsignedInteger('customer_id');
             $table->foreign('customer_id')->references('id')->on('customers');
-            $table->integer('money');
+            $table->float('money', 255);
             $table->integer('pay_type')->default(0);
             $table->date('pay_date');
             $table->string('note')->nullable();

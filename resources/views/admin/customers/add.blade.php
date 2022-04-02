@@ -7,12 +7,26 @@
                 <h1 class="flex-sm-fill h3 my-2">
                     Thêm khách hàng
                 </h1>
+                <a class="dt-button buttons-copy btn btn-html5 btn-sm btn-primary"
+                    href="{{ route('customer.index') }}">
+                    Trở về trang chủ
+                    <i class="fas fa-undo"></i>
+                </a>
             </div>
             @if (Session::has('success'))
-                <h3 style="color: blue; font-size: 15px !important;">{{ Session::get('success') }}</h3>
+                <script>
+                    alert('Thêm khách hàng thành công');
+                </script>
             @endif
-            @if (Session::has('fail'))
-                <h3 style="color: red; font-size: 15px !important;">{{ Session::get('fail') }}</h3>
+            @if (Session::has('eror'))
+                <script>
+                    alert('Thêm khách hàng thất bại');
+                </script>
+            @endif
+            @if (Session::has('exits'))
+                <script>
+                    alert('Bản ghi này đã tồn tại');
+                </script>
             @endif
         </div>
 
@@ -54,6 +68,11 @@
                                 <label for="example-email-input">Email <span class="text-danger">*</span></label>
                                 <input type="email" class="form-control @error('email') is-invalid @enderror"
                                     id="example-email-input" name="email" placeholder="Email" value="{{ old('email') }}">
+                                    @error('email')
+                                    <span class="invalid-feedback">
+                                        <strong>{{ $message }}</strong>
+                                    </span>
+                                @enderror
                             </div>
 
                             <div class="form-group">
@@ -79,8 +98,7 @@
                                 <label>Khách hàng tiềm năng</label>
                                 <div class="custom-control custom-switch custom-control-lg mb-2">
 
-                                <select name="potential" tabindex="5" class="form-control" required value="{{ old('') }}"
-                                id="">
+                                <select name="potential" tabindex="5" class="form-control" required>
                                 <option value="1">Có</option>
                                 <option value="0">Không</option>
                                 </select>
@@ -100,6 +118,7 @@
                                     </span>
                                 @enderror
                             </div>
+
                         </div>
                     </div>
                     <div class="row items-push">
