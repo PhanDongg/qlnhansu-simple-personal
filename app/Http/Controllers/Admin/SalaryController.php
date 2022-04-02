@@ -235,9 +235,10 @@ class SalaryController extends Controller
                 $subsidy  = str_replace(',', '', $diary->subsidy);
                 $number_working_day = isset($number_working_days['number_working_day'])?$number_working_days['number_working_day']:0;
                 $number_break_day = isset($number_working_days['number_break_day'])?$number_working_days['number_break_day']:0;
-                $total_salary_l1[$i]['month_salary'] = (($month_salary)/$work_day)* ($number_working_day - $number_break_day);
-                $total_salary_l1[$i]['subsidy'] = (($subsidy)/$work_day)* ($number_working_day - $number_break_day);
-                $total_salary_l1[$i]['note'] = "<p>L1{$i}: Tính cho ($number_working_day - $number_break_day) trên tổng $work_day ngày làm việc. $diary->month_salary</p>";
+                $total_actual_working_days = $number_working_day - $number_break_day;
+                $total_salary_l1[$i]['month_salary'] = (($month_salary)/$work_day)* $total_actual_working_days;
+                $total_salary_l1[$i]['subsidy'] = (($subsidy)/$work_day)* $total_actual_working_days;
+                $total_salary_l1[$i]['note'] = "<p>L1{$i}: Tính cho $total_actual_working_days trên tổng $work_day ngày làm việc. $diary->month_salary</p>";
                 $insurance  = str_replace(',', '', $diary->insurance);
                 $union_fund  = str_replace(',', '', $diary->union_fund);
                 $salary_last_year  = str_replace(',', '', $diary->salary_last_year);
@@ -258,7 +259,7 @@ class SalaryController extends Controller
             }
             $total_salary = $month_salary + $total_subsidy;
 
-            $received_salary = ($total_salary +$total_subsidy+ $leave_salary + $overtime_pay + $project_manager_salary+$bonus_work_result) - ($insurance  + $union_fund) - $improvised;
+            $received_salary = ($total_salary + $leave_salary + $overtime_pay + $project_manager_salary+$bonus_work_result) - ($insurance  + $union_fund) - $improvised;
             $received_salary = number_format($received_salary, 0, '.', ',');
 
             $data = array();
@@ -374,10 +375,11 @@ class SalaryController extends Controller
                 $subsidy  = str_replace(',', '', $diary->subsidy);
                 $number_working_day = isset($number_working_days['number_working_day'])?$number_working_days['number_working_day']:0;
                 $number_break_day = isset($number_working_days['number_break_day'])?$number_working_days['number_break_day']:0;
-                $numberWork = $number_working_day - $number_break_day;
-                $total_salary_l1[$i]['month_salary'] = (($month_salary)/$work_day)* ($number_working_day - $number_break_day);
-                $total_salary_l1[$i]['subsidy'] = (($subsidy)/$work_day)* ($number_working_day - $number_break_day);
-                $total_salary_l1[$i]['note'] = "<p>L1{$i}: Tính cho $numberWork trên tổng $work_day ngày làm việc với mức lương: $diary->month_salary/tháng</p>";
+                //$numberWork = $number_working_day - $number_break_day;
+                $total_actual_working_days = $number_working_day - $number_break_day;
+                $total_salary_l1[$i]['month_salary'] = ($month_salary/$work_day)* $total_actual_working_days;
+                $total_salary_l1[$i]['subsidy'] = ($subsidy/$work_day)* $total_actual_working_days;
+                $total_salary_l1[$i]['note'] = "<p>L1{$i}: Tính cho $total_actual_working_days trên tổng $work_day ngày làm việc với mức lương: $diary->month_salary/tháng</p>";
                 $insurance  = str_replace(',', '', $diary->insurance);
                 $union_fund  = str_replace(',', '', $diary->union_fund);
                 $salary_last_year  = str_replace(',', '', $diary->salary_last_year);
@@ -397,7 +399,7 @@ class SalaryController extends Controller
             }
             $total_salary = $month_salary + $total_subsidy;
 
-            $received_salary = ($total_salary +$total_subsidy+ $leave_salary + $overtime_pay + $project_manager_salary+$bonus_work_result) - ($insurance  + $union_fund) - $improvised;
+            $received_salary = ($total_salary + $leave_salary + $overtime_pay + $project_manager_salary+$bonus_work_result) - ($insurance  + $union_fund) - $improvised;
             $received_salary = number_format($received_salary, 0, '.', ',');
 
             $data = array();

@@ -26,6 +26,11 @@
                 numeral: true,
                 numeralThousandsGroupStyle: 'thousand'
             });
+            new Cleave('#bonus_work_result', {
+                numeral: true,
+                numeralThousandsGroupStyle: 'thousand'
+            });
+            
             loadEmployees();
 
             $('#month').change(function() {
@@ -172,7 +177,7 @@
                     </div>
                     <div class="mb-3 col-lg-6">
                         <label for="exampleInputEmail1" class="form-label">Lương quản lý dự án tháng <span
-                                id="month-1"></span>(Lh)</label>
+                                id="month-1"></span>(Lh) - (VNĐ)</label>
                         <input type="text" class="form-control" tabindex="6" name="project_manager_salary"
                             id="project_manager_salary" required value="0" aria-de scribedby="emailHelp">
                     </div>
@@ -185,7 +190,7 @@
                         </select>
                     </div>
                     <div class="mb-3 col-lg-6">
-                        <label for="exampleInputEmail1" class="form-label">Lương làm thêm giờ (Lt)</label>
+                        <label for="exampleInputEmail1" class="form-label">Lương làm thêm giờ (Lt) - (VNĐ)</label>
                         <input type="text" tabindex="7" class="form-control" name="overtime_pay" id="overtime_pay"
                             required value="0" aria-describedby="emailHelp">
                     </div>
@@ -195,7 +200,7 @@
                             value="" aria-describedby="emailHelp">
                     </div>
                     <div class="mb-3 col-lg-6">
-                        <label for="exampleInputEmail1" class="form-label">Thưởng kết quả làm việc của kỳ trước(Th)</label>
+                        <label for="exampleInputEmail1" class="form-label">Thưởng kết quả làm việc của kỳ trước(Th) - (VNĐ)</label>
                         <input type="text" class="form-control" tabindex="6" name="bonus_work_result"
                             id="bonus_work_result" required value="0" aria-describedby="emailHelp">
                     </div>
@@ -219,7 +224,7 @@
                     </div>
                     <div class="mb-3 col-lg-6">
                         <label for="exampleInputEmail1" class="form-label">Ngày duyệt</label>
-                        <input type="date" tabindex="4" class="form-control" name="approval_date" required
+                        <input type="date" tabindex="4" class="form-control" name="approval_date"
                             value="" aria-describedby="emailHelp">
                     </div>
                     <div class="col-lg-12">
