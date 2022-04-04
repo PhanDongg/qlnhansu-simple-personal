@@ -59,7 +59,7 @@
                                                 {{csrf_field()}}
                                                 <div class="py-3">
                                                     <div class="form-group">
-                                                        <input type="text" class="form-control form-control-alt form-control-lg @error('username') is-invalid @enderror" id="login-username" name="username" placeholder="Username" />
+                                                        <input type="text" class="form-control form-control-alt form-control-lg @error('username') is-invalid @enderror" id="login-username" name="username" placeholder="Tài khoản" />
                                                          @error('username')
                                                             <span class="invalid-feedback">
                                                                 <strong></strong>
@@ -67,7 +67,7 @@
                                                         @enderror
                                                     </div>
                                                     <div class="form-group">
-                                                        <input type="password" class="form-control form-control-alt form-control-lg @error('password') is-invalid @enderror" id="login-password" name="password" placeholder="Password" />
+                                                        <input type="password" class="form-control form-control-alt form-control-lg @error('password') is-invalid @enderror" id="login-password" name="password" placeholder="Mật khẩu" />
                                                     </div>
                                                     @error('password')
                                                             <span class="invalid-feedback">

@@ -6,18 +6,14 @@
 @endsection
 @section('js_after')
     <!-- Page JS Code -->
-    <script src="{{ asset('js/pages/tables_datatables.js') }}"></script>
-    <script type="text/javascript">
-        $(document).ready(function() {
-
-        });
-    </script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/sweetalert/2.1.0/sweetalert.min.js"></script>
 @endsection
 
 @section('content')
     <?php
     use Carbon\Carbon;
     ?>
+    @include('sweetalert::alert')
     <!-- Hero -->
     <div class="bg-body-light">
         <div class="content content-full">
@@ -78,26 +74,27 @@
                     </form>
                 </div>
             </div>
-            <div class="row" style="padding: 10px 20px">
-                <div class="col-xs-3 col-sm-3 col-md-3 col-lg-3" style="padding: 0px 20px">
+            <div class="row system-diary-list" style="padding: 10px 0px">
+                <div class="col-xs-3 col-sm-3 col-md-3 col-lg-3 system-diary-item">
+                    <div class="system-diary-title"></div>
+                    <h3 style="color: blue; font-size: 15px !important;"> Tổng số ngày được nghỉ phép: ({{ $offDay }})
+                    </h3>
+                </div>
+                <div class="col-xs-3 col-sm-3 col-md-3 col-lg-3 system-diary-item ">
+                    <div class="text-warning system-diary-title" >Tổng hợp nghỉ năm
+                        [{{ $break_year }}]</div>
+                    <h3 style="color: blue; font-size: 15px !important;"> Tổng số ngày nghỉ thường:
+                        ({{ $countDay }})</h3>
+                </div>
+                <div class="col-xs-3 col-sm-3 col-md-3 col-lg-3 system-diary-item" >
+                    <div class="system-diary-title"></div>
+                    <h3 style="color: blue; font-size: 15px !important;"> Tổng số ngày nghỉ thai sản:
+                        ({{ $countMaternity }})</h3>
 
-                        <h3 style="color: blue; font-size: 15px !important;"> Tổng số ngày được nghỉ phép: ({{ $offDay }})</h3>
-
                 </div>
-                <div class="col-xs-3 col-sm-3 col-md-3 col-lg-3" style="padding: 0px 20px">
-                    @if (request()->input())
-                        <h3 style="color: blue; font-size: 15px !important;"> Tổng số ngày nghỉ thường: ({{ $countDay }})</h3>
-                    @endif
-                </div>
-                <div class="col-xs-3 col-sm-3 col-md-3 col-lg-3" style="padding: 0px 20px">
-                    @if (request()->input())
-                        <h3 style="color: blue; font-size: 15px !important;"> Tổng số ngày nghỉ thai sản: ({{ $countMaternity }})</h3>
-                    @endif
-                </div>
-                <div class="col-xs-3 col-sm-3 col-md-3 col-lg-3" style="padding: 0px 20px">
-                    @if (request()->input())
-                        <h3 style="color: blue; font-size: 15px !important;"> Nghỉ vượt phép: ({{ $extraLeave }})</h3>
-                    @endif
+                <div class="col-xs-3 col-sm-3 col-md-3 col-lg-3 system-diary-item" >
+                    <div class="system-diary-title"></div>
+                    <h3 style="color: blue; font-size: 15px !important;"> Nghỉ vượt phép: ({{ $extraLeave }})</h3>
                 </div>
             </div>
             <div class="block-content ">

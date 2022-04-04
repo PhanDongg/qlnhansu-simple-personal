@@ -131,4 +131,23 @@
     height: 34px;
 }
 
+.system-diary-list {
+    border: 2px solid #333333;
+    margin: 20px !important;
+}
+
+.system-diary-title {
+    height: 27px;
+    line-height: 27px;
+    margin-bottom: 6px;
+    font-size: 18px;
+    font-weight: 500
+}
+
+.system-diary-item {
+    padding: 0px 20px;
+    align-items: center;
+    text-align: center;
+}
+
 /*# sourceMappingURL=styles.css.map */
