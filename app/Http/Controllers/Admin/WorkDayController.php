@@ -120,8 +120,13 @@ class WorkDayController extends Controller
 
                 // Số ngày tuần 1 tháng mới
                 $number_new_month =  round($end_date - strtotime($first_day_new_month)) / 86400;
-                $data = [
-                     [
+
+                if($number_new_month > 6 || $number_old_month > 6 ) {
+                    return redirect()->back()->with('error', 'Vượt quá 7 ngày / tuần');
+                }
+                else {
+                    $data = [
+                        [
                         'week' => $request->week,
                         'month' => $request->month,
                         'year' => $request->year,
@@ -150,6 +155,7 @@ class WorkDayController extends Controller
                 else{
                     return redirect()->back()->with('error', 'Tạo không thành công');
                 }
+               }
 
             }
             else {
@@ -171,36 +177,43 @@ class WorkDayController extends Controller
 
                 // Số ngày tuần 1 tháng mới
                 $number_new_month =  round($end_date - strtotime($first_day_new_month)) / 86400;
-                $data = [
-                     [
-                        'week' => $request->week,
-                        'month' => $request->month,
-                        'year' => $request->year,
-                        'applicable_date' => $request->applicable_date,
-                        'end_date' => $last_day_old_month,
-                        'number_day' =>  $number_old_month + 1,
-                    ],
-                    [
-                        'week' => 1,
-                        'month' => $newMonth,
-                        'year' => $request->year,
-                        'applicable_date' => $first_day_new_month,
-                        'end_date' => $request->end_date,
-                        'number_day' =>   $number_new_month + 1,
-                    ],
-                ];
 
-                foreach($data as $dt) {
-                    $data = json_decode(json_encode($dt), true);
-                    $workday =  WorkDay::create($dt);
+                if($number_new_month || 6 or $number_old_month > 6 ) {
+                    return redirect()->back()->with('error', 'Vượt quá 7 ngày / tuần');
+                }
+                else {
+                    $data = [
+                        [
+                           'week' => $request->week,
+                           'month' => $request->month,
+                           'year' => $request->year,
+                           'applicable_date' => $request->applicable_date,
+                           'end_date' => $last_day_old_month,
+                           'number_day' =>  $number_old_month + 1,
+                       ],
+                       [
+                           'week' => 1,
+                           'month' => $newMonth,
+                           'year' => $request->year,
+                           'applicable_date' => $first_day_new_month,
+                           'end_date' => $request->end_date,
+                           'number_day' =>   $number_new_month + 1,
+                       ],
+                   ];
+
+                   foreach($data as $dt) {
+                       $data = json_decode(json_encode($dt), true);
+                       $workday =  WorkDay::create($dt);
+                   }
+
+                   if($workday) {
+                       return redirect()->back()->with('success', 'Dữ liệu vừa nhập vào đã được tách ra thành 2 tuần');
+                   }
+                   else{
+                       return redirect()->back()->with('error', 'Tạo không thành công');
+                   }
                 }
 
-                if($workday) {
-                    return redirect()->back()->with('success', 'Dữ liệu vừa nhập vào đã được tách ra thành 2 tuần');
-                }
-                else{
-                    return redirect()->back()->with('error', 'Tạo không thành công');
-                }
             }
         }
         else {
@@ -214,12 +227,17 @@ class WorkDayController extends Controller
             }
             else {
                 try {
-                    $workday = WorkDay::create($request->all());
-                    if($workday) {
-                        return redirect()->back()->with('success', 'Tạo thành công');
+                    if($request->number_day  > 7) {
+                        return redirect()->back()->with('error', 'Vượt quá 7 ngày / tuần');
                     }
-                    else{
-                        return redirect()->back()->with('error', 'Tạo không thành công');
+                    else {
+                        $workday = WorkDay::create($request->all());
+                        if($workday) {
+                            return redirect()->back()->with('success', 'Tạo thành công');
+                        }
+                        else{
+                            return redirect()->back()->with('error', 'Tạo không thành công');
+                        }
                     }
                 }
                 catch(\Exception $e) {

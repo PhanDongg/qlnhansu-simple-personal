@@ -67,7 +67,7 @@
                 <table class="table table-bordered table-striped table-vcenter js-dataTable-full">
                     <thead>
                         <tr>
-                            <th class="text-center">#</th>
+                            {{-- <th class="text-center">#</th> --}}
                             <th>Họ tên</th>
                             <th>Email</th>
                             <th>Số điện thoại</th>
@@ -79,7 +79,7 @@
                     <tbody>
                         @foreach ($users as $user)
                             <tr>
-                                <td class="text-center">{{ $user->id }}</td>
+                                {{-- <td class="text-center">{{ $user->id }}</td> --}}
                                 <td class="font-w600">
                                     <em class="text-muted">{{ $user->name }}</em>
                                 </td>

@@ -52,7 +52,7 @@
                 <table class="table table-bordered table-striped table-vcenter ">
                     <thead>
                         <tr>
-                            <th class="text-center">#</th>
+                            {{-- <th class="text-center">#</th> --}}
                             <th class="d-none d-sm-table-cell">Nhân viên</th>
                             <th>Lương tháng</th>
                             <th>Trợ cấp quản lý</th>
@@ -67,8 +67,8 @@
                     </thead>
                     <tbody>
                         @foreach ($diary as $dry)
-                            <tr>
-                                <td class="text-center">{{ $dry->id }}</td>
+                            <tr >
+                                {{-- <td class="text-center">{{ $dry->id }}</td> --}}
                                 <td class="">
                                     <em class="text-muted">{{ $dry->employee->name }}</em>
                                 </td>

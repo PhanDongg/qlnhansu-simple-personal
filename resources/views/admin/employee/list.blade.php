@@ -81,8 +81,8 @@
                 <table class="table table-bordered table-striped table-vcenter ">
                     <thead>
                         <tr>
-                            <th class="text-center">#</th>
-                            <th>Họ tên</th>
+                            {{-- <th class="text-center">#</th> --}}
+                            <th width="10%">Họ tên</th>
                             <th style="width: 100px">Chức vụ</th>
                             <th>Số điện thoại</th>
                             <th>Ngày sinh</th>
@@ -101,7 +101,7 @@
                     <tbody>
                         @foreach ($listsStaff as $ls)
                             <tr>
-                                <td class="text-center">{{ $ls->id }}</td>
+                                {{-- <td class="text-center">{{ $ls->id }}</td> --}}
                                 <td class="">
                                     {{ $ls->name }}
                                 </td>

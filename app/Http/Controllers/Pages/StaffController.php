@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\Pages;
 
 use App\Http\Controllers\Controller;
+use App\Models\Diary;
 use App\Models\Employee;
 use App\Models\Salary;
 use Carbon\Carbon;
@@ -44,8 +45,7 @@ class StaffController extends Controller
         $data = Auth::guard('employee')->user();
 
         // Tổng ngày nghỉ phép của năm
-        $employee = Employee::findOrFail($data->id)->diary()->orderby('applicable_date', 'desc')->first();
-        dd($employee);
+        $employee = Employee::findOrFail($data->id)->diary()->where('applicable_date','<=', now())->orderby('applicable_date', 'desc')->first();
         $offDay = $employee->number_days_leave ;
 
         if($request->input()) {
