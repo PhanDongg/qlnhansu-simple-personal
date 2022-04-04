@@ -126,7 +126,9 @@
                                 <th class="text-center">#</th>
                                 <th>Tên khách hàng</th>
                                 <th>Tên mặt hàng</th>
-                                <th>Tổng số tiền</th>
+                                <th>Tổng số tiền nợ</th>
+                                <th>Số tiền đã trả</th>
+                                <th>Trạng thái trả</th>
                                 <th>Hình thức thanh toán</th>
                                 <th>Ngày mua</th>
                                 <th>Ngày kết thúc</th>
@@ -142,11 +144,17 @@
                                     <td class="">
                                         {{ $debt->customer->name }}
                                     </td>
+                                    <td>
+                                        {{ number_format($debt->total_price)." VNĐ" }}
+                                    </td>
                                     <td class="d-none d-sm-table-cell">
                                         {{ $debt->product_name }}
                                     </td>
                                     <td>
-                                        {{ number_format($debt->total_price)." VNĐ" }}
+                                        {{ number_format($debt->payment). " VNĐ" }}
+                                    </td>
+                                    <td>
+                                        {!! $debt->paid == 0 ? '<span class="badge badge-warning"> Chưa hoàn thành</span>' : '<span class="badge badge-success"> Đã hoàn thành</span>' !!}
                                     </td>
                                     <td>
                                         {{-- {{$debt->pay_type}} --}}
@@ -168,22 +176,24 @@
                                         {{ $debt->status == "0" ? "Đóng" : "Mở" }}
                                     </td>
                                     <td>
-                                            <a class="dt-button buttons-copy btn btn-html5 btn-sm btn-primary table-btn"
-                                                href="{{ route('debt.edit', $debt->id) }}">
-                                                <i class="fas fa-pen"></i>
-                                            </a>
-                                            <form action="{{ route('debt.destroy', $debt->id) }}" method="post">
-                                                @csrf
-                                                @method("DELETE")
-                                                <button style="margin-top: 5px" type="submit"
-                                                    class="dt-button buttons-copy btn btn-html5 btn-sm btn-danger table-btn"
-                                                    onclick="return confirm('bạn chắc chắn muốn xóa bản ghi này')">
-                                                    <i class="fas fa-trash"></i>
-                                                </button>
-                                            </form>
-
+                                        <a class="dt-button buttons-copy btn btn-html5 btn-sm btn-primary table-btn"
+                                            href="{{ route('debt.edit', $debt->id) }}">
+                                            <i class="fas fa-pen"></i>
+                                        </a>
+                                        <a class="dt-button buttons-copy btn btn-html5 btn-sm btn-warning table-btn"
+                                            href="{{ route('payment.show', $debt->id) }}" title="details">
+                                            <i class="fas fa-info-circle"></i>
+                                        </a>
+                                        <form action="{{ route('debt.destroy', $debt->id) }}" method="post">
+                                            @csrf
+                                            @method("DELETE")
+                                            <button style="margin-top: 5px" type="submit"
+                                                class="dt-button buttons-copy btn btn-html5 btn-sm btn-danger table-btn"
+                                                onclick="return confirm('bạn chắc chắn muốn xóa bản ghi này')">
+                                                <i class="fas fa-trash"></i>
+                                            </button>
+                                        </form>
                                     </td>
-
                                 </tr>
                             @endforeach
                         </tbody>
@@ -195,7 +205,7 @@
                 </ul>
                 </nav>
             </div>
-            {{ $debts->links() }}
+
         </div>
         <!-- END Dynamic Table Full -->
 

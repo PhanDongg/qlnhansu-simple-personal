@@ -15,6 +15,11 @@ class Debt extends Model
         return $this->belongsTo('App\Models\Customer');
     }
 
+    public function debtPaymentLogProduct()
+    {
+        return $this->hasMany('App\Models\DebtPaymentLogProduct');
+    }
+
     protected $fillable = [
         'customer_id',
         'product_name',

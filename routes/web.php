@@ -17,6 +17,8 @@ use App\Http\Controllers\PDFController;
 use App\Http\Controllers\Admin\UserController;
 use App\Http\Controllers\Admin\WorkDayController;
 use App\Http\Controllers\DebtPayController;
+use App\Http\Controllers\DebtPaymentLogProduct;
+use App\Http\Controllers\DebtPaymentLogProductController;
 use App\Http\Controllers\EmailController;
 use App\Http\Requests\DebtPayRequest;
 use App\Models\Salary;
@@ -63,8 +65,10 @@ Route::group(['prefix' => 'admin'], function () {
         Route::resource('debt', DebtController::class);
         Route::resource('mail', EmailController::class);
         Route::resource('debt-pay', DebtPayController::class);
+        Route::resource('payment', DebtPaymentLogProductController::class);
         Route::group(['prefix' => 'debt-pay'], function (): void {
             Route::post('/quick-search', [DebtPayController::class, 'searchAjax'])->name('searchAjax');
+            Route::get('/accept/{id}', [DebtPayController::class, 'quickUpdate'])->name('quickUpdate');
         });
         Route::post('send-and-save', [SendMailController::class, 'sendAndSave'])->name('sendAndSave');
         Route::post('send-old-mail/{id}', [SendMailController::class, 'sendOldMail'])->name('sendOldMail');

@@ -48,7 +48,6 @@ class DebtPayController extends Controller
 
         $search_data = $search_data->orderBy('name')->paginate(10);
 
-        // dd($search_data);
         return view('admin.debt-pay.list')->with(['list_pay' => $search_data]);
     }
 
@@ -97,6 +96,20 @@ class DebtPayController extends Controller
             return Redirect()->back()->with('success', 'Cập nhật thành công');
         } else {
             return Redirect()->back()->with('fail', 'Cập nhật thất bại');
+        }
+    }
+
+    public function quickUpdate(Request $request)
+    {
+        // dd($request->id);
+        $pay = DebtPay::find($request->id);
+        $pay->status = '1';
+        $process = $pay->save();
+        if ($process) {
+
+            return Redirect()->back()->with('process-success', 'Duyệt thành công');
+        } else {
+            return Redirect()->back()->with('process_error', 'Duyệt thất bại');
         }
     }
 

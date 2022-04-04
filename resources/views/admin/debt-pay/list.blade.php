@@ -1,4 +1,3 @@
-
 @extends('layouts.backend')
 
 @section('css_before')
@@ -40,6 +39,7 @@
                 }, 300);
             });
         });
+
 
 
     </script>
@@ -129,9 +129,24 @@
                         alert('Xóa bản ghi thành công');
                     </script>
                 @endif
-                @if (Session::has('fail'))
+                @if (Session::has('error'))
                      <script>
                         alert('Xóa bản ghi thất bại');
+                    </script>
+                @endif
+                @if (Session::has('process-success'))
+                    <script>
+                        alert('Duyệt thành công');
+                    </script>
+                @endif
+                @if (Session::has('process-error'))
+                     <script>
+                        alert('Duyệt thất bại');
+                    </script>
+                @endif
+                @if (Session::has('shared'))
+                    <script>
+                        alert('Phân bổ thành công');
                     </script>
                 @endif
             </div>
@@ -145,6 +160,7 @@
                                 <th class="text-center">#</th>
                                 <th>Tên khách hàng</th>
                                 <th>Số tiền</th>
+                                <th>Đã phân bổ</th>
                                 <th>Hình thức</th>
                                 <th>Ngày trả</th>
                                 <th>Ghi chú</th>
@@ -164,6 +180,9 @@
                                     <td class="d-none d-sm-table-cell">
                                       {{ number_format($pay->money) . " VND"}}
                                     </td>
+                                    <td class="d-none d-sm-table-cell">
+                                      {{ number_format($pay->total_share) . " VND"}}
+                                    </td>
                                     <td>
                                         {{ $pay->pay_type == 1 ? 'Trực tuyến' : 'Trực tiếp' }}
                                     </td>
@@ -178,16 +197,32 @@
                                     </td>
 
                                     <td>
+                                        <a class="dt-button buttons-copy btn btn-html5 btn-sm btn-success"
+                                            href="{{ route('quickUpdate', $pay->id) }}" title="Duyệt">
+                                            <i class="fas fa-check"></i>
+                                        </a>
+
+                                        @if($pay->status == 1 && $pay->money != 0 )
+
+                                          <form action="{{route('payment.store', ['debt_pay_id'=> $pay->id, 'customer_id'=> $pay->customer_id] )}}" method="POST">
+                                            @csrf
+                                            <button class="dt-button buttons-copy btn btn-html5 btn-sm btn-warning" title="Phân bổ">
+                                                <i class="fas fa-share-alt"></i>
+                                            </button>
+                                        </form>
+                                        @endif
+
                                         <a class="dt-button buttons-copy btn btn-html5 btn-sm btn-primary"
-                                            href="{{ route('debt-pay.edit', $pay->id) }}">
+                                            href="{{ route('debt-pay.edit', $pay->id) }}"  title="Sửa">
                                            <i class="fas fa-pen"></i>
                                         </a>
+
                                         <form action="{{ route('debt-pay.destroy', $pay->id) }}" method="post">
                                             @csrf
                                             @method("DELETE")
                                             <button style="margin-top: 5px" type="submit"
                                                 class="dt-button buttons-copy btn btn-html5 btn-sm btn-danger"
-                                                onclick="return confirm('bạn chắc chắn muốn xóa bản ghi này')">
+                                                onclick="return confirm('bạn chắc chắn muốn xóa bản ghi này')" title="Xóa">
                                                 <i class="fas fa-trash"></i>
                                             </button>
                                         </form>

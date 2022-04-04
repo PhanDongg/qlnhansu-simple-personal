@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Http\Requests\DebtRequest;
 use App\Models\Customer;
 use App\Models\Debt;
+use App\Models\DebtPaymentLogProduct;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 
@@ -31,7 +32,8 @@ class DebtController extends Controller
         ->orderBy('id', 'desc')
         ->paginate(10); // Xử lý phân trang
         $customers = Customer::all();
-        return view('admin.debts.list')->with(['debts' => $debts, 'customers' => $customers]);
+        $payments = DebtPaymentLogProduct::all();
+        return view('admin.debts.list')->with(['debts' => $debts, 'customers' => $customers, 'payments' => $payments]);
     }
 
     public function create()
