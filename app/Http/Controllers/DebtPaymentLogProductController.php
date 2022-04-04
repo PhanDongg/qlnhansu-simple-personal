@@ -28,10 +28,12 @@ class DebtPaymentLogProductController extends Controller
         $records = Debt::where('customer_id', $request->customer_id)
             ->where('status', 1)
             ->where('paid', 0)
+            ->where('total_price', '>', 0)
             ->orderBy('start_date', 'desc')
             ->get();
         // lấy ra danh sách các bản ghi có id khách hàng bằng với id khách hàng đang trỏ tới
         // có trạng thái mở, trạng thái trả là "chưa"
+        // số nợ đang dương
         // và được sắp xếp theo ngày cũ đến mới
 
         if (count($records)) {
@@ -87,6 +89,7 @@ class DebtPaymentLogProductController extends Controller
             // cập nhật lại tổng số tiền đã được dùng để trả nợ
             return Redirect()->back()->with('shared', 'Phân bổ thành công');
         }
+
     }
 
     public function show($id)
