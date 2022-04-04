@@ -134,12 +134,12 @@
                         alert('Xóa bản ghi thất bại');
                     </script>
                 @endif
-                @if (Session::has('process-success'))
+                @if (Session::has('process_success'))
                     <script>
                         alert('Duyệt thành công');
                     </script>
                 @endif
-                @if (Session::has('process-error'))
+                @if (Session::has('process_error'))
                      <script>
                         alert('Duyệt thất bại');
                     </script>
@@ -147,6 +147,21 @@
                 @if (Session::has('shared'))
                     <script>
                         alert('Phân bổ thành công');
+                    </script>
+                @endif
+                @if (Session::has('shared_not'))
+                    <script>
+                        alert('Phân bổ thất bại');
+                    </script>
+                @endif
+                @if (Session::has('not_exist'))
+                    <script>
+                        alert('Các khoản nợ đã được thanh toán');
+                    </script>
+                @endif
+                @if (Session::has('exist'))
+                    <script>
+                        alert('Bản ghi này đang được sử dụng');
                     </script>
                 @endif
             </div>
@@ -181,7 +196,7 @@
                                       {{ number_format($pay->money) . " VND"}}
                                     </td>
                                     <td class="d-none d-sm-table-cell">
-                                      {{ number_format($pay->total_share) . " VND"}}
+                                      {{ number_format($pay->total_share) . " VND" }}
                                     </td>
                                     <td>
                                         {{ $pay->pay_type == 1 ? 'Trực tuyến' : 'Trực tiếp' }}
@@ -222,7 +237,7 @@
                                             @method("DELETE")
                                             <button style="margin-top: 5px" type="submit"
                                                 class="dt-button buttons-copy btn btn-html5 btn-sm btn-danger"
-                                                onclick="return confirm('bạn chắc chắn muốn xóa bản ghi này')" title="Xóa">
+                                                onclick="return confirm('Bạn chắc chắn muốn xóa bản ghi này')" title="Xóa">
                                                 <i class="fas fa-trash"></i>
                                             </button>
                                         </form>

@@ -115,6 +115,16 @@
                         alert('Xóa bản ghi thất bại');
                     </script>
                 @endif
+                @if (Session::has('exist'))
+                    <script>
+                         alert('Bản ghi này đang được sử dụng');
+                    </script>
+                @endif
+                @if (Session::has('not_exist'))
+                     <script>
+                        alert('Bản ghi không tồn tại');
+                    </script>
+                @endif
             </div>
 
             <div class="block-content ">
@@ -151,7 +161,7 @@
                                         {{ $debt->product_name }}
                                     </td>
                                     <td>
-                                        {{ number_format($debt->payment). " VNĐ" }}
+                                        {{ $debt->debtPaymentLogProduct->sum('money') }}
                                     </td>
                                     <td>
                                         {!! $debt->paid == 0 ? '<span class="badge badge-warning"> Chưa hoàn thành</span>' : '<span class="badge badge-success"> Đã hoàn thành</span>' !!}

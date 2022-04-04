@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Models\Customer;
 use App\Models\DebtPay;
+use App\Models\DebtPaymentLogProduct;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 
@@ -35,7 +36,6 @@ class DebtPayController extends Controller
             '=',
             'customer_id'
         );
-
         if ($customer_name) {
             $search_data = $search_data->where('name', 'like', "%$customer_name%");
         }
@@ -45,10 +45,8 @@ class DebtPayController extends Controller
         if ($pay_date != null) {
             $search_data = $search_data->where('pay_date', $pay_date);
         }
-
         $search_data = $search_data->orderBy('name')->paginate(10);
-
-        return view('admin.debt-pay.list')->with(['list_pay' => $search_data]);
+        return view('admin.debt-pay.list')->with(['list_pay' => $search_data, 'total_share' => 0]);
     }
 
     public function create()
@@ -107,19 +105,27 @@ class DebtPayController extends Controller
         $process = $pay->save();
         if ($process) {
 
-            return Redirect()->back()->with('process-success', 'Duyệt thành công');
+            return Redirect()->back()->with('process_success', 'Duyệt thành công');
         } else {
             return Redirect()->back()->with('process_error', 'Duyệt thất bại');
         }
     }
 
+    public function drop(Request $request)
+    {
+    }
+
     public function destroy($id)
     {
+        $exist = DebtPaymentLogProduct::where('debt_pay_id', $id)->get();
+        if (count($exist) > 0) {
+            return Redirect()->back()->with('exist', 'Bản ghi hiện đang được sử dụng');
+        }
         $pay = DebtPay::find($id)->delete();
         if ($pay) {
             return Redirect()->back()->with('success', 'Xóa thành công');
         } else {
-            return Redirect()->back()->with('fail', 'Xóa không thành công');
+            return Redirect()->back()->with('error', 'Xóa không thành công');
         }
     }
 }

@@ -33,7 +33,9 @@ class DebtController extends Controller
         ->paginate(10); // Xử lý phân trang
         $customers = Customer::all();
         $payments = DebtPaymentLogProduct::all();
+        // dd($debts->debtPaymentLogProduct);
         return view('admin.debts.list')->with(['debts' => $debts, 'customers' => $customers, 'payments' => $payments]);
+        //
     }
 
     public function create()
@@ -100,11 +102,16 @@ class DebtController extends Controller
 
     public function destroy($id)
     {
-        $debt = Debt::find($id)->delete();
-        if ($debt) {
-            return Redirect()->back()->with('success', 'Xóa thành công');
+        $exist = DebtPaymentLogProduct::where('debt_id', $id)->get();
+        if (count($exist) > 0) {
+            return Redirect()->back()->with('exist', 'Bản ghi này đang được sử dụng');
         } else {
-            return Redirect()->back()->with('fail', 'Xóa không thành công');
+            $debt = Debt::find($id)->delete();
+            if ($debt) {
+                return Redirect()->back()->with('success', 'Xóa thành công');
+            } else {
+                return Redirect()->back()->with('fail', 'Xóa không thành công');
+            }
         }
     }
 }

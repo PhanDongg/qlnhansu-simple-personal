@@ -73,6 +73,7 @@
                                 <th>Ngày mua</th>
                                 <th>Ngày trả</th>
                                 <th>Trạng thái trả</th>
+                                <th>Hành động</th>
                             </tr>
                         </thead>
                         <tbody>
@@ -111,17 +112,23 @@
                                     <td>
                                         {!! $payment->debt->status == 0 ? '<span class="badge badge-warning"> Chưa hoàn thành</span>' : '<span class="badge badge-success"> Đã hoàn thành</span>' !!}
                                     </td>
+                                    <td>
+                                         <form action="{{ route('payment.destroy', $payment->id) }}" method="post">
+                                            @csrf
+                                            @method("DELETE")
+                                            <button type="submit"
+                                                class="dt-button buttons-copy btn btn-html5 btn-sm btn-danger"
+                                                onclick="return confirm('bạn chắc chắn muốn xóa bản ghi này')">
+                                                <i class="fas fa-trash"></i>
+                                            </button>
+                                        </form>
+                                    </td>
 
                                 </tr>
                             @endforeach
                         </tbody>
                     </table>
                 </div>
-                <nav aria-label="Page navigation">
-                  <ul class="pagination modal-1">
-                    {!!$list_pays->render('vendor.pagination.bootstrap-4',['elements' => $list_pays])!!}
-                </ul>
-                </nav>
             </div>
         </div>
         <!-- END Dynamic Table Full -->
