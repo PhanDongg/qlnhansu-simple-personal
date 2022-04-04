@@ -313,7 +313,7 @@
                 {{ $i = 4 }}
                 @if ($project_manager_salary > 0)
                     <tr>
-                        <td width="auto" style="border: 1px solid #666666;">{{ $si }}</td>
+                        <td width="auto" style="border: 1px solid #666666;">{{ $i }}</td>
                         <td style="border: 1px solid #666666;">Lương quản lý dự án tháng
                             [<?php
                             if ($month == 1) {
@@ -351,7 +351,7 @@
                 @endif;
                 @if ($bonus_work_result > 0)
                     <tr>
-                        <td width="auto" style="border: 1px solid #666666;">{{ $si }}</td>
+                        <td width="auto" style="border: 1px solid #666666;">{{ $i }}</td>
                         <td style="border: 1px solid #666666;">Thưởng kết quả làm việc trong kỳ
                             làm việc trước (Th)
                         </td>
