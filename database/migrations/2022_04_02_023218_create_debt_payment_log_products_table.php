@@ -18,7 +18,7 @@ class CreateDebtPaymentLogProductsTable extends Migration
             $table->unsignedInteger('debt_id');
             $table->unsignedInteger('debt_pay_id');
             $table->date('date_log');
-            $table->float('money', 255);
+            $table->float('money',10,2);
             $table->foreign('debt_id')->references('id')->on('debts');
             $table->foreign('debt_pay_id')->references('id')->on('debt_pays');
             $table->timestamps();

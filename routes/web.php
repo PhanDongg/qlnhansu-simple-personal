@@ -129,8 +129,8 @@ Route::get('/login-employee',[LoginController::class, 'getLogin'])->name('nv.log
 Route::post('/login-employee',[LoginController::class, 'postLogin']);
 
 Route::group(['middleware' => 'employee'], function() {
-        // Đăng xuất hệ thống nhân viên
-        Route::get('logout-employee', [LoginController::class, 'logout'])->name('logout.employee');
+    // Đăng xuất hệ thống nhân viên
+    Route::get('logout-employee', [LoginController::class, 'logout'])->name('logout.employee');
     Route::get('view-salary', [StaffController::class, 'viewSalary'])->name('view.salary');
     Route::get('view-diary', [StaffController::class, 'viewDiary'])->name('view.diary');
     // Route::get('view-diary', [StaffController::class, 'viewDiary'])->name('view.diary');
@@ -161,4 +161,6 @@ Route::group(['middleware' => 'employee'], function() {
 Auth::routes();
 
 Route::get('/home', [App\Http\Controllers\HomeController::class, 'index'])->name('home');
+
+Route::get('/test',[App\Http\Controllers\DebtPaymentLogProductController::class, 'store']);
 
