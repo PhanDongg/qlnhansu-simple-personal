@@ -44,9 +44,9 @@
                 loadEmployees();
             });
 
-            $('#employee').click(function() {
-                loadEmployees();
-            });
+            // $('#employee').click(function() {
+            //     loadEmployees();
+            // });
 
             function loadEmployees() {
                 var applicable_date = $('#applicable_date').val();
@@ -78,6 +78,7 @@
 
 @section('content')
     <!-- Hero -->
+    @include('sweetalert::alert')
     <div class="bg-body-light">
         <div class="content content-full">
             <div class="d-flex flex-column flex-sm-row justify-content-sm-between align-items-sm-center">
@@ -85,14 +86,9 @@
                     Cập nhật nhật ký lương
                 </h1>
             </div>
-            <a href="{{ url('admin/diary') }}" style="text-decoration: revert">Black</a>
-            @if (Session::has('success'))
-                <h3 style="color: blue; font-size: 15px !important; text-align: center">{{ Session::get('success') }}
-                </h3>
-            @endif
-            @if (Session::has('errors'))
-                <h3 style="color: red; font-size: 15px !important;text-align: center">{{ Session::get('errors') }}</h3>
-            @endif
+            <a href="{{ url('admin/diary') }}" style="text-decoration: revert">
+                <i class="fas fa-caret-left"></i> Trở về
+            </a>
         </div>
     </div>
     <!-- END Hero -->
@@ -126,7 +122,7 @@
                                     <strong>{{ $errors->first('end_date') }}</strong>
                                 </span>
                             @endif
-                               
+
                             </div>
                         </div>
                     </div>
@@ -142,16 +138,15 @@
                                     <strong>{{ $errors->first('insurance') }}</strong>
                                 </span>
                             @endif
-                                
+
                             </div>
                         </div>
                     </div>
 
                     <div class="mb-3 col-lg-6">
                         <label for="" class="form-label">Nhân viên</label>
-                        <select name="nhanvien_id" tabindex="3" class="form-control" required
-                            value="{{ $diary->employee_id }}" id="employee">
-                            <option value="{{ $diary->employee_id }}">{{ $diary->employee->name }} </option>
+                        <select name="employee_id" tabindex="3" class="form-control" required  id="employee">
+                            <option value="{{old('employee_id',$diary->employee_id) }}" selected >{{ $diary->employee->name }} </option>
                         </select>
                         <div id="emailHelp" class="form-text"></div>
                     </div>
@@ -167,7 +162,7 @@
                                     <strong>{{ $errors->first('union_fund') }}</strong>
                                 </span>
                             @endif
-                                
+
                             </div>
                         </div>
                     </div>
@@ -181,7 +176,7 @@
                                     <strong>{{ $errors->first('month_salary') }}</strong>
                                 </span>
                             @endif
-                           
+
                         </div>
                     </div>
 
@@ -202,7 +197,7 @@
                                     <strong>{{ $errors->first('subsidy') }}</strong>
                                 </span>
                             @endif
-                           
+
                             </div>
                         </div>
                     </div>

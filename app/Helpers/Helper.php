@@ -14,6 +14,10 @@ class Helper
         <?php
         return ob_get_clean();
     }
+
+    /**
+     * Render select package
+     */
     public static function renderSelectPackage($name,$valueSelected,$validate,$class,$tabIndex=0){
         $arrayPackage = [
             ['value'=>'','title'=>'----'],
@@ -24,6 +28,10 @@ class Helper
         ];
         return self::renderSelect($name,$arrayPackage,$valueSelected,$validate,$tabIndex,$class);
     }
+
+    /**
+     * Render select status
+    */
     public static function renderSelectStatus($name,$valueSelected,$validate,$class,$tabIndex=0){
         $arrayStatus = [
             ['value'=>'','title'=>'----'],
@@ -32,5 +40,25 @@ class Helper
         ];
         return self::renderSelect($name,$arrayStatus,$valueSelected,$validate,$tabIndex,$class);
     }
-    
+
+    /**
+     * Render select status employee
+     */
+    public static function renderStatusEmployee($name,$valueSelected,$validate,$class,$tabIndex){
+        $arrayStatus = [
+            ['value'=>'','title'=>'--Mặc định--'],
+            ['value'=>'Đang làm việc','title'=>'Đang làm việc'],
+            ['value'=>'Đã nghỉ việc','title'=>'Đã nghỉ việc']
+        ];
+        return self::renderSelect($name,$arrayStatus,$valueSelected,$validate,$tabIndex,$class);
+    }
+
+    public static function renderSelectEmployee($name,$valueOptions,$valueSelected,$validate,$class,$tabIndex){
+         $arraySelect[]  = ['value'=>'','title'=>'--Chọn nhân viên--'];
+         foreach ($valueOptions as $key => $value) {
+            $arraySelect[] = ['value'=>$value->name,'title'=>$value->name];
+         }
+         return self::renderSelect($name,$arraySelect,$valueSelected,$validate,$tabIndex,$class);
+    }
+
 }

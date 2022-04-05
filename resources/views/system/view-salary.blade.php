@@ -1,15 +1,13 @@
 @extends('system.backend')
 
 @section('css_before')
+    <link rel="stylesheet" href="{{ asset('assets/css/styles.css') }}">;
+    <link rel="stylesheet" href="{{ asset('assets/css/responsive.css') }}">;
 @endsection
 @section('js_after')
     <script type="text/javascript">
         $(document).ready(function() {
-            $('#reset').click(function() {
-                $('#name').val("");
-                $('#thang').val("");
-                $('#nam').val("");
-            })
+
         });
     </script>
 @endsection
@@ -38,35 +36,39 @@
                 <div class="">
                     <form action="{{ route('view.salary') }}" class="tree-most" method="get">
                         @csrf
-                        <div class="orderby-wrapper">
-                            <label for="">Tháng:</label>
-                            <select name="month" id="month" style="height: 30px">
-                                @if (request()->month)
-                                    <option value="{{ request()->month }}">{{ request()->month }}</option>
-                                @endif
-                                <option value=""></option>
-                                @for ($i = 1; $i <= 12; $i++)
-                                    <option value="{{ $i }}" @if (Carbon::now()->month == $i)  @endif>
-                                        {{ $i }}
-                                    </option>
-                                @endfor
-                            </select>
-                            <label for="">Năm:</label>
-                            <select name="year" id="year" style="height: 30px">
-                                @if (request()->year)
-                                    <option value="{{ request()->year }}">{{ request()->year }}</option>
-                                @endif
-                                <option value=""></option>
-                                @for ($i = -2; $i <= 2; $i++)
-                                    <option value="{{ Carbon::now()->year + $i }}"
-                                        @if (Carbon::now()->year + $i == Carbon::now()->year)  @endif>
-                                        {{ Carbon::now()->year + $i }}
-                                    </option>
-                                @endfor
-                            </select>
-                            <button class="btn-primary ml-2" id="submit"><i class="fas fa-search"></i> Tìm kiếm</button>
-                            <a class="btn-secondary ml-2" style="display: inline-block; padding: 3px 8px" id="reset"><i
-                                    class="fas fa-sync-alt"></i> Reset</a>
+                        <div class="orderby-wrapper row">
+                            <div class="col-lg-6">
+                                <select name="month" class="form-search-select" id="month">
+                                    <option value="">--Chọn tháng--</option>
+                                    @for ($i = 1; $i <= 12; $i++)
+                                        <option value="{{ $i }}"
+                                            @if (app('request')->month == $i) selected="selected" @endif>
+                                            {{ $i }}
+                                        </option>
+                                    @endfor
+                                </select>
+                            </div>
+                            <div class="col-lg-6">
+                                <select name="year" class="form-search-select" id="year">
+                                    <option value="">--Chọn năm--</option>
+                                    @for ($i = -2; $i <= 2; $i++)
+                                        <option value="{{ Carbon::now()->year + $i }}"
+                                            @if (Carbon::now()->year + $i == app('request')->year) selected="selected" @endif>
+                                            {{ Carbon::now()->year + $i }}
+                                        </option>
+                                    @endfor
+                                </select>
+                            </div>
+                            <div class="col-lg-6 form-search-btn">
+
+                                <button class="btn-primary btn-search " id="submit">
+                                    <i class="fas fa-search"></i> Tìm kiếm
+                                </button>
+                                <a class="btn-secondary btn-reset ml-2" href="{{ route('view.salary') }}">
+                                    <i class="fas fa-sync-alt"></i>
+                                    Đặt lại
+                                </a>
+                            </div>
                         </div>
                     </form>
                 </div>
@@ -84,7 +86,7 @@
                 <table class="table table-bordered table-striped table-vcenter ">
                     <thead>
                         <tr>
-                            <th class="text-center">#</th>
+                            <th class="text-center">Id</th>
                             <th>Nhân viên</th>
                             <th>Tháng</th>
                             <th>Năm</th>
@@ -112,11 +114,11 @@
                                 ?>
                                 <td>
                                     <em class="text-muted">
-                                        {{ $data->received_salary  }}
+                                        {{ $data->received_salary }}
                                     </em>
                                 </td>
                                 <td style="text-align: center">
-                                    <a style="margin-top: 5px" href="{{ URL::to('admin/create/export', $lt->id)}}"
+                                    <a style="margin-top: 5px" href="{{ URL::to('view-salary-pdf', $lt->id) }}"
                                         class="dt-button buttons-copy btn btn-html5 btn-sm btn-primary">
                                         Chi tiết
                                     </a>

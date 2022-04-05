@@ -1,6 +1,7 @@
 @extends('layouts.backend')
 
 @section('content')
+    @include('sweetalert::alert')
     <!-- Hero -->
     <div class="bg-body-light">
         <div class="content content-full">
@@ -9,13 +10,9 @@
                     Thêm nhân viên
                 </h1>
             </div>
-            <a href="{{ url('admin/employee') }}" style="text-decoration: revert">Black</a>
-            @if (Session::has('success'))
-                <h3 style="color: blue; font-size: 15px !important; text-align: center">{{ Session::get('success') }}</h3>
-            @endif
-            @if (Session::has('errors'))
-                <h3 style="color: red; font-size: 15px !important;text-align: center">{{ Session::get('errors') }}</h3>
-            @endif
+            <a href="{{ url('admin/employee') }}" style="text-decoration: revert">
+                <i class="fas fa-caret-left"></i> Trở về
+            </a>
         </div>
     </div>
     <!-- END Hero -->
@@ -139,22 +136,27 @@
 
                     <div class="mb-3 col-lg-6">
                         <label for="exampleInputEmail1" class="form-label">Loại nhân viên</label>
-                        <select name="type_of_employee" tabindex="7" class="form-control" required
-                            value="{{ old('type_of_employee') }}" id="">
-                            <option value=""></option>
-                            <option value="Học việc">Học việc</option>
-                            <option value="Thử việc">Thử việc</option>
-                            <option value="Chính thức">Chính thức</option>
+                        <?php $arrayTypeEmployee = ['Học việc' => 'Học việc', 'Thử việc' => 'Thử việc', 'Chính thức' => 'Chính thức']; ?>
+                        <select name="type_of_employee" tabindex="7" class="form-control" required id="">
+                            <option value="">--Loại nhân viên--</option>
+                            @foreach ($arrayTypeEmployee as $key => $item)
+                            <option value="{{ $key }}"
+                                @if ($key == old('type_of_employee',request()->type_of_employee)) selected="selected" @endif;>{{ $item }}
+                            </option>
+                        @endforeach;
                         </select>
                         <div id="emailHelp" class="form-text"></div>
                     </div>
                     <div class="mb-3 col-lg-6">
                         <label for="exampleInputEmail1" class="form-label">Trạng thái nhân viên</label>
-                        <select name="status" required class="form-control" tabindex="15" value="{{ old('status') }}"
-                            id="">
-                            <option value=""></option>
-                            <option value="Đang làm việc">Đang làm việc</option>
-                            <option value="Đã nghỉ việc">Đã nghỉ việc</option>
+                        <?php $arrayStatus = ['Đang làm việc' => 'Đang làm việc', 'Đã nghỉ việc' => 'Đã nghỉ việc']; ?>
+                        <select name="status" required class="form-control" tabindex="15" id="">
+                            <option value="">--Chọn trạng thái--</option>
+                            @foreach ($arrayStatus as $key => $item)
+                                <option value="{{ $key }}"
+                                    @if ($key == old('status',request()->status)) selected="selected" @endif;>{{ $item }}
+                                </option>
+                            @endforeach;
                         </select>
                         <div id="emailHelp" class="form-text"></div>
                     </div>
@@ -172,9 +174,13 @@
                     </div>
                     <div class="mb-3 col-lg-6">
                         <label for="exampleInputEmail1" class="form-label">Giới tính</label>
+                        <?php $arraySex = ['Nam' => 'Nam', 'Nu' => 'Nữ']; ?>
                         <select name="sex" tabindex="7" class="form-control" required id="sex">
-                            <option value="Nam">Nam</option>
-                            <option value="Nu">Nữ</option>
+                            @foreach ($arraySex as $key => $item)
+                            <option value="{{ $key }}"
+                                @if ($key == old('sex',request()->sex)) selected="selected" @endif;>{{ $item }}
+                            </option>
+                        @endforeach;
                         </select>
                     </div>
                     <div class="col-lg-12">

@@ -26,6 +26,11 @@
                 numeral: true,
                 numeralThousandsGroupStyle: 'thousand'
             });
+            new Cleave('#bonus_work_result', {
+                numeral: true,
+                numeralThousandsGroupStyle: 'thousand'
+            });
+            
             loadEmployees();
 
             $('#month').change(function() {
@@ -100,6 +105,7 @@
                     if (data) {
                         $('#paid_leave').val(data[0]);
                         $('#unpaid_leave').val(data[1]);
+                        $('#number_days_month').val(data[2]);
                     }
                 })
             };
@@ -115,6 +121,7 @@
 
     use Carbon\Carbon;
     ?>
+    @include('sweetalert::alert')
     <div class="bg-body-light">
         <div class="content content-full">
             <div class="d-flex flex-column flex-sm-row justify-content-sm-between align-items-sm-center">
@@ -122,13 +129,9 @@
                     Thêm lương tháng
                 </h1>
             </div>
-            <a href="{{ url('admin/salary') }}" style="text-decoration: revert">Black</a>
-            @if (Session::has('success'))
-                <h3 style="color: blue; font-size: 15px !important; text-align: center">{{ Session::get('success') }}</h3>
-            @endif
-            @if (Session::has('errors'))
-                <h3 style="color: red; font-size: 15px !important;text-align: center">{{ Session::get('error') }}</h3>
-            @endif
+            <a href="{{ route('salary.index') }}" style="text-decoration: revert">
+                <i class="fas fa-caret-left"></i> Trở về
+            </a>
         </div>
     </div>
     <!-- END Hero -->
@@ -174,12 +177,12 @@
                     </div>
                     <div class="mb-3 col-lg-6">
                         <label for="exampleInputEmail1" class="form-label">Lương quản lý dự án tháng <span
-                                id="month-1"></span>(Lh)</label>
+                                id="month-1"></span>(Lh) - (VNĐ)</label>
                         <input type="text" class="form-control" tabindex="6" name="project_manager_salary"
                             id="project_manager_salary" required value="0" aria-de scribedby="emailHelp">
                     </div>
 
-                    
+
                     <div class="mb-3 col-lg-6">
                         <label for="exampleInputEmail1" class="form-label">Nhân viên</label>
                         <select name="employee_id" tabindex="3" id="employee_id" class="form-control" required>
@@ -187,17 +190,17 @@
                         </select>
                     </div>
                     <div class="mb-3 col-lg-6">
-                        <label for="exampleInputEmail1" class="form-label">Lương làm thêm giờ (Lt)</label>
+                        <label for="exampleInputEmail1" class="form-label">Lương làm thêm giờ (Lt) - (VNĐ)</label>
                         <input type="text" tabindex="7" class="form-control" name="overtime_pay" id="overtime_pay"
                             required value="0" aria-describedby="emailHelp">
                     </div>
                     <div class="mb-3 col-lg-6">
                         <label for="exampleInputEmail1" class="form-label">Tổng số ngày công trong tháng (Ngày)</label>
-                        <input type="number" tabindex="4" class="form-control" name="number_days_month" required
+                        <input type="number" id="number_days_month" tabindex="4" class="form-control" name="number_days_month" required
                             value="" aria-describedby="emailHelp">
                     </div>
                     <div class="mb-3 col-lg-6">
-                        <label for="exampleInputEmail1" class="form-label">Thưởng kết quả làm việc của kỳ trước(Th)</label>
+                        <label for="exampleInputEmail1" class="form-label">Thưởng kết quả làm việc của kỳ trước(Th) - (VNĐ)</label>
                         <input type="text" class="form-control" tabindex="6" name="bonus_work_result"
                             id="bonus_work_result" required value="0" aria-describedby="emailHelp">
                     </div>
@@ -206,7 +209,7 @@
                         <input type="number" id="paid_leave" class="form-control" tabindex="5" name="paid_leave" required
                             value="0" aria-describedby="emailHelp">
                     </div>
-                    
+
                     <div class="mb-3 col-lg-6">
                         <label for="exampleInputEmail1" class="form-label">Đã ứng (VNĐ)</label>
                         <input type="text" class="form-control" tabindex="8" name="improvised" id="improvised" required
@@ -215,9 +218,14 @@
                     <div class="mb-3 col-lg-6">
                         <label for="exampleInputEmail1" class="form-label">Trạng thái</label>
                         <div class="custom-control custom-switch custom-control-lg mb-2">
-                            <input type="checkbox" class="custom-control-input" id="example-sw-custom-lg1" name="status" value='1'>
+                            <input type="checkbox" class="custom-control-input" id="example-sw-custom-lg1" name="status" {{old('status') == 1 ? 'checked' : '' }} >
                             <label class="custom-control-label" for="example-sw-custom-lg1"></label>
                         </div>
+                    </div>
+                    <div class="mb-3 col-lg-6">
+                        <label for="exampleInputEmail1" class="form-label">Ngày duyệt</label>
+                        <input type="date" tabindex="4" class="form-control" name="approval_date"
+                            value="" aria-describedby="emailHelp">
                     </div>
                     <div class="col-lg-12">
                         <button type="submit" tabindex="10" class="btn btn-primary ">Submit</button>

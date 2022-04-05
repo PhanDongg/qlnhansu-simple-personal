@@ -4,7 +4,7 @@
         <meta charset="utf-8">
         <meta name="viewport" content="width=device-width, initial-scale=1.0, shrink-to-fit=no">
 
-        <title>QLNV</title>
+        <title>Quản lý nhân sự</title>
 
         <meta name="description" content="PGS">
         <meta name="author" content="pixelcave">
@@ -47,7 +47,7 @@
                                     </div>
                                     <div class="block-content">
                                         <div class="p-sm-3 px-lg-4 py-lg-5">
-                                            <h1 class="h2 mb-1">QLNV</h1>
+                                            <h1 class="h2 mb-1">Admin QLNV</h1>
                                             <p class="text-muted">
                                                 Xin chào, vui lòng đăng nhập
                                             </p>
@@ -59,7 +59,7 @@
                                                 {{csrf_field()}}
                                                 <div class="py-3">
                                                     <div class="form-group">
-                                                        <input type="text" class="form-control form-control-alt form-control-lg @error('username') is-invalid @enderror" id="login-username" name="username" placeholder="Username" />
+                                                        <input type="text" class="form-control form-control-alt form-control-lg @error('username') is-invalid @enderror" id="login-username" name="username" placeholder="Tài khoản" />
                                                          @error('username')
                                                             <span class="invalid-feedback">
                                                                 <strong></strong>
@@ -67,7 +67,7 @@
                                                         @enderror
                                                     </div>
                                                     <div class="form-group">
-                                                        <input type="password" class="form-control form-control-alt form-control-lg @error('password') is-invalid @enderror" id="login-password" name="password" placeholder="Password" />
+                                                        <input type="password" class="form-control form-control-alt form-control-lg @error('password') is-invalid @enderror" id="login-password" name="password" placeholder="Mật khẩu" />
                                                     </div>
                                                     @error('password')
                                                             <span class="invalid-feedback">
@@ -76,7 +76,7 @@
                                                      @enderror
                                                 </div>
                                                 <div class="form-group row">
-                                                    <div class="col-md-6 col-xl-5">
+                                                    <div class="col-md-6 col-xl-6">
                                                         <button type="submit" class="btn btn-block btn-alt-primary">
                                                             <i class="fa fa-fw fa-sign-in-alt mr-1"></i> Đăng nhập
                                                         </button>
@@ -103,9 +103,10 @@
         <script src="{{asset('js/pages/op_auth_signin.min.js')}}"></script>
         <script src="{{asset("js/plugins/bootstrap-notify/bootstrap-notify.min.js")}}"></script>
         <script>
-            jQuery(function () {
-                @if(session()->has('warning'))
-                    One.helpers('notify', {type: 'danger', icon: 'fa fa-exclamation mr-1', message: '{{session()->get("warning")}}'});
+            jQuery(function() {
+                @if (session()->has('warning'))
+                    One.helpers('notify', {type: 'danger', icon: 'fa fa-exclamation mr-1', message:
+                    '{{ session()->get('warning') }}'});
                 @endif
             });
         </script>

@@ -1,0 +1,30 @@
+@media (max-width:1400px) {
+    .system-diary-title {
+        line-height: 27px;
+        height: 54px;
+        display: inline-block;
+    }
+        .form-search {
+            margin-right: 20px;
+        }
+
+        .form-feature {
+            display: flex;
+            margin-right: 8px;
+        }
+        .dt-button-left {
+            margin-right: 8px;
+        }
+
+        .form-search-btn {
+            text-align: left !important;
+        }
+
+        .btn-search {
+            margin: 0px !important;
+         }
+
+         .form-search-select, .form-search-input {
+            margin: 6px 0px;
+        }
+}

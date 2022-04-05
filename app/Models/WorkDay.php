@@ -7,7 +7,7 @@ use Illuminate\Database\Eloquent\Model;
 
 class WorkDay extends Model
 {
-    use HasFactory;
+    use HasFactory, BaseModel;
 
     protected $fillable = [
         'id',

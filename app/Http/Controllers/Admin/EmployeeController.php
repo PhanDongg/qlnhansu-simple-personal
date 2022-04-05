@@ -77,7 +77,7 @@ class EmployeeController extends Controller
         }
         catch  (\Exception $e){
             throw $e;
-            return redirect()->back()->with('errors',  $e);
+            return redirect()->back()->with('error',  $e);
         }
     }
 
@@ -127,13 +127,14 @@ class EmployeeController extends Controller
 
         $request->validate(
             [
-                'name' => 'min:10 | max:50',
+                'name' => 'min:6 | max:50 | regex:/^([a-zA-Z0-9_ ]*)$/',
                 'phone' => 'regex:/^([0-9\s\-\+\(\)]*)$/|min:10',
                 'account_number' => 'regex:/^([0-9\s\-\+\(\)]*)$/',
                 'password_confirmation' => 'required_with:password|same:password',
             ],
             [
-                'name.min' => 'Nhập tối thiểu 10 kí tự',
+                'name.min' => 'Nhập tối thiểu 6 kí tự',
+                'name.regex' => 'Lỗi kí tự',
                 'name.max' => 'Nhập tối đa 50 kí tự',
                 'phone.regex' => 'Chỉ được nhập chữ số',
                 'phone.min' => 'Nhập tối thiểu 10 số',
@@ -157,7 +158,7 @@ class EmployeeController extends Controller
         }
         catch  (\Exception $e){
             throw $e;
-            return redirect()->back()->with('errors',  $e);
+            return redirect()->back()->with('error',  $e);
         }
     }
 
@@ -178,13 +179,13 @@ class EmployeeController extends Controller
         $luongthang = Employee::find($id)->salary()->get();
         $chamcong = Employee::find($id)->timekeep()->get();
         if(count($nhatky)){
-            return Redirect()->back()->with('errors', 'Không thể xóa vì đang được sử dụng ở bảng nhật ký');
+            return Redirect()->back()->with('error', 'Không thể xóa vì đang được sử dụng ở bảng nhật ký');
         }
         else if(count($luongthang)) {
-            return Redirect()->back()->with('errors', 'Không thể xóa vì đang được sử dụng ở bảng lương tháng');
+            return Redirect()->back()->with('error', 'Không thể xóa vì đang được sử dụng ở bảng lương tháng');
         }
         else if(count($chamcong)) {
-            return Redirect()->back()->with('errors', 'Không thể xóa vì đang được sử dụng ở bảng chấm công');
+            return Redirect()->back()->with('error', 'Không thể xóa vì đang được sử dụng ở bảng chấm công');
         }
          else {
             Employee::find($id)->delete();

@@ -8,6 +8,7 @@ use App\Models\Timekeep;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Carbon\Carbon;
+use RealRashid\SweetAlert\Facades\Alert;
 
 class TimekeepController extends Controller
 {
@@ -19,96 +20,28 @@ class TimekeepController extends Controller
     public function index(Request $request)
     {
         $user = Auth::user();
-        if(!$user->isAdmin() && !$user->isAccountant()){
+
+        if (!$user->isAdmin() && !$user->isAccountant()) {
             return view('errors.403');
         }
-        if($request->input())
-        {
+        //Chỉ lấy những trường cần thiết
+        $employee = Employee::select(['id','name'])->get();
 
-            $employee = Employee::all();
-            $count = 0;
-            $currentYear = Carbon::now();
+        //Sử dụng được filterWhere là do đã định nghĩa scope trong BaseModel và include basemodel vào Timekeep model
+        //Xem thêm: https://viblo.asia/p/scope-trong-laravel-jvElamGAlkw
+        $builder = Timekeep::filterWhereMonth('break_time', '=', $request->month)//Lọc theo month nếu chọn month không chọn month nó sẽ bỏ qua
+            ->filterWhereYear('break_time', '=', $request->year);//Lọc theo year nếu chọn year
 
-            // Hiện thì danh sách theo tháng
-            if($request->month ) {
-                $timekeeps = Timekeep::whereMonth('break_time' , '=', $request->month)
-                ->whereYear('break_time', '=', $currentYear->year)
-                ->whereHas('employee', function($q) use($request){
-                    $q->where('name','like','%'.$request->input('name').'%');
-                })
-                ->orderby('id','desc')
-                ->get();
-                $count = "Không xác định";
-                return view('admin.timekeep.list', compact('timekeeps','employee','count'))->with('count', $count);
-            }
-
-             // Hiện thì danh sách theo năm
-            else if($request->year ) {
-                $timekeeps = Timekeep::whereYear('break_time', '=', $request->year)
-                ->whereHas('employee', function($q) use($request){
-                    $q->where('name','like','%'.$request->input('name').'%');
-                })
-                ->orderby('id','desc')
-                ->get();
-                $count = "Không xác định";
-                return view('admin.timekeep.list', compact('timekeeps','employee','count'))->with('count', $count);
-            }
-
-            // Hiện thì danh sách theo tên
-            else if($request->name ) {
-            $timekeeps = Timekeep::whereYear('break_time', '=', $currentYear->year)
-            ->whereHas('employee', function($q) use($request){
-                $q->where('name','like','%'.$request->input('name').'%');
-            })
-            ->orderby('id','desc')
-            ->get();
-            $count = $timekeeps->sum('number_days_off');
-            return view('admin.timekeep.list', compact('timekeeps','employee','count'))->with('count', $count);
-            }
-
-            // Hiện thị danh sách theo tên, tháng, năm
-            else if($request->month and $request->year and $request->name) {
-                $timekeeps = Timekeep::whereMonth('break_time' , '=', $request->month)
-                ->whereYear('break_time', '=', $request->year)
-                ->whereHas('employee', function($q) use($request){
-                    $q->where('name','like','%'.$request->input('name').'%');
-                })
-                ->orderby('id','desc')
-                ->get();
-                $count = $timekeeps->sum('number_days_off');
-                return view('admin.timekeep.list', compact('timekeeps','employee','count'))->with('count', $count);
-            }
-
-            // Hiện thị danh sách theo tên, tháng
-            else if($request->month and $request->name) {
-                $timekeeps = Timekeep::whereMonth('break_time' , '=', $request->month)
-                ->whereYear('break_time', '=', $currentYear->year)
-                ->whereHas('employee', function($q) use($request){
-                    $q->where('name','like','%'.$request->input('name').'%');
-                })
-                ->orderby('id','desc')
-                ->get();
-                $count = $timekeeps->sum('number_days_off');
-                return view('admin.timekeep.list', compact('timekeeps','employee','count'))->with('count', $count);
-            }
-
-            // Hiện thị theo năm, tên
-            else if($request->year and $request->name) {
-                 $timekeeps = Timekeep::whereYear('break_time', '=', $request->year)
-                ->whereHas('employee', function($q) use($request){
-                    $q->where('name','like','%'.$request->input('name').'%');
-                })
-                ->orderby('id','desc')
-                ->get();
-                $count = $timekeeps->sum('number_days_off');
-                return view('admin.timekeep.list', compact('timekeeps','employee','count'))->with('count', $count);
-            }
+        if ($request->name) {//Nối thêm query khi có thêm điều kiện lọc
+            $builder->whereHas('employee', function ($q) use ($request) {
+                $q->where('name', 'like', '%' . $request->name . '%');
+            });
         }
-        else {
-            $employee = Employee::all();
-            $timekeeps = Timekeep::orderby('id','desc')->get();
-            return view('admin.timekeep.list', compact('timekeeps','employee'));
-        }
+       $timekeeps = $builder->orderby('id', 'desc')->get();
+
+        $count = $builder->sum('number_days_off');
+
+        return view('admin.timekeep.list', compact('timekeeps', 'employee', 'count'))->with('count', $count);
     }
 
     /**
@@ -142,13 +75,20 @@ class TimekeepController extends Controller
         if(!$user->isAdmin() && !$user->isAccountant()){
             return view('errors.403');
         }
+
         try {
-            Timekeep::create($request->all());
-            return redirect()->back()->with('success', 'Tạo mới thành công');
+            $timekeep =  Timekeep::create($request->all());
+            if($timekeep) {
+                return redirect()->back()->with('success', 'Tạo thành công');
+            }
+            else {
+                return redirect()->back()->with('error', 'Tạo thất bại');
+            }
+
         }
         catch(\Exception $e) {
             throw $e;
-            return redirect()->back()->with('errors', $e);
+            return redirect()->back()->with('error', $e);
         }
     }
 
@@ -202,7 +142,7 @@ class TimekeepController extends Controller
         }
         catch(\Exception $e) {
             throw $e;
-            return redirect()->back()->with('errors', $e);;
+            return redirect()->back()->with('error', $e);;
         }
     }
 
@@ -224,7 +164,7 @@ class TimekeepController extends Controller
         }
         catch(\Exception $e) {
             throw $e;
-            return redirect()->back()->with('errors', $e );;
+            return redirect()->back()->with('error', $e );;
         }
     }
 }

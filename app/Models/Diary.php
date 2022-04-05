@@ -8,7 +8,7 @@ use Illuminate\Support\Facades\DB;
 
 class Diary extends Model
 {
-    use HasFactory;
+    use HasFactory, BaseModel;
 
     public function employee() {
         return $this->belongsTo('App\Models\Employee', 'employee_id', 'id');
