@@ -152,7 +152,7 @@ Route::group(['middleware' => 'employee'], function() {
            $dompdf->stream('Thongbaoluongthang'.$month, ['Attachment' => false]);
        }
         else {
-            return redirect()->route('nv.login');
+            return view('system.403');
         }
     });
 });

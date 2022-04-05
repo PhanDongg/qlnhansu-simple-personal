@@ -40,7 +40,9 @@ class StaffController extends Controller
 
 
     //Xem danh sách nhật kí nghỉ
-    public function viewDiary(Request $request) {
+    public function viewDiary(Request $request)
+    {
+
         $current = Carbon::now();
         $data = Auth::guard('employee')->user();
 
@@ -166,5 +168,5 @@ class StaffController extends Controller
             return view('errors.error', compact('title', 'desc'));
         }
 
-  }
+    }
 }

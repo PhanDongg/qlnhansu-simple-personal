@@ -329,6 +329,7 @@
                             @endforeach
                         </tbody>
                     </table>
+                    {{ $salary->links() }}
                 </div>
             </div>
         </div>
