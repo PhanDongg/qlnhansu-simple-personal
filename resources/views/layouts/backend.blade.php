@@ -32,6 +32,8 @@
 
         <script src="{{'/assets/ckeditor/ckeditor.js'}}"></script>
         <script src="{{'/assets/ckeditor/ckfinder/ckfinder.js'}}"></script>
+        <script src="//cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
     </head>
     <body>
         @php $user = \Illuminate\Support\Facades\Auth::user() @endphp

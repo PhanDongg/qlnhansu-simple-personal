@@ -106,13 +106,24 @@
 
             <div class="col-xs-6 col-sm-6 col-md-6 col-lg-6" style="padding: 0px 20px">
                 @if (Session::has('success'))
-                    <script>
-                        alert('Xóa bản ghi thành công');
-                    </script>
+                <script>
+                    Swal.fire({
+                        position: 'top-center',
+                        icon: 'success',
+                        title: 'Your work has been saved',
+                        showConfirmButton: false,
+                        timer: 1500
+                        })
+                </script>
                 @endif
-                @if (Session::has('fail'))
+                @if (Session::has('error'))
                      <script>
-                        alert('Xóa bản ghi thất bại');
+                        Swal.fire({
+                            icon: 'error',
+                            title: 'Oops...',
+                            text: 'Something went wrong!',
+                            footer: '<a href="">Why do I have this issue?</a>'
+                            })
                     </script>
                 @endif
                 @if (Session::has('exist'))
@@ -161,7 +172,7 @@
                                         {{ $debt->product_name }}
                                     </td>
                                     <td>
-                                        {{ $debt->debtPaymentLogProduct->sum('money') }}
+                                        {{  number_format($debt->debtPaymentLogProduct->sum('money')). " VNĐ" }}
                                     </td>
                                     <td>
                                         {!! $debt->paid == 0 ? '<span class="badge badge-warning"> Chưa hoàn thành</span>' : '<span class="badge badge-success"> Đã hoàn thành</span>' !!}

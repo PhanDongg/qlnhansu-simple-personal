@@ -24,43 +24,77 @@ class DebtPaymentLogProductController extends Controller
     public function store(Request $request)
     {
         $get_debts = ModelsDebtPaymentLogProduct::where('debt_pay_id', $request->debt_pay_id)->get();
+        // lấy ra danh sách các bản ghi trong abngr deb_payment_log
+
         $total_paid = 0;
+        // khởi tạo 1 biến "tổng số tiền đã trả"
+
         if (count($get_debts) > 0) {
+            // nếu danh sách tồn tại bản ghi
+            // thì duyệt qua tất cả các bản ghi rồi cộng tổng số tiền đã trả của từng bản ghi lại
             foreach ($get_debts as $item) {
                 $total_paid += $item->money;
             }
         }
         $total_payment = DebtPay::where('id', $request->debt_pay_id)->get()[0]->money - $total_paid;
+        // khởi tạo biến để lưu giá trị diền dư bằng cách lấy tổng số tiền được trả vào trừ đi số tiền đã trả nếu có
+
         if ($total_payment > 0) {
-            $total_share = 0;
+            // nếu số tiền dư đang dương
+
+            $total_share =  DebtPay::where('id', $request->debt_pay_id)->get()[0]->total_share;
+            // khởi tạo biến  total_share để lưu số lượng tiền đã trả qua mỗi khoản nợ
+
             $records = Debt::where('customer_id', $request->customer_id)
                 ->where('status', 1)
                 ->where('paid', 0)
                 ->orderBy('start_date', 'desc')
                 ->get();
+                // lấy ra hết các bản ghi đủ điều kiện:
+                // có id khách hàng đang được trỏ tới
+                // có trạng thái đang mở
+                // có trạng thái trả là chưa hoàn thành
+                // nếu tồn tại các bản ghi thì
+                // được sắp xếp theo ngày thêm từ cũ đến mới
+                // (xem Models\README.md)
 
             if (count($records) > 0) {
+
                 foreach ($records as $record) {
+                    // duyệt qua mảng phần tử
+
                     if ($record->total_price > $total_payment) {
                         $paid = $total_payment;
                         $total_payment = 0;
+                        // nếu số tiền trả vào ít hơn số nợ thì số tiền phải trả bằng số tiền trả vào
+                        // số tiền dư hết
                     }
-                    if ($record->total_price < $total_payment) {
+                    if ($record->total_price <= $total_payment) {
                         $paid =  $record->total_price;
                         $total_payment = $total_payment - $paid;
                         $record->paid = 1;
                         $record->save();
+                        // nếu số tiền  trả vào nhiều hơn haặc bằng số tiền nợ thì
+                        // số tiền phải trả bằng số nợ
+                        // số dư trong tài khoản bằng số dư hiện tại trừ đi số tiền trả vào
+                        // cập nhật lại trạng thái cho bản ghi hiện tại thành "đã trả"
                     }
-                    if ($total_payment == 0) {
-                        break;
-                    }
+
                     $total_share += $paid;
+                    // với mỗi lần duyệt thì cộng dồn số tiền phải trả vào đây
+
                     $item = new ModelsDebtPaymentLogProduct;
                     $item->debt_pay_id = $request->debt_pay_id;
                     $item->debt_id = $record->id;
                     $item->money = $paid;
                     $item->date_log = date("Y/m/d");
                     $item->save();
+                    // tạo bản ghi mới trong bảng nhật kí thanh toán
+
+                    if ($total_payment == 0) {
+                        // nếu sô tiền trả vào đã hết thì ngắt vòng lặp
+                        break;
+                    }
                 }
                 $debt_pay = DebtPay::find($request->debt_pay_id);
                 $debt_pay->total_share = $total_share;
