@@ -74,6 +74,7 @@
 @endsection
 
 @section('content')
+    @include('sweetalert::alert')
     <!-- Hero -->
     <div class="bg-body-light">
         <div class="content content-full">
@@ -82,13 +83,9 @@
                     Thêm nhật ký lương
                 </h1>
             </div>
-            <a href="{{ url('admin/diary') }}" style="text-decoration: revert">Black</a>
-            @if (Session::has('success'))
-                <h3 style="color: blue; font-size: 15px !important; text-align: center">{{ Session::get('success') }}</h3>
-            @endif
-            @if (Session::has('errors'))
-                <h3 style="color: red; font-size: 15px !important;text-align: center">{{ Session::get('error') }}</h3>
-            @endif
+            <a href="{{ url('admin/diary') }}" style="text-decoration: revert">
+                <i class="fas fa-caret-left"></i> Trở về
+            </a>
         </div>
     </div>
     <!-- END Hero -->
@@ -110,11 +107,11 @@
                             value="{{ old('applicable_date') }}" aria-describedby="emailHelp">
                         <div id="emailHelp" class="form-text">
                             <div id="emailHelp" class="form-text">
-                            @if (is_object($errors) && $errors->has('applicable_date'))
-                                <span style="color: red">
-                                    <strong>{{ $errors->first('applicable_date') }}</strong>
-                                </span>
-                            @endif
+                                @if (is_object($errors) && $errors->has('applicable_date'))
+                                    <span style="color: red">
+                                        <strong>{{ $errors->first('applicable_date') }}</strong>
+                                    </span>
+                                @endif
                             </div>
                         </div>
                     </div>
@@ -130,11 +127,11 @@
                             value="{{ old('end_date ') }}" aria-describedby="emailHelp">
                         <div id="emailHelp" class="form-text">
                             <div id="emailHelp" class="form-text">
-                            @if (is_object($errors) && $errors->has('end_date'))
-                                <span style="color: red">
-                                    <strong>{{ $errors->first('end_date') }}</strong>
-                                </span>
-                            @endif
+                                @if (is_object($errors) && $errors->has('end_date'))
+                                    <span style="color: red">
+                                        <strong>{{ $errors->first('end_date') }}</strong>
+                                    </span>
+                                @endif
                             </div>
                         </div>
                     </div>
@@ -144,11 +141,11 @@
                             value="0" aria-describedby="emailHelp">
                         <div id="emailHelp" class="form-text">
                             <div id="emailHelp" class="form-text">
-                            @if (is_object($errors) && $errors->has('insurance'))
-                                <span style="color: red">
-                                    <strong>{{ $errors->first('insurance') }}</strong>
-                                </span>
-                            @endif
+                                @if (is_object($errors) && $errors->has('insurance'))
+                                    <span style="color: red">
+                                        <strong>{{ $errors->first('insurance') }}</strong>
+                                    </span>
+                                @endif
                             </div>
                         </div>
                     </div>
@@ -167,11 +164,11 @@
                             value="50000" aria-describedby="emailHelp">
                         <div id="emailHelp" class="form-text">
                             <div id="emailHelp" class="form-text">
-                            @if (is_object($errors) && $errors->has('union_fund'))
-                                <span style="color: red">
-                                    <strong>{{ $errors->first('union_fund') }}</strong>
-                                </span>
-                            @endif
+                                @if (is_object($errors) && $errors->has('union_fund'))
+                                    <span style="color: red">
+                                        <strong>{{ $errors->first('union_fund') }}</strong>
+                                    </span>
+                                @endif
                             </div>
                         </div>
                     </div>
@@ -180,12 +177,12 @@
                         <input type="text" class="form-control" tabindex="4" id="month_salary" name="month_salary"
                             required value="{{ old('month_salary') }}" aria-describedby="emailHelp">
                         <div id="emailHelp" class="form-text">
-                        @if (is_object($errors) && $errors->has('month_salary'))
+                            @if (is_object($errors) && $errors->has('month_salary'))
                                 <span style="color: red">
                                     <strong>{{ $errors->first('month_salary') }}</strong>
                                 </span>
                             @endif
-                            
+
                         </div>
                     </div>
 

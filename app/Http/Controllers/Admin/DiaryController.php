@@ -76,7 +76,7 @@ class DiaryController extends Controller
             $oldDiary->where('end_date','<=',$request->end_date);
         }
         $oldDiary = $oldDiary->get();
-      
+
 
         if(!count($oldDiary)) {
             $diary = Diary::create($request->all());
@@ -84,10 +84,10 @@ class DiaryController extends Controller
             if ($diary) {
                 return redirect()->back()->with('success', 'Tạo mới thành công');
             } else {
-                return redirect()->back()->with('errors', 'Tạo mới không thành công');
+                return redirect()->back()->with('error', 'Tạo mới không thành công');
             }
         }
-        return redirect()->back()->with('errors', 'Khoảng lương này đã tồn tại với nhân viên này.');
+        return redirect()->back()->with('error', 'Khoảng lương này đã tồn tại với nhân viên này.');
     }
 
     /**
@@ -135,13 +135,12 @@ class DiaryController extends Controller
         }
 
         $this->validator($request->all())->validate();
-        //dd($request->all());
         $oldDiary = Diary::where('employee_id', $request->employee_id)->where('applicable_date','>=',$request->applicable_date);
         if($request->end_date){
             $oldDiary->where('end_date','<=',$request->end_date);
         }
         $oldDiary = $oldDiary->where('id','!=',$id)->get();
-        
+
         // Cập nhật nhật ký lương
         if(!count($oldDiary)) {
             $editDiary = Diary::find($id)->update($request->all());
@@ -149,10 +148,10 @@ class DiaryController extends Controller
             if($editDiary) {
                 return redirect()->back()->with('success', 'Cập nhật thành công');
             } else {
-                return redirect()->back()->with('errors', 'Cập nhật không thành công');
+                return redirect()->back()->with('error', 'Cập nhật không thành công');
             }
         }
-        return redirect()->back()->with('errors', 'Khoảng lương này đã tồn tại với nhân viên này.');
+        return redirect()->back()->with('error', 'Khoảng lương này đã tồn tại với nhân viên này.');
     }
 
     /**
@@ -174,9 +173,10 @@ class DiaryController extends Controller
         }
         catch(\Exception $e) {
             throw $e;
-            return redirect()->back()->with('errors',  $e);
+            return redirect()->back()->with('error',  $e);
         }
     }
+
     protected function validator(array $data)
     {
         $message = array(

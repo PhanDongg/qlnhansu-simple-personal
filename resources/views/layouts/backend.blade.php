@@ -22,7 +22,7 @@
         @yield('css_before')
         <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap">
         <link rel="stylesheet" id="css-main" href="{{ mix('/css/oneui.css') }}">
-
+        <link rel="stylesheet" href="{{asset('assets/css/styles.css')}}">;
         <!-- You can include a specific file from public/css/themes/ folder to alter the default color theme of the template. eg: -->
         <link rel="stylesheet" id="css-theme" href="{{'/css/themes/custom.css'}}">
         @yield('css_after')
@@ -434,9 +434,10 @@
                                 <div class="p-3 text-center bg-primary-dark rounded-top">
                                     <img class="img-avatar img-avatar48 img-avatar-thumb" src="{{ asset('media/avatars/avatar10.jpg') }}" alt="">
                                     <p class="mt-2 mb-0 text-white font-w500">{{$user->email}}</p>
+                                    <p class="mt-2 mb-0 text-white font-w500" >{{$user->group_name}}</p>
                                 </div>
                                 <div class="p-2">
-                                    <a class="dropdown-item d-flex align-items-center justify-content-between" href="{{route('logout')}}">
+                                    <a class="dropdown-item d-flex align-items-center justify-content-between" href="{{route('logout.admin')}}">
                                         <span class="font-size-sm font-w500">Log Out</span>
                                     </a>
                                 </div>

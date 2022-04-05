@@ -1,5 +1,31 @@
 @extends('layouts.backend')
+@section('js_after')
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/sweetalert/2.1.0/sweetalert.min.js"></script>
+    <script type="text/javascript">
+        $(document).ready(function() {
+            // confirm delete
+            $('.submit_delete').click(function(event) {
+                var form = $(this).closest("form");
+                event.preventDefault();
+                swal({
+                        title: `Bạn có chắc chắn muốn xóa bản ghi?`,
+                        text: "Nếu bạn xóa, nó sẽ biến mất.",
+                        icon: "warning",
+                        buttons: true,
+                        dangerMode: true,
+                    })
+                    .then((willDelete) => {
+                        if (willDelete) {
+                            form.submit();
+                        }
+                    });
+            })
+        });
+    </script>
+@endsection
+
 @section('content')
+    @include('sweetalert::alert')
     <!-- Hero -->
     <div class="bg-body-light">
         <div class="content content-full">
@@ -8,12 +34,6 @@
                     Nhật ký lương nhân viên
                 </h1>
             </div>
-            @if (Session::has('success'))
-                <h3 style="color: blue; font-size: 15px !important; text-align: center">{{ Session::get('success') }}</h3>
-            @endif
-            @if (Session::has('errors'))
-                <h3 style="color: red; font-size: 15px !important;text-align: center">{{ Session::get('errors') }}</h3>
-            @endif
         </div>
     </div>
     <!-- END Hero -->
@@ -23,8 +43,8 @@
         <!-- Dynamic Table Full -->
         <div class="block block-rounded" style="overflow-x: auto">
             <div class="block-header" style="display: flex; justify-content: flex-end">
-                <a class="dt-button buttons-copy btn btn-html5 btn-sm btn-primary" href="{{ route('diary.create') }}">
-                    Thêm
+                <a class="dt-button buttons-copy btn btn-html5 btn-sm btn-primary" href="{{ route('diary.create') }}"  title="Thêm mới" >
+                    <i class="fas fa-plus"></i>
                 </a>
             </div>
             <div class="block-content block-content-full">
@@ -32,7 +52,7 @@
                 <table class="table table-bordered table-striped table-vcenter ">
                     <thead>
                         <tr>
-                            <th class="text-center">#</th>
+                            {{-- <th class="text-center">#</th> --}}
                             <th class="d-none d-sm-table-cell">Nhân viên</th>
                             <th>Lương tháng</th>
                             <th>Trợ cấp quản lý</th>
@@ -47,8 +67,8 @@
                     </thead>
                     <tbody>
                         @foreach ($diary as $dry)
-                            <tr>
-                                <td class="text-center">{{ $dry->id }}</td>
+                            <tr >
+                                {{-- <td class="text-center">{{ $dry->id }}</td> --}}
                                 <td class="">
                                     <em class="text-muted">{{ $dry->employee->name }}</em>
                                 </td>
@@ -56,37 +76,37 @@
                                     <em class="text-muted">{{ $dry->month_salary }}</em>
                                 </td>
                                 <td>
-                                    <em class="text-muted">{{ $dry->subsidy  }} </em>
+                                    <em class="text-muted">{{ $dry->subsidy }} </em>
                                 </td>
                                 <td>
-                                    <em class="text-muted">{{ $dry->union_fund  }} </em>
+                                    <em class="text-muted">{{ $dry->union_fund }} </em>
                                 </td>
                                 <td>
-                                    <em class="text-muted">{{ $dry->insurance  }} </em>
+                                    <em class="text-muted">{{ $dry->insurance }} </em>
                                 </td>
                                 <td>
-                                    <em class="text-muted">{{ $dry->number_days_leave  }} </em>
+                                    <em class="text-muted">{{ $dry->number_days_leave }} </em>
                                 </td>
                                 <td>
-                                    <em class="text-muted">{{ $dry->salary_last_year  }} </em>
+                                    <em class="text-muted">{{ $dry->salary_last_year }} </em>
                                 </td>
                                 <td>
-                                    <em class="text-muted">{{ date('d/m/Y', strtotime($dry->applicable_date )) }} </em>
+                                    <em class="text-muted">{{ date('d/m/Y', strtotime($dry->applicable_date)) }}
+                                    </em>
                                 </td>
                                 <td>
-                                    <em class="text-muted">{{ date('d/m/Y', strtotime($dry->end_date )) }} </em>
+                                    <em class="text-muted">{{ date('d/m/Y', strtotime($dry->end_date)) }} </em>
                                 </td>
                                 <td style="text-align: center">
-                                    <a class="dt-button buttons-copy btn btn-html5 btn-sm btn-primary"
+                                    <a class="dt-button buttons-copy btn btn-html5 btn-sm btn-primary" title="Sửa" style="width: 40px; height: 32px;"
                                         href="{{ route('diary.edit', $dry->id) }}">
-                                        Sửa
+                                        <i class="fas fa-edit " style="font-size: 14px"></i>
                                     </a>
                                     <form action="{{ route('diary.destroy', $dry->id) }}" method="post">
                                         @csrf
                                         @method("DELETE")
-                                        <button style="margin-top: 5px" type="submit"
-                                            class="dt-button buttons-copy btn btn-html5 btn-sm btn-primary">
-                                            Xóa
+                                        <button class="dt-button buttons-copy btn btn-html5 btn-sm btn-primary submit_delete" title="Xóa"  style="margin-top: 5px;width: 40px; height: 32px;" type="submit"  >
+                                            <i class="fas fa-trash-alt text-danger"></i>
                                         </button>
                                     </form>
                                 </td>

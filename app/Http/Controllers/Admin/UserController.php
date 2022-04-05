@@ -27,10 +27,8 @@ class UserController extends Controller
             return view('errors.403');
         }
 
-        $users = User::orderBy('id', 'desc')->paginate(20);
-        // get all record of userTable
-
-        return view('pages.user.list')->with([
+        $users = User::orderBy('name','asc')->paginate(20);
+        return view('admin.user.list')->with([
             'users' => $users
         ]);
     }
@@ -83,11 +81,11 @@ class UserController extends Controller
             $user->save();
 
             DB::commit();
-            return redirect()->back()->with('thanhcong', 'Tạo mới thành công');;
-        } catch (\Exception $e) {
+            return redirect()->back()->with('success', 'Tạo mới thành công');;
+        }catch (\Exception $e){
             DB::rollBack();
             throw $e;
-            return redirect()->back()->with('thatbai',  $e);;
+            return redirect()->back()->with('error',  $e);;
         }
     }
 
@@ -166,11 +164,12 @@ class UserController extends Controller
             $user->save();
 
             DB::commit();
-            return redirect()->back()->with('thanhcong', 'Cập nhật thành công');;
-        } catch (\Exception $e) {
+            return redirect()->back()->with('success', 'Cập nhật thành công');;
+        }catch (\Exception $e){
+
             DB::rollBack();
             throw $e;
-            return redirect()->back()->with('thatbai', 'Cập nhật không thành công');;
+            return redirect()->back()->with('error', 'Cập nhật không thành công');;
         }
     }
 
@@ -189,10 +188,12 @@ class UserController extends Controller
         }
         try {
             User::find($id)->delete();
-            return Redirect()->back()->with('thanhcong', 'Xóa thành công');
-        } catch (\Exception $e) {
+            return Redirect()->back()->with('success', 'Xóa thành công');
+        }
+        catch (\Exception $e) {
 
-            return Redirect()->back()->with('thatbai', 'Xóa không thành công');
+            return Redirect()->back()->with('error', 'Xóa không thành công');
+
         }
     }
 }

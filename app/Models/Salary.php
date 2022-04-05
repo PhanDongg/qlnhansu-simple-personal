@@ -7,7 +7,7 @@ use Illuminate\Database\Eloquent\Model;
 
 class Salary extends Model
 {
-    use HasFactory;
+    use HasFactory, BaseModel;
 
     const STATUS_ACTIVE = 1;
     const STATUS_NOT_ACTIVE = 0;
@@ -23,6 +23,7 @@ class Salary extends Model
         'month',
         'year',
         'status',
+        'approval_date',
         'data_salary',
     ];
 

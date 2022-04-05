@@ -17,13 +17,14 @@ class RedirectIfAuthenticated
      * @param  string|null  ...$guards
      * @return \Illuminate\Http\Response|\Illuminate\Http\RedirectResponse
      */
-    public function handle(Request $request, Closure $next,$guard = null)
+    public function handle(Request $request, Closure $next)
     {
-        // if (Auth::guard($guard)->check()) {
-        //     dd(Auth::guard($guard)->check());
-        //     return redirect('admin/nhanvien');
-        // }
+        if (Auth::guard('web')->user()) {
+            return $next($request);
+        }
 
-        return $next($request);
+        return redirect()->route('login-admin');
+
+
     }
 }

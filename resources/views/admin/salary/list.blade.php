@@ -2,85 +2,12 @@
 
 @section('css_before')
     <link href="https://gitcdn.github.io/bootstrap-toggle/2.2.2/css/bootstrap-toggle.min.css" rel="stylesheet">
-    <style>
-        .custom-checkbox {
-            position: relative;
-        }
-
-        .custom-checkbox input[type="checkbox"] {
-            opacity: 0;
-            position: absolute;
-            margin: 5px 0 0 3px;
-            z-index: 9;
-        }
-
-        .custom-checkbox label:before {
-            width: 18px;
-            height: 18px;
-        }
-
-        .custom-checkbox label:before {
-            content: '';
-            margin-right: 10px;
-            display: inline-block;
-            vertical-align: text-top;
-            background: white;
-            border: 1px solid #bbb;
-            border-radius: 2px;
-            box-sizing: border-box;
-            z-index: 2;
-        }
-
-        .custom-checkbox input[type="checkbox"]:checked+label:after {
-            content: '';
-            position: absolute;
-            left: 6px;
-            top: 3px;
-            width: 6px;
-            height: 11px;
-            border: solid #000;
-            border-width: 0 3px 3px 0;
-            transform: inherit;
-            z-index: 3;
-            transform: rotateZ(45deg);
-        }
-
-        .custom-checkbox input[type="checkbox"]:checked+label:before {
-            border-color: #03A9F4;
-            background: #03A9F4;
-        }
-
-        .custom-checkbox input[type="checkbox"]:checked+label:after {
-            border-color: #fff;
-        }
-
-        .custom-checkbox input[type="checkbox"]:disabled+label:before {
-            color: #b8b8b8;
-            cursor: auto;
-            box-shadow: none;
-            background: #ddd;
-        }
-
-        .toggle.btn {
-            width: 40px !important;
-            min-width: 0px !important;
-            border: 1px solid #5179d6 !important;
-        }
-
-        .toggle-on {
-            padding:6px 0px !important;
-        }
-        .toggle-off {
-            padding:6px 0px !important;
-        }
-
-        .btn-link-mail {
-            width: 40px !important;
-        }
-    </style>
+    <link rel="stylesheet" href="{{ asset('assets/css/styles.css') }}">;
+    <link rel="stylesheet" href="{{ asset('assets/css/responsive.css') }}">;
 @endsection
 @section('js_after')
     <script src="https://gitcdn.github.io/bootstrap-toggle/2.2.2/js/bootstrap-toggle.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/sweetalert/2.1.0/sweetalert.min.js"></script>
     <script type="text/javascript">
         window.onload = function() {
             $.ajaxSetup({
@@ -95,6 +22,7 @@
             var checkboxAll = $('#selectAll');
             var checkboxItem = $('input[name="options[]"]')
             var checkboxSubmit = $('.btn-check-submit');
+
 
             // checkbox all checked
             checkboxAll.change(function() {
@@ -121,6 +49,32 @@
 
                 }
             }
+            // checkbox all articles
+            $('#checkboxArticles').click(function() {
+
+                var allids = [];
+                $('input[name="options[]"]:checked').each(function() {
+                    allids.push($(this).val());
+                })
+
+                $.ajax({
+                    type: "GET",
+                    url: "{{ route('checkArticles') }}",
+                    data: {
+                        options: allids,
+                    },
+                    success: function(response) {
+                        location.reload(alert(response));
+                    }
+                }).done(function(data) {
+                    var html_option = '';
+                    if (data) {
+                        $('#success').html(data);
+                    }
+                })
+
+
+            })
 
             // checkbox all email
             $('#checkboxAllEmail').click(function() {
@@ -137,18 +91,12 @@
                         options: allids,
                     },
                     success: function(response) {
-                        $('#success').html(response);
-                    }
-                }).done(function(data) {
-                    var html_option = '';
-                    if (data) {
-                        $('#success').html(data);
+                        location.reload(alert(response));
                     }
                 })
 
                 // console.log($('input[name="options[]"]:checked').length);
                 console.log(allids);
-
             })
 
             // toggle button change
@@ -161,17 +109,34 @@
                     url: "{{ route('change.status') }}",
                     data: {
                         status: status,
-                        salary_id : salary_id,
+                        salary_id: salary_id,
                     },
                     success: function(response) {
-                        $('#btn-reset').submit();
-                        $('#success').html(response);
+                        location.reload(alert(response));
                     }
                 })
                 console.log(status);
             });
 
-            console.log();
+            // confirm delete
+            $('.submit_delete').click(function(event) {
+                var form = $(this).closest("form");
+                event.preventDefault();
+                swal({
+                        title: `Bạn có chắc chắn muốn xóa bản ghi?`,
+                        text: "Nếu bạn xóa, nó sẽ biến mất.",
+                        icon: "warning",
+                        buttons: true,
+                        dangerMode: true,
+                    })
+                    .then((willDelete) => {
+                        if (willDelete) {
+                            form.submit();
+                        }
+                    });
+            })
+
+
         });
     </script>
 @endsection
@@ -181,6 +146,7 @@
     <?php
     use Carbon\Carbon;
     ?>
+    @include('sweetalert::alert')
     <div class="bg-body-light">
         <div class="content content-full">
             <div class="d-flex flex-column flex-sm-row justify-content-sm-between align-items-sm-center">
@@ -189,12 +155,6 @@
                 </h1>
             </div>
             <h3 style="color: blue; font-size: 15px !important; text-align: center" id="success"></h3>
-            @if (Session::has('success'))
-                <h3 style="color: blue; font-size: 15px !important; text-align: center">{{ Session::get('success') }}</h3>
-            @endif
-            @if (Session::has('errors'))
-                <h3 style="color: red; font-size: 15px !important;text-align: center">{{ Session::get('errors') }}</h3>
-            @endif
         </div>
     </div>
     <!-- END Hero -->
@@ -203,51 +163,53 @@
     <div class="content">
         <!-- Dynamic Table Full -->
         <div class="block block-rounded" style="overflow-x: auto">
-            <form action="">
+            <div>
                 <div class="block-header">
-                    <div class="">
+                    <div class="form-search">
                         <form action="{{ route('salary.index') }}" class="tree-most" method="get">
-                            @csrf
-                            <div class="orderby-wrapper">
-                                <input type="text" class="orderby" id="name" value="{{ request()->name }}"
-                                    name="name" placeholder="Nhập tên">
-                                <label for="">Tháng:</label>
-                                <select name="month" id="month" style="height: 30px">
-                                    @if (request()->month)
-                                        <option value="{{ request()->month }}">{{ request()->month }}</option>
-                                    @endif
-                                    <option value=""></option>
-                                    @for ($i = 1; $i <= 12; $i++)
-                                        <option value="{{ $i }}" @if (Carbon::now()->month == $i)  @endif>
-                                            {{ $i }}
-                                        </option>
-                                    @endfor
-                                </select>
-                                <label for="">Năm:</label>
-                                <select name="year" id="year" style="height: 30px">
-                                    @if (request()->year)
-                                        <option value="{{ request()->year }}">{{ request()->year }}</option>
-                                    @endif
-                                    <option value=""></option>
-                                    @for ($i = -2; $i <= 2; $i++)
-                                        <option value="{{ Carbon::now()->year + $i }}"
-                                            @if (Carbon::now()->year + $i == Carbon::now()->year)  @endif>
-                                            {{ Carbon::now()->year + $i }}
-                                        </option>
-                                    @endfor
-                                </select>
-                                <button class="btn-primary ml-2" id="submit"><i class="fas fa-search"></i> Tìm
-                                    kiếm</button>
-                                <a class="btn-secondary ml-2" id="btn-reset" href="{{ route('salary.index') }}"
-                                    style="display: inline-block; padding: 3px 8px" id="reset"><i
-                                        class="fas fa-sync-alt"></i>
-                                    Reset</a>
+                            <div class="orderby-wrapper row">
+                                <div class="col-lg-6">
+                                    <input type="text" class="orderby form-search-input" id="name"
+                                        value="{{ old('name', request()->name) }}" name="name" placeholder="Nhập tên">
+                                </div>
+                                <div class="col-lg-6">
+                                    <select name="month" class="form-search-select" id="month">
+                                        <option value="">--Chọn tháng--</option>
+                                        @for ($i = 1; $i <= 12; $i++)
+                                            <option value="{{ $i }}"
+                                                @if (app('request')->month == $i) selected="selected" @endif>
+                                                {{ $i }}
+                                            </option>
+                                        @endfor
+                                    </select>
+                                </div>
+                                <div class="col-lg-6">
+                                    <select name="year" class="form-search-select" id="year">
+                                        <option value="">--Chọn năm--</option>
+                                        @for ($i = -2; $i <= 2; $i++)
+                                            <option value="{{ Carbon::now()->year + $i }}"
+                                                @if (Carbon::now()->year + $i == app('request')->year) selected="selected" @endif>
+                                                {{ Carbon::now()->year + $i }}
+                                            </option>
+                                        @endfor
+                                    </select>
+                                </div>
+                                <div class="col-lg-6 form-search-btn">
+
+                                    <button class="btn-primary btn-search ml-2" id="submit">
+                                        <i class="fas fa-search"></i> Tìm kiếm
+                                    </button>
+                                    <a class="btn-secondary btn-reset ml-2" href="{{ route('salary.index') }}">
+                                        <i class="fas fa-sync-alt"></i>
+                                        Đặt lại
+                                    </a>
+                                </div>
                             </div>
                         </form>
                     </div>
-                    <div>
-                        <a class="dt-button buttons-copy btn btn-html5 btn-sm btn-primary disabled btn-check-submit"
-                            title="Duyệt">
+                    <div class="form-feature">
+                        <a class="dt-button-left buttons-copy btn btn-html5 btn-sm btn-primary disabled btn-check-submit"
+                            id="checkboxArticles" title="Duyệt">
                             <i class="fas fa-check"></i>
                         </a>
                         <a class="dt-button buttons-copy btn btn-html5 btn-sm btn-primary disabled btn-check-submit"
@@ -256,8 +218,8 @@
                         </a>
                     </div>
                     <a class="dt-button buttons-copy btn btn-html5 btn-sm btn-primary"
-                        href="{{ route('salary.create') }}">
-                        Thêm
+                        href="{{ route('salary.create') }}" title="Thêm mới">
+                        <i class="fas fa-plus"></i>
                     </a>
                 </div>
                 <div class="block-content block-content-full">
@@ -271,7 +233,7 @@
                                         <label for="selectAll"></label>
                                     </span>
                                 </th>
-                                <th class="text-center">#</th>
+                                {{-- <th class="text-center">#</th> --}}
                                 <th class="d-none d-sm-table-cell">Nhân viên</th>
                                 <th>Tháng</th>
                                 <th>Năm</th>
@@ -281,7 +243,7 @@
                                 <th>Chi nhánh</th>
                                 <th style="text-align: center">Trạng thái</th>
                                 <th style="text-align: center">Lựa chọn</th>
-                                <th style="text-align: center">Export PDF</th>
+                                <th style="text-align: center">Xuất PDF</th>
                                 <th style="text-align: center"></th>
                             </tr>
                         </thead>
@@ -294,7 +256,7 @@
                                             <label for="checkbox1"></label>
                                         </span>
                                     </td>
-                                    <td class="text-center">{{ $sal->id }}</td>
+                                    {{-- <td class="text-center">{{ $sal->id }}</td> --}}
 
                                     <td class="">
                                         <em class="text-muted">{{ $sal->employee->name }}</em>
@@ -324,38 +286,43 @@
                                         <em class="text-muted">{{ $sal->employee->branch }} </em>
                                     </td>
                                     <td style="text-align: center">
-                                        <em
-                                            class="badge @if ($sal->status) badge-info @else badge-danger @endif">
+                                        <em class="badge @if ($sal->status) badge-info @else badge-danger @endif"
+                                            id="status_{{ $sal->id }}">
                                             {{ $sal->status_name }}
                                         </em>
                                     </td>
                                     <td style="text-align: center">
-                                        <a class="dt-button buttons-copy btn btn-html5 btn-sm btn-primary"
+                                        <a class="dt-button buttons-copy btn btn-html5 btn-sm btn-primary" title="Sửa"
+                                            style="width: 40px; height: 32px;"
                                             href="{{ route('salary.edit', $sal->id) }}">
-                                            Sửa
+                                            <i class="fas fa-edit " style="font-size: 14px"></i>
                                         </a>
                                         <form action="{{ route('salary.destroy', $sal->id) }}" method="post">
                                             @csrf
-                                            @method("DELETE")
-                                            <button style="margin-top: 5px" type="submit"
-                                                class="dt-button buttons-copy btn btn-html5 btn-sm btn-primary">
-                                                Xóa
+                                            <input name="_method" type="hidden" value="DELETE">
+                                            <button
+                                                class="dt-button buttons-copy btn btn-html5 btn-sm btn-primary submit_delete"
+                                                data-toggle="tooltip" title="Xóa"
+                                                style="margin-top: 5px;width: 40px; height: 32px;">
+                                                <i class="fas fa-trash-alt text-danger"></i>
                                             </button>
                                         </form>
                                     </td>
                                     <td style="text-align: center">
-                                        <a style="margin-top: 5px" href="{{ URL::to('admin/create/export', $sal->id) }}"
-                                            class="dt-button buttons-copy btn btn-html5 btn-sm btn-primary">
-                                            PDF
+                                        <a style="margin-top: 5px" href="{{ URL::to('admin/create/export', $sal->id) }}" title="Xuất pdf"
+                                            class="dt-button buttons-copy btn-link-pdf btn btn-html5 btn-sm btn-primary">
+                                            <i class="fas fa-file-export"></i>
                                         </a>
                                     </td>
                                     <td style="text-align: center;">
-                                        <div style="display: flex; justify-content: center">
-                                            <a style="text-align: center;padding: 2px; margin-right: 8px" href="{{route('sendmail', $sal->id)}}" title="Gủi mail"
+                                        <div style="display: flex; justify-content: center; align-items: center">
+                                            <a  href="{{ route('sendmail', $sal->id) }}" title="Gủi mail"
                                                 class="dt-button btn-link-mail buttons-copy btn btn-html5 btn-sm btn-primary">
-                                                <i class="fas fa-envelope" style="font-size: 22px !important; margin-top: 5px;"></i>
+                                                <i class="fas fa-envelope" style="font-size: 16px"></i>
                                             </a>
-                                            <input type="checkbox" {{$sal->status ? 'checked' : '' }} class="toggle-class" data-id="{{$sal->id}}" data-toggle="toggle" title="Trạng thái">
+                                            <input type="checkbox" {{ $sal->status ? 'checked' : '' }}
+                                                class="toggle-class" data-id="{{ $sal->id }}" style="width: 40px; height: 32px;"
+                                                data-toggle="toggle" title="Trạng thái" data-on="<i class='fas fa-power-off text-success'></i>" data-off="<i class='fas fa-power-off text-danger'></i>" >
                                         </div>
                                     </td>
                                 </tr>
@@ -363,7 +330,7 @@
                         </tbody>
                     </table>
                 </div>
-            </form>
+            </div>
         </div>
         <!-- END Dynamic Table Full -->
 

@@ -7,6 +7,7 @@ use App\Models\Diary;
 use App\Models\Employee;
 use App\Models\Salary;
 use App\Models\Timekeep;
+use App\Models\WorkDay;
 use Carbon\Carbon;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
@@ -25,63 +26,18 @@ class SalaryController extends Controller
             return view('errors.403');
         }
 
-        if($request->input())
-        {
-            $year = Carbon::now()->year;
+        $builder = Salary::filterWhere('month', '=', $request->month)
+        ->filterWhere('year', '=', $request->year);
 
-            // Hiển thị danh sách lương tháng theo tên
-            if ($request->name and $request->month == null and $request->year == null) {
-                $salary = Salary::where('year', '=', $year)
-                    ->whereHas('employee', function ($q) use ($request) {
-                        $q->where('name', 'like', '%' . $request->input('name') . '%');
-                    })
-                    ->orderby('id', 'desc')
-                    ->paginate(10);
-                return view('admin.salary.list', compact('salary'));
-            }
-            //Hiển thị theo tên và tháng
-            else if ($request->name and $request->month) {
-                $salary = Salary::where('month', '=', $request->input('month'))
-                    ->where('year', '=', $year)
-                    ->whereHas('employee', function ($q) use ($request) {
-                        $q->where('name', 'like', '%' . $request->input('name') . '%');
-                    })
-                    ->orderby('id', 'desc')
-                    ->paginate(10);
-                return view('admin.salary.list', compact('salary'));
-            }
-            // Hiển thị theo tên và năm
-            elseif ($request->name and $request->year) {
-                $salary = Salary::where('year', '=', $year)
-                    ->whereHas('employee', function ($q) use ($request) {
-                        $q->where('name', 'like', '%' . $request->input('name') . '%');
-                    })
-                    ->orderby('id', 'desc')
-                    ->paginate(10);
-                return view('admin.salary.list', compact('salary'));
-            }
-            // Hiển thị theo tháng
-            elseif ($request->month) {
-                $salary = Salary::where('month', '=', $request->input('month'))
-                    ->where('year', '=', $year)
-                    ->orderby('id', 'desc')
-                    ->paginate(10);
-                return view('admin.salary.list', compact('salary'));
-            }
-            // Hiển thị theo năm
-            elseif ($request->year) {
-                $salary = Salary::where('year', '=', $request->input('year'))
-                    ->orderby('id', 'desc')
-                    ->paginate(10);
-                return view('admin.salary.list', compact('salary'));
-            } else {
-                $salary = Salary::orderby('id', 'desc')->get();
-                return view('admin.salary.list', compact('salary'));
-            }
-        } else {
-            $salary = Salary::orderby('id', 'desc')->get();
-            return view('admin.salary.list', compact('salary'));
+        if($request->name) {
+            $builder->whereHas('employee', function($q) use ($request) {
+                $q->where('name', 'like', '%'.$request->name.'%')
+                ->orderby('name', 'desc');
+            });
         }
+
+        $salary = $builder->get();
+        return view('admin.salary.list', compact('salary'));
     }
 
     /**
@@ -99,6 +55,31 @@ class SalaryController extends Controller
         return view('admin.salary.add', compact('employeeList'));
     }
 
+    // Duyệt lương tháng
+    public function checkArticles(Request $request) {
+        $user = Auth::user();
+        if(!$user->isAdmin() && !$user->isAccountant()){
+            return view('errors.403');
+        }
+
+        $ids = $request->options;
+
+        $salary = Salary::find($ids);
+        try {
+            foreach($salary as $sa) {
+                if($sa->status == 0) {
+                    $sa->status = 1;
+                    $sa->save();
+                }
+            }
+            return response()->json("Duyệt thành công lương của một nhóm nhân viên được chọn");
+        }
+        catch(\Exception $e) {
+            throw $e;
+            return response()->json($e);
+        }
+
+    }
 
     //Lấy ra danh sách nhân viên chưa tính lương trong khoảng thời gian
     public function getEmployee(Request $request)
@@ -127,12 +108,16 @@ class SalaryController extends Controller
 
         $paid_leave = 0;
         $unpaid_leave = 0;
+        // Lấy ra số ngày công của tháng
+        $number_working_day = WorkDay::where('month', $request->month)
+        ->where('year', $request->year)
+        ->sum('number_day');
 
         // Lấy ra số ngày nghỉ phép của cả năm
         $diary = Diary::getLastSalaryOfTheMonthOfEmployee($request->employee_id, $request->month, $request->year); //Employee::findOrFail($request->employee_id)->diary()->first();
         $total_days_off_year = isset($diary->number_days_leave) ? $diary->number_days_leave : 0;
 
-        // Lấy ra số ngày nghỉ tháng hiện tại
+        // Lấy ra số ngày nghỉ tháng hiện tại loại bỏ chế độ thai sản
         $current_month_day = Timekeep::whereMonth('break_time', '=', $request->month)
             ->where('maternity', 'no')
             ->whereYear('break_time', '=', $request->year)
@@ -140,19 +125,28 @@ class SalaryController extends Controller
                 $q->where('id', $request->employee_id);
             })->sum('number_days_off');
 
+         // Lấy ra số ngày nghỉ tháng hiện tại
+         $current_month_days = Timekeep::whereMonth('break_time', '=', $request->month)
+         ->whereYear('break_time', '=', $request->year)
+         ->whereHas('employee', function ($q) use ($request) {
+             $q->where('id', $request->employee_id);
+         })->sum('number_days_off');
+
         // So sánh tháng đầu
         if ($request->month == 1) {
             $diff = $total_days_off_year - $current_month_day;
             if ($diff < 0) {
                 return response()->json([
                     $total_days_off_year,
-                    $current_month_day,
+                    $current_month_days,
+                    $number_working_day,
                 ]);
             } else {
                 $paid_leave = $current_month_day;
                 return response()->json([
                     $paid_leave,
-                    $current_month_day,
+                    $current_month_days,
+                    $number_working_day,
                 ]);
             }
         } else {
@@ -180,7 +174,8 @@ class SalaryController extends Controller
                 $paid_leave = $current_month_day;
                 return response()->json([
                     $paid_leave,
-                    $current_month_day,
+                    $current_month_days,
+                    $number_working_day,
                 ]);
             } else if ($diff < 0) {
                 $diffSmall =  $total_days_off_year - $total_leave_last_month;
@@ -188,12 +183,14 @@ class SalaryController extends Controller
                     $paid_leave = $diffSmall;
                     return response()->json([
                         $paid_leave,
-                        $current_month_day,
+                        $current_month_days,
+                        $number_working_day,
                     ]);
                 } else if ($diffSmall <= 0) {
                     return response()->json([
                         $paid_leave,
-                        $current_month_day,
+                        $current_month_days,
+                        $number_working_day,
                     ]);
                 }
             }
@@ -221,30 +218,33 @@ class SalaryController extends Controller
         $project_manager_salary  = str_replace(',', '', $request->project_manager_salary);
         $improvised  = str_replace(',', '', $request->improvised);
         $bonus_work_result = str_replace(',','',$request->bonus_work_result);
-
-        $diaryList = Diary::getListSalaryOfTheMonthOfEmployee($employee_id , $request->month, $request->year); 
+        $approval_date = $request->approval_date;
+        $diaryList = Diary::getListSalaryOfTheMonthOfEmployee($employee_id , $request->month, $request->year);
         $insurance = 0;
         $union_fund = 0;
         $salary_last_year = 0;
+        // dd($diaryList);
         if (count($diaryList)>0) {
             //Tối xử lý thêm ở đây
             $total_salary_l1 = [];
             $i = 0;
             foreach ($diaryList as $diary) {
-               
+
                 $number_working_days = Timekeep::getActualNumberWorkingDaysOfMonth($employee_id,$request->month,$request->year,$diary->applicable_date,$diary->end_date);
                 $month_salary  = str_replace(',', '', $diary->month_salary);
                 $subsidy  = str_replace(',', '', $diary->subsidy);
                 $number_working_day = isset($number_working_days['number_working_day'])?$number_working_days['number_working_day']:0;
                 $number_break_day = isset($number_working_days['number_break_day'])?$number_working_days['number_break_day']:0;
-                $total_salary_l1[$i]['month_salary'] = (($month_salary)/$work_day)* ($number_working_day - $number_break_day);
-                $total_salary_l1[$i]['subsidy'] = (($subsidy)/$work_day)* ($number_working_day - $number_break_day);
-                $total_salary_l1[$i]['note'] = "<p>L1{$i}: Tính cho ($number_working_day - $number_break_day) trên tổng $work_day ngày làm việc. $diary->month_salary</p>";
+                $total_actual_working_days = $number_working_day - $number_break_day;
+                $total_salary_l1[$i]['month_salary'] = (($month_salary)/$work_day)* $total_actual_working_days;
+                $total_salary_l1[$i]['subsidy'] = (($subsidy)/$work_day)* $total_actual_working_days;
+                $total_salary_l1[$i]['note'] = "<p>L1{$i}: Tính cho $total_actual_working_days trên tổng $work_day ngày làm việc. $diary->month_salary</p>";
                 $insurance  = str_replace(',', '', $diary->insurance);
                 $union_fund  = str_replace(',', '', $diary->union_fund);
                 $salary_last_year  = str_replace(',', '', $diary->salary_last_year);
                 $i++;
             }
+
 
             $leave_salary = ($paid_leave / $work_day) * $salary_last_year;
             //$holiday_salary = (($month_salary + $subsidy) / $work_day) * $unpaid_leave;
@@ -258,8 +258,8 @@ class SalaryController extends Controller
                 $note_l1 .= isset($item['note'])?$item['note']:'';
             }
             $total_salary = $month_salary + $total_subsidy;
-            
-            $received_salary = ($total_salary +$total_subsidy+ $leave_salary + $overtime_pay + $project_manager_salary+$bonus_work_result) - ($insurance  + $union_fund) - $improvised;
+
+            $received_salary = ($total_salary + $leave_salary + $overtime_pay + $project_manager_salary+$bonus_work_result) - ($insurance  + $union_fund) - $improvised;
             $received_salary = number_format($received_salary, 0, '.', ',');
 
             $data = array();
@@ -267,6 +267,7 @@ class SalaryController extends Controller
             $data['month'] = $request->month;
             $data['year'] = $request->year;
             $data['status'] = isset($request->status)?$request->status:0;
+            $data['approval_date'] = $approval_date;
             $data['data_salary'] = json_encode([
                 'total_salary_l1'=>$total_salary_l1,
                 'work_day' => $work_day,
@@ -287,15 +288,16 @@ class SalaryController extends Controller
                 'received_salary' => $received_salary,
                 'salary_last_year' => $salary_last_year,
             ]);
+            // dd($data);
             $db = Salary::create($data);
             if ($db) {
                 return redirect()->back()->with('success', 'Thêm mới thành công');
             } else {
-                return redirect()->back()->with('errors', 'Thêm mới không thành công');
+                return redirect()->back()->with('error', 'Thêm mới không thành công');
             }
         } else {
 
-            return redirect()->back()->with('errors', 'Chưa có nhật ký lương nhân viên');
+            return redirect()->back()->with('error', 'Chưa có nhật ký lương nhân viên');
         }
     }
 
@@ -355,6 +357,7 @@ class SalaryController extends Controller
         $project_manager_salary  = str_replace(',', '', $request->project_manager_salary);
         $improvised  = str_replace(',', '', $request->improvised);
         $bonus_work_result = str_replace(',','',$request->bonus_work_result);
+        $approval_date = $request->approval_date;
 
         $diaryList = Diary::getListSalaryOfTheMonthOfEmployee($employee_id , $request->month, $request->year); //Employee::find($id)->diary()->orderby('id', 'DESC')->first()
         $insurance = 0;
@@ -364,18 +367,19 @@ class SalaryController extends Controller
             //Tối xử lý thêm ở đây
             $total_salary_l1 = [];
             $i = 0;
-            
+
             foreach ($diaryList as $diary) {
-               
+
                 $number_working_days = Timekeep::getActualNumberWorkingDaysOfMonth($employee_id,$request->month,$request->year,$diary->applicable_date,$diary->end_date);
                 $month_salary  = str_replace(',', '', $diary->month_salary);
                 $subsidy  = str_replace(',', '', $diary->subsidy);
                 $number_working_day = isset($number_working_days['number_working_day'])?$number_working_days['number_working_day']:0;
                 $number_break_day = isset($number_working_days['number_break_day'])?$number_working_days['number_break_day']:0;
-                $numberWork = $number_working_day - $number_break_day;
-                $total_salary_l1[$i]['month_salary'] = (($month_salary)/$work_day)* ($number_working_day - $number_break_day);
-                $total_salary_l1[$i]['subsidy'] = (($subsidy)/$work_day)* ($number_working_day - $number_break_day);
-                $total_salary_l1[$i]['note'] = "<p>L1{$i}: Tính cho $numberWork trên tổng $work_day ngày làm việc với mức lương: $diary->month_salary/tháng</p>";
+                //$numberWork = $number_working_day - $number_break_day;
+                $total_actual_working_days = $number_working_day - $number_break_day;
+                $total_salary_l1[$i]['month_salary'] = ($month_salary/$work_day)* $total_actual_working_days;
+                $total_salary_l1[$i]['subsidy'] = ($subsidy/$work_day)* $total_actual_working_days;
+                $total_salary_l1[$i]['note'] = "<p>L1{$i}: Tính cho $total_actual_working_days trên tổng $work_day ngày làm việc với mức lương: $diary->month_salary/tháng</p>";
                 $insurance  = str_replace(',', '', $diary->insurance);
                 $union_fund  = str_replace(',', '', $diary->union_fund);
                 $salary_last_year  = str_replace(',', '', $diary->salary_last_year);
@@ -394,8 +398,8 @@ class SalaryController extends Controller
                 $note_l1 .= isset($item['note'])?$item['note']:'';
             }
             $total_salary = $month_salary + $total_subsidy;
-            
-            $received_salary = ($total_salary +$total_subsidy+ $leave_salary + $overtime_pay + $project_manager_salary+$bonus_work_result) - ($insurance  + $union_fund) - $improvised;
+
+            $received_salary = ($total_salary + $leave_salary + $overtime_pay + $project_manager_salary+$bonus_work_result) - ($insurance  + $union_fund) - $improvised;
             $received_salary = number_format($received_salary, 0, '.', ',');
 
             $data = array();
@@ -403,6 +407,7 @@ class SalaryController extends Controller
             $data['month'] = $request->month;
             $data['year'] = $request->year;
             $data['status'] = isset($request->status)?$request->status:0;
+            $data['approval_date'] = $approval_date;
             $data['data_salary'] = json_encode([
                 'total_salary_l1'=>$total_salary_l1,
                 'work_day' => $work_day,
@@ -424,14 +429,15 @@ class SalaryController extends Controller
                 'received_salary' => $received_salary,
                 'salary_last_year' => $salary_last_year,
             ]);
+            // dd($data);
             $db = Salary::find($id)->update($data);
             if ($db) {
                 return redirect()->back()->with('success', 'Cập nhật thành công');
             } else {
-                return redirect()->back()->with('errors', 'Cập nhật không thành công');
+                return redirect()->back()->with('error', 'Cập nhật không thành công');
             }
         } else {
-            return redirect()->back()->with('errors', 'Chưa có nhật ký lương nhân viên');
+            return redirect()->back()->with('error', 'Chưa có nhật ký lương nhân viên');
         }
     }
 
@@ -451,17 +457,25 @@ class SalaryController extends Controller
         if ($delete) {
             return Redirect()->back()->with('success', 'Xóa thành công');
         } else {
-            return Redirect()->back()->with('errors', 'Xóa không thành công');
+            return Redirect()->back()->with('error', 'Xóa không thành công');
         }
     }
 
     // Change status button
     public function changeStatus(Request $request) {
         $salary = Salary::find($request->salary_id);
+        $month = $salary->month;
+        $year = $salary->year;
+        $employee = $salary->employee->name;
        try {
         $salary->status = $request->status;
         $salary->save();
-        return response()->json("Duyệt thành công");
+        if($request->status == 1) {
+            return response()->json("Lương tháng [$month]/[$year] của $employee đã được duyệt");
+        }
+        else {
+            return response()->json("Lương tháng [$month]/[$year] của $employee đã tắt duyệt");
+        }
        }
        catch(\Exception $e)
        {

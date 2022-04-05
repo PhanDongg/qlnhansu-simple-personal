@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\Pages;
 
 use App\Http\Controllers\Controller;
+use App\Models\Diary;
 use App\Models\Employee;
 use App\Models\Salary;
 use Carbon\Carbon;
@@ -11,117 +12,159 @@ use Illuminate\Support\Facades\Auth;
 
 class StaffController extends Controller
 {
+
+    /**
+     * create a new controller instance.
+     *
+     * @return void
+     */
+
+     public function __construct()
+     {
+         $this->middleware('employee');
+     }
+
   public function viewSalary(Request $request) {
 
     $data = Auth::guard('employee')->user();
 
-    if($request->input()) {
+        $builder = Employee::findOrFail($data->id)->salary()
+        ->filterWhere('month', '=', $request->month)
+        ->filterWhere('year', '=', $request->year)
+        ->where('status', 1);
 
-        $list = Employee::findOrFail($data->id)->salary()
-        ->where('month','like','%'.$request->input('month').'%')
-        ->where('year','like','%'.$request->input('year').'%')
-        ->orderby('id','desc')
-        ->paginate(10);
+        $list = $builder->orderby('id','asc')->paginate(10);
+
         return view('system.view-salary', compact('list'));
-    }
-    else {
-        $list = Employee::findOrFail($data->id)->salary()->where('status', 1)->orderby('id', 'desc')->get();
-        return view('system.view-salary', compact('list'));
-    }
   }
 
-  public function showSalary($id) {
-    $salary = Salary::find($id);
-    $data_salary = json_decode($salary->data_salary);
-    return view('pdf-view', compact('data_salary','salary'));
-  }
 
-  public function viewDiary(Request $request) {
-    $year = Carbon::now();
-    $data = Auth::guard('employee')->user();
-    if($request->input()) {
+    //Xem danh sách nhật kí nghỉ
+    public function viewDiary(Request $request) {
+        $current = Carbon::now();
+        $data = Auth::guard('employee')->user();
+
 
         // Tổng ngày nghỉ phép của năm
-        $employee = Employee::findOrFail($data->id)->diary()->first();
-        $offDay = $employee->number_days_leave ;
+        $employee = Employee::findOrFail($data->id)->diary()->where('applicable_date','<=', now())->orderby('applicable_date', 'desc')->first();
 
-        // Lấy ra danh sách nghỉ theo tháng và năm
-        if($request->year and $request->month) {
+        if($employee != null) {
+            $offDay = $employee->number_days_leave ;
 
-            // Tổng ngày nghỉ ứng với tháng năm
-            $lists = Employee::findOrFail($data->id)->timekeep()
-            ->whereMonth('break_time', $request->month)
-            ->whereYear('break_time', $request->year)->orderby('id', 'desc')->get();
-            $countDay = $lists->sum('number_days_off');
+            if($request->input()) {
+                 //  Năm nghỉ
+                 $break_year = $request->year;
 
-            // Các ngày nghỉ đã dùng ứng với tháng năm
-            $salaryMonth = Employee::findOrFail($data->id)->salary()
-            ->where('month', '<=' ,$request->month)
-            ->where('year', $request->year)
-            ->get();
-            $useDay = 0;
-            foreach($salaryMonth as $sm) {
-                $data =  json_decode($sm->data_salary);
-                $useDay += $data->paid_leave ;
-            }
+                //  Ngày nghỉ phép của năm tìm kiếm
+                $empNew = Employee::findOrFail($data->id)->diary()->filterWhereMonth('applicable_date','<=', $request->month)
+                ->filterWhereYear('applicable_date','=', $request->year)
+                ->orderby('applicable_date', 'desc')->first();
+                if($empNew != null) {
+                     // Lấy danh sách nghỉ
+                    // Tổng ngày nghỉ thường ứng với tháng năm
+                    $oftenDay = Employee::findOrFail($data->id)->timekeep()
+                    ->filterWhereMonth('break_time', '=', $request->month)
+                    ->filterWhereYear('break_time', '=', $request->year)
+                    ->where('maternity', 'no')->orderby('id', 'desc')->get();
+                    $countDay = $oftenDay->sum('number_days_off');
 
-            // Tính ngày nghỉ phép còn lại của năm
-            $restDay = $offDay - $useDay;
-            if($restDay <= 0) {
-                $restDay = 0;
-                return view('system.view-diary', compact('lists','countDay','offDay','restDay'));
+                    // Tổng ngày nghỉ thai sản ứng với tháng năm
+                    $maternity = Employee::findOrFail($data->id)->timekeep()
+                    ->filterWhereMonth('break_time', '=', $request->month)
+                    ->filterWhereYear('break_time', '=', $request->year)
+                    ->where('maternity', 'yes')->orderby('id', 'desc')->get();
+                    $countMaternity = $maternity->sum('number_days_off');
+
+                    // Tính ngày nghỉ vượt phép
+                    $extraLeave = 0;
+
+                    // Tính hiệu số
+                    $diff = $countDay - $offDay;
+
+                    // Danh sách ngày nghỉ
+                    $lists = Employee::findOrFail($data->id)->timekeep()
+                    ->filterWhereMonth('break_time', '=', $request->month)
+                    ->filterWhereYear('break_time', '=', $request->year)
+                    ->orderby('id', 'desc')->get();
+
+                    if($diff <= 0) {
+                        return view('system.view-diary', compact('lists','countDay','offDay','extraLeave','countMaternity', 'break_year'));
+                    } else {
+                        $extraLeave = $diff;
+                        return view('system.view-diary', compact('lists','countDay','offDay','extraLeave','countMaternity','break_year'));
+                    }
+                }
+                else {
+                    $offDay = 0;
+                    $countDay = 0;
+                    // Lấy danh sách nghỉ
+                    // Tổng ngày nghỉ thường ứng với tháng năm
+                    $oftenDay = 0;
+
+                    // Tổng ngày nghỉ thai sản ứng với tháng năm
+                    $countMaternity = 0;
+
+                    // Tính ngày nghỉ vượt phép
+                    $extraLeave = 0;
+
+                    // Tính hiệu số
+                    $diff = 0;
+
+                    // Danh sách ngày nghỉ
+                    $lists = Employee::findOrFail($data->id)->timekeep()
+                    ->filterWhereMonth('break_time', '=', $request->month)
+                    ->filterWhereYear('break_time', '=', $request->year)
+                    ->orderby('id', 'desc')->get();
+
+                    return view('system.view-diary', compact('lists','countDay','offDay','extraLeave','countMaternity','break_year'));
+
+                }
+
             }
             else {
-                return view('system.view-diary', compact('lists','countDay','offDay','restDay'));
+                  //  Năm nghỉ
+                  $break_year = $current->year;
+
+                // Lấy danh sách nghỉ
+                // Tổng ngày nghỉ thường ứng với năm hiện tại
+                $oftenDay = Employee::findOrFail($data->id)->timekeep()
+                ->filterWhereYear('break_time', '=', $break_year)
+                ->where('maternity', 'no')->orderby('id', 'desc')->get();
+
+                $countDay = $oftenDay->sum('number_days_off');
+
+                 // Tổng ngày nghỉ thai sản ứng với năm hiện tại
+                 $maternity = Employee::findOrFail($data->id)->timekeep()
+                 ->filterWhereYear('break_time', '=', $request->year)
+                 ->where('maternity', 'yes')->orderby('id', 'desc')->get();
+                 $countMaternity = $maternity->sum('number_days_off');
+
+
+
+                // Tính ngày nghỉ vượt phép
+                $extraLeave = 0;
+
+                // Tính hiệu số
+                $diff = $countDay - $offDay;
+
+                // Danh sách ngày nghỉ
+                  $lists = Employee::findOrFail($data->id)->timekeep()
+                  ->filterWhereYear('break_time', '=', $break_year)
+                  ->orderby('id', 'desc')->get();
+
+                if($diff <= 0) {
+                    return view('system.view-diary', compact('lists','countDay','offDay','extraLeave','countMaternity', 'break_year'));
+                } else {
+                    $extraLeave = $diff;
+                    return view('system.view-diary', compact('lists','countDay','offDay','extraLeave','countMaternity', 'break_year'));
+                }
             }
         }
-
-        // Lấy ra danh sách nghỉ theo tháng
-        else if($request->month) {
-            $lists = Employee::findOrFail($data->id)->timekeep()
-            ->whereMonth('break_time', $request->month)->orderby('id', 'desc')->get();
-            $countDay = '';
-            $offDay = '';
-            $restDay = '';
-            return view('system.view-diary', compact('lists','countDay','offDay','restDay'));
-        }
-
-        // lấy ra danh sách nghỉ theo năm
         else {
-
-            // Tổng ngày nghỉ của năm
-            $lists = Employee::findOrFail($data->id)->timekeep()
-            ->whereYear('break_time', $request->year)->orderby('id', 'desc')->get();
-            $countDay = $lists->sum('number_days_off');
-
-            // Các ngày nghỉ đã dùng của năm
-            $salaryMonth = Employee::findOrFail($data->id)->salary()
-            ->where('year', $request->year)->get();
-            $useDay = 0;
-            foreach($salaryMonth as $sm) {
-                $data =  json_decode($sm->data_salary);
-                $useDay += $data->paid_leave ;
-            }
-
-            // Tính ngày nghỉ phép còn lại của năm
-            $restDay = $offDay - $useDay;
-            if($restDay <= 0) {
-                $restDay = 0;
-                return view('system.view-diary', compact('lists','countDay','offDay','restDay'));
-            }
-            else {
-                return view('system.view-diary', compact('lists','countDay','offDay','restDay'));
-            }
+            $title = "Lỗi!";
+            $desc = "Chưa có nhật kí lương nhân viên";
+            return view('errors.error', compact('title', 'desc'));
         }
-    }
-
-    // Lấy ra danh sách nghỉ mặc định
-    else {
-        $lists = Employee::findOrFail($data->id)->timekeep()
-        ->whereYear('break_time', $year->year)
-        ->orderby('id', 'desc')->get();
-        return view('system.view-diary', compact('lists'));
-    }
 
   }
 }
