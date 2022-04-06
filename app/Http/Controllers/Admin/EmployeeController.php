@@ -66,18 +66,25 @@ class EmployeeController extends Controller
 
         }
         $request->validated();
-        try {
-            $data = array();
-            $data = request()->all();
-            $employee = new Employee();
-            $employee->fill($data);
-            $employee->password = Hash::make(request()->input('password')) ;
-            $employee->save();
-            return redirect()->back()->with('success', 'Tạo mới thành công');
+        $check = Employee::where('username', $request->username)->get();
+
+        if(count($check)) {
+            return redirect()->back()->with('error',  "Tài khoản đăng nhập đã tồn tại!");
         }
-        catch  (\Exception $e){
-            throw $e;
-            return redirect()->back()->with('error',  $e);
+        else {
+            try {
+                $data = array();
+                $data = request()->all();
+                $employee = new Employee();
+                $employee->fill($data);
+                $employee->password = Hash::make(request()->input('password')) ;
+                $employee->save();
+                return redirect()->back()->with('success', 'Tạo mới thành công');
+            }
+            catch  (\Exception $e){
+                throw $e;
+                return redirect()->back()->with('error',  $e);
+            }
         }
     }
 

@@ -31,12 +31,14 @@ class SalaryController extends Controller
 
         if($request->name) {
             $builder->whereHas('employee', function($q) use ($request) {
-                $q->where('name', 'like', '%'.$request->name.'%')
-                ->orderby('name', 'desc');
+                $q->where('name', 'like', '%'.$request->name.'%');
             });
         }
 
-        $salary = $builder->get();
+        $salary = $builder->orderby('year', 'desc', 'month', 'asc')->paginate(10);
+        // dd($salary);
+        //sortBy('employee.name')
+
         return view('admin.salary.list', compact('salary'));
     }
 

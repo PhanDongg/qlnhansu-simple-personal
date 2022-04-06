@@ -130,7 +130,6 @@
                                 </td>
                                 <td>
                                     {{ date('d/m/Y', strtotime($tk->break_time)) }}
-
                                 </td>
                                 <td>
                                     {{ $tk->number_days_off }}
@@ -162,6 +161,7 @@
                         @endforeach
                     </tbody>
                 </table>
+                {{$timekeeps->links()}}
             </div>
         </div>
         <!-- END Dynamic Table Full -->

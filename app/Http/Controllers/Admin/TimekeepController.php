@@ -37,7 +37,7 @@ class TimekeepController extends Controller
                 $q->where('name', 'like', '%' . $request->name . '%');
             });
         }
-       $timekeeps = $builder->orderby('id', 'desc')->get();
+       $timekeeps = $builder->orderby('id', 'desc')->paginate(10);
 
         $count = $builder->sum('number_days_off');
 

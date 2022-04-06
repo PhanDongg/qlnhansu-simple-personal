@@ -22,8 +22,8 @@ class DiaryController extends Controller
         if(!$user->isAdmin() && !$user->isAccountant()){
             return view('errors.403');
         }
-        $diary = Diary::orderBy('applicable_date', 'desc')->get();
-        return view('admin.diary.list', ['diary' => $diary]);
+        $diary = Diary::orderBy('applicable_date')->paginate(10);
+        return view('admin.diary.list', compact('diary'));
     }
 
     /**

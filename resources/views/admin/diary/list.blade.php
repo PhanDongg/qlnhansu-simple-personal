@@ -114,6 +114,7 @@
                         @endforeach
                     </tbody>
                 </table>
+                {{$diary->links()}}
             </div>
         </div>
         <!-- END Dynamic Table Full -->
