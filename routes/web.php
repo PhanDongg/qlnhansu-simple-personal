@@ -5,8 +5,8 @@ use App\Http\Controllers\CustomerController;
 use App\Http\Controllers\DebtController;
 use App\Http\Controllers\MailController;
 use App\Http\Controllers\SendMailController;
-use App\Http\Controllers\Admin\Auth\AuthController ;
-use App\Http\Controllers\Admin\DiaryController ;
+use App\Http\Controllers\Admin\Auth\AuthController;
+use App\Http\Controllers\Admin\DiaryController;
 use App\Http\Controllers\Admin\EmployeeController;
 use App\Http\Controllers\Admin\SalaryController;
 use App\Http\Controllers\Admin\TimekeepController;
@@ -39,8 +39,8 @@ use Illuminate\Support\Facades\Auth;
 //For admin
 
 
-Route::get('/admin', function() {
-    if(!Auth::check()){
+Route::get('/admin', function () {
+    if (!Auth::check()) {
         return redirect()->route('login-admin');
     }
     return redirect()->intended('/admin/employee');
@@ -48,12 +48,12 @@ Route::get('/admin', function() {
 
 Route::group(['prefix' => 'admin'], function () {
     Route::get('/login', [AuthController::class, 'getLogin'])->name('login-admin');
-        // Đăng nhập hệ thống quản trị
-        Route::post('/login', [AuthController::class, 'postLogin']);
+    // Đăng nhập hệ thống quản trị
+    Route::post('/login', [AuthController::class, 'postLogin']);
 
     Route::group(['middleware' => 'auth'], function () {
         // Đăng xuất quản trị
-        Route::get('admin-logout',[AuthController::class, 'logout'])->name('logout.admin');
+        Route::get('admin-logout', [AuthController::class, 'logout'])->name('logout.admin');
 
         // route resource
         Route::resource('payment', DebtPaymentLogProductController::class);
@@ -95,7 +95,7 @@ Route::group(['prefix' => 'admin'], function () {
         Route::resource('customer', CustomerController::class);
         Route::group(['prefix' => 'customer'], function (): void {
             Route::post('/search', [CustomerController::class, 'search'])->name('customer-search');
-    });
+        });
         Route::resource('debt', DebtController::class);
         /*Route::group(['prefix' => 'debt'], function (): void {
             Route::get('/', [DebtController::class, 'index'])->name('debt-list');
@@ -115,46 +115,44 @@ Route::group(['prefix' => 'admin'], function () {
         Route::post('send-old-mail/{id}', [SendMailController::class, 'sendOldMail'])->name('sendOldMail');
         // BACH END
     });
-
 });
 // For front-end
-Route::get('/', function() {
-    if(!Auth::guard('employee')->check()){
+Route::get('/', function () {
+    if (!Auth::guard('employee')->check()) {
         return redirect()->route('nv.login');
     }
     return redirect()->route('view.salary');
 });
 
 // Đăng nhập hệ thống nhân viên
-Route::get('/login-employee',[LoginController::class, 'getLogin'])->name('nv.login');
-Route::post('/login-employee',[LoginController::class, 'postLogin']);
+Route::get('/login-employee', [LoginController::class, 'getLogin'])->name('nv.login');
+Route::post('/login-employee', [LoginController::class, 'postLogin']);
 
-Route::group(['middleware' => 'employee'], function() {
-        // Đăng xuất hệ thống nhân viên
-        Route::get('logout-employee', [LoginController::class, 'logout'])->name('logout.employee');
+Route::group(['middleware' => 'employee'], function () {
+    // Đăng xuất hệ thống nhân viên
+    Route::get('logout-employee', [LoginController::class, 'logout'])->name('logout.employee');
     Route::get('view-salary', [StaffController::class, 'viewSalary'])->name('view.salary');
     Route::get('view-diary', [StaffController::class, 'viewDiary'])->name('view.diary');
     // Route::get('view-diary', [StaffController::class, 'viewDiary'])->name('view.diary');
-    Route::get('view-salary-pdf/{id}', function($id) {
+    Route::get('view-salary-pdf/{id}', function ($id) {
 
         $data = Auth::guard('employee')->user()->salary->where('id', $id);
-        if( count($data)) {
+        if (count($data)) {
             $salary = Salary::find($id);
-           $dataSalary = json_decode($salary->data_salary);
+            $dataSalary = json_decode($salary->data_salary);
 
-           // instantiate and use the dompdf class
-           $month = $salary->month;
-           $dompdf = new Dompdf();
-           // dd($month);
-           $dompdf->loadHtml(view('pdf', ['salary' => $salary, 'dataSalary' => $dataSalary]));
-           // (Optional) Setup the paper size and orientation
-           $dompdf->setPaper('A4', 'portrait');
-           // Render the HTML as PDF
-           $dompdf->render();
-           // Output the generated PDF to Browser
-           $dompdf->stream('Thongbaoluongthang'.$month, ['Attachment' => false]);
-       }
-        else {
+            // instantiate and use the dompdf class
+            $month = $salary->month;
+            $dompdf = new Dompdf();
+            // dd($month);
+            $dompdf->loadHtml(view('pdf', ['salary' => $salary, 'dataSalary' => $dataSalary]));
+            // (Optional) Setup the paper size and orientation
+            $dompdf->setPaper('A4', 'portrait');
+            // Render the HTML as PDF
+            $dompdf->render();
+            // Output the generated PDF to Browser
+            $dompdf->stream('Thongbaoluongthang' . $month, ['Attachment' => false]);
+        } else {
             return redirect()->route('nv.login');
         }
     });
@@ -162,7 +160,6 @@ Route::group(['middleware' => 'employee'], function() {
 Auth::routes();
 
 Route::get('/home', [App\Http\Controllers\HomeController::class, 'index'])->name('home');
-
 
 Auth::routes();
 

@@ -17,7 +17,7 @@ class Debt extends Model
 
     public function debtPaymentLogProduct()
     {
-        return $this->hasMany('App\Models\DebtPaymentLogProduct');
+        return $this->hasMany('App\Models\DebtPaymentLogProduct','debt_id','id');
     }
 
     protected $fillable = [
@@ -29,5 +29,6 @@ class Debt extends Model
         'end_date',
         'note',
         'status',
+        'paid'
     ];
 }

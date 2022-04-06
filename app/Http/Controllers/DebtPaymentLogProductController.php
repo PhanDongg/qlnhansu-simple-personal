@@ -8,6 +8,7 @@ use App\Models\DebtPaymentLogProduct as ModelsDebtPaymentLogProduct;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Redirect;
 use Illuminate\Support\Facades\DB;
+
 class DebtPaymentLogProductController extends Controller
 {
 
@@ -44,7 +45,7 @@ class DebtPaymentLogProductController extends Controller
                 ->where('status', 1)
                 ->where('paid', 0)
                 ->orderBy('start_date', 'desc')
-            ->get();
+                ->get();
             // lấy ra tất cả các khoản nợ của khác hàng phù hợp với các tiêu chí
             // trạng thái mở
             // chưa được đánh dấu là đã hoàn thành
@@ -88,6 +89,7 @@ class DebtPaymentLogProductController extends Controller
                         $record->save();
                         // cập nhật lại trạng thái nợ thành đã hoàn thành
                     }
+
                     $total_share += $paid;
                     $item = new ModelsDebtPaymentLogProduct;
                     $item->debt_pay_id = $request->debt_pay_id;

@@ -17,7 +17,7 @@ class DebtPay extends Model
     }
     public function debtPaymentLogProduct()
     {
-        return $this->hasMany('App\Models\DebtPaymentLogProduct');
+        return $this->hasMany('App\Models\DebtPaymentLogProduct','debt_pay_id','id');
     }
 
     protected $fillable = [
@@ -26,6 +26,7 @@ class DebtPay extends Model
         'pay_type',
         'pay_date',
         'note',
-        'status'
+        'status',
+        'total_share'
     ];
 }
