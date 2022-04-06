@@ -29,7 +29,7 @@ class DebtPaymentLogProductController extends Controller {
           } */
         $total_payment = 0;
         //sử dụng để show log sql
-        //DB::connection()->enableQueryLog();
+        DB::connection()->enableQueryLog();
         //Chuyển câu lệnh truy vấn đơn trên vào with đây là một tính năng tốt của laravel
         $debtPayInfo = DebtPay::with(['debtPaymentLogProduct'])->where('id', $request->debt_pay_id)->first();
         //dd(DB::getQueryLog());
@@ -69,11 +69,10 @@ class DebtPaymentLogProductController extends Controller {
                         $record->save();
                         continue;
                     }
-                    if ($totalMissing > $total_payment) {
+                    if ($totalMissing >= $total_payment) {
                         $paid = $total_payment;
                         $total_payment = 0;
-                    }
-                    if ($totalMissing < $total_payment) {
+                    } else {
                         $paid = $totalMissing;
                         $total_payment = $total_payment - $paid;
                         //$record->paid = 1;
@@ -95,7 +94,6 @@ class DebtPaymentLogProductController extends Controller {
                 //Tận dụng đối tượng ở trên để cập nhật không gọi lại truy vấn lần nữa tốn tài nguyên không hiệu quả
                 $debtPayInfo->total_share += $total_share; //Phải cộng dồn thì mới đúng
                 $debtPayInfo->save();
-                //dd($debtPayInfo);
                 return Redirect()->back()->with('shared', 'Đã phân bổ vào công nợ khách hàng');
             } else {
                 return Redirect()->back()->with('not_exist', 'Không còn khoản nợ nào của khách hàng cần phân bổ');
