@@ -134,15 +134,13 @@ class EmployeeController extends Controller
 
         $request->validate(
             [
-                'name' => 'min:6 | max:50 | regex:/^([a-zA-Z0-9_ ]*)$/',
+                'name' => 'not_regex:/[!@#$%^&*_+,.\/<>?)]/u',
                 'phone' => 'regex:/^([0-9\s\-\+\(\)]*)$/|min:10',
                 'account_number' => 'regex:/^([0-9\s\-\+\(\)]*)$/',
                 'password_confirmation' => 'required_with:password|same:password',
             ],
             [
-                'name.min' => 'Nhập tối thiểu 6 kí tự',
-                'name.regex' => 'Lỗi kí tự',
-                'name.max' => 'Nhập tối đa 50 kí tự',
+                "name.not_regex" => 'Lỗi kí tự',
                 'phone.regex' => 'Chỉ được nhập chữ số',
                 'phone.min' => 'Nhập tối thiểu 10 số',
                 'account_number.regex' => 'Chỉ được nhập chữ số',

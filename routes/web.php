@@ -1,13 +1,13 @@
 <?php
 
-use App\Http\Controllers\Customer;
 use App\Http\Controllers\CustomerController;
 use App\Http\Controllers\DebtController;
-use App\Http\Controllers\MailController;
 use App\Http\Controllers\SendMailController;
 use App\Http\Controllers\Admin\Auth\AuthController ;
+use App\Http\Controllers\Admin\CategoryController;
 use App\Http\Controllers\Admin\DiaryController ;
 use App\Http\Controllers\Admin\EmployeeController;
+use App\Http\Controllers\Admin\HolidayController;
 use App\Http\Controllers\Admin\SalaryController;
 use App\Http\Controllers\Admin\TimekeepController;
 use App\Http\Controllers\Pages\LoginController;
@@ -18,7 +18,6 @@ use App\Http\Controllers\Admin\UserController;
 use App\Http\Controllers\Admin\WorkDayController;
 use App\Http\Controllers\DebtPayController;
 use App\Http\Controllers\EmailController;
-use App\Http\Requests\DebtPayRequest;
 use App\Models\Salary;
 use Carbon\Carbon;
 use Dompdf\Dompdf;
@@ -59,6 +58,9 @@ Route::group(['prefix' => 'admin'], function () {
 
         // route resource
         Route::resource('employee', EmployeeController::class);
+        Route::resource('holiday', HolidayController::class);
+        Route::resource('category', CategoryController::class);
+        Route::get('store-category', [CategoryController::class, 'store'])->name('category.store');
         Route::resource('diary', DiaryController::class);
         Route::get('get-employee', [DiaryController::class, 'getEmployee'])->name('getEmployee');
         Route::resource('salary', SalaryController::class);
