@@ -30,17 +30,33 @@
             </div>
              @if (Session::has('success'))
                 <script>
-                    alert('Ghi nợ thành công');
+                    Swal.fire({
+                        position: 'center',
+                        icon: 'success',
+                        title: 'Thêm bản ghi thành công',
+                        showConfirmButton: false,
+                        timer: 1500
+                        })
                 </script>
             @endif
             @if (Session::has('error'))
                 <script>
-                    alert('Ghi nợ thất bại');
+                    Swal.fire({
+                        icon: 'error',
+                        title: 'Oops...',
+                        text: 'Lưu bản ghi thất bại!',
+                        footer: '<a href="">Đi đến trang trợ giúp.</a>'
+                        })
                 </script>
             @endif
             @if (Session::has('exist'))
                 <script>
-                    alert('Bản ghi này đã tồn tại');
+                    Swal.fire({
+                    icon: 'info',
+                    title: 'Done!',
+                    text: 'Bản ghi này đã tồn tại.',
+                    footer: '<a href="{{route()}}">Xem chi tiết</a>'
+                    })
                 </script>
             @endif
         </div>

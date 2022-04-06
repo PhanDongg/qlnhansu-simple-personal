@@ -45,12 +45,23 @@
         <div class="container">
             @if (Session::has('success'))
             <script>
-                alert('Cập nhật bản ghi thành công');
+                Swal.fire({
+                    position: 'center',
+                    icon: 'success',
+                    title: 'Cập nhật bản ghi thành công',
+                    showConfirmButton: false,
+                    timer: 1500
+                    })
             </script>
             @endif
             @if (Session::has('error'))
             <script>
-                alert('Cập nhật bản ghi thất bại');
+                Swal.fire({
+                    icon: 'error',
+                    title: 'Oops...',
+                    text: 'Cập nhật bản ghi thất bại!',
+                    footer: '<a href="">Đi đến trang trợ giúp.</a>'
+                    })
             </script>
             @endif
 

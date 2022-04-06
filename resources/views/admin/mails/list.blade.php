@@ -11,6 +11,23 @@
                 $('#name').val("");
                 $('#trang-thai').val("");
             })
+            $('.submit_delete').click(function (e) {
+                e.preventDefault();
+                var form = $(this).closest("form");
+                Swal.fire({
+                title: 'Bạn có chắc chắn muốn xóa bản ghi này?',
+                text: "Bạn không thể hoàn tác hành động của mình!",
+                icon: 'warning',
+                showCancelButton: true,
+                confirmButtonColor: '#3085d6',
+                cancelButtonColor: '#d33',
+                confirmButtonText: 'Có! Hãy xóa nó.'
+                }).then((result) => {
+                if (result.isConfirmed) {
+                   form.submit()
+                }
+                })
+            });
         });
     </script>
 @endsection
@@ -61,13 +78,12 @@
 
                                 <div class="col-xs-3 col-sm-4 col-md-3 col-lg-3 ">
                                     <div class="orderby-wrapper__item">
-
-                                            <button class=" btn-primary button mr-2" id="submit"><i class="fas fa-search"></i> <span>Tìm kiếm</span></button>
-                                            <a href="{{route('mail.index')}}" class="button btn-secondary mr-2" style="display: inline-block; padding: 3px 8px" id="reset"><i
-                                                    class="fas fa-sync-alt"></i> <span>Reset</span></a>
-                                            <a class="dt-button buttons-copy btn-sm btn-primary button mr-2" href="{{ route('mail.create') }}">
-                                                <i class="fas fa-plus"></i> <span>Thêm</span>
-                                            </a>
+                                        <button class=" btn-primary button mr-2" id="submit"><i class="fas fa-search"></i> <span>Tìm kiếm</span></button>
+                                        <a href="{{route('mail.index')}}" class="button btn-secondary mr-2" style="display: inline-block; padding: 3px 8px" id="reset"><i
+                                                class="fas fa-sync-alt"></i> <span>Reset</span></a>
+                                        <a class="dt-button buttons-copy btn-sm btn-primary button mr-2" href="{{ route('mail.create') }}">
+                                            <i class="fas fa-plus"></i> <span>Thêm</span>
+                                        </a>
                                     </div>
                                 </div>
                             </div>
@@ -80,12 +96,34 @@
              <div class="col-xs-6 col-sm-6 col-md-6 col-lg-6" style="padding: 0px 20px">
                 @if (Session::has('success'))
                     <script>
-                        alert('Xóa bản ghi thành công');
+                        Swal.fire({
+                            position: 'center',
+                            icon: 'success',
+                            title: 'Xóa bản ghi thành công',
+                            showConfirmButton: false,
+                            timer: 1500
+                            })
                     </script>
                 @endif
-                @if (Session::has('fail'))
-                     <script>
-                        alert('Xóa bản ghi thất bại');
+                @if (Session::has('sent'))
+                    <script>
+                    Swal.fire({
+                        position: 'center',
+                        icon: 'success',
+                        title: 'Gửi E-mail thành công',
+                        showConfirmButton: false,
+                        timer: 1500
+                        })
+                    </script>
+                @endif
+                @if (Session::has('error'))
+                    <script>
+                        Swal.fire({
+                        icon: 'error',
+                        title: 'Oops...',
+                        text: 'Xóa bản ghi thất bại!',
+                        footer: '<a href="">Đi đến trang trợ giúp.</a>'
+                        })
                     </script>
                 @endif
             </div>
@@ -127,9 +165,8 @@
                                         <form action="{{ route('mail.destroy', $mail->id) }}" method="post">
                                             @csrf
                                             @method("DELETE")
-                                            <button type="submit"
-                                                class="dt-button buttons-copy btn btn-html5 btn-sm btn-danger"
-                                                onclick="return confirm('bạn chắc chắn muốn xóa bản ghi này')">
+                                            <button
+                                                class="dt-button buttons-copy btn btn-html5 btn-sm btn-danger submit_delete">
                                                 <i class="fas fa-trash"></i>
                                             </button>
                                         </form>

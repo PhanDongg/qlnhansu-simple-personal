@@ -47,7 +47,7 @@ Route::get('/admin', function() {
 });
 
 Route::group(['prefix' => 'admin'], function () {
-    Route::get('/login',[AuthController::class, 'getLogin'])->name('login-admin');
+    Route::get('/login', [AuthController::class, 'getLogin'])->name('login-admin');
         // Đăng nhập hệ thống quản trị
         Route::post('/login', [AuthController::class, 'postLogin']);
 
@@ -109,6 +109,7 @@ Route::group(['prefix' => 'admin'], function () {
         Route::group(['prefix' => 'debt-pay'], function (): void {
             Route::post('/quick-search', [DebtPayController::class, 'searchAjax'])->name('searchAjax');
             Route::post('/search', [DebtPayController::class, 'search'])->name('paySearch');
+            Route::get('/quick-update/{id}', [DebtPayController::class, 'quickUpdate'])->name('quickUpdate');
         });
         Route::post('send-and-save', [SendMailController::class, 'sendAndSave'])->name('sendAndSave');
         Route::post('send-old-mail/{id}', [SendMailController::class, 'sendOldMail'])->name('sendOldMail');
@@ -162,3 +163,7 @@ Auth::routes();
 
 Route::get('/home', [App\Http\Controllers\HomeController::class, 'index'])->name('home');
 
+
+Auth::routes();
+
+Route::get('/home', [App\Http\Controllers\HomeController::class, 'index'])->name('home');

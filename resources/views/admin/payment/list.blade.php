@@ -36,8 +36,20 @@
             <div class="block-header">
                 <div class="" style="width: 100%">
                     <h2>
-                        {{ $list_pays[0]->debt->customer->name }}
+                        Tên khách hàng: <span style="color: red">{{ $list_pays->first()->debt->customer->name }}</span>
                     </h2>
+                    <h3>
+                        Tên mặt hàng: <span style="color: red">{{ $list_pays->first()->debt->product_name }}</span>
+                    </h3>
+                    <h4>
+                        Thổng số tiền nợ: <span style="color: red">{{  number_format($list_pays->first()->debt->total_price). " VNĐ" }}</span>
+                    </h4>
+                    <h5>
+                        Trạng thái trả: {!! $list_pays->first()->debt->paid == 0 ? '<span class="badge badge-warning"> Chưa hoàn thành</span>' : '<span class="badge badge-success"> Đã hoàn thành</span>' !!}
+                    </h5>
+                    <h6>
+                        Ngày mua:  <span style="color: red">{{ $list_pays->first()->debt->start_date }}</span>
+                    </h6>
                     <a class="dt-button buttons-copy btn btn-html5 btn-sm btn-primary" href="{{route('debt.index')}}">
                         Trở về
                         <i class="fas fa-undo"></i>
@@ -64,34 +76,17 @@
                     <table class="table table-bordered table-striped table-vcenter ">
                         <thead>
                             <tr>
-                                <th class="text-center">#</th>
-                                <th>Tên khách hàng</th>
-                                <th>Tên mặt hàng</th>
-                                <th>Tổng số tiền nợ</th>
+                                <th class="text-center">Lần</th>
                                 <th>Số tiền đã trả</th>
                                 <th>Hình thức thanh toán</th>
-                                <th>Ngày mua</th>
                                 <th>Ngày trả</th>
-                                <th>Trạng thái trả</th>
                                 <th>Hành động</th>
                             </tr>
                         </thead>
                         <tbody>
                             @foreach ($list_pays as $index => $payment)
                                 <tr>
-                                    <td class="text-center">{{ number_format($index + 1) }}</td>
-
-                                    <td class="d-none d-sm-table-cell">
-                                        {{ $payment->debt->customer->name }}
-                                    </td>
-
-                                    <td class="d-none d-sm-table-cell">
-                                        {{ $payment->debt->product_name }}
-                                    </td>
-
-                                    <td class="d-none d-sm-table-cell">
-                                        {{ number_format($payment->debt->total_price). " VNĐ" }}
-                                    </td>
+                                    <td class="text-center"> Lần trả {{ number_format($index + 1) }}</td>
 
                                     <td>
                                         {{ number_format($payment->money)." VNĐ" }}
@@ -102,16 +97,9 @@
                                     </td>
 
                                     <td>
-                                        {{ $payment->debt->start_date }}
-                                    </td>
-
-                                    <td>
                                         {{ $payment->date_log }}
                                     </td>
 
-                                    <td>
-                                        {!! $payment->debt->status == 0 ? '<span class="badge badge-warning"> Chưa hoàn thành</span>' : '<span class="badge badge-success"> Đã hoàn thành</span>' !!}
-                                    </td>
                                     <td>
                                          <form action="{{ route('payment.destroy', $payment->id) }}" method="post">
                                             @csrf

@@ -78,7 +78,7 @@ class CustomerController extends Controller
             [
                 'name' =>  'bail|required|regex:/^([a-zA-Z0-9_ ]*)$/|max: 30|min:4',
                 'phone' => 'bail|required|regex:/^([0-9\s\-\+]*)$/|min:6|max:15',
-                'email' => 'bail|required|email',
+                'email' => 'bail|required|unique:customers,email,' . $this->route('customer') . '|email',
                 'address' => 'required'
             ],
             [
@@ -112,17 +112,21 @@ class CustomerController extends Controller
         // dd($id);
         $debt = Debt::where('customer_id', $id)->get();
         $pay = DebtPay::where('customer_id', $id)->get();
-        // $mail = Email::where('customer_id', $id)->get();
+        // $mail = Email::where('customer_id', $id)->get();s
 
         if (count($debt) > 0) {
-            return Redirect()->back()->with('error', 'Bản ghi này đang được sử dụng');
+            return Redirect()->back()->with('exist', 'Bản ghi này đang được sử dụng');
         }
         if (count($debt) > 0) {
-            return Redirect()->back()->with('error', 'Bản ghi này đang được sử dụng');
+            return Redirect()->back()->with('exist', 'Bản ghi này đang được sử dụng');
         } else {
             $customer = Customer::find($id);
             $customer->delete();
-            return Redirect()->back()->with('success', 'Xóa thành công bản ghi');
+            if ($customer) {
+                return Redirect()->back()->with('success', 'Xóa bản ghi thành công');
+            } else {
+                return Redirect()->back()->with('error', 'Xóa bản ghi thất bại');
+            }
         }
     }
 }

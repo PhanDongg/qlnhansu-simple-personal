@@ -31,12 +31,23 @@
             </div>
             @if (Session::has('success'))
                 <script>
-                    alert('Thêm thanh toán thành công');
+                    Swal.fire({
+                        position: 'center',
+                        icon: 'success',
+                        title: 'Thêm bản ghi thành công',
+                        showConfirmButton: false,
+                        timer: 1500
+                        })
                 </script>
             @endif
             @if (Session::has('error'))
                 <script>
-                    alert('Thêm thanh toán thất bại');
+                    Swal.fire({
+                        icon: 'error',
+                        title: 'Oops...',
+                        text: 'Xóa bản ghi thất bại!',
+                        footer: '<a href="">Đi đến trang trợ giúp.</a>'
+                        })
                 </script>
             @endif
         </div>

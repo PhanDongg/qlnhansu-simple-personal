@@ -6,8 +6,23 @@
 @section('js_after')
     <script type="text/javascript">
         $(document).ready(function() {
-
-
+            $('.submit_delete').click(function (e) {
+                e.preventDefault();
+                var form = $(this).closest("form");
+                Swal.fire({
+                title: 'Bạn có chắc chắn muốn xóa bản ghi này?',
+                text: "Bạn không thể hoàn tác hành động của mình!",
+                icon: 'warning',
+                showCancelButton: true,
+                confirmButtonColor: '#3085d6',
+                cancelButtonColor: '#d33',
+                confirmButtonText: 'Có! Hãy xóa nó.'
+                }).then((result) => {
+                if (result.isConfirmed) {
+                   form.submit()
+                }
+                })
+            });
 
         });
     </script>
@@ -108,17 +123,33 @@
             <div class="col-xs-6 col-sm-6 col-md-6 col-lg-6" style="padding: 0px 20px">
                     @if (Session::has('success'))
                     <script>
-                        alert('Xóa bản ghi thành công');
+                        Swal.fire({
+                            position: 'center',
+                            icon: 'success',
+                            title: 'Xóa bản ghi thành công',
+                            showConfirmButton: false,
+                            timer: 1500
+                            })
                     </script>
                 @endif
                 @if (Session::has('error'))
-                     <script>
-                        alert('Xóa bản ghi thất bại');
+                    <script>
+                        Swal.fire({
+                        icon: 'error',
+                        title: 'Oops...',
+                        text: 'Xóa bản ghi thất bại!',
+                        footer: '<a href="">Đi đến trang trợ giúp.</a>'
+                        })
                     </script>
+
                 @endif
-                @if (Session::has('exits'))
-                     <script>
-                        alert('Bản ghi này đang được sử dụng');
+                 @if (Session::has('exist'))
+                    <script>
+                        Swal.fire({
+                        icon: 'warning',
+                        title: 'Used!',
+                        text: 'Bản ghi này đang được sử dụng.',
+                        })
                     </script>
                 @endif
             </div>
@@ -175,9 +206,8 @@
                                         <form action="{{ route('customer.destroy', $customer->id) }}"  method="post">
                                             @csrf
                                             @method("DELETE")
-                                            <button style="margin-top: 5px" type="submit"
-                                                class="dt-button buttons-copy btn btn-html5 btn-sm btn-danger"
-                                                onclick="return confirm('bạn chắc chắn muốn xóa bản ghi này')">
+                                            <button style="margin-top: 5px"
+                                                class="dt-button buttons-copy btn btn-html5 btn-sm btn-danger submit_delete">
                                                 <i class="fas fa-trash"></i>
                                             </button>
                                         </form>

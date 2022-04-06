@@ -33,10 +33,34 @@
                             query:query,
                         },
                         success: function (response) {
-                            $('#datalist-customer').html(response)
+                            const result = JSON.parse(response)
+                            // convert JSON to javascript object
+                            console.log(response)
+                            result.map(element => {
+                                console.log(element)
+                            });
+
                         }
                     });
-                }, 300);
+                }, 100);
+            });
+
+            $('.submit_delete').click(function (e) {
+                e.preventDefault();
+                var form = $(this).closest("form");
+                Swal.fire({
+                title: 'Bạn có chắc chắn muốn xóa bản ghi này?',
+                text: "Bạn không thể hoàn tác hành động của mình!",
+                icon: 'warning',
+                showCancelButton: true,
+                confirmButtonColor: '#3085d6',
+                cancelButtonColor: '#d33',
+                confirmButtonText: 'Có! Hãy xóa nó.'
+                }).then((result) => {
+                if (result.isConfirmed) {
+                   form.submit()
+                }
+                })
             });
         });
 
@@ -126,48 +150,89 @@
             <div class="col-xs-6 col-sm-6 col-md-6 col-lg-6" style="padding: 0px 20px">
                 @if (Session::has('success'))
                     <script>
-                        alert('Xóa bản ghi thành công');
+                        Swal.fire({
+                            position: 'center',
+                            icon: 'success',
+                            title: 'Xóa bản ghi thành công',
+                            showConfirmButton: false,
+                            timer: 1500
+                            })
                     </script>
                 @endif
                 @if (Session::has('error'))
-                     <script>
-                        alert('Xóa bản ghi thất bại');
+                    <script>
+                        Swal.fire({
+                        icon: 'error',
+                        title: 'Oops...',
+                        text: 'Xóa bản ghi thất bại!',
+                        footer: '<a href="">Đi đến trang trợ giúp.</a>'
+                        })
                     </script>
                 @endif
                 @if (Session::has('process_success'))
                     <script>
-                        alert('Duyệt thành công');
+                        Swal.fire({
+                            position: 'center',
+                            icon: 'success',
+                            title: 'Duyệt thành công',
+                            showConfirmButton: false,
+                            timer: 1500
+                            })
                     </script>
                 @endif
                 @if (Session::has('process_error'))
-                     <script>
-                        alert('Duyệt thất bại');
+                    <script>
+                        Swal.fire({
+                        icon: 'error',
+                        title: 'Oops...',
+                        text: 'Duyệt thất bại!',
+                        footer: '<a href="">Đi đến trang trợ giúp.</a>'
+                        })
                     </script>
                 @endif
                 @if (Session::has('shared'))
                     <script>
-                        alert('Phân bổ thành công');
+                        Swal.fire({
+                            position: 'center',
+                            icon: 'success',
+                            title: 'Phân bổ thành công',
+                            showConfirmButton: false,
+                            timer: 1500
+                            })
                     </script>
                 @endif
                 @if (Session::has('shared_not'))
                     <script>
-                        alert('Phân bổ thất bại');
+                        Swal.fire({
+                        icon: 'error',
+                        title: 'Oops...',
+                        text: 'Phân bổ thất bại!',
+                        footer: '<a href="">Đi đến trang trợ giúp.</a>'
+                        })
                     </script>
                 @endif
                 @if (Session::has('not_exist'))
                     <script>
-                        alert('Các khoản nợ đã được thanh toán');
+                        Swal.fire({
+                        icon: 'info',
+                        title: 'Done!',
+                        text: 'Các khoản nợ đã được thanh toán.',
+                        footer: '<a href="{{route()}}">Xem chi tiết</a>'
+                        })
                     </script>
                 @endif
                 @if (Session::has('exist'))
                     <script>
-                        alert('Bản ghi này đang được sử dụng');
+                        Swal.fire({
+                        icon: 'info',
+                        title: 'Used',
+                        text: 'Bản ghi này đang được sử dụng',
+                        })
                     </script>
                 @endif
             </div>
 
             <div class="block-content ">
-                <!-- DataTables init on table by adding .js-dataTable-full class, functionality is initialized in js/pages/tables_datatables.js -->
                 <div class="table-responsive">
                     <table class="table table-bordered table-striped table-vcenter ">
                         <thead>
@@ -217,9 +282,8 @@
                                             <i class="fas fa-check"></i>
                                         </a>
 
-                                        @if($pay->status == 1 && $pay->money != 0 )
-
-                                          <form action="{{route('payment.store', ['debt_pay_id'=> $pay->id, 'customer_id'=> $pay->customer_id] )}}" method="POST">
+                                        @if($pay->status == 1 && $pay->money- $pay->total_share != 0 )
+                                        <form action="{{route('payment.store', ['debt_pay_id'=> $pay->id, 'customer_id'=> $pay->customer_id] )}}" method="POST">
                                             @csrf
                                             <button class="dt-button buttons-copy btn btn-html5 btn-sm btn-warning" title="Phân bổ">
                                                 <i class="fas fa-share-alt"></i>
@@ -227,17 +291,18 @@
                                         </form>
                                         @endif
 
-                                        <a class="dt-button buttons-copy btn btn-html5 btn-sm btn-primary"
+                                        <button class="dt-button buttons-copy btn btn-html5 btn-sm btn-primary"
                                             href="{{ route('debt-pay.edit', $pay->id) }}"  title="Sửa">
                                            <i class="fas fa-pen"></i>
-                                        </a>
+                                        </button>
 
-                                        <form action="{{ route('debt-pay.destroy', $pay->id) }}" method="post">
+                                        <form action="{{ route('debt-pay.destroy', $pay->id)}}" method="post">
                                             @csrf
-                                            @method("DELETE")
-                                            <button style="margin-top: 5px" type="submit"
-                                                class="dt-button buttons-copy btn btn-html5 btn-sm btn-danger"
-                                                onclick="return confirm('Bạn chắc chắn muốn xóa bản ghi này')" title="Xóa">
+                                            <input name="_method" type="hidden" value="DELETE">
+                                            <button type="submit"
+                                                class="dt-button buttons-copy btn btn-html5 btn-sm btn-danger submit_delete"
+                                                data-toggle="tooltip" title="Xóa"
+                                                style="margin-top: 5px;width: 40px; height: 32px;">
                                                 <i class="fas fa-trash"></i>
                                             </button>
                                         </form>

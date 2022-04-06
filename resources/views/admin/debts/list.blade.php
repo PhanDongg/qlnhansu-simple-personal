@@ -11,7 +11,40 @@
                 $('#name').val("");
                 $('#trang-thai').val("");
             })
+        $('.submit_delete').click(function (e) {
+                e.preventDefault();
+                var form = $(this).closest("form");
+                Swal.fire({
+                title: 'Bạn có chắc chắn muốn xóa bản ghi này?',
+                text: "Bạn không thể hoàn tác hành động của mình!",
+                icon: 'warning',
+                showCancelButton: true,
+                confirmButtonColor: '#3085d6',
+                cancelButtonColor: '#d33',
+                confirmButtonText: 'Có! Hãy xóa nó.'
+                }).then((result) => {
+                if (result.isConfirmed) {
+                   form.submit()
+                }
+                })
+            });
         });
+    </script>
+    <script>
+        function onLoad(id, url) {
+            const payments = JSON.parse( document.getElementById('debt_payment_money'+id).value)
+            let row = ""
+            let total = 0
+            payments.map(element => {
+                let money = element.money.toLocaleString('it-IT', {style : 'currency', currency : 'VND'});
+                row += "<tr> <td>" + element.date_log + "</td> <td>" + money +  "</td> </tr>"
+                total += element.money
+            });
+            // console.log(result)\
+            total = total.toLocaleString('it-IT', {style : 'currency', currency : 'VND'});
+            document.getElementById('modal_content').innerHTML = row + "<tr><td>Tổng tiền: </td> <td> "+total + "</td></tr>"
+            document.getElementById('modal-view-details').innerHTML = '<a class="dt-button buttons-copy btn btn-html5 btn-primary table-btn"href="'+url+'">Xem chi tiết</a>'
+        }
     </script>
 @endsection
 
@@ -31,6 +64,46 @@
     <!-- END Hero -->
     <!-- Page Content -->
     <div class="content">
+
+    <!-- The Modal -->
+    <div class="modal" id="details_modal">
+        <div class="modal-dialog">
+            <div class="modal-content">
+            <!-- Modal Header -->
+            <div class="modal-header">
+                <h4 class="modal-title">Lịch sử thanh toán</h4>
+                <button type="button" class="close" data-dismiss="modal">&times;</button>
+            </div>
+            <!-- Modal body -->
+            <div class="modal-body">
+                <div class="table-responsive">
+                    <table class="table table-bordered table-striped table-vcenter ">
+                        <thead>
+                            <tr>
+                               <th>
+                                   Ngày trả
+                               </th>
+                               <th>
+                                   Số tiền (VNĐ)
+                               </th>
+                            </tr>
+                        </thead>
+                        <tbody id="modal_content">
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+            <!-- Modal footer -->
+            <div class="modal-footer">
+                <div id="modal-view-details">
+
+                </div>
+                <button type="button" class="btn btn-danger" data-dismiss="modal">Close</button>
+            </div>
+            </div>
+        </div>
+    </div>
+
         <!-- Dynamic Table Full -->
         <div class="block block-rounded" style="overflow-x: auto">
             <div class="block-header">
@@ -61,7 +134,7 @@
                                 <div class="col-xs-4 col-sm-4 col-md-4 col-lg-4 mb-2">
                                     <div class="form-group">
                                         <label for="">Ngày mua</label><br>
-                                        <input type="date" class="orderby form-control" id="" value=" value="{{ old('end_date',request()->end_date) }}" name="start_date">
+                                    <input type="date" class="orderby form-control" id="" value=" value="{{ old('end_date',request()->end_date) }}" name="start_date">
                                     </div>
                                 </div>
 
@@ -92,7 +165,7 @@
 
                                 <div class="col-xs-4 col-sm-4 col-md-4 col-lg-4 mb-2 orderby-wrapper__none">
                                     <div class="orderby-wrapper__item">
-                                        <a class="dt-button buttons-copy btn btn-html5 btn-sm btn-primary" href="{{ route('debt.create') }}">
+                                        <a class="dt-button buttons-copy btn btn-html5 btn-sm btn-primary" href="{{route('debt.create')}}">
                                             Thêm
                                         </a>
                                     </div>
@@ -106,34 +179,42 @@
 
             <div class="col-xs-6 col-sm-6 col-md-6 col-lg-6" style="padding: 0px 20px">
                 @if (Session::has('success'))
-                <script>
-                    Swal.fire({
-                        position: 'top-center',
-                        icon: 'success',
-                        title: 'Your work has been saved',
-                        showConfirmButton: false,
-                        timer: 1500
-                        })
-                </script>
+                    <script>
+                        Swal.fire({
+                            position: 'center',
+                            icon: 'success',
+                            title: 'Xóa bản ghi thành công',
+                            showConfirmButton: false,
+                            timer: 1500
+                            })
+                    </script>
                 @endif
                 @if (Session::has('error'))
-                     <script>
+                    <script>
                         Swal.fire({
-                            icon: 'error',
-                            title: 'Oops...',
-                            text: 'Something went wrong!',
-                            footer: '<a href="">Why do I have this issue?</a>'
-                            })
+                        icon: 'error',
+                        title: 'Oops...',
+                        text: 'Xóa bản ghi thất bại!',
+                        footer: '<a href="">Đi đến trang trợ giúp.</a>'
+                        })
                     </script>
                 @endif
                 @if (Session::has('exist'))
                     <script>
-                         alert('Bản ghi này đang được sử dụng');
+                        Swal.fire({
+                        icon: 'warning',
+                        title: 'Used!',
+                        text: 'Bản ghi này đang được sử dụng.',
+                        })
                     </script>
                 @endif
                 @if (Session::has('not_exist'))
-                     <script>
-                        alert('Bản ghi không tồn tại');
+                    <script>
+                        Swal.fire({
+                        icon: 'warning',
+                        title: 'Not exist!',
+                        text: 'Thông tin không tồn tại.',
+                        })
                     </script>
                 @endif
             </div>
@@ -165,14 +246,17 @@
                                     <td class="">
                                         {{ $debt->customer->name }}
                                     </td>
-                                    <td>
-                                        {{ number_format($debt->total_price)." VNĐ" }}
-                                    </td>
                                     <td class="d-none d-sm-table-cell">
                                         {{ $debt->product_name }}
                                     </td>
                                     <td>
+                                        {{ number_format($debt->total_price)." VNĐ" }}
+                                        <input type="hidden" name="debt_total_price{{'debt->id'}}" value="{{ number_format($debt->total_price)." VNĐ" }}" />
+                                    </td>
+                                    <td>
                                         {{  number_format($debt->debtPaymentLogProduct->sum('money')). " VNĐ" }}
+                                        {{-- {{$debt->debtPaymentLogProduct}} --}}
+                                        <input type="hidden" id="debt_payment_money{{$debt->id}}" value="{{$debt->debtPaymentLogProduct}}" />
                                     </td>
                                     <td>
                                         {!! $debt->paid == 0 ? '<span class="badge badge-warning"> Chưa hoàn thành</span>' : '<span class="badge badge-success"> Đã hoàn thành</span>' !!}
@@ -201,16 +285,16 @@
                                             href="{{ route('debt.edit', $debt->id) }}">
                                             <i class="fas fa-pen"></i>
                                         </a>
-                                        <a class="dt-button buttons-copy btn btn-html5 btn-sm btn-warning table-btn"
-                                            href="{{ route('payment.show', $debt->id) }}" title="details">
+                                        <button class="dt-button buttons-copy btn btn-html5 btn-sm btn-warning table-btn details "
+                                        data-target= "#details_modal" data-toggle="modal"
+                                            onclick="onLoad({{$debt->id}}, '{{ route('payment.show',$debt->id) }}')" title="details">
                                             <i class="fas fa-info-circle"></i>
-                                        </a>
+                                        </button>
                                         <form action="{{ route('debt.destroy', $debt->id) }}" method="post">
                                             @csrf
                                             @method("DELETE")
-                                            <button style="margin-top: 5px" type="submit"
-                                                class="dt-button buttons-copy btn btn-html5 btn-sm btn-danger table-btn"
-                                                onclick="return confirm('bạn chắc chắn muốn xóa bản ghi này')">
+                                            <button style="margin-top: 5px"
+                                                class="dt-button buttons-copy btn btn-html5 btn-sm btn-danger table-btn submit_delete">
                                                 <i class="fas fa-trash"></i>
                                             </button>
                                         </form>
