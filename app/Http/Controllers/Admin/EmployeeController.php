@@ -23,18 +23,15 @@ class EmployeeController extends Controller
         if(!$user->isAdmin() && !$user->isAccountant()){
             return view('errors.403');
         }
-        if($request->input())
-        {
-            $listsStaff = Employee::where('name','like','%'.$request->input('name').'%')
-            ->where('status','like','%'.$request->input('status').'%')
-            ->orderby('id','desc')
-            ->paginate(10);
-            return view('admin.employee.list', ['listsStaff' => $listsStaff]);
+
+        $builder = Employee::filterWhere('status', '=', $request->status);
+
+        if($request->name) {
+            $builder->where('name', 'like', '%'.$request->name.'%');
         }
-        else {
-            $listsStaff = Employee::orderby('name','asc')->get();
-            return view('admin.employee.list', ['listsStaff' => $listsStaff]);
-        }
+
+        $listsStaff = $builder->orderby('name','asc')->paginate(10);
+        return view('admin.employee.list', compact('listsStaff'));
     }
 
     /**

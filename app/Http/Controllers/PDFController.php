@@ -68,7 +68,7 @@ class PDFController extends Controller
         $noti = "thong-bao-luong.$month$year-$name.pdf";
         try {
             Mail::send('sendMails',$data,function($message)  use($data, $pdf,$noti,$title) {
-                $message->to($data['email'])
+                $message->from('tluong.1998@gmail.com', 'Fgct Mail')->to($data['email'])
                         ->subject($title)
                         ->attachData($pdf->output(), "$noti");
             });
@@ -76,7 +76,6 @@ class PDFController extends Controller
         }
         catch (\Exception $e){
             throw $e;
-            return redirect()->back()->with('error', $e);;
         }
     }
 
@@ -123,7 +122,8 @@ class PDFController extends Controller
             $title = "Thông báo lương tháng $month/$year";
             $noti = "thong-bao-luong.$month$year-$name.pdf";
                 Mail::send('sendMails',$data,function($message)  use($data, $pdf,$noti,$title) {
-                    $message->to($data['email'])
+                    $message->from('tluong.1998@gmail.com', 'Fgct Mail')
+                            ->to($data['email'])
                             ->subject($title)
                             ->attachData($pdf->output(), "$noti");
                 });

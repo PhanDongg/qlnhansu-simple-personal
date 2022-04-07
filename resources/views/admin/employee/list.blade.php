@@ -181,6 +181,7 @@
                         @endforeach
                     </tbody>
                 </table>
+                 {{ $listsStaff->links() }}
             </div>
         </div>
         <!-- END Dynamic Table Full -->

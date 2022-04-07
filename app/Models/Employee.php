@@ -8,7 +8,7 @@ use Illuminate\Database\Eloquent\Model;
 
 class Employee extends Authenticatable
 {
-    use HasFactory;
+    use HasFactory,  BaseModel;
     public function diary() {
         return $this->hasMany( Diary::class,'employee_id','id');
     }
