@@ -11,26 +11,36 @@ use Illuminate\Support\Facades\DB;
 
 class DebtController extends Controller
 {
+    public function searchAjax(Request $request)
+    {
+        return parent::searchNameAjax($request);
+    }
 
     public function index(Request $request)
     {
         //
-        $customer_id = $request->customer;
+        $search_name = $request->search_name;
         $pay_type = $request->pay_type;
         $start_date = $request->start_date;
         $end_date = $request->end_date;
         $status = $request->status;
 
-        //Where filter được định nghĩa trong đây /app/Models/BaseModel.php. Sử dụng Scope được hỗ trợ trong Laravel
-        //https://viblo.asia/p/scope-trong-laravel-jvElamGAlkw
+        // $debts = Debt::with('customer')->whereHas('customer', function ($query) use ($search_name) {
+        //     $query->where('name', 'like', '%' . $search_name . '%');
+        // });
+        // dd($debts->toSql());
 
-        $debts = Debt::filterWhere('customer_id', '=', $customer_id) //filter where thay cho việc check if end_date có giá trị hay ko
+        $debts = Debt::with('customer')
+        ->whereHas('customer', function ($query) use ($search_name) {
+            $query->whereFullLike('name', $search_name);
+        }) //filter where thay cho việc check if end_date có giá trị hay ko
             ->filterWhere('pay_type', '=', $pay_type)
             ->filterWhere('status', '=', $status)
             ->filterWhere('start_date', '=', $start_date)
         ->filterWhere('end_date', '=', $end_date)
         ->orderBy('id', 'desc')
         ->paginate(10); // Xử lý phân trang
+        // dd($debts);
         $customers = Customer::take(10)->get();
         return view('admin.debts.list')->with(['debts' => $debts, 'customers' => $customers]);
         //

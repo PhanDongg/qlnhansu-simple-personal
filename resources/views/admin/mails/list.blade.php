@@ -11,25 +11,10 @@
                 $('#name').val("");
                 $('#trang-thai').val("");
             })
-            $('.submit_delete').click(function (e) {
-                e.preventDefault();
-                var form = $(this).closest("form");
-                Swal.fire({
-                title: 'Bạn có chắc chắn muốn xóa bản ghi này?',
-                text: "Bạn không thể hoàn tác hành động của mình!",
-                icon: 'warning',
-                showCancelButton: true,
-                confirmButtonColor: '#3085d6',
-                cancelButtonColor: '#d33',
-                confirmButtonText: 'Có! Hãy xóa nó.'
-                }).then((result) => {
-                if (result.isConfirmed) {
-                   form.submit()
-                }
-                })
-            });
         });
     </script>
+    @include('../../function/dropConfirm')
+    @include('../../function/searchTitle')
 @endsection
 
 @section('content')
@@ -52,16 +37,12 @@
             <div class="block-header">
                 <div class="" style="width: 100%">
                     <form action="{{ route('mail.index') }}" class="tree-most" method="GET" ">
-                        {{-- @csrf --}}
                         <div class="orderby-wrapper">
                             <div class="row row__full-width" >
 
                                 <div class="col-xs-3 col-sm-4 col-md-3 col-lg-3 ">
                                     <div class="form-group">
-                                        <label for="">Tiêu đề</label><br>
-                                        <input type="text" class="orderby form-control" name="search_title"
-                                         value="{{ old('search_title',request()->search_title) }}"
-                                            placeholder="Nhập tiêu đề thông báo">
+                                        @include('../../components/inputTitle')
                                     </div>
                                 </div>
 

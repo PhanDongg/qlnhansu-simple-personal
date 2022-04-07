@@ -4,28 +4,42 @@
 @endsection
 
 @section('js_after')
-    <script type="text/javascript">
-        $(document).ready(function() {
-            $('.submit_delete').click(function (e) {
-                e.preventDefault();
-                var form = $(this).closest("form");
-                Swal.fire({
-                title: 'Bạn có chắc chắn muốn xóa bản ghi này?',
-                text: "Bạn không thể hoàn tác hành động của mình!",
-                icon: 'warning',
-                showCancelButton: true,
-                confirmButtonColor: '#3085d6',
-                cancelButtonColor: '#d33',
-                confirmButtonText: 'Có! Hãy xóa nó.'
-                }).then((result) => {
-                if (result.isConfirmed) {
-                   form.submit()
+    @include('../../function/dropConfirm')
+<script type="text/javascript">
+    $(document).ready(function() {
+    let timeout = null;
+    $('#search_name').keyup(function (e) {
+        clearTimeout(timeout);
+        timeout = setTimeout(() => {
+            let query = $(this).val();
+            let _token = $('input[name="_token"]').val();
+            $.ajax({
+                headers: {
+                    'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
+                    },
+                type: 'POST',
+                url: '{{ route('customerSearchAjax') }}',
+                dataType: 'text',
+                data: {
+                    _token:_token,
+                    query:query,
+                },
+                success: function (response) {
+                    const result = JSON.parse(response)
+                    // convert JSON to javascript object
+                    // console.log(response)
+                    let option_list = "";
+                    result.map(element => {
+                        option_list += '<option value="'+ element.name +'">'
+                    });
+                    // console.log(option_list)
+                    $('#datalist-customer').html(option_list)
                 }
-                })
             });
-
-        });
-    </script>
+        }, 100);
+    });
+    });
+</script>
 @endsection
 
 @section('content')
@@ -52,9 +66,7 @@
                             <div class="row">
                                 <div class="col-xs-4 col-sm-4 col-md-4 col-lg-4 ">
                                     <div class="form-group">
-                                        <label for="">Tên khách hàng</label><br>
-                                        <input type="text" class="orderby form-control" value="{{ old('search_name',request()->search_name) }}" name="search_name"
-                                            placeholder="Nhập tên khách hàng">
+                                        @include('../../components/inputName')
                                     </div>
                                 </div>
 

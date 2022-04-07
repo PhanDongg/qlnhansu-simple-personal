@@ -13,12 +13,7 @@ class DebtPayController extends Controller
 
     public function searchAjax(Request $request)
     {
-        if ($query = $request->get('query')) {
-
-            $search_data = Customer::where('name', 'like', "%$query%")->select('id', 'name')->get();
-            // dd($search_data);
-            return json_encode($search_data);
-        }
+        return parent::searchNameAjax($request);
     }
 
     public function index(Request $request)

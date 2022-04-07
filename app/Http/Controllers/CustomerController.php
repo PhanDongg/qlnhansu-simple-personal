@@ -12,6 +12,10 @@ use Illuminate\Support\Facades\Redirect;
 
 class CustomerController extends Controller
 {
+    public function searchAjax(Request $request)
+    {
+        return parent::searchNameAjax($request);
+    }
 
     public function index(Request $request)
     {

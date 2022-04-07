@@ -91,29 +91,33 @@ Route::group(['prefix' => 'admin'], function () {
         Route::get('create', [PDFController::class, 'index']);
         Route::get('/get-sendMail/{id}', [PDFController::class, 'sendMail'])->name('sendmail');
         Route::get('/get-sendMailAll', [PDFController::class, 'sendMailAll'])->name('sendmailall');
+
         // BACH START
         Route::resource('customer', CustomerController::class);
         Route::group(['prefix' => 'customer'], function (): void {
-            Route::post('/search', [CustomerController::class, 'search'])->name('customer-search');
+            Route::post('/search', [CustomerController::class, 'searchAjax'])->name('customerSearchAjax');
         });
+
         Route::resource('debt', DebtController::class);
-        /*Route::group(['prefix' => 'debt'], function (): void {
-            Route::get('/', [DebtController::class, 'index'])->name('debt-list');
-        });*/
+        Route::group(['prefix' => 'debt'], function (): void {
+            Route::post('/search', [DebtController::class, 'searchAjax'])->name('debtSearchAjax');
+        });
+
         Route::resource('mail', EmailController::class);
         Route::group(['prefix' => 'mail'], function (): void {
-            Route::post('/search', [EmailController::class, 'search'])->name('mail-search');
+            Route::post('/search-title-ajax', [EmailController::class, 'searchAjax'])->name('mailSearchAjax');
         });
-        Route::resource('debt-pay', DebtPayController::class);
 
+        Route::resource('debt-pay', DebtPayController::class);
         Route::group(['prefix' => 'debt-pay'], function (): void {
-            Route::post('/quick-search', [DebtPayController::class, 'searchAjax'])->name('searchAjax');
-            Route::post('/search', [DebtPayController::class, 'search'])->name('paySearch');
             Route::get('/quick-update/{id}', [DebtPayController::class, 'quickUpdate'])->name('quickUpdate');
+            Route::post('/quick-search', [DebtPayController::class, 'searchAjax'])->name('debtPaySearchAjax');
         });
+
         Route::post('send-and-save', [SendMailController::class, 'sendAndSave'])->name('sendAndSave');
         Route::post('send-old-mail/{id}', [SendMailController::class, 'sendOldMail'])->name('sendOldMail');
         // BACH END
+
     });
 });
 // For front-end

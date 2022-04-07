@@ -11,6 +11,11 @@ use Illuminate\Support\Facades\Redirect;
 
 class EmailController extends Controller
 {
+    public function searchAjax(Request $request)
+    {
+        return parent::searchTitleAjax($request);
+    }
+
     public function index(Request $request)
     {
         //
