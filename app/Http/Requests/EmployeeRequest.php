@@ -24,7 +24,7 @@ class EmployeeRequest extends FormRequest
     public function rules()
     {
             return [
-                'name' => 'required | regex:/[!@#$%^&*()_+-|\,.<>?]/',
+                'name' => 'not_regex:/[!@#$%^&*_+,.\/<>?)]/u',
                 'phone' => 'regex:/^([0-9\s\-\+\(\)]*)$/|min:10',
                 'account_number' => 'regex:/^([0-9\s\-\+\(\)]*)$/',
 
@@ -34,7 +34,7 @@ class EmployeeRequest extends FormRequest
     public function messages() {
         return [
             //
-            'name.regex' => 'Lỗi kí tự',
+            'name.not_regex' => 'Lỗi kí tự',
             'phone.regex' => 'Chỉ được nhập chữ số',
             'phone.min' => 'Nhập tối thiểu 10 số',
             'account_number.regex' => 'Chỉ được nhập chữ số',
