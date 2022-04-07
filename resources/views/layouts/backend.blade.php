@@ -26,12 +26,16 @@
         <!-- You can include a specific file from public/css/themes/ folder to alter the default color theme of the template. eg: -->
         <link rel="stylesheet" id="css-theme" href="{{'/css/themes/custom.css'}}">
         @yield('css_after')
+        <!-- END Page Container -->
+        <!-- OneUI Core JS -->
+        <script src="{{ mix('js/manifest.js') }}"></script>
+        <script src="{{ mix('js/vendor.js') }}"></script>
+        <script src="{{ mix('js/oneui.app.js') }}"></script>
+        <!-- Laravel Scaffolding JS -->
+        <script src="{{ mix('/js/laravel.app.js') }}"></script>
 
         <!-- Scripts -->
-        <script>window.Laravel = {!! json_encode(['csrfToken' => csrf_token(),]) !!};</script>
-
-        <script src="{{'/assets/ckeditor/ckeditor.js'}}"></script>
-        <script src="{{'/assets/ckeditor/ckfinder/ckfinder.js'}}"></script>
+        <script>window.Laravel = {!! json_encode(['csrfToken' => csrf_token(), ]) !!};</script>
     </head>
     <body>
         @php $user = \Illuminate\Support\Facades\Auth::user() @endphp
@@ -159,7 +163,7 @@
                 </div>
                 <!-- END Side Header -->
                 <?php
-                    $req = \Request::route()->getName();
+                $req = \Request::route()->getName();
                 ?>
                 <!-- Sidebar Scrolling -->
                 <div class="js-sidebar-scroll">
@@ -308,7 +312,7 @@
                                     <li class="nav-main-item">
                                         <a class="nav-main-link {{$req == 'customer.index' ? 'active' : ''}}" href="{{route('customer.index')}}">
                                             <span class="nav-main-link-name">
-                                               Danh sách khách hàng </span>
+                                                Danh sách khách hàng </span>
                                         </a>
                                     </li>
                                     <li class="nav-main-item">
@@ -470,7 +474,7 @@
                                 <input type="text" class="form-control" placeholder="Search or hit ESC.." id="page-header-search-input" name="page-header-search-input">
                             </div>
                         </form>
-                   </div>
+                    </div>
                 </div>
                 <!-- END Header Search -->
 
@@ -493,13 +497,7 @@
             </main>
             <!-- END Main Container -->
         </div>
-        <!-- END Page Container -->
-
-        <!-- OneUI Core JS -->
-        <script src="{{ mix('js/oneui.app.js') }}"></script>
-        <!-- Laravel Scaffolding JS -->
-        <script src="{{ mix('/js/laravel.app.js') }}"></script>
+        
         @yield('js_after')
-        {{-- <script src="{{'/assets/ckeditor/ckeditor.js'}}"></script> --}}
     </body>
 </html>

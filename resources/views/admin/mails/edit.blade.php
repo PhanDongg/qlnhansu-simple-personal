@@ -18,15 +18,15 @@
 
     <!-- Page JS Code -->
     <script src="{{ asset('js/pages/tables_datatables.js') }}"></script>
-    <script>
-    ClassicEditor
-        .create( document.querySelector( '#editor' ) )
-        .catch( error => {
-            console.error( error );
-        } );
-
-    let editor = document.getElementById('editor');
-
+     <link href="/js/plugins/summernote/summernote.css" rel="stylesheet">
+    <script src="/js/plugins/summernote/summernote.js"></script>
+    <script type="text/javascript">
+            $(function () {
+            $('#summernote').summernote({
+                height: 450
+            });
+            //On.helper('summernote');
+            });
 
     </script>
 @endsection
@@ -80,9 +80,7 @@
 
                     <div class="mb-3 col-lg-12">
                         <label for="exampleInputEmail1" class="form-label">Nội dung </label>
-                       <textarea id="editor" name="content">
-                            {{$mail->content}}
-                       </textarea>
+                       <textarea id="summernote" name="editordata">{{$mail->content}}</textarea>
                         <div id="emailHelp" class="form-text">
                             <span style="color: red">
                                 @error('content')

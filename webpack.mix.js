@@ -11,6 +11,16 @@ const mix = require('laravel-mix');
  |
  */
 
-mix.js('resources/js/app.js', 'public/js')
-    .sass('resources/sass/app.scss', 'public/css')
-    .sourceMaps();
+mix/* JS */
+        .js(['resources/js/app.js'], 'public/js/laravel.app.js')
+        .js('resources/js/oneui/app.js', 'public/js/oneui.app.js')
+        /* CSS */
+        .sass('resources/sass/main.scss', 'public/css/oneui.css')
+        .sass('resources/sass/oneui/themes/amethyst.scss', 'public/css/themes/')
+        .sass('resources/sass/oneui/themes/city.scss', 'public/css/themes/')
+        .sass('resources/sass/oneui/themes/flat.scss', 'public/css/themes/')
+        .sass('resources/sass/oneui/themes/modern.scss', 'public/css/themes/')
+        .sass('resources/sass/oneui/themes/smooth.scss', 'public/css/themes/').extract();
+
+    //.sass('resources/sass/app.scss', 'public/css')
+    //.sourceMaps();

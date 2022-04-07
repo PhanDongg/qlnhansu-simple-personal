@@ -8,33 +8,30 @@ use App\Models\DebtPaymentLogProduct;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 
-class DebtPayController extends Controller
-{
+class DebtPayController extends Controller {
 
-    public function searchAjax(Request $request)
-    {
+    public function searchAjax(Request $request) {
         if ($query = $request->get('query')) {
 
-            $search_data = Customer::where('name', 'like', "%$query%")->with('debtPay')->get();
+            $search_data = Customer::where('name', 'like', "%$query%")->select(['id', 'name'])->get();
             $response = '';
             foreach ($search_data as $row) {
                 $response .= '<option value="' . $row->name . '">';
             }
             echo $response;
+            exit();
+            //return response($search_data)->json($search_data);
         }
     }
 
-    public function index(Request $request)
-    {
+    public function index(Request $request) {
         $customer_name = $request->search_name;
         $pay_type = $request->search_pay_type;
         $pay_date = $request->search_pay_date;
+
         $search_data = DB::table('customers')
-        ->join(
-            'debt_pays',
-            'customers.id',
-            '=',
-            'customer_id'
+                ->join(
+                'debt_pays', 'customers.id', '=', 'customer_id'
         );
         if ($customer_name) {
             $search_data = $search_data->where('name', 'like', "%$customer_name%");
@@ -49,14 +46,12 @@ class DebtPayController extends Controller
         return view('admin.debt-pay.list')->with(['list_pay' => $search_data, 'total_share' => 0]);
     }
 
-    public function create()
-    {
+    public function create() {
         $customers = Customer::all();
         return view('admin.debt-pay.add')->with(['customers' => $customers]);
     }
 
-    public function store(Request $request)
-    {
+    public function store(Request $request) {
         $data = array();
         $data = $request->all();
         $data['money'] = str_replace(',', "", $request->money);
@@ -66,25 +61,19 @@ class DebtPayController extends Controller
         } else {
             return Redirect()->back()->with('error', 'Tạo mới thất bại ');
         }
-
     }
 
-    public function show($id)
-    {
+    public function show($id) {
         //
     }
 
-
-    public function edit($id)
-    {
+    public function edit($id) {
         $customers = Customer::all();
         $pay = DebtPay::find($id);
         return view('admin.debt-pay.edit')->with(['pay' => $pay, 'customers' => $customers]);
     }
 
-
-    public function update(Request $request, $id)
-    {
+    public function update(Request $request, $id) {
         $data = array();
         $data = $request->all();
         $data['money'] = str_replace(',', "", $request->money);
@@ -97,8 +86,7 @@ class DebtPayController extends Controller
         }
     }
 
-    public function quickUpdate(Request $request)
-    {
+    public function quickUpdate(Request $request) {
         // dd($request->id);
         $pay = DebtPay::find($request->id);
         $pay->status = '1';
@@ -111,12 +99,11 @@ class DebtPayController extends Controller
         }
     }
 
-    public function drop(Request $request)
-    {
+    public function drop(Request $request) {
+        
     }
 
-    public function destroy($id)
-    {
+    public function destroy($id) {
         $exist = DebtPaymentLogProduct::where('debt_pay_id', $id)->get();
         if (count($exist) > 0) {
             return Redirect()->back()->with('exist', 'Bản ghi hiện đang được sử dụng');
@@ -128,4 +115,5 @@ class DebtPayController extends Controller
             return Redirect()->back()->with('error', 'Xóa không thành công');
         }
     }
+
 }
