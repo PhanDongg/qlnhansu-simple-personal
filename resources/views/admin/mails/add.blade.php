@@ -47,7 +47,13 @@
                                     recipients : recipients
                                 },
                                 success : function (response){
-                                    alert('Gửi thành công!')
+                                    Swal.fire({
+                                    position: 'center',
+                                    icon: 'success',
+                                    title: 'Gửi E-mail thành công',
+                                    showConfirmButton: false,
+                                    timer: 1500
+                                    })
                                 }
                             });
                         }
@@ -73,13 +79,24 @@
             </div>
             @if (Session::has('success'))
                 <script>
-                    alert('Tạo E-mail thành công');
-                </>
+                    Swal.fire({
+                        position: 'center',
+                        icon: 'success',
+                        title: 'Thêm bản ghi thành công',
+                        showConfirmButton: false,
+                        timer: 1500
+                        })
+                </script>
             @endif
             @if (Session::has('fail'))
                 <script>
-                    alert('Tạo E-mail thất bại');
-                </scrit>
+                    Swal.fire({
+                        icon: 'error',
+                        title: 'Oops...',
+                        text: 'Thêm bản ghi thất bại!',
+                        footer: '<a href="">Đi đến trang trợ giúp.</a>'
+                        })
+                </script>
             @endif
         </div>
 
@@ -107,8 +124,7 @@
 
                             <div class="form-group">
                                 <label>Đối tượng nhận mail <span class="text-danger">*</span></label>
-                                  <select name="recipients" tabindex="5" class="form-control" required value="{{ old('') }}"
-                                id="recipients">
+                                  <select name="recipients" tabindex="5" class="form-control" required id="recipients">
                                     <option value="0">Trong nước</option>
                                     <option value="1">Quốc tê</option>
                                     <option value="2">Tất cả</option>

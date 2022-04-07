@@ -15,14 +15,12 @@ use Illuminate\Support\Facades\Redirect;
 class SendMailController extends Controller {
 
     //
-    public function sendAndSave(Request $request) {
-
-        // đối tượng khách hàng là quốc tê
+    public function sendAndSave(Request $request)
+    {
+        // dd(env('EMAIL_SENDER', 'fgct.test@gmail.com'));
         if ($request->recipients == 1 || $request->recipients == 0) {
-            //Quốc tế hoặc trong nước
             $customers = Customer::where('potential', $request->recipients)->get();
-        } else {
-            //Tất cả
+        } else if ($request->recipients == 2) {
             $customers = Customer::all();
         }
         try {
@@ -40,10 +38,11 @@ class SendMailController extends Controller {
                                 ->subject($request->title);
                     });
                 }
+            }
                 return Redirect()->back()->with('success', 'Email sent successfully');
             }
         } catch (\Exception $e) {
-            return Redirect()->back()->with('error', 'Email sent fail');
+            // return Redirect()->back()->with('error', 'Email sent fail');
         }
     }
 
@@ -71,9 +70,9 @@ class SendMailController extends Controller {
                             ->subject('Fgct Mail');
                 });
             }
-            return Redirect()->back()->with('success', 'Gửi mail thành công');
+            return Redirect()->back()->with('sent', 'Gửi mail thành công');
         } catch (\Exception $e) {
-            return Redirect()->back()->with('fail', 'Email sent fail');
+            return Redirect()->back()->with('error', 'Email sent fail');
         }
     }
 

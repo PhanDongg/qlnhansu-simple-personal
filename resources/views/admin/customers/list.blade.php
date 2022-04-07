@@ -4,13 +4,42 @@
 @endsection
 
 @section('js_after')
-    <script type="text/javascript">
-        $(document).ready(function() {
-
-
-
-        });
-    </script>
+    @include('../../function/dropConfirm')
+<script type="text/javascript">
+    $(document).ready(function() {
+    let timeout = null;
+    $('#search_name').keyup(function (e) {
+        clearTimeout(timeout);
+        timeout = setTimeout(() => {
+            let query = $(this).val();
+            let _token = $('input[name="_token"]').val();
+            $.ajax({
+                headers: {
+                    'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
+                    },
+                type: 'POST',
+                url: '{{ route('customerSearchAjax') }}',
+                dataType: 'text',
+                data: {
+                    _token:_token,
+                    query:query,
+                },
+                success: function (response) {
+                    const result = JSON.parse(response)
+                    // convert JSON to javascript object
+                    // console.log(response)
+                    let option_list = "";
+                    result.map(element => {
+                        option_list += '<option value="'+ element.name +'">'
+                    });
+                    // console.log(option_list)
+                    $('#datalist-customer').html(option_list)
+                }
+            });
+        }, 100);
+    });
+    });
+</script>
 @endsection
 
 @section('content')
@@ -37,9 +66,7 @@
                             <div class="row">
                                 <div class="col-xs-4 col-sm-4 col-md-4 col-lg-4 ">
                                     <div class="form-group">
-                                        <label for="">Tên khách hàng</label><br>
-                                        <input type="text" class="orderby form-control" value="{{ old('search_name',request()->search_name) }}" name="search_name"
-                                            placeholder="Nhập tên khách hàng">
+                                        @include('../../components/inputName')
                                     </div>
                                 </div>
 
@@ -108,17 +135,33 @@
             <div class="col-xs-6 col-sm-6 col-md-6 col-lg-6" style="padding: 0px 20px">
                     @if (Session::has('success'))
                     <script>
-                        alert('Xóa bản ghi thành công');
+                        Swal.fire({
+                            position: 'center',
+                            icon: 'success',
+                            title: 'Xóa bản ghi thành công',
+                            showConfirmButton: false,
+                            timer: 1500
+                            })
                     </script>
                 @endif
                 @if (Session::has('error'))
-                     <script>
-                        alert('Xóa bản ghi thất bại');
+                    <script>
+                        Swal.fire({
+                        icon: 'error',
+                        title: 'Oops...',
+                        text: 'Xóa bản ghi thất bại!',
+                        footer: '<a href="">Đi đến trang trợ giúp.</a>'
+                        })
                     </script>
+
                 @endif
-                @if (Session::has('exits'))
-                     <script>
-                        alert('Bản ghi này đang được sử dụng');
+                 @if (Session::has('exist'))
+                    <script>
+                        Swal.fire({
+                        icon: 'warning',
+                        title: 'Used!',
+                        text: 'Bản ghi này đang được sử dụng.',
+                        })
                     </script>
                 @endif
             </div>
@@ -175,9 +218,8 @@
                                         <form action="{{ route('customer.destroy', $customer->id) }}"  method="post">
                                             @csrf
                                             @method("DELETE")
-                                            <button style="margin-top: 5px" type="submit"
-                                                class="dt-button buttons-copy btn btn-html5 btn-sm btn-danger"
-                                                onclick="return confirm('bạn chắc chắn muốn xóa bản ghi này')">
+                                            <button style="margin-top: 5px"
+                                                class="dt-button buttons-copy btn btn-html5 btn-sm btn-danger submit_delete">
                                                 <i class="fas fa-trash"></i>
                                             </button>
                                         </form>

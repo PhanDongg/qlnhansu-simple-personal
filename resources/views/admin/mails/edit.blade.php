@@ -54,10 +54,25 @@
         <!-- Dynamic Table Full -->
         <div class="container">
             @if (Session::has('success'))
-                <h3 style="color: blue; font-size: 15px !important;">{{ Session::get('success') }}</h3>
+               <script>
+                Swal.fire({
+                    position: 'center',
+                    icon: 'success',
+                    title: 'Cập nhật bản ghi thành công',
+                    showConfirmButton: false,
+                    timer: 1500
+                    })
+            </script>
             @endif
             @if (Session::has('fail'))
-                <h3 style="color: red; font-size: 15px !important;">{{ Session::get('fail') }}</h3>
+                <script>
+                Swal.fire({
+                    icon: 'error',
+                    title: 'Oops...',
+                    text: 'Cập nhật bản ghi thất bại!',
+                    footer: '<a href="">Đi đến trang trợ giúp.</a>'
+                    })
+                </script>
             @endif
 
             <form style="width: 100%" action="{{ route('mail.update', $mail->id) }}" method="post">

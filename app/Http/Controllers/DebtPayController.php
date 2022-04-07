@@ -11,18 +11,8 @@ use Illuminate\Support\Facades\DB;
 class DebtPayController extends Controller {
 
     public function searchAjax(Request $request) {
-        if ($query = $request->get('query')) {
-
-            $search_data = Customer::where('name', 'like', "%$query%")->select(['id', 'name'])->get();
-            $response = '';
-            foreach ($search_data as $row) {
-                $response .= '<option value="' . $row->name . '">';
+        return parent::searchNameAjax($request);
             }
-            echo $response;
-            exit();
-            //return response($search_data)->json($search_data);
-        }
-    }
 
     public function index(Request $request) {
         $customer_name = $request->search_name;
@@ -42,7 +32,7 @@ class DebtPayController extends Controller {
         if ($pay_date != null) {
             $search_data = $search_data->where('pay_date', $pay_date);
         }
-        $search_data = $search_data->orderBy('name')->paginate(10);
+        $search_data = $search_data->orderBy('debt_pays.id', 'desc')->paginate(10);
         return view('admin.debt-pay.list')->with(['list_pay' => $search_data, 'total_share' => 0]);
     }
 
@@ -82,7 +72,7 @@ class DebtPayController extends Controller {
 
             return Redirect()->back()->with('success', 'Cập nhật thành công');
         } else {
-            return Redirect()->back()->with('fail', 'Cập nhật thất bại');
+            return Redirect()->back()->with('error', 'Cập nhật thất bại');
         }
     }
 
@@ -104,10 +94,14 @@ class DebtPayController extends Controller {
     }
 
     public function destroy($id) {
+        // dd($id);
         $exist = DebtPaymentLogProduct::where('debt_pay_id', $id)->get();
+        // dd($exist);
         if (count($exist) > 0) {
-            return Redirect()->back()->with('exist', 'Bản ghi hiện đang được sử dụng');
+            // dd('ok ạ');
+            return Redirect(route('debt-pay.index'))->with('exist', 'Bản ghi hiện đang được sử dụng');
         }
+
         $pay = DebtPay::find($id)->delete();
         if ($pay) {
             return Redirect()->back()->with('success', 'Xóa thành công');

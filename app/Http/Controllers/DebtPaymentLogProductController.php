@@ -9,57 +9,61 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Redirect;
 use Illuminate\Support\Facades\DB;
 
-class DebtPaymentLogProductController extends Controller {
+class DebtPaymentLogProductController extends Controller
+{
 
-    public function index() {
+    public function index()
+    {
         //
     }
 
-    public function create() {
+    public function create()
+    {
         //
     }
 
-    public function store(Request $request) {
-        /* $get_debts = ModelsDebtPaymentLogProduct::where('debt_pay_id', $request->debt_pay_id)->get();
-          $total_paid = 0;
-          if (count($get_debts) > 0) {
-          foreach ($get_debts as $item) {
-          $total_paid += $item->money;
-          }
-          } */
+    public function store(Request $request)
+    {
         $total_payment = 0;
-        //sử dụng để show log sql
-        DB::connection()->enableQueryLog();
-        //Chuyển câu lệnh truy vấn đơn trên vào with đây là một tính năng tốt của laravel
         $debtPayInfo = DebtPay::with(['debtPaymentLogProduct'])->where('id', $request->debt_pay_id)->first();
-        //dd(DB::getQueryLog());
-        //dd($debtPayInfo);
+        // lấy các bản ghi của _pays có id được trỏ tới và tất cả các bản ghi trong bảng debt_payment_log_products có debt_pay_id đang được gọi
+
         //Lấy khoản khách hàng đã trả trừ đi khoản đã phân bổ vào các sản phẩm trước đó thì sẽ ra được khoản còn dư của khách hàng
         $total_paid = 0;
         if (count($debtPayInfo->debtPaymentLogProduct)) {
             foreach ($debtPayInfo->debtPaymentLogProduct as $item) {
                 $total_paid += $item->money;
+                // tính tổng số tiền đã được phân bổ ở các khoản nợ có debt_pay_id đang được trỏ tới
             }
         }
-        $total_payment = $debtPayInfo->money - $total_paid; // 
+        $total_payment = $debtPayInfo->money - $total_paid;
+        // lấy tổng số tiền khách hàng trả vào của bản ghi đang được trỏ tới trên bảng debt_pays
+        // trừ đi tổng số tiền đã trả sẽ ra được số dư của khách hàng
         if ($total_payment > 0) {
-            //Phải lấy được tổng tiền đã phân bổ trước đó sau đó mới tính ra khoản còn lại cần phải phân bổ trước
+            // nếu khoản còn dư đang dương
             $records = Debt::with(['debtPaymentLogProduct'])->where('customer_id', $request->customer_id)
-                    ->where('status', 1)
-                    ->where('paid', 0)
-                    ->orderBy('start_date', 'desc')
-                    ->get();
+                ->where('status', 1)
+                ->where('paid', 0)
+                ->orderBy('start_date', 'desc')
+                ->get();
+            // lấy ra tất cả các khoản nợ của khác hàng phù hợp với các tiêu chí
+            // trạng thái mở
+            // chưa được đánh dấu là đã hoàn thành
 
             if (count($records) > 0) {
+                // nếu tồn tại các khoản nợ
+
                 $total_share = 0;
                 foreach ($records as $record) {
-                    //Cần phải tính lại tổng đã trả (tổng đã phân bổ của những lần trước)
+
                     $total_paid = 0;
                     if (count($record->debtPaymentLogProduct)) {
                         foreach ($record->debtPaymentLogProduct as $itemRecord) {
                             $total_paid += $itemRecord->money;
                         }
                     }
+                    //Tính ra tổng số tiền đã trả ở các lần phân bổ trước đối với khoản nợ tương ứng
+
                     //Phải tính được khoản càn phải phân bổ (Nó là hiệu số khoản khoản phải trả và khoản đã phân bổ trước đó (đã trả lần 1))
                     $totalMissing = $record->total_price - $total_paid;
                     //Nếu đã phân bổ đủ trước đó thì bỏ qua
@@ -69,14 +73,21 @@ class DebtPaymentLogProductController extends Controller {
                         $record->save();
                         continue;
                     }
-                    if ($totalMissing >= $total_payment) {
+                    if ($totalMissing > $total_payment) {
+                        // nếu tổng còn phải trả lớn hơn số tiền trả vào
                         $paid = $total_payment;
+                        // số tiền dugnf để trả bằng số tiền trả vào
                         $total_payment = 0;
-                    } else {
+                        // số tiền trả vào giảm còn 0
+                    } else if ($totalMissing <= $total_payment) {
+                        // nếu sô tiền nợ ít hơn số tiền trả vào
                         $paid = $totalMissing;
+                        // thì số tiền dùng để trả bằng với số tiền đang nợ
                         $total_payment = $total_payment - $paid;
-                        //$record->paid = 1;
+                        // số tiền trả vào sẽ giảm đi 1 phần bằng với số tiền đã dùng để trả
+                        $record->paid = 1;
                         $record->save();
+                        // cập nhật lại trạng thái nợ thành đã hoàn thành
                     }
 
                     $total_share += $paid;
@@ -86,12 +97,11 @@ class DebtPaymentLogProductController extends Controller {
                     $item->money = $paid;
                     $item->date_log = date("Y-m-d");
                     $item->save();
+                    // tạo bản ghi mới
                     if ($total_payment == 0) {
                         break;
                     }
                 }
-                //$debt_pay = DebtPay::find($request->debt_pay_id);
-                //Tận dụng đối tượng ở trên để cập nhật không gọi lại truy vấn lần nữa tốn tài nguyên không hiệu quả
                 $debtPayInfo->total_share += $total_share; //Phải cộng dồn thì mới đúng
                 $debtPayInfo->save();
                 return Redirect()->back()->with('shared', 'Đã phân bổ vào công nợ khách hàng');
@@ -104,7 +114,8 @@ class DebtPaymentLogProductController extends Controller {
         //dd($debtPayInfo);
     }
 
-    public function show($id) {
+    public function show($id)
+    {
         //
         $data = ModelsDebtPaymentLogProduct::where('debt_id', $id)->get();
         if (count($data)) {
@@ -114,15 +125,17 @@ class DebtPaymentLogProductController extends Controller {
         }
     }
 
-    public function edit($id) {
+    public function edit($id)
+    {
         //
     }
 
-    public function update(Request $request) {
-        
+    public function update(Request $request)
+    {
     }
 
-    public function destroy($id) {
+    public function destroy($id)
+    {
         //
         $payment = ModelsDebtPaymentLogProduct::find($id);
         $debt_pay_id = $payment->debt_pay_id;
@@ -134,7 +147,7 @@ class DebtPaymentLogProductController extends Controller {
         $debt_pay->save();
         // cập nhật lại trường total_share ở bảng debt_pay
 
-        $debt = Debt::find(14);
+        $debt = Debt::find($id);
         $debt->paid = 0;
         $debt->save();
         // cập nhật lại trạng thái đã trả trong bảng debt
@@ -146,5 +159,4 @@ class DebtPaymentLogProductController extends Controller {
             return Redirect()->back()->with('error', 'Xóa không thành công');
         }
     }
-
 }

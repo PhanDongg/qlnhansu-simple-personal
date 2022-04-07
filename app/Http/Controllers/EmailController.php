@@ -9,9 +9,15 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Redirect;
 
-class EmailController extends Controller {
+class EmailController extends Controller
+{
+    public function searchAjax(Request $request)
+    {
+        return parent::searchTitleAjax($request);
+    }
 
-    public function index(Request $request) {
+    public function index(Request $request)
+    {
         //
         $email_title = $request->search_title;
         $email_recipients = $request->search_recipients;
