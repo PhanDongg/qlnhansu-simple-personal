@@ -160,11 +160,12 @@ class TimekeepController extends Controller
         }
         try {
             Timekeep::find($id)->delete($id);
-            return redirect()->back()->with('success', 'Xóa thành công');;
+            return redirect()->back()->with('success', 'Xóa thành công');
         }
         catch(\Exception $e) {
+            return redirect()->back()->with('error', $e );
             throw $e;
-            return redirect()->back()->with('error', $e );;
+
         }
     }
 }

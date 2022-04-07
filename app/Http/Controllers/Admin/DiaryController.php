@@ -16,14 +16,25 @@ class DiaryController extends Controller
      *
      * @return \Illuminate\Http\Response
      */
-    public function index()
+    public function index(Request $request)
     {
         $user = Auth::user();
         if(!$user->isAdmin() && !$user->isAccountant()){
             return view('errors.403');
         }
-        $diary = Diary::orderBy('applicable_date')->paginate(10);
-        return view('admin.diary.list', compact('diary'));
+
+        $employee = Employee::select(['id','name'])->get();
+
+        $builder = Diary::filterWhere('applicable_date', '>=', $request->applicable_date)
+        ->filterWhere('end_date', '<=', $request->end_date);
+
+        if($request->name) {
+            $builder->whereHas('employee', function($q) use($request) {
+                $q->where('name', 'like', '%'.$request->name.'%');
+            });
+        }
+        $diary = $builder->orderBy('applicable_date', 'desc')->paginate(10);
+        return view('admin.diary.list', compact('diary','employee'));
     }
 
     /**

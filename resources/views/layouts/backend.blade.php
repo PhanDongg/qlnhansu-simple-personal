@@ -197,7 +197,7 @@
                             <li class="nav-main-item {{ ($req == 'timekeep.index') || ( $req == 'timekeep.create') ? ' open' : '' }}">
                                 <a class="nav-main-link nav-main-link-submenu" data-toggle="submenu" aria-haspopup="true" aria-expanded="true" href="#">
                                     <i class="nav-main-link-icon fas fa-pen"></i>
-                                    <span class="nav-main-link-name">Chấm công</span>
+                                    <span class="nav-main-link-name">Danh sách nghỉ</span>
                                 </a>
                                 <ul class="nav-main-submenu">
                                     <li class="nav-main-item">
@@ -236,7 +236,26 @@
                                 </ul>
                             </li>
                             @endif
-
+                            @if($user->isAdmin() || $user->isAccountant())
+                            <li class="nav-main-item {{  ($req == 'holiday.index') || ($req == 'category.index') ? ' open' : '' }}">
+                                <a class="nav-main-link nav-main-link-submenu" data-toggle="submenu" aria-haspopup="true" aria-expanded="true" href="#">
+                                    <i class="nav-main-link-icon fas fa-holly-berry"></i>
+                                    <span class="nav-main-link-name">Quản lý nghỉ lễ</span>
+                                </a>
+                                <ul class="nav-main-submenu">
+                                    <li class="nav-main-item">
+                                        <a class="nav-main-link {{ $req == 'holiday.index' ? 'active' : ''}}" href="{{route('holiday.index')}}">
+                                            <span class="nav-main-link-name">Quản lý</span>
+                                        </a>
+                                    </li>
+                                    <li class="nav-main-item">
+                                        <a class="nav-main-link {{ $req == 'category.index' ? 'active' : ''}}" href="{{route('category.index')}}">
+                                            <span class="nav-main-link-name">Danh mục</span>
+                                        </a>
+                                    </li>
+                                </ul>
+                            </li>
+                            @endif
                             @if($user->isAdmin() || $user->isAccountant())
                             <li class="nav-main-item {{  ($req == 'employee.index') || ($req == 'employee.create') ? ' open' : '' }}">
                                 <a class="nav-main-link nav-main-link-submenu" data-toggle="submenu" aria-haspopup="true" aria-expanded="true" href="#">
@@ -305,7 +324,7 @@
                             @if($user->isAdmin() )
                             <li class="nav-main-item {{  ($req == 'customer.index') || ($req == 'customer.create') ? ' open' : '' }}">
                                 <a class="nav-main-link nav-main-link-submenu" data-toggle="submenu" aria-haspopup="true" aria-expanded="true" href="#">
-                                    <i class="nav-main-link-icon fas fa-user"></i>
+                                    <i class="nav-main-link-icon fas fa-people-carry"></i>
                                     <span class="nav-main-link-name">Khách hàng</span>
                                 </a>
                                 <ul class="nav-main-submenu">
@@ -327,7 +346,7 @@
                             @if($user->isAdmin() )
                             <li class="nav-main-item {{  ($req == 'debt.index') || ($req == 'debt.create') ? ' open' : '' }}">
                                 <a class="nav-main-link nav-main-link-submenu" data-toggle="submenu" aria-haspopup="true" aria-expanded="true" href="#">
-                                    <i class="nav-main-link-icon fas fa-user"></i>
+                                    <i class="nav-main-link-icon fas fa-credit-card"></i>
                                     <span class="nav-main-link-name">Ghi nợ</span>
                                 </a>
                                 <ul class="nav-main-submenu">
@@ -349,7 +368,7 @@
                             @if($user->isAdmin() )
                             <li class="nav-main-item {{  ($req == 'mail.index') || ($req == 'mail.create') ? ' open' : '' }}">
                                 <a class="nav-main-link nav-main-link-submenu" data-toggle="submenu" aria-haspopup="true" aria-expanded="true" href="#">
-                                    <i class="nav-main-link-icon fas fa-user"></i>
+                                    <i class="nav-main-link-icon fas fa-envelope"></i>
                                     <span class="nav-main-link-name">E-mail</span>
                                 </a>
                                 <ul class="nav-main-submenu">
@@ -371,7 +390,7 @@
                             @if($user->isAdmin() )
                             <li class="nav-main-item {{  ($req  == 'debt-pay.index') || ($req == 'debt-pay.create') ? ' open' : '' }}">
                                 <a class="nav-main-link nav-main-link-submenu" data-toggle="submenu" aria-haspopup="true" aria-expanded="true" href="#">
-                                    <i class="nav-main-link-icon fas fa-user"></i>
+                                    <i class="nav-main-link-icon fab fa-paypal"></i>
                                     <span class="nav-main-link-name">Trả nợ</span>
                                 </a>
                                 <ul class="nav-main-submenu">
