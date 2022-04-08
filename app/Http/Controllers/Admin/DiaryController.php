@@ -82,11 +82,11 @@ class DiaryController extends Controller
             return view('errors.403');
         }
         $this->validator($request->all())->validate();
-        $oldDiary = Diary::where('employee_id', $request->employee_id)->where('applicable_date','>=',$request->applicable_date);
+        $builder = Diary::where('employee_id', $request->employee_id)->where('applicable_date','>=',$request->applicable_date);
         if($request->end_date){
-            $oldDiary->where('end_date','<=',$request->end_date);
+            $builder->where('end_date','<=',$request->end_date);
         }
-        $oldDiary = $oldDiary->get();
+        $oldDiary = $builder->get();
 
 
         if(!count($oldDiary)) {

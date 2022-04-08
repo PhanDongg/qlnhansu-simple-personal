@@ -184,6 +184,7 @@
                             @endforeach
                         </tbody>
                     </table>
+                    {{ $workday->links() }}
                 </div>
             </form>
         </div>
