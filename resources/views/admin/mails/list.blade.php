@@ -13,6 +13,8 @@
             })
         });
     </script>
+    @include('../../function/dropConfirm')
+    @include('../../function/searchTitle')
 @endsection
 
 @section('content')
@@ -35,15 +37,12 @@
             <div class="block-header">
                 <div class="" style="width: 100%">
                     <form action="{{ route('mail.index') }}" class="tree-most" method="GET" ">
-                        {{-- @csrf --}}
                         <div class="orderby-wrapper">
                             <div class="row row__full-width" >
 
                                 <div class="col-xs-3 col-sm-4 col-md-3 col-lg-3 ">
                                     <div class="form-group">
-                                        <label for="">Tiêu đề</label><br>
-                                        <input type="text" class="orderby form-control" name="search_title"
-                                            placeholder="Nhập tiêu đề thông báo">
+                                        @include('../../components/inputTitle')
                                     </div>
                                 </div>
 
@@ -51,22 +50,21 @@
                                     <div class="form-group">
                                         <label for="">Đối tượng nhận mail</label><br>
                                         <select name="search_recipients" class="orderby form-control" style="height: auto">
-                                            <option value="">Tất cả</option>
-                                            <option value="0">Trong nước</option>
-                                            <option value="1">Quốc tế</option>
+                                            <option @if( old('search_recipients',request()->search_recipients) == null) selected @endif value="">Tất cả</option>
+                                            <option @if( old('search_recipients',request()->search_recipients) != null && old('search_recipients',request()->search_recipients) == 0) selected @endif value="0">Trong nước</option>
+                                            <option @if(old('search_recipients',request()->search_recipients) == 1) selected @endif value="1">Quốc tế</option>
                                         </select>
                                     </div>
                                 </div>
 
                                 <div class="col-xs-3 col-sm-4 col-md-3 col-lg-3 ">
                                     <div class="orderby-wrapper__item">
-
-                                            <button class=" btn-primary button mr-2" id="submit"><i class="fas fa-search"></i> <span>Tìm kiếm</span></button>
-                                            <a href="{{route('mail.index')}}" class="button btn-secondary mr-2" style="display: inline-block; padding: 3px 8px" id="reset"><i
-                                                    class="fas fa-sync-alt"></i> <span>Reset</span></a>
-                                            <a class="dt-button buttons-copy btn-sm btn-primary button mr-2" href="{{ route('mail.create') }}">
-                                                <i class="fas fa-plus"></i> <span>Thêm</span>
-                                            </a>
+                                        <button class=" btn-primary button mr-2" id="submit"><i class="fas fa-search"></i> <span>Tìm kiếm</span></button>
+                                        <a href="{{route('mail.index')}}" class="button btn-secondary mr-2" style="display: inline-block; padding: 3px 8px" id="reset"><i
+                                                class="fas fa-sync-alt"></i> <span>Reset</span></a>
+                                        <a class="dt-button buttons-copy btn-sm btn-primary button mr-2" href="{{ route('mail.create') }}">
+                                            <i class="fas fa-plus"></i> <span>Thêm</span>
+                                        </a>
                                     </div>
                                 </div>
                             </div>
@@ -76,12 +74,38 @@
             </div>
             {{-- SEARCH FORM END --}}
 
-            <div class="col-xs-6 col-sm-6 col-md-6 col-lg-6" style="padding: 0px 20px">
+             <div class="col-xs-6 col-sm-6 col-md-6 col-lg-6" style="padding: 0px 20px">
                 @if (Session::has('success'))
-                    <h3 style="color: blue; font-size: 15px !important;">{{ Session::get('success') }}</h3>
+                    <script>
+                        Swal.fire({
+                            position: 'center',
+                            icon: 'success',
+                            title: 'Xóa bản ghi thành công',
+                            showConfirmButton: false,
+                            timer: 1500
+                            })
+                    </script>
                 @endif
-                @if (Session::has('fail'))
-                    <h3 style="color: red; font-size: 15px !important;">{{ Session::get('fail') }}</h3>
+                @if (Session::has('sent'))
+                    <script>
+                    Swal.fire({
+                        position: 'center',
+                        icon: 'success',
+                        title: 'Gửi E-mail thành công',
+                        showConfirmButton: false,
+                        timer: 1500
+                        })
+                    </script>
+                @endif
+                @if (Session::has('error'))
+                    <script>
+                        Swal.fire({
+                        icon: 'error',
+                        title: 'Oops...',
+                        text: 'Xóa bản ghi thất bại!',
+                        footer: '<a href="">Đi đến trang trợ giúp.</a>'
+                        })
+                    </script>
                 @endif
             </div>
 
@@ -98,9 +122,9 @@
                             </tr>
                         </thead>
                         <tbody>
-                            @foreach ($mails as $mail)
+                            @foreach ($mails as $index => $mail)
                                 <tr>
-                                    <td class="text-center">{{ $mail->id }}</td>
+                                    <td class="text-center">{{ number_format($index + 1) }}</td>
                                     <td class="">
                                         {{ $mail->title }}
                                     </td>
@@ -122,8 +146,8 @@
                                         <form action="{{ route('mail.destroy', $mail->id) }}" method="post">
                                             @csrf
                                             @method("DELETE")
-                                            <button type="submit"
-                                                class="dt-button buttons-copy btn btn-html5 btn-sm btn-danger">
+                                            <button
+                                                class="dt-button buttons-copy btn btn-html5 btn-sm btn-danger submit_delete">
                                                 <i class="fas fa-trash"></i>
                                             </button>
                                         </form>

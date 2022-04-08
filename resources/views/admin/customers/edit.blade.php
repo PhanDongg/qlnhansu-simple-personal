@@ -28,6 +28,11 @@
                 <h1 class="flex-sm-fill h3 my-2">
                     Chỉnh sửa khách hàng
                 </h1>
+                <a class="dt-button buttons-copy btn btn-html5 btn-sm btn-primary"
+                    href="{{ route('customer.index') }}">
+                    Trở về trang chủ
+                    <i class="fas fa-undo"></i>
+                </a>
             </div>
         </div>
     </div>
@@ -39,11 +44,27 @@
         <!-- Dynamic Table Full -->
         <div class="container">
             @if (Session::has('success'))
-                <h3 style="color: blue; font-size: 15px !important;">{{ Session::get('success') }}</h3>
+            <script>
+                Swal.fire({
+                    position: 'center',
+                    icon: 'success',
+                    title: 'Cập nhật bản ghi thành công',
+                    showConfirmButton: false,
+                    timer: 1500
+                    })
+            </script>
             @endif
-            @if (Session::has('fail'))
-                <h3 style="color: red; font-size: 15px !important;">{{ Session::get('fail') }}</h3>
+            @if (Session::has('error'))
+            <script>
+                Swal.fire({
+                    icon: 'error',
+                    title: 'Oops...',
+                    text: 'Cập nhật bản ghi thất bại!',
+                    footer: '<a href="">Đi đến trang trợ giúp.</a>'
+                    })
+            </script>
             @endif
+
             <form style="width: 100%" action="{{ route('customer.update', $customer->id) }}" method="post">
                 @csrf
                 @method('put')
@@ -130,10 +151,8 @@
                     <div class="col-lg-12">
                         <button type="submit" tabindex="15" class="btn btn-primary ">Submit</button>
                     </div>
-
                 </div>
             </form>
-
         </div>
         <!-- END Dynamic Table Full -->
 

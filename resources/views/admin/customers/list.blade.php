@@ -4,15 +4,42 @@
 @endsection
 
 @section('js_after')
-    <script type="text/javascript">
-        $(document).ready(function() {
-            $('#reset').click(function() {
-                console.log('hello');
-                $('#name').val("");
-                $('#trang-thai').val("");
-            })
-        });
-    </script>
+    @include('../../function/dropConfirm')
+<script type="text/javascript">
+    $(document).ready(function() {
+    let timeout = null;
+    $('#search_name').keyup(function (e) {
+        clearTimeout(timeout);
+        timeout = setTimeout(() => {
+            let query = $(this).val();
+            let _token = $('input[name="_token"]').val();
+            $.ajax({
+                headers: {
+                    'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
+                    },
+                type: 'POST',
+                url: '{{ route('customerSearchAjax') }}',
+                dataType: 'text',
+                data: {
+                    _token:_token,
+                    query:query,
+                },
+                success: function (response) {
+                    const result = JSON.parse(response)
+                    // convert JSON to javascript object
+                    // console.log(response)
+                    let option_list = "";
+                    result.map(element => {
+                        option_list += '<option value="'+ element.name +'">'
+                    });
+                    // console.log(option_list)
+                    $('#datalist-customer').html(option_list)
+                }
+            });
+        }, 100);
+    });
+    });
+</script>
 @endsection
 
 @section('content')
@@ -39,16 +66,14 @@
                             <div class="row">
                                 <div class="col-xs-4 col-sm-4 col-md-4 col-lg-4 ">
                                     <div class="form-group">
-                                        <label for="">Tên khách hàng</label><br>
-                                        <input type="text" class="orderby form-control" value="{{ request()->name }}" name="search_name"
-                                            placeholder="Nhập tên khách hàng">
+                                        @include('../../components/inputName')
                                     </div>
                                 </div>
 
                                 <div class="col-xs-4 col-sm-4 col-md-4 col-lg-4 ">
                                     <div class="form-group">
                                         <label for="">Số điện thoại</label><br>
-                                        <input type="text" class="orderby form-control" value="{{ request()->name }}" name="search_phone"
+                                        <input type="text" class="orderby form-control" value="{{ old('search_phone',request()->search_phone) }}" name="search_phone"
                                             placeholder="Nhập số điện thoại">
                                     </div>
                                 </div>
@@ -56,9 +81,10 @@
                                 <div class="col-xs-4 col-sm-4 col-md-4 col-lg-4 ">
                                     <div class="form-group">
                                         <label for="">Khách hàng tiềm năng:</label><br>
-                                        <select name="search_potential" id="potential" class="orderby form-control" ">
-                                            <option value="1">Có tiềm năng</option>
-                                            <option value="0">Không tiềm năng</option>
+                                        <select name="search_potential" class="orderby form-control" ">
+                                            <option @if( old('search_potential',request()->search_potential) == null) selected @endif value="">--- Khách hàng tiềm năng ---</option>
+                                            <option @if( old('search_potential',request()->search_potential) != null && old('search_potential',request()->search_potential) == 0) selected @endif value="0">Không có tiềm năng</option>
+                                            <option @if(old('search_potential',request()->search_potential) == 1) selected @endif value="1">Có tiềm năng</option>
                                         </select>
                                     </div>
                                 </div>
@@ -66,10 +92,17 @@
                                 <div class="col-xs-4 col-sm-4 col-md-4 col-lg-4 ">
                                     <div class="form-group">
                                         <label for="">Tệp khách hàng:</label><br>
-                                        <select name="search_file" id="file" class="orderby form-control" style="height: auto">
+                                        {{-- <select name="search_file" id="file" class="orderby form-control" style="height: auto">
                                             <option value="0">Trong nước</option>
                                             <option value="1">Quốc tế</option>
+                                        </select> --}}
+                                        <select name="search_file" class="orderby form-control" ">
+                                            <option @if( old('search_file',request()->search_file) == null) selected @endif value="">--- Lựa chọn tệp khách hàng ---</option>
+                                            <option @if( old('search_file',request()->search_file) != null && old('search_file',request()->search_file) == 0) selected @endif value="0">Trong nước</option>
+                                            <option @if(old('search_file',request()->search_file) == 1) selected @endif value="1">Quốc tê</option>
                                         </select>
+                                        {{-- <?php echo \App\Helpers\Helper::renderSelectStatus('search_file',app('request')->search_file,'','orderby form-control',0);?> --}}
+                                        {{-- tìm hiểu phương thức này --}}
                                     </div>
                                 </div>
 
@@ -100,11 +133,36 @@
                 </div>
             </div>
             <div class="col-xs-6 col-sm-6 col-md-6 col-lg-6" style="padding: 0px 20px">
-                @if (Session::has('success'))
-                    <h3 style="color: blue; font-size: 15px !important;">{{ Session::get('success') }}</h3>
+                    @if (Session::has('success'))
+                    <script>
+                        Swal.fire({
+                            position: 'center',
+                            icon: 'success',
+                            title: 'Xóa bản ghi thành công',
+                            showConfirmButton: false,
+                            timer: 1500
+                            })
+                    </script>
                 @endif
-                @if (Session::has('fail'))
-                    <h3 style="color: red; font-size: 15px !important;">{{ Session::get('fail') }}</h3>
+                @if (Session::has('error'))
+                    <script>
+                        Swal.fire({
+                        icon: 'error',
+                        title: 'Oops...',
+                        text: 'Xóa bản ghi thất bại!',
+                        footer: '<a href="">Đi đến trang trợ giúp.</a>'
+                        })
+                    </script>
+
+                @endif
+                 @if (Session::has('exist'))
+                    <script>
+                        Swal.fire({
+                        icon: 'warning',
+                        title: 'Used!',
+                        text: 'Bản ghi này đang được sử dụng.',
+                        })
+                    </script>
                 @endif
             </div>
 
@@ -126,9 +184,9 @@
                             </tr>
                         </thead>
                         <tbody>
-                            @foreach ($customers as $customer)
+                            @foreach ($customers as $index => $customer)
                                 <tr>
-                                    <td class="text-center">{{ $customer->id }}</td>
+                                    <td class="text-center">{{  number_format($index +1) }}</td>
                                     <td class="">
                                         {{ $customer->name }}
                                     </td>
@@ -155,11 +213,13 @@
                                             href="{{ route('customer.edit', $customer->id) }}">
                                            <i class="fas fa-pen"></i>
                                         </a>
-                                        <form action="{{ route('customer.destroy', $customer->id) }}" method="post">
+
+
+                                        <form action="{{ route('customer.destroy', $customer->id) }}"  method="post">
                                             @csrf
                                             @method("DELETE")
-                                            <button style="margin-top: 5px" type="submit"
-                                                class="dt-button buttons-copy btn btn-html5 btn-sm btn-danger">
+                                            <button style="margin-top: 5px"
+                                                class="dt-button buttons-copy btn btn-html5 btn-sm btn-danger submit_delete">
                                                 <i class="fas fa-trash"></i>
                                             </button>
                                         </form>

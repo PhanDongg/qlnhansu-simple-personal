@@ -28,7 +28,7 @@
         <!-- Stylesheets -->
         <!-- Fonts and OneUI framework -->
         <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap">
-        <link rel="stylesheet" id="css-main" href="{{ mix('/css/oneui.css') }}">
+        <link rel="stylesheet" id="css-main" href="{{ asset('/css/oneui.css') }}">
     </head>
     <body>
         <div id="page-container">
@@ -98,7 +98,7 @@
         </div>
         <!-- END Page Container -->
 
-        <script src="{{ mix('js/oneui.app.js') }}"></script>
+        <script src="{{ asset('js/oneui.app.js') }}"></script>
         <script src="{{asset('js/plugins/jquery-validation/jquery.validate.min.js')}}"></script>
         <script src="{{asset('js/pages/op_auth_signin.min.js')}}"></script>
         <script src="{{asset("js/plugins/bootstrap-notify/bootstrap-notify.min.js")}}"></script>

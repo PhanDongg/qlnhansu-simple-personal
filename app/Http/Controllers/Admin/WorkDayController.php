@@ -8,37 +8,34 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Carbon\Carbon;
 use DateTime;
-
 use function GuzzleHttp\Promise\all;
 
-class WorkDayController extends Controller
-{
+class WorkDayController extends Controller {
+
     /**
      * Display a listing of the resource.
      *
      * @return \Illuminate\Http\Response
      */
-    public function index(Request $request)
-    {
+    public function index(Request $request) {
         $user = Auth::user();
-        if(!$user->isAdmin() && !$user->isAccountant()){
+        if (!$user->isAdmin() && !$user->isAccountant()) {
             return view('errors.403');
         }
         //sử dụng filterWhere đã được định nghĩa scope trong BaseModel
-        $builder = WorkDay::filterWhere('week','=', $request->week) //lọc theo tuần
-        ->filterWhere('month','=', $request->month) //lọc theo tháng
-        ->filterWhere('year', '=', $request->year); //lọc theo năm
+        $builder = WorkDay::filterWhere('week', '=', $request->week) //lọc theo tuần
+                ->filterWhere('month', '=', $request->month) //lọc theo tháng
+                ->filterWhere('year', '=', $request->year); //lọc theo năm
 
         $workday = $builder->orderby('year', 'asc')->orderby('month', 'desc')->orderby('week', 'asc')->paginate(10);
         $count = $workday->sum('number_day');
-        return view('admin.workday.list', compact('workday','count'));
+        return view('admin.workday.list', compact('workday', 'count'));
     }
-
 
     // get workday
     public function getWorkDay(Request $request) {
         $user = Auth::user();
-        if(!$user->isAdmin() && !$user->isAccountant()){
+        if (!$user->isAdmin() && !$user->isAccountant()) {
             return view('errors.403');
         }
 
@@ -46,23 +43,22 @@ class WorkDayController extends Controller
         $end_date = strtotime($request->end_date);
 
         // Tính ra số ngày
-        $diff = round(  $end_date - $applicable_date ) / 86400;
-        if($diff) {
+        $diff = round($end_date - $applicable_date) / 86400;
+        if ($diff) {
             return response()->json($diff + 1);
-        }
-        else {
+        } else {
             return response()->json([]);
         }
     }
+
     /**
      * Show the form for creating a new resource.
      *
      * @return \Illuminate\Http\Response
      */
-    public function create()
-    {
+    public function create() {
         $user = Auth::user();
-        if(!$user->isAdmin() && !$user->isAccountant()){
+        if (!$user->isAdmin() && !$user->isAccountant()) {
             return view('errors.403');
         }
 
@@ -75,17 +71,15 @@ class WorkDayController extends Controller
      * @param  \Illuminate\Http\Request  $request
      * @return \Illuminate\Http\Response
      */
-    public function store(Request $request)
-    {
+    public function store(Request $request) {
         $user = Auth::user();
-        if(!$user->isAdmin() && !$user->isAccountant()){
+        if (!$user->isAdmin() && !$user->isAccountant()) {
             return view('errors.403');
         }
         $request->validate([
             'applicable_date' => 'date',
             'end_date' => 'date | after_or_equal:applicable_date',
-        ],
-        [
+                ], [
             'end_date.after_or_equal' => 'Ngày kết thúc không hợp lệ',
         ]);
         $number_day = $request->number_day;
@@ -155,10 +149,9 @@ class WorkDayController extends Controller
                 else {
                     try {
                         $workday = WorkDay::create($request->all());
-                        if($workday) {
+                        if ($workday) {
                             return redirect()->back()->with('success', 'Tạo thành công');
-                        }
-                        else{
+                        } else {
                             return redirect()->back()->with('error', 'Tạo không thành công');
                         }
                     }
@@ -180,10 +173,9 @@ class WorkDayController extends Controller
      * @param  int  $id
      * @return \Illuminate\Http\Response
      */
-    public function show($id)
-    {
+    public function show($id) {
         $user = Auth::user();
-        if(!$user->isAdmin() && !$user->isAccountant()){
+        if (!$user->isAdmin() && !$user->isAccountant()) {
             return view('errors.403');
         }
     }
@@ -194,10 +186,9 @@ class WorkDayController extends Controller
      * @param  int  $id
      * @return \Illuminate\Http\Response
      */
-    public function edit($id)
-    {
+    public function edit($id) {
         $user = Auth::user();
-        if(!$user->isAdmin() && !$user->isAccountant()){
+        if (!$user->isAdmin() && !$user->isAccountant()) {
             return view('errors.403');
         }
 
@@ -212,13 +203,11 @@ class WorkDayController extends Controller
      * @param  int  $id
      * @return \Illuminate\Http\Response
      */
-    public function update(Request $request, $id)
-    {
+    public function update(Request $request, $id) {
         $request->validate([
             'applicable_date' => 'date',
             'end_date' => 'date | after_or_equal:applicable_date',
-        ],
-        [
+                ], [
             'end_date.after_or_equal' => 'Ngày kết thúc không hợp lệ',
         ]);
 
@@ -371,8 +360,6 @@ class WorkDayController extends Controller
                 return redirect()->back()->with('error', 'Vượt quá 7 ngày / tuần');
             }
         }
-
-
     }
 
     /**
@@ -381,20 +368,19 @@ class WorkDayController extends Controller
      * @param  int  $id
      * @return \Illuminate\Http\Response
      */
-    public function destroy($id)
-    {
+    public function destroy($id) {
         $user = Auth::user();
-        if(!$user->isAdmin() && !$user->isAccountant()){
+        if (!$user->isAdmin() && !$user->isAccountant()) {
             return view('errors.403');
         }
 
         try {
             WorkDay::find($id)->delete();
             return Redirect()->back()->with('success', 'Xóa thành công');
-        }
-        catch(\Exception $e) {
+        } catch (\Exception $e) {
             throw $e;
-            return redirect()->back()->with('error',  $e);
+            return redirect()->back()->with('error', $e);
         }
     }
+
 }
