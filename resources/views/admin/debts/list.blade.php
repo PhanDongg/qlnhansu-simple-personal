@@ -12,12 +12,65 @@
                 $('#trang-thai').val("");
             })
         });
+        function onLoad(id, url) {
+            const payments = JSON.parse( document.getElementById('debt_payment_money'+id).value)
+            let row = ""
+            let total = 0
+            payments.map(element => {
+                let money = element.money.toLocaleString('it-IT', {style : 'currency', currency : 'VND'});
+                row += "<tr> <td>" + element.date_log + "</td> <td>" + money +  "</td> </tr>"
+                total += element.money
+            });
+            // console.log(result)\
+            total = total.toLocaleString('it-IT', {style : 'currency', currency : 'VND'});
+            document.getElementById('modal_content').innerHTML = row + "<tr><td>Tổng tiền: </td> <td> "+total + "</td></tr>"
+            document.getElementById('modal-view-details').innerHTML = '<a class="dt-button buttons-copy btn btn-html5 btn-primary table-btn"href="'+url+'">Xem chi tiết</a>'
+        }
     </script>
+
+@include('../../function/dropConfirm')
+<script type="text/javascript">
+    $(document).ready(function() {
+    let timeout = null;
+    $('#search_name').keyup(function (e) {
+        clearTimeout(timeout);
+        timeout = setTimeout(() => {
+            let query = $(this).val();
+            let _token = $('input[name="_token"]').val();
+            $.ajax({
+                headers: {
+                    'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
+                    },
+                type: 'POST',
+                url: '{{ route('debtSearchAjax') }}',
+                dataType: 'text',
+                data: {
+                    _token:_token,
+                    query:query,
+                },
+                success: function (response) {
+                    const result = JSON.parse(response)
+                    // convert JSON to javascript object
+                    // console.log(response)
+                    let option_list = "";
+                    result.map(element => {
+                        option_list += '<option value="'+ element.name +'">'
+                    });
+                    // console.log(option_list)
+                    $('#datalist-customer').html(option_list)
+                }
+            });
+        }, 100);
+    });
+    });
+</script>
+
 @endsection
 
 
 @section('content')
     <!-- Hero -->
+    {{-- @dd($debts); --}}
     <div class="bg-body-light">
         <div class="content content-full">
             <div class="d-flex flex-column flex-sm-row justify-content-sm-between align-items-sm-center">
@@ -30,6 +83,46 @@
     <!-- END Hero -->
     <!-- Page Content -->
     <div class="content">
+
+    <!-- The Modal -->
+    <div class="modal" id="details_modal">
+        <div class="modal-dialog">
+            <div class="modal-content">
+            <!-- Modal Header -->
+            <div class="modal-header">
+                <h4 class="modal-title">Lịch sử thanh toán</h4>
+                <button type="button" class="close" data-dismiss="modal">&times;</button>
+            </div>
+            <!-- Modal body -->
+            <div class="modal-body">
+                <div class="table-responsive">
+                    <table class="table table-bordered table-striped table-vcenter ">
+                        <thead>
+                            <tr>
+                               <th>
+                                   Ngày trả
+                               </th>
+                               <th>
+                                   Số tiền (VNĐ)
+                               </th>
+                            </tr>
+                        </thead>
+                        <tbody id="modal_content">
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+            <!-- Modal footer -->
+            <div class="modal-footer">
+                <div id="modal-view-details">
+
+                </div>
+                <button type="button" class="btn btn-danger" data-dismiss="modal">Close</button>
+            </div>
+            </div>
+        </div>
+    </div>
+
         <!-- Dynamic Table Full -->
         <div class="block block-rounded" style="overflow-x: auto">
             <div class="block-header">
@@ -41,40 +134,38 @@
 
                                 <div class="col-xs-4 col-sm-4 col-md-4 col-lg-4 mb-2">
                                     <div class="form-group">
-                                        <label for="">Tên khách hàng:</label> <br>
-                                        <select name="customer" id="customer" class="orderby form-control">
-                                            @foreach ($customers as $customer )
-                                            <option value="{{$customer->id}}">{{$customer->name}}</option>
-                                            @endforeach
-                                        </select>
+                                       @include('../../components/inputName')
                                     </div>
                                 </div>
+
                                 <div class="col-xs-4 col-sm-4 col-md-4 col-lg-4 mb-2">
                                     <div class="form-group">
                                         <label for="">Hình thức thanh toán:</label> <br>
                                         <?php echo \App\Helpers\Helper::renderSelectPackage('pay_type',app('request')->pay_type,'','orderby form-control',0);?>
-                                       
                                     </div>
                                 </div>
+
                                 <div class="col-xs-4 col-sm-4 col-md-4 col-lg-4 mb-2">
                                     <div class="form-group">
                                         <label for="">Ngày mua</label><br>
-                                        <input type="date" class="orderby form-control" id="" value="{{app('request')->start_date}}" name="start_date">
+                                    <input type="date" class="orderby form-control" id="" value=" value="{{ old('end_date',request()->end_date) }}" name="start_date">
                                     </div>
                                 </div>
+
                                 <div class="col-xs-4 col-sm-4 col-md-4 col-lg-4 mb-2">
                                     <div class="form-group">
                                         <label for="">Ngày kết thúc</label><br>
-                                        <input type="date" class="orderby form-control" id="" value="{{app('request')->start_date}}" name="end_date">
+                                        <input type="date" class="orderby form-control" id=""  value="{{ old('search_name',request()->end_date) }}" name="end_date">
                                     </div>
                                 </div>
+
                                 <div class="col-xs-4 col-sm-4 col-md-4 col-lg-4 mb-2">
                                     <div class="form-group">
                                         <label for="">Trạng thái</label> <br>
                                         <?php echo \App\Helpers\Helper::renderSelectStatus('status',app('request')->status,'','orderby form-control',0);?>
-
                                     </div>
                                 </div>
+
                                 <div class="col-xs-4 col-sm-4 col-md-4 col-lg-4 mb-2">
                                     <div class="orderby-wrapper__item" >
                                         <button class="btn-primary button mr-2" id="submit" type="submit"><i class="fas fa-search"></i> <span>Tìm kiếm</span></button>
@@ -85,19 +176,63 @@
                                         </a>
                                     </div>
                                 </div>
+
                                 <div class="col-xs-4 col-sm-4 col-md-4 col-lg-4 mb-2 orderby-wrapper__none">
                                     <div class="orderby-wrapper__item">
-                                        <a class="dt-button buttons-copy btn btn-html5 btn-sm btn-primary" href="{{ route('debt.create') }}">
+                                        <a class="dt-button buttons-copy btn btn-html5 btn-sm btn-primary" href="{{route('debt.create')}}">
                                             Thêm
                                         </a>
                                     </div>
                                 </div>
+
                             </div>
                         </div>
                     </form>
                 </div>
-
             </div>
+
+            <div class="col-xs-6 col-sm-6 col-md-6 col-lg-6" style="padding: 0px 20px">
+                @if (Session::has('success'))
+                    <script>
+                        Swal.fire({
+                            position: 'center',
+                            icon: 'success',
+                            title: 'Xóa bản ghi thành công',
+                            showConfirmButton: false,
+                            timer: 1500
+                            })
+                    </script>
+                @endif
+                @if (Session::has('error'))
+                    <script>
+                        Swal.fire({
+                        icon: 'error',
+                        title: 'Oops...',
+                        text: 'Xóa bản ghi thất bại!',
+                        footer: '<a href="">Đi đến trang trợ giúp.</a>'
+                        })
+                    </script>
+                @endif
+                @if (Session::has('exist'))
+                    <script>
+                        Swal.fire({
+                        icon: 'warning',
+                        title: 'Used!',
+                        text: 'Bản ghi này đang được sử dụng.',
+                        })
+                    </script>
+                @endif
+                @if (Session::has('not_exist'))
+                    <script>
+                        Swal.fire({
+                        icon: 'warning',
+                        title: 'Not exist!',
+                        text: 'Thông tin không tồn tại.',
+                        })
+                    </script>
+                @endif
+            </div>
+
             <div class="block-content ">
                 <!-- DataTables init on table by adding .js-dataTable-full class, functionality is initialized in js/pages/tables_datatables.js -->
                 <div class="table-responsive">
@@ -107,7 +242,9 @@
                                 <th class="text-center">#</th>
                                 <th>Tên khách hàng</th>
                                 <th>Tên mặt hàng</th>
-                                <th>Tổng số tiền</th>
+                                <th>Tổng số tiền nợ</th>
+                                <th>Số tiền đã trả</th>
+                                <th>Trạng thái trả</th>
                                 <th>Hình thức thanh toán</th>
                                 <th>Ngày mua</th>
                                 <th>Ngày kết thúc</th>
@@ -117,9 +254,9 @@
                             </tr>
                         </thead>
                         <tbody>
-                            @foreach ($debts as $debt)
+                            @foreach ($debts as $index => $debt)
                                 <tr>
-                                    <td class="text-center">{{ $debt->id }}</td>
+                                    <td class="text-center">{{ number_format($index + 1) }}</td>
                                     <td class="">
                                         {{ $debt->customer->name }}
                                     </td>
@@ -127,12 +264,22 @@
                                         {{ $debt->product_name }}
                                     </td>
                                     <td>
-                                        {{ $debt->total_price }}
+                                        {{ number_format($debt->total_price)." VNĐ" }}
+                                        <input type="hidden" name="debt_total_price{{'debt->id'}}" value="{{ number_format($debt->total_price)." VNĐ" }}" />
                                     </td>
                                     <td>
+                                        {{  number_format($debt->debtPaymentLogProduct->sum('money')). " VNĐ" }}
+                                        {{-- {{$debt->debtPaymentLogProduct}} --}}
+                                        <input type="hidden" id="debt_payment_money{{$debt->id}}" value="{{$debt->debtPaymentLogProduct}}" />
+                                    </td>
+                                    <td>
+                                        {!! $debt->paid == 0 ? '<span class="badge badge-warning"> Chưa hoàn thành</span>' : '<span class="badge badge-success"> Đã hoàn thành</span>' !!}
+                                    </td>
+                                    <td>
+                                        {{-- {{$debt->pay_type}} --}}
                                         @if($debt->pay_type  == '0') Trọn gói @endif
-                                        @if($debt->pay_type  == '1') Theo quý @endif
-                                        @if($debt->pay_type  == '2') Theo tháng @endif
+                                        @if($debt->pay_type  == '1') Theo tháng @endif
+                                        @if($debt->pay_type  == '2') Theo quý @endif
                                         @if($debt->pay_type  == '3') Theo năm @endif
                                     </td>
                                     <td>
@@ -148,22 +295,24 @@
                                         {{ $debt->status == "0" ? "Đóng" : "Mở" }}
                                     </td>
                                     <td>
-
-                                            <a class="dt-button buttons-copy btn btn-html5 btn-sm btn-primary table-btn"
-                                                href="{{ route('debt.edit', $debt->id) }}">
-                                                <i class="fas fa-pen"></i>
-                                            </a>
-                                            <form action="{{ route('debt.destroy', $debt->id) }}" method="post">
-                                                @csrf
-                                                @method("DELETE")
-                                                <button style="margin-top: 5px" type="submit"
-                                                    class="dt-button buttons-copy btn btn-html5 btn-sm btn-danger table-btn">
-                                                    <i class="fas fa-trash"></i>
-                                                </button>
-                                            </form>
-
+                                        <a class="dt-button buttons-copy btn btn-html5 btn-sm btn-primary table-btn"
+                                            href="{{ route('debt.edit', $debt->id) }}">
+                                            <i class="fas fa-pen"></i>
+                                        </a>
+                                        <button class="dt-button buttons-copy btn btn-html5 btn-sm btn-warning table-btn details "
+                                        data-target= "#details_modal" data-toggle="modal"
+                                            onclick="onLoad({{$debt->id}}, '{{ route('payment.show',$debt->id) }}')" title="details">
+                                            <i class="fas fa-info-circle"></i>
+                                        </button>
+                                        <form action="{{ route('debt.destroy', $debt->id) }}" method="post">
+                                            @csrf
+                                            @method("DELETE")
+                                            <button style="margin-top: 5px"
+                                                class="dt-button buttons-copy btn btn-html5 btn-sm btn-danger table-btn submit_delete">
+                                                <i class="fas fa-trash"></i>
+                                            </button>
+                                        </form>
                                     </td>
-
                                 </tr>
                             @endforeach
                         </tbody>
@@ -175,7 +324,7 @@
                 </ul>
                 </nav>
             </div>
-            {{ $debts->links() }}
+
         </div>
         <!-- END Dynamic Table Full -->
 

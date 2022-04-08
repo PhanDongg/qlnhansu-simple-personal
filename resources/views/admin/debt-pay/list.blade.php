@@ -1,4 +1,3 @@
-
 @extends('layouts.backend')
 
 @section('css_before')
@@ -8,41 +7,52 @@
     <script type="text/javascript">
 
         $(document).ready(function() {
-            $('#reset').click(function() {
+            $('#reset').click(function(e) {
+                e.preventDefault()
                 console.log('hello');
                 $('#name').val("");
                 $('#trang-thai').val("");
             })
-
-            var timeout = null;
-
-            $('#search_name').keyup(function (e) {
-                clearTimeout(timeout);
-                timeout = setTimeout(() => {
-                    let query = $(this).val();
-                    console.log(query);
-                    var _token = $('input[name="_token"]').val();
-                    $.ajax({
-                        headers: {
-                            'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
-                            },
-                        type: 'POST',
-                        url: '{{ route('searchAjax') }}',
-                        dataType: 'text',
-                        data: {
-                            _token:_token,
-                            query:query,
-                        },
-                        success: function (response) {
-                            $('#datalist-customer').html(response)
-                        }
-                    });
-                }, 300);
-            });
-        });
-
-
+        })
     </script>
+
+@include('../../function/dropConfirm')
+<script type="text/javascript">
+    $(document).ready(function() {
+    let timeout = null;
+    $('#search_name').keyup(function (e) {
+        clearTimeout(timeout);
+        timeout = setTimeout(() => {
+            let query = $(this).val();
+            let _token = $('input[name="_token"]').val();
+            $.ajax({
+                headers: {
+                    'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
+                    },
+                type: 'POST',
+                url: '{{ route('debtPaySearchAjax') }}',
+                dataType: 'text',
+                data: {
+                    _token:_token,
+                    query:query,
+                },
+                success: function (response) {
+                    const result = JSON.parse(response)
+                    // convert JSON to javascript object
+                    // console.log(response)
+                    let option_list = "";
+                    result.map(element => {
+                        option_list += '<option value="'+ element.name +'">'
+                    });
+                    // console.log(option_list)
+                    $('#datalist-customer').html(option_list)
+                }
+            });
+        }, 100);
+    });
+    });
+</script>
+
 @endsection
 
 @section('content')
@@ -64,17 +74,13 @@
 
             <div class="block-header">
                 <div class="" style="width: 100%">
-                     <form action="{{ route('debt-pay.index') }}" class="tree-most" method="GET" ">
+                     <form action="{{ route('debt-pay.index') }}" class="tree-most" method="GET" autocomplete="on">
                         {{-- @csrf --}}
                         <div class="orderby-wrapper">
                             <div class="row">
                                 <div class="col-xs-4 col-sm-4 col-md-4 col-lg-4 ">
                                     <div class="form-group">
-                                        <label for="">Tên khách hàng</label><br>
-                                        <input type="text" class="orderby form-control" list="datalist-customer" id="search_name" name="search_name"
-                                            placeholder="Nhập tên khách hàng">
-                                            <datalist id="datalist-customer">
-                                            </datalist>
+                                        @include('../../components/inputName')
                                     </div>
                                 </div>
 
@@ -82,8 +88,9 @@
                                     <div class="form-group">
                                         <label for="">Hình thức thanh toán</label><br>
                                         <select name="search_pay_type" id="potential" class="orderby form-control" ">
-                                            <option value="0">Trực tiếp</option>
-                                            <option value="1">Trực tuyến</option>
+                                            <option @if( old('search_pay_type',request()->search_pay_type) == null) selected @endif value="">---Lựa chọn hình thức thanh toán ---</option>
+                                            <option @if( old('search_pay_type',request()->search_pay_type) != null && old('search_pay_type',request()->search_pay_type) == 0) selected @endif value="0">Trực tiếp</option>
+                                            <option @if(old('search_pay_type',request()->search_pay_type) == 1) selected @endif value="1">Trực tuyến</option>
                                         </select>
                                     </div>
                                 </div>
@@ -91,9 +98,10 @@
                                 <div class="col-xs-4 col-sm-4 col-md-4 col-lg-4 ">
                                     <div class="form-group">
                                         <label for="">Ngày thanh toán</label><br>
-                                        <input type="date" class="orderby form-control" name="search_pay_date">
+                                        <input type="date" value="{{ old('search_pay_date',request()->search_pay_date) }}" class="orderby form-control" name="search_pay_date">
                                     </div>
                                 </div>
+
                                 <div class="col-xs-4 col-sm-4 col-md-4 col-lg-4 ">
                                     <div class="orderby-wrapper__item">
 
@@ -123,15 +131,90 @@
 
             <div class="col-xs-6 col-sm-6 col-md-6 col-lg-6" style="padding: 0px 20px">
                 @if (Session::has('success'))
-                    <h3 style="color: blue; font-size: 15px !important;">{{ Session::get('success') }}</h3>
+                    <script>
+                        Swal.fire({
+                            position: 'center',
+                            icon: 'success',
+                            title: 'Xóa bản ghi thành công',
+                            showConfirmButton: false,
+                            timer: 1500
+                            })
+                    </script>
                 @endif
-                @if (Session::has('fail'))
-                    <h3 style="color: red; font-size: 15px !important;">{{ Session::get('fail') }}</h3>
+                @if (Session::has('error'))
+                    <script>
+                        Swal.fire({
+                        icon: 'error',
+                        title: 'Oops...',
+                        text: 'Xóa bản ghi thất bại!',
+                        footer: '<a href="">Đi đến trang trợ giúp.</a>'
+                        })
+                    </script>
+                @endif
+                @if (Session::has('process_success'))
+                    <script>
+                        Swal.fire({
+                            position: 'center',
+                            icon: 'success',
+                            title: 'Duyệt thành công',
+                            showConfirmButton: false,
+                            timer: 1500
+                            })
+                    </script>
+                @endif
+                @if (Session::has('process_error'))
+                    <script>
+                        Swal.fire({
+                        icon: 'error',
+                        title: 'Oops...',
+                        text: 'Duyệt thất bại!',
+                        footer: '<a href="">Đi đến trang trợ giúp.</a>'
+                        })
+                    </script>
+                @endif
+                @if (Session::has('shared'))
+                    <script>
+                        Swal.fire({
+                            position: 'center',
+                            icon: 'success',
+                            title: 'Phân bổ thành công',
+                            showConfirmButton: false,
+                            timer: 1500
+                            })
+                    </script>
+                @endif
+                @if (Session::has('shared_not'))
+                    <script>
+                        Swal.fire({
+                        icon: 'error',
+                        title: 'Oops...',
+                        text: 'Phân bổ thất bại!',
+                        footer: '<a href="">Đi đến trang trợ giúp.</a>'
+                        })
+                    </script>
+                @endif
+                @if (Session::has('not_exist'))
+                    <script>
+                        Swal.fire({
+                        icon: 'info',
+                        title: 'Done!',
+                        text: 'Các khoản nợ đã được thanh toán.',
+                        footer: '<a href="{{route()}}">Xem chi tiết</a>'
+                        })
+                    </script>
+                @endif
+                @if (Session::has('exist'))
+                    <script>
+                        Swal.fire({
+                        icon: 'info',
+                        title: 'Used',
+                        text: 'Bản ghi này đang được sử dụng',
+                        })
+                    </script>
                 @endif
             </div>
 
             <div class="block-content ">
-                <!-- DataTables init on table by adding .js-dataTable-full class, functionality is initialized in js/pages/tables_datatables.js -->
                 <div class="table-responsive">
                     <table class="table table-bordered table-striped table-vcenter ">
                         <thead>
@@ -139,6 +222,7 @@
                                 <th class="text-center">#</th>
                                 <th>Tên khách hàng</th>
                                 <th>Số tiền</th>
+                                <th>Đã phân bổ</th>
                                 <th>Hình thức</th>
                                 <th>Ngày trả</th>
                                 <th>Ghi chú</th>
@@ -147,14 +231,19 @@
                             </tr>
                         </thead>
                         <tbody>
-                            @foreach ($list_pay as $pay)
+
+                            @foreach ($list_pay as $index => $pay)
                                 <tr>
-                                    <td class="text-center">{{ $pay->id }}</td>
+                                    <td class="text-center">{{ number_format($index + 1) }}</td>
+
                                     <td class="">
                                         {{ $pay->name }}
                                     </td>
                                     <td class="d-none d-sm-table-cell">
-                                        {{$pay->money}}
+                                      {{ number_format($pay->money) . " VND"}}
+                                    </td>
+                                    <td class="d-none d-sm-table-cell">
+                                      {{ number_format($pay->total_share) . " VND" }}
                                     </td>
                                     <td>
                                         {{ $pay->pay_type == 1 ? 'Trực tuyến' : 'Trực tiếp' }}
@@ -170,15 +259,32 @@
                                     </td>
 
                                     <td>
-                                        <a class="dt-button buttons-copy btn btn-html5 btn-sm btn-primary"
-                                            href="{{ route('debt-pay.edit', $pay->id) }}">
-                                           <i class="fas fa-pen"></i>
+                                        <a class="dt-button buttons-copy btn btn-html5 btn-sm btn-success"
+                                            href="{{ route('quickUpdate', $pay->id) }}" title="Duyệt">
+                                            <i class="fas fa-check"></i>
                                         </a>
-                                        <form action="{{ route('debt-pay.destroy', $pay->id) }}" method="post">
+
+                                        @if($pay->status == 1 && $pay->money- $pay->total_share != 0 )
+                                        <form action="{{route('payment.store', ['debt_pay_id'=> $pay->id, 'customer_id'=> $pay->customer_id] )}}" method="POST">
                                             @csrf
-                                            @method("DELETE")
-                                            <button style="margin-top: 5px" type="submit"
-                                                class="dt-button buttons-copy btn btn-html5 btn-sm btn-danger">
+                                            <button class="dt-button buttons-copy btn btn-html5 btn-sm btn-warning" title="Phân bổ">
+                                                <i class="fas fa-share-alt"></i>
+                                            </button>
+                                        </form>
+                                        @endif
+
+                                        <button class="dt-button buttons-copy btn btn-html5 btn-sm btn-primary"
+                                            href="{{ route('debt-pay.edit', $pay->id) }}"  title="Sửa">
+                                           <i class="fas fa-pen"></i>
+                                        </button>
+
+                                        <form action="{{ route('debt-pay.destroy', $pay->id)}}" method="post">
+                                            @csrf
+                                            <input name="_method" type="hidden" value="DELETE">
+                                            <button type="submit"
+                                                class="dt-button buttons-copy btn btn-html5 btn-sm btn-danger submit_delete"
+                                                data-toggle="tooltip" title="Xóa"
+                                                style="margin-top: 5px;width: 40px; height: 32px;">
                                                 <i class="fas fa-trash"></i>
                                             </button>
                                         </form>

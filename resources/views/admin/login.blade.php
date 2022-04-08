@@ -28,7 +28,7 @@
         <!-- Stylesheets -->
         <!-- Fonts and OneUI framework -->
         <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap">
-        <link rel="stylesheet" id="css-main" href="{{ mix('/css/oneui.css') }}">
+        <link rel="stylesheet" id="css-main" href="{{ asset('/css/oneui.css') }}">
     </head>
     <body>
         <div id="page-container">
@@ -59,7 +59,7 @@
                                                 {{csrf_field()}}
                                                 <div class="py-3">
                                                     <div class="form-group">
-                                                        <input type="text" class="form-control form-control-alt form-control-lg @error('username') is-invalid @enderror" id="login-username" name="username" placeholder="Username" />
+                                                        <input type="text" class="form-control form-control-alt form-control-lg @error('username') is-invalid @enderror" id="login-username" name="username" placeholder="Tài khoản" />
                                                          @error('username')
                                                             <span class="invalid-feedback">
                                                                 <strong></strong>
@@ -67,7 +67,7 @@
                                                         @enderror
                                                     </div>
                                                     <div class="form-group">
-                                                        <input type="password" class="form-control form-control-alt form-control-lg @error('password') is-invalid @enderror" id="login-password" name="password" placeholder="Password" />
+                                                        <input type="password" class="form-control form-control-alt form-control-lg @error('password') is-invalid @enderror" id="login-password" name="password" placeholder="Mật khẩu" />
                                                     </div>
                                                     @error('password')
                                                             <span class="invalid-feedback">
@@ -98,14 +98,15 @@
         </div>
         <!-- END Page Container -->
 
-        <script src="{{ mix('js/oneui.app.js') }}"></script>
+        <script src="{{ asset('js/oneui.app.js') }}"></script>
         <script src="{{asset('js/plugins/jquery-validation/jquery.validate.min.js')}}"></script>
         <script src="{{asset('js/pages/op_auth_signin.min.js')}}"></script>
         <script src="{{asset("js/plugins/bootstrap-notify/bootstrap-notify.min.js")}}"></script>
         <script>
-            jQuery(function () {
-                @if(session()->has('warning'))
-                    One.helpers('notify', {type: 'danger', icon: 'fa fa-exclamation mr-1', message: '{{session()->get("warning")}}'});
+            jQuery(function() {
+                @if (session()->has('warning'))
+                    One.helpers('notify', {type: 'danger', icon: 'fa fa-exclamation mr-1', message:
+                    '{{ session()->get('warning') }}'});
                 @endif
             });
         </script>

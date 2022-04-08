@@ -23,18 +23,15 @@ class EmployeeController extends Controller
         if(!$user->isAdmin() && !$user->isAccountant()){
             return view('errors.403');
         }
-        if($request->input())
-        {
-            $listsStaff = Employee::where('name','like','%'.$request->input('name').'%')
-            ->where('status','like','%'.$request->input('status').'%')
-            ->orderby('id','desc')
-            ->paginate(10);
-            return view('admin.employee.list', ['listsStaff' => $listsStaff]);
+
+        $builder = Employee::filterWhere('status', '=', $request->status);
+
+        if($request->name) {
+            $builder->where('name', 'like', '%'.$request->name.'%');
         }
-        else {
-            $listsStaff = Employee::orderby('name','asc')->get();
-            return view('admin.employee.list', ['listsStaff' => $listsStaff]);
-        }
+
+        $listsStaff = $builder->orderby('name','asc')->paginate(10);
+        return view('admin.employee.list', compact('listsStaff'));
     }
 
     /**
@@ -66,18 +63,25 @@ class EmployeeController extends Controller
 
         }
         $request->validated();
-        try {
-            $data = array();
-            $data = request()->all();
-            $employee = new Employee();
-            $employee->fill($data);
-            $employee->password = Hash::make(request()->input('password')) ;
-            $employee->save();
-            return redirect()->back()->with('success', 'Tạo mới thành công');
+        $check = Employee::where('username', $request->username)->get();
+
+        if(count($check)) {
+            return redirect()->back()->with('error',  "Tài khoản đăng nhập đã tồn tại!");
         }
-        catch  (\Exception $e){
-            throw $e;
-            return redirect()->back()->with('error',  $e);
+        else {
+            try {
+                $data = array();
+                $data = request()->all();
+                $employee = new Employee();
+                $employee->fill($data);
+                $employee->password = Hash::make(request()->input('password')) ;
+                $employee->save();
+                return redirect()->back()->with('success', 'Tạo mới thành công');
+            }
+            catch  (\Exception $e){
+                throw $e;
+                return redirect()->back()->with('error',  $e);
+            }
         }
     }
 
@@ -127,14 +131,13 @@ class EmployeeController extends Controller
 
         $request->validate(
             [
-                'name' => 'min:10 | max:50',
+                'name' => 'not_regex:/[!@#$%^&*_+,.\/<>?)]/u',
                 'phone' => 'regex:/^([0-9\s\-\+\(\)]*)$/|min:10',
                 'account_number' => 'regex:/^([0-9\s\-\+\(\)]*)$/',
                 'password_confirmation' => 'required_with:password|same:password',
             ],
             [
-                'name.min' => 'Nhập tối thiểu 10 kí tự',
-                'name.max' => 'Nhập tối đa 50 kí tự',
+                "name.not_regex" => 'Lỗi kí tự',
                 'phone.regex' => 'Chỉ được nhập chữ số',
                 'phone.min' => 'Nhập tối thiểu 10 số',
                 'account_number.regex' => 'Chỉ được nhập chữ số',

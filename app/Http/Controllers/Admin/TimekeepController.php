@@ -37,7 +37,7 @@ class TimekeepController extends Controller
                 $q->where('name', 'like', '%' . $request->name . '%');
             });
         }
-       $timekeeps = $builder->orderby('id', 'desc')->get();
+       $timekeeps = $builder->orderby('id', 'desc')->paginate(10);
 
         $count = $builder->sum('number_days_off');
 
@@ -160,11 +160,12 @@ class TimekeepController extends Controller
         }
         try {
             Timekeep::find($id)->delete($id);
-            return redirect()->back()->with('success', 'Xóa thành công');;
+            return redirect()->back()->with('success', 'Xóa thành công');
         }
         catch(\Exception $e) {
+            return redirect()->back()->with('error', $e );
             throw $e;
-            return redirect()->back()->with('error', $e );;
+
         }
     }
 }

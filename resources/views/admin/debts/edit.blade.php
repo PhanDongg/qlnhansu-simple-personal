@@ -18,6 +18,16 @@
 
     <!-- Page JS Code -->
     <script src="{{ asset('js/pages/tables_datatables.js') }}"></script>
+      <!-- CLEAVE -->
+    <script src="{{'/assets/cleave/dist/cleave.min.js'}}"></script>
+    <script type="text/javascript">
+        $(document).ready(function () {
+            var cleave = new Cleave('#count_money', {
+                numeral: true,
+                numeralThousandsGroupStyle: 'thousand'
+            });
+        });
+    </script>
 @endsection
 
 @section('content')
@@ -28,6 +38,11 @@
                 <h1 class="flex-sm-fill h3 my-2">
                     Chỉnh sửa công nợ
                 </h1>
+                <a class="dt-button buttons-copy btn btn-html5 btn-sm btn-primary"
+                href="{{ route('debt.index') }}">
+                Trở về trang chủ
+                <i class="fas fa-undo"></i>
+                </a>
             </div>
         </div>
     </div>
@@ -38,10 +53,25 @@
         <!-- Dynamic Table Full -->
         <div class="container">
             @if (Session::has('success'))
-                <h3 style="color: blue; font-size: 15px !important;">{{ Session::get('success') }}</h3>
+            <script>
+                Swal.fire({
+                    position: 'center',
+                    icon: 'success',
+                    title: 'Cập nhật bản ghi thành công',
+                    showConfirmButton: false,
+                    timer: 1500
+                    })
+            </script>
             @endif
-            @if (Session::has('fail'))
-                <h3 style="color: red; font-size: 15px !important;">{{ Session::get('fail') }}</h3>
+            @if (Session::has('error'))
+            <script>
+                Swal.fire({
+                    icon: 'error',
+                    title: 'Oops...',
+                    text: 'Cập nhật bản ghi thất bại!',
+                    footer: '<a href="">Đi đến trang trợ giúp.</a>'
+                    })
+            </script>
             @endif
 
             <form style="width: 100%" action="{{ route('debt.update', $debt->id) }}" method="post">
@@ -82,7 +112,7 @@
                         <label for="exampleInputEmail1" class="form-label">Tổng tiền <span
                                 class="text-danger">*</span></label>
                         <input type="text" tabindex="9" name="total_price" required value="{{ $debt->total_price }}"
-                            class="form-control" id="exampleInputEmail1" aria-describedby="emailHelp">
+                            class="form-control" id="count_money" aria-describedby="emailHelp">
                         <div id="emailHelp" class="form-text">
                             <span style="color: red">
                                 @error('total_price')
@@ -99,6 +129,14 @@
                             <option @if ($debt->pay_type == 1) selected @endif value="1">Theo tháng</option>
                             <option @if ($debt->pay_type == 2) selected @endif value="2">Theo quý</option>
                             <option @if ($debt->pay_type == 3) selected @endif value="3">Theo năm</option>
+                        </select>
+                    </div>
+
+                    <div class="mb-3 col-lg-6">
+                        <label for="example-email-input">Trạng thái <span class="text-danger">*</span></label>
+                        <select name="status" tabindex="5" class="form-control">
+                            <option @if ($debt->status == 0) selected @endif value="0">Đóng</option>
+                            <option @if ($debt->status == 1) selected @endif value="1">Mở</option>
                         </select>
                     </div>
 

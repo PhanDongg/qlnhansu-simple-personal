@@ -37,16 +37,16 @@
                 numeralThousandsGroupStyle: 'thousand'
             });
 
-            $('#applicable_date').change(function() {
-                loadEmployees();
-            })
-            $('#end_date').change(function() {
-                loadEmployees();
-            });
-
-            // $('#employee').click(function() {
+            // $('#applicable_date').change(function() {
+            //     loadEmployees();
+            // })
+            // $('#end_date').change(function() {
             //     loadEmployees();
             // });
+
+            $('#employee').click(function() {
+                loadEmployees();
+            });
 
             function loadEmployees() {
                 var applicable_date = $('#applicable_date').val();

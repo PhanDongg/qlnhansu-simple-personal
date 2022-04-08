@@ -18,7 +18,9 @@ class CreateDebtsTable extends Migration
             $table->unsignedInteger('customer_id');
             $table->foreign('customer_id')->references('id')->on('customers');
             $table->string('product_name');
-            $table->integer('total_price');
+            $table->float('total_price', 10,2);
+            $table->float('payment', 10,2);
+            $table->tinyInteger('paid')->default(0);
             $table->integer('pay_type')->default(0);
             $table->date('start_date');
             $table->date('end_date');

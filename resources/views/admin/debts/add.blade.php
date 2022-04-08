@@ -1,5 +1,20 @@
 @extends('layouts.backend')
 
+@section('js_after')
+<script src="{{ asset('js/plugins/datatables/jquery.dataTables.min.js') }}"></script>
+
+<!-- CLEAVE -->
+<script src="{{'/assets/cleave/dist/cleave.min.js'}}"></script>
+<script type="text/javascript">
+    $(document).ready(function () {
+        var cleave = new Cleave('#total-price', {
+            numeral: true,
+            numeralThousandsGroupStyle: 'thousand'
+        });
+    });
+</script>
+
+@endsection
 @section('content')
     <div class="bg-body-light">
         <div class="content content-full">
@@ -7,12 +22,42 @@
                 <h1 class="flex-sm-fill h3 my-2">
                     Thêm công nợ
                 </h1>
+                <a class="dt-button buttons-copy btn btn-html5 btn-sm btn-primary"
+                href="{{ route('debt.index') }}">
+                Trở về trang chủ
+                <i class="fas fa-undo"></i>
+                </a>
             </div>
-            @if (Session::has('success'))
-                <h3 style="color: blue; font-size: 15px !important;">{{ Session::get('success') }}</h3>
+             @if (Session::has('success'))
+                <script>
+                    Swal.fire({
+                        position: 'center',
+                        icon: 'success',
+                        title: 'Thêm bản ghi thành công',
+                        showConfirmButton: false,
+                        timer: 1500
+                        })
+                </script>
             @endif
-            @if (Session::has('fail'))
-                <h3 style="color: red; font-size: 15px !important;">{{ Session::get('fail') }}</h3>
+            @if (Session::has('error'))
+                <script>
+                    Swal.fire({
+                        icon: 'error',
+                        title: 'Oops...',
+                        text: 'Lưu bản ghi thất bại!',
+                        footer: '<a href="">Đi đến trang trợ giúp.</a>'
+                        })
+                </script>
+            @endif
+            @if (Session::has('exist'))
+                <script>
+                    Swal.fire({
+                    icon: 'info',
+                    title: 'Done!',
+                    text: 'Bản ghi này đã tồn tại.',
+                    footer: '<a href="{{route()}}">Xem chi tiết</a>'
+                    })
+                </script>
             @endif
         </div>
     </div>
@@ -51,9 +96,9 @@
                             </div>
 
                             <div class="form-group">
-                                <label for="example-text-input">Tổng tiền<span class="text-danger">*</span></label>
+                                <label for="example-text-input">Tổng tiền (VNĐ)<span class="text-danger">*</span></label>
                                 <input type="text" class="form-control @error('total_price') is-invalid @enderror"
-                                    id="example-text-input" name="total_price" placeholder="Nhập tên mặt hàng"
+                                    id="total-price" name="total_price" placeholder="Nhập tổng số tiền"
                                     value="{{ old('total_price') }}">
                                 @error('total_price')
                                     <span class="invalid-feedback">
@@ -117,4 +162,5 @@
             </div>
         </div>
     </div>
+
 @endsection

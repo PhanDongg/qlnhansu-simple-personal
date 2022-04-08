@@ -25,6 +25,9 @@
 @endsection
 
 @section('content')
+    <?php
+    use App\Helpers\Helper;
+    ?>
     @include('sweetalert::alert')
     <!-- Hero -->
     <div class="bg-body-light">
@@ -42,8 +45,35 @@
     <div class="content">
         <!-- Dynamic Table Full -->
         <div class="block block-rounded" style="overflow-x: auto">
-            <div class="block-header" style="display: flex; justify-content: flex-end">
-                <a class="dt-button buttons-copy btn btn-html5 btn-sm btn-primary" href="{{ route('diary.create') }}"  title="Thêm mới" >
+            <div class="block-header" >
+                <div class="form-search">
+                    <form action="{{ route('diary.index') }}" class="tree-most" method="get">
+                        <div class="orderby-wrapper row">
+                            <div class="col-lg-6">
+                                <?php echo Helper::renderSelectEmployee('name', $employee, app('request')->name, '', 'orderby form-search-select', 0); ?>
+                            </div>
+                            <div class="col-lg-6">
+                                <input type="date" class="orderby form-search-input" id="name"
+                                    value="{{ old('applicable_date', request()->applicable_date) }}" name="applicable_date" title="Ngày áp dụng">
+                            </div>
+                            <div class="col-lg-6">
+                                <input type="date" class="orderby form-search-input" id="name"
+                                    value="{{ old('end_date', request()->end_date) }}" name="end_date" title="Ngày kết thúc">
+                            </div>
+                            <div class="col-lg-6 form-search-btn">
+                                <button class="btn-primary btn-search ml-2" id="submit"><i class="fas fa-search"></i>
+                                    Tìm kiếm
+                                </button>
+                                <a class="btn-secondary btn-reset ml-2" href="{{ route('diary.index') }}" id="reset">
+                                    <i class="fas fa-sync-alt"></i>
+                                    Reset
+                                </a>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+                <a class="dt-button buttons-copy btn btn-html5 btn-sm btn-primary" href="{{ route('diary.create') }}"
+                    title="Thêm mới">
                     <i class="fas fa-plus"></i>
                 </a>
             </div>
@@ -52,7 +82,7 @@
                 <table class="table table-bordered table-striped table-vcenter ">
                     <thead>
                         <tr>
-                            <th class="text-center">#</th>
+                            {{-- <th class="text-center">#</th> --}}
                             <th class="d-none d-sm-table-cell">Nhân viên</th>
                             <th>Lương tháng</th>
                             <th>Trợ cấp quản lý</th>
@@ -68,7 +98,7 @@
                     <tbody>
                         @foreach ($diary as $dry)
                             <tr>
-                                <td class="text-center">{{ $dry->id }}</td>
+                                {{-- <td class="text-center">{{ $dry->id }}</td> --}}
                                 <td class="">
                                     <em class="text-muted">{{ $dry->employee->name }}</em>
                                 </td>
@@ -98,14 +128,16 @@
                                     <em class="text-muted">{{ date('d/m/Y', strtotime($dry->end_date)) }} </em>
                                 </td>
                                 <td style="text-align: center">
-                                    <a class="dt-button buttons-copy btn btn-html5 btn-sm btn-primary" title="Sửa" style="width: 40px; height: 32px;"
-                                        href="{{ route('diary.edit', $dry->id) }}">
+                                    <a class="dt-button buttons-copy btn btn-html5 btn-sm btn-primary" title="Sửa"
+                                        style="width: 40px; height: 32px;" href="{{ route('diary.edit', $dry->id) }}">
                                         <i class="fas fa-edit " style="font-size: 14px"></i>
                                     </a>
                                     <form action="{{ route('diary.destroy', $dry->id) }}" method="post">
                                         @csrf
                                         @method("DELETE")
-                                        <button class="dt-button buttons-copy btn btn-html5 btn-sm btn-primary submit_delete" title="Xóa"  style="margin-top: 5px;width: 40px; height: 32px;" type="submit"  >
+                                        <button
+                                            class="dt-button buttons-copy btn btn-html5 btn-sm btn-primary submit_delete"
+                                            title="Xóa" style="margin-top: 5px;width: 40px; height: 32px;" type="submit">
                                             <i class="fas fa-trash-alt text-danger"></i>
                                         </button>
                                     </form>
@@ -114,6 +146,7 @@
                         @endforeach
                     </tbody>
                 </table>
+                {{ $diary->links() }}
             </div>
         </div>
         <!-- END Dynamic Table Full -->

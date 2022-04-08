@@ -233,7 +233,7 @@
                                         <label for="selectAll"></label>
                                     </span>
                                 </th>
-                                <th class="text-center">#</th>
+                                {{-- <th class="text-center">#</th> --}}
                                 <th class="d-none d-sm-table-cell">Nhân viên</th>
                                 <th>Tháng</th>
                                 <th>Năm</th>
@@ -256,7 +256,7 @@
                                             <label for="checkbox1"></label>
                                         </span>
                                     </td>
-                                    <td class="text-center">{{ $sal->id }}</td>
+                                    {{-- <td class="text-center">{{ $sal->id }}</td> --}}
 
                                     <td class="">
                                         <em class="text-muted">{{ $sal->employee->name }}</em>
@@ -329,6 +329,7 @@
                             @endforeach
                         </tbody>
                     </table>
+                    {{ $salary->links() }}
                 </div>
             </div>
         </div>

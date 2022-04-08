@@ -9,66 +9,60 @@
     <script src="{{ asset('js/plugins/datatables/buttons/buttons.html5.min.js') }}"></script>
     <script src="{{ asset('js/plugins/datatables/buttons/buttons.flash.min.js') }}"></script>
     <script src="{{ asset('js/plugins/datatables/buttons/buttons.colVis.min.js') }}"></script>
-
-
-
     <!-- Page JS Code -->
     <script src="{{ asset('js/pages/tables_datatables.js') }}"></script>
+    <link href="/js/plugins/summernote/summernote.css" rel="stylesheet">
+    <script src="/js/plugins/summernote/summernote.js"></script>
+    <script type="text/javascript">
 
-    <script>
-          ClassicEditor
-            .create( document.querySelector( '#editor' ) )
-            .then (editor => {
-                console.log( 'Editor was initialized', editor );
-                contentEditor = editor;
-            } )
-            .catch( error => {
-                console.error( error );
-            } );
-
-                $(document).ready(function () {
-                    const content =  contentEditor.getData()
-                    console.log(content)
-                });
-
-                $('#send').click(function (e) {
-                var _token =  document.querySelector('input[name="_token"]').value
-                console.log(_token)
-                var title =  document.querySelector('#title').value
-                console.log(title)
-                var recipients =  document.querySelector('#recipients').value
-                console.log(recipients)
-                const content =  contentEditor.getData()
-                console.log(content)
-                console.log(_token)
+        $(function () {
+            $('#summernote').summernote({
+                height: 450
+            });
+            //On.helper('summernote');
+            $('#send').click(function (e) {
+                 
+                e.preventDefault();
+                //var token = $('input[name="_token"]').val()
+                var title = $('#title').val();
+                var recipients = $('#recipients').val();
+                var content = $("#summernote").val();
 
                 if(title == "") {
-                    alert('Hãy nhập tiêu đề')
-                }
-                else {
-                    $.ajax({
-                        headers: {
-                        'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
-                        },
-                        url : '{{ route('sendAndSave') }}',
-                        type : 'POST',
-
-                        dataType:'text',
-                        data : {
-                            _token: _token,
-                            title : title,
-                            content: content,
-                            recipients : recipients
-                        },
-                        success : function (response){
-                            alert('Gửi thành công!')
+                            alert('Hãy nhập tiêu đề')
                         }
-                    });
-                }
-            })
+                        else {
+                            $.ajax({
+                                headers: {
+                                'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
+                                },
+                                url : '{{ route('sendAndSave') }}',
+                                type : 'POST',
 
-
+                                dataType:'text',
+                                data : {
+                                    //_token: token,
+                                    title : title,
+                                    content: content,
+                                    recipients : recipients
+                                },
+                                success : function (response){
+                                    Swal.fire({
+                                    position: 'center',
+                                    icon: 'success',
+                                    title: 'Gửi E-mail thành công',
+                                    showConfirmButton: false,
+                                    timer: 1500
+                                    })
+                                }
+                            });
+                        }
+            });
+        });
     </script>
+
+ 
+
 @endsection
 @section('content')
     <div class="bg-body-light">
@@ -77,12 +71,32 @@
                 <h1 class="flex-sm-fill h3 my-2">
                     Tạo E-mail
                 </h1>
+                  <a class="dt-button buttons-copy btn btn-html5 btn-sm btn-primary"
+                href="{{ route('mail.index') }}">
+                Trở về trang chủ
+                <i class="fas fa-undo"></i>
+                </a>
             </div>
             @if (Session::has('success'))
-                <h3 style="color: blue; font-size: 15px !important;">{{ Session::get('success') }}</h3>
+                <script>
+                    Swal.fire({
+                        position: 'center',
+                        icon: 'success',
+                        title: 'Thêm bản ghi thành công',
+                        showConfirmButton: false,
+                        timer: 1500
+                        })
+                </script>
             @endif
             @if (Session::has('fail'))
-                <h3 style="color: red; font-size: 15px !important;">{{ Session::get('fail') }}</h3>
+                <script>
+                    Swal.fire({
+                        icon: 'error',
+                        title: 'Oops...',
+                        text: 'Thêm bản ghi thất bại!',
+                        footer: '<a href="">Đi đến trang trợ giúp.</a>'
+                        })
+                </script>
             @endif
         </div>
 
@@ -93,8 +107,8 @@
                 <form action="{{ route('mail.store') }}" method="POST" enctype="multipart/form-data">
                     {{ csrf_field() }}
                     <div class="row push">
-                        <div class="col-lg-4"></div>
-                        <div class="col-lg-8 col-xl-5">
+                        <div class="col-lg-2"></div>
+                        <div class="col-lg-8 col-xl-8">
 
                             <div class="form-group">
                                 <label for="example-text-input">Tiêu đề </label>
@@ -104,15 +118,13 @@
 
                             <div class="form-group">
                                 <label for="exampleInputEmail1" class="form-label">Nội dung </label>
-                                <textarea name="content" class="" id="editor">
-                                    &lt;p&gt;&lt;/p&gt;
-                                </textarea>
+                                <textarea id="summernote" name="editordata"></textarea>
+                               
                             </div>
 
                             <div class="form-group">
                                 <label>Đối tượng nhận mail <span class="text-danger">*</span></label>
-                                  <select name="recipients" tabindex="5" class="form-control" required value="{{ old('') }}"
-                                id="recipients">
+                                  <select name="recipients" tabindex="5" class="form-control" required id="recipients">
                                     <option value="0">Trong nước</option>
                                     <option value="1">Quốc tê</option>
                                     <option value="2">Tất cả</option>
@@ -122,7 +134,7 @@
                     </div>
                     <div class="row items-push">
                         <div class="col-lg-7 offset-lg-4">
-                            <a id="send" class="btn btn-alt-primary">Gửi</a>
+                            <div id="send" class="btn btn-alt-primary">Gửi</div>
                             <button type="submit" class="btn btn-alt-success">Lưu lại</button>
                         </div>
                     </div>
@@ -130,4 +142,5 @@
             </div>
         </div>
     </div>
+    
 @endsection

@@ -1,4 +1,9 @@
 @media (max-width:1400px) {
+    .system-diary-title {
+        line-height: 27px;
+        height: 54px;
+        display: inline-block;
+    }
         .form-search {
             margin-right: 20px;
         }

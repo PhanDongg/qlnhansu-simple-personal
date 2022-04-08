@@ -1,13 +1,13 @@
 <?php
 
-use App\Http\Controllers\Customer;
 use App\Http\Controllers\CustomerController;
 use App\Http\Controllers\DebtController;
-use App\Http\Controllers\MailController;
 use App\Http\Controllers\SendMailController;
 use App\Http\Controllers\Admin\Auth\AuthController ;
+use App\Http\Controllers\Admin\CategoryController;
 use App\Http\Controllers\Admin\DiaryController ;
 use App\Http\Controllers\Admin\EmployeeController;
+use App\Http\Controllers\Admin\HolidayController;
 use App\Http\Controllers\Admin\SalaryController;
 use App\Http\Controllers\Admin\TimekeepController;
 use App\Http\Controllers\Pages\LoginController;
@@ -17,8 +17,9 @@ use App\Http\Controllers\PDFController;
 use App\Http\Controllers\Admin\UserController;
 use App\Http\Controllers\Admin\WorkDayController;
 use App\Http\Controllers\DebtPayController;
+use App\Http\Controllers\DebtPaymentLogProduct;
+use App\Http\Controllers\DebtPaymentLogProductController;
 use App\Http\Controllers\EmailController;
-use App\Http\Requests\DebtPayRequest;
 use App\Models\Salary;
 use Carbon\Carbon;
 use Dompdf\Dompdf;
@@ -45,23 +46,23 @@ Route::get('/admin', function() {
 });
 
 Route::group(['prefix' => 'admin'], function () {
-    Route::group(['middleware' => 'guest'], function () {
+    Route::get('/login',[AuthController::class, 'getLogin'])->name('login-admin');
         // Đăng nhập hệ thống quản trị
-        Route::get('/login',[AuthController::class, 'getLogin'])->name('login-admin');
-        Route::post('/login',[AuthController::class, 'postLogin']);
-
-    });
+        Route::post('/login', [AuthController::class, 'postLogin']);
 
     Route::group(['middleware' => 'auth'], function () {
         // Đăng xuất quản trị
         Route::get('admin-logout',[AuthController::class, 'logout'])->name('logout.admin');
 
         // route resource
-
+        Route::resource('payment', DebtPaymentLogProductController::class);
         Route::resource('employee', EmployeeController::class);
 
         // route resource
         Route::resource('employee', EmployeeController::class);
+        Route::resource('holiday', HolidayController::class);
+        Route::resource('category', CategoryController::class);
+        Route::get('store-category', [CategoryController::class, 'store'])->name('category.store');
         Route::resource('diary', DiaryController::class);
         Route::get('get-employee', [DiaryController::class, 'getEmployee'])->name('getEmployee');
         Route::resource('salary', SalaryController::class);
@@ -92,30 +93,34 @@ Route::group(['prefix' => 'admin'], function () {
         Route::get('create', [PDFController::class, 'index']);
         Route::get('/get-sendMail/{id}', [PDFController::class, 'sendMail'])->name('sendmail');
         Route::get('/get-sendMailAll', [PDFController::class, 'sendMailAll'])->name('sendmailall');
+
         // BACH START
         Route::resource('customer', CustomerController::class);
         Route::group(['prefix' => 'customer'], function (): void {
-            Route::post('/search', [CustomerController::class, 'search'])->name('customer-search');
-        });
+            Route::post('/search', [CustomerController::class, 'searchAjax'])->name('customerSearchAjax');
+    });
+
         Route::resource('debt', DebtController::class);
-        /*Route::group(['prefix' => 'debt'], function (): void {
-            Route::get('/', [DebtController::class, 'index'])->name('debt-list');
-        });*/
+        Route::group(['prefix' => 'debt'], function (): void {
+            Route::post('/search', [DebtController::class, 'searchAjax'])->name('debtSearchAjax');
+        });
+
         Route::resource('mail', EmailController::class);
         Route::group(['prefix' => 'mail'], function (): void {
-            Route::post('/search', [EmailController::class, 'search'])->name('mail-search');
+            Route::post('/search-title-ajax', [EmailController::class, 'searchAjax'])->name('mailSearchAjax');
         });
-        Route::resource('debt-pay', DebtPayController::class);
 
+        Route::resource('debt-pay', DebtPayController::class);
         Route::group(['prefix' => 'debt-pay'], function (): void {
-            Route::post('/quick-search', [DebtPayController::class, 'searchAjax'])->name('searchAjax');
-            Route::post('/search', [DebtPayController::class, 'search'])->name('paySearch');
+            Route::get('/quick-update/{id}', [DebtPayController::class, 'quickUpdate'])->name('quickUpdate');
+            Route::post('/quick-search', [DebtPayController::class, 'searchAjax'])->name('debtPaySearchAjax');
         });
+
         Route::post('send-and-save', [SendMailController::class, 'sendAndSave'])->name('sendAndSave');
         Route::post('send-old-mail/{id}', [SendMailController::class, 'sendOldMail'])->name('sendOldMail');
         // BACH END
-    });
 
+});
 });
 // For front-end
 Route::get('/', function() {
@@ -131,7 +136,7 @@ Route::post('/login-employee',[LoginController::class, 'postLogin']);
 
 Route::group(['middleware' => 'employee'], function() {
     // Đăng xuất hệ thống nhân viên
-    Route::get('logout-employee',[LoginController::class, 'logout'])->name('logout.employee');
+    Route::get('logout-employee', [LoginController::class, 'logout'])->name('logout.employee');
     Route::get('view-salary', [StaffController::class, 'viewSalary'])->name('view.salary');
     Route::get('view-diary', [StaffController::class, 'viewDiary'])->name('view.diary');
     // Route::get('view-diary', [StaffController::class, 'viewDiary'])->name('view.diary');
@@ -153,9 +158,8 @@ Route::group(['middleware' => 'employee'], function() {
            $dompdf->render();
            // Output the generated PDF to Browser
            $dompdf->stream('Thongbaoluongthang'.$month, ['Attachment' => false]);
-       }
-        else {
-            return redirect()->route('nv.login');
+        } else {
+            return view('system.403');
         }
     });
 });
@@ -163,3 +167,6 @@ Auth::routes();
 
 Route::get('/home', [App\Http\Controllers\HomeController::class, 'index'])->name('home');
 
+Auth::routes();
+
+Route::get('/home', [App\Http\Controllers\HomeController::class, 'index'])->name('home');

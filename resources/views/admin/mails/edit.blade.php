@@ -18,15 +18,15 @@
 
     <!-- Page JS Code -->
     <script src="{{ asset('js/pages/tables_datatables.js') }}"></script>
-    <script>
-    ClassicEditor
-        .create( document.querySelector( '#editor' ) )
-        .catch( error => {
-            console.error( error );
-        } );
-
-    let editor = document.getElementById('editor');
-
+     <link href="/js/plugins/summernote/summernote.css" rel="stylesheet">
+    <script src="/js/plugins/summernote/summernote.js"></script>
+    <script type="text/javascript">
+            $(function () {
+            $('#summernote').summernote({
+                height: 450
+            });
+            //On.helper('summernote');
+            });
 
     </script>
 @endsection
@@ -39,6 +39,11 @@
                 <h1 class="flex-sm-fill h3 my-2">
                     Chỉnh sửa thư điện tử
                 </h1>
+                <a class="dt-button buttons-copy btn btn-html5 btn-sm btn-primary"
+                href="{{ route('mail.index') }}">
+                Trở về trang chủ
+                <i class="fas fa-undo"></i>
+                </a>
             </div>
         </div>
     </div>
@@ -49,10 +54,25 @@
         <!-- Dynamic Table Full -->
         <div class="container">
             @if (Session::has('success'))
-                <h3 style="color: blue; font-size: 15px !important;">{{ Session::get('success') }}</h3>
+               <script>
+                Swal.fire({
+                    position: 'center',
+                    icon: 'success',
+                    title: 'Cập nhật bản ghi thành công',
+                    showConfirmButton: false,
+                    timer: 1500
+                    })
+            </script>
             @endif
             @if (Session::has('fail'))
-                <h3 style="color: red; font-size: 15px !important;">{{ Session::get('fail') }}</h3>
+                <script>
+                Swal.fire({
+                    icon: 'error',
+                    title: 'Oops...',
+                    text: 'Cập nhật bản ghi thất bại!',
+                    footer: '<a href="">Đi đến trang trợ giúp.</a>'
+                    })
+                </script>
             @endif
 
             <form style="width: 100%" action="{{ route('mail.update', $mail->id) }}" method="post">
@@ -75,9 +95,7 @@
 
                     <div class="mb-3 col-lg-12">
                         <label for="exampleInputEmail1" class="form-label">Nội dung </label>
-                       <textarea id="editor" name="content">
-                            {{$mail->content}}
-                       </textarea>
+                       <textarea id="summernote" name="editordata">{{$mail->content}}</textarea>
                         <div id="emailHelp" class="form-text">
                             <span style="color: red">
                                 @error('content')

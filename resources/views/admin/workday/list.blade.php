@@ -127,38 +127,38 @@
                     <table class="table table-bordered table-striped table-vcenter ">
                         <thead>
                             <tr>
-                                <th class="text-center">#</th>
-                                <th>Tuần</th>
-                                <th>Tháng</th>
-                                <th>Năm</th>
-                                <th>Ngày bắt đầu</th>
-                                <th>Ngày kết thúc</th>
-                                <th>Số ngày</th>
+                                {{-- <th class="text-center">#</th> --}}
+                                <th style="text-align: center">Tuần</th>
+                                <th style="text-align: center">Tháng</th>
+                                <th style="text-align: center">Năm</th>
+                                <th style="text-align: center">Ngày bắt đầu</th>
+                                <th style="text-align: center">Ngày kết thúc</th>
+                                <th style="text-align: center">Số ngày</th>
                                 <th style="text-align: center" width="10%">Lựa chọn</th>
                             </tr>
                         </thead>
                         <tbody>
                             @foreach ($workday as $wk)
                                 <tr id="sid{{ $wk->id }}">
-                                    <td class="text-center">{{ $wk->id }}</td>
-                                    <td>
+                                    {{-- <td class="text-center">{{ $wk->id }}</td> --}}
+                                    <td style="text-align: center">
                                         <em class="text-muted">{{ $wk->week }} </em>
                                     </td>
 
-                                    <td>
+                                    <td style="text-align: center">
                                         <em class="text-muted">{{ $wk->month }} </em>
                                     </td>
-                                    <td>
+                                    <td style="text-align: center">
                                         <em class="text-muted">{{ $wk->year }} </em>
                                     </td>
-                                    <td>
+                                    <td style="text-align: center">
                                         <em class="text-muted">{{ $wk->applicable_date }} </em>
                                     </td>
-                                    <td>
+                                    <td style="text-align: center">
                                         <em class="text-muted">{{ $wk->end_date }} </em>
                                     </td>
 
-                                    <td>
+                                    <td style="text-align: center">
                                         <em class="text-muted">{{ $wk->number_day }} </em>
                                     </td>
 

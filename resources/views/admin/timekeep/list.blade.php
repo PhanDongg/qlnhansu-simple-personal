@@ -112,7 +112,7 @@
                 <table class="table table-bordered table-striped table-vcenter ">
                     <thead>
                         <tr>
-                            <th class="text-center">#</th>
+                            {{-- <th class="text-center">#</th> --}}
                             <th>Họ tên</th>
                             <th>Thời gian nghỉ</th>
                             <th>Số ngày nghỉ</th>
@@ -124,13 +124,12 @@
                     <tbody>
                         @foreach ($timekeeps as $tk)
                             <tr>
-                                <td class="text-center">{{ $tk->id }}</td>
+                                {{-- <td class="text-center">{{ $tk->id }}</td> --}}
                                 <td class="">
                                     {{ $tk->employee->name }}
                                 </td>
                                 <td>
                                     {{ date('d/m/Y', strtotime($tk->break_time)) }}
-
                                 </td>
                                 <td>
                                     {{ $tk->number_days_off }}
@@ -162,6 +161,7 @@
                         @endforeach
                     </tbody>
                 </table>
+                {{$timekeeps->links()}}
             </div>
         </div>
         <!-- END Dynamic Table Full -->
