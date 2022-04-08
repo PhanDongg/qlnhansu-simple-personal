@@ -4,54 +4,33 @@
 @endsection
 @section('js_after')
 
+    <script src="{{'/assets/js/functions/confirmDelete.js'}}"></script>
+    <script src="{{'/assets/js/functions/searchAjax.js'}}"></script>
     <script type="text/javascript">
-
         $(document).ready(function() {
-            $('#reset').click(function(e) {
-                e.preventDefault()
-                console.log('hello');
-                $('#name').val("");
-                $('#trang-thai').val("");
+            let timeout = null;
+            let url = "{{ route('debtPaySearchAjax') }}";
+
+            $('#search_name').keyup(function (e) {
+                clearTimeout(timeout);
+                timeout = setTimeout(() => {
+                    let query = $(this).val();
+                    let _token = $('input[name="_token"]').val();
+                    searchAjax(url, _token, query);
+                    // this function in /assets/js/functions/searchAjax.js
+                }, 100);
             })
-        })
+
+
+            $('.submit_delete').click(function (e) {
+                e.preventDefault();
+                var form = $(this).closest("form");
+                submitDelete(form)
+                // this function in /assets/js/functions/confirmDelete.js
+                });
+        });
     </script>
 
-@include('../../function/dropConfirm')
-<script type="text/javascript">
-    $(document).ready(function() {
-    let timeout = null;
-    $('#search_name').keyup(function (e) {
-        clearTimeout(timeout);
-        timeout = setTimeout(() => {
-            let query = $(this).val();
-            let _token = $('input[name="_token"]').val();
-            $.ajax({
-                headers: {
-                    'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
-                    },
-                type: 'POST',
-                url: '{{ route('debtPaySearchAjax') }}',
-                dataType: 'text',
-                data: {
-                    _token:_token,
-                    query:query,
-                },
-                success: function (response) {
-                    const result = JSON.parse(response)
-                    // convert JSON to javascript object
-                    // console.log(response)
-                    let option_list = "";
-                    result.map(element => {
-                        option_list += '<option value="'+ element.name +'">'
-                    });
-                    // console.log(option_list)
-                    $('#datalist-customer').html(option_list)
-                }
-            });
-        }, 100);
-    });
-    });
-</script>
 
 @endsection
 
@@ -80,7 +59,7 @@
                             <div class="row">
                                 <div class="col-xs-4 col-sm-4 col-md-4 col-lg-4 ">
                                     <div class="form-group">
-                                        @include('../../components/inputName')
+                                        @include('admin.components/inputName')
                                     </div>
                                 </div>
 
