@@ -33,7 +33,7 @@ class DiaryController extends Controller
                 $q->where('name', 'like', '%'.$request->name.'%');
             });
         }
-        $diary = $builder->orderBy('applicable_date', 'desc')->paginate(10);
+        $diary = $builder->orderBy('end_date', 'desc')->orderBy('end_date', 'asc')->paginate(10);
         return view('admin.diary.list', compact('diary','employee'));
     }
 
@@ -48,6 +48,7 @@ class DiaryController extends Controller
         if(!$user->isAdmin() && !$user->isAccountant()){
             return view('errors.403');
         }
+
         return view('admin.diary.add');
     }
 
@@ -59,8 +60,10 @@ class DiaryController extends Controller
         }
 
         $employee = Employee::select(['id', 'name'])->whereDoesntHave('diary', function ($q) use($request) {
-                    $q->whereDate('applicable_date', '<=' , $request->applicable_date )
-                    ->whereDate('end_date','>=' ,$request->end_date );
+                    $q->where([ ['applicable_date', '<=' , $request->applicable_date],
+                    ['end_date', '>=' , $request->applicable_date]])
+                    ->orWhere([ ['applicable_date', '<=' , $request->end_date],
+                    ['end_date', '>=' , $request->end_date] ]);
                 })->orderBy('name', 'DESC')->get();
         if ($employee) {
             return response()->json($employee);
@@ -87,7 +90,6 @@ class DiaryController extends Controller
             $builder->where('end_date','<=',$request->end_date);
         }
         $oldDiary = $builder->get();
-
 
         if(!count($oldDiary)) {
             $diary = Diary::create($request->all());
@@ -131,6 +133,27 @@ class DiaryController extends Controller
         return view('admin.diary.edit', compact('diary'));
     }
 
+
+    public function getEditEmployee(Request $request) {
+        $user = Auth::user();
+        if(!$user->isAdmin() && !$user->isAccountant()){
+            return view('errors.403');
+        }
+
+        $employee = Employee::select(['id', 'name'])->whereDoesntHave('diary', function ($q) use($request) {
+                    $q->where([  ['applicable_date', '<=' , $request->applicable_date],
+                    ['end_date', '>=' , $request->applicable_date]])
+                    ->orWhere([  ['applicable_date', '<=' , $request->end_date],
+                    ['end_date', '>=' , $request->end_date] ]);
+                })->orWhere('id', '=', 1)->orderBy('name', 'asc')->get();
+
+        if ($employee) {
+            return response()->json($employee);
+        }else{
+            return response()->json([]);
+        }
+    }
+
     /**
      * Update the specified resource in storage.
      *
@@ -144,25 +167,31 @@ class DiaryController extends Controller
         if(!$user->isAdmin() && !$user->isAccountant()){
             return view('errors.403');
         }
-
         $this->validator($request->all())->validate();
-        $oldDiary = Diary::where('employee_id', $request->employee_id)->where('applicable_date','>=',$request->applicable_date);
-        if($request->end_date){
-            $oldDiary->where('end_date','<=',$request->end_date);
+
+        // dd($id);
+        $builder = Diary::where([ ['employee_id', $request->employee_id],
+        ['applicable_date','<=',$request->applicable_date],
+        ['end_date','>=',$request->applicable_date], ['id', '!=', $id] ])
+        ->orWhere([ ['employee_id', $request->employee_id],
+        ['applicable_date','<=',$request->end_date],
+        ['end_date','>=',$request->end_date], ['id', '!=', $id] ]);
+
+        $oldDiary = $builder->get();
+
+        if(count($oldDiary)) {
+            return redirect()->back()->with('error', 'Khoảng lương này đã tồn tại với nhân viên này.');
         }
-        $oldDiary = $oldDiary->where('id','!=',$id)->get();
+        else {
+            $diary = Diary::findOrFail($id)->update($request->all());
 
-        // Cập nhật nhật ký lương
-        if(!count($oldDiary)) {
-            $editDiary = Diary::find($id)->update($request->all());
-
-            if($editDiary) {
+            if ($diary) {
                 return redirect()->back()->with('success', 'Cập nhật thành công');
             } else {
                 return redirect()->back()->with('error', 'Cập nhật không thành công');
             }
         }
-        return redirect()->back()->with('error', 'Khoảng lương này đã tồn tại với nhân viên này.');
+
     }
 
     /**
