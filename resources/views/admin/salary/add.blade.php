@@ -206,7 +206,7 @@
                     </div>
                     <div class="mb-3 col-lg-6">
                         <label for="exampleInputEmail1" class="form-label">Ngày nghỉ phép có lương (Ngày)</label>
-                        <input type="number" id="paid_leave" class="form-control" tabindex="5" name="paid_leave" required
+                        <input type="text" id="paid_leave" class="form-control" tabindex="5" name="paid_leave" required
                             value="0" aria-describedby="emailHelp">
                     </div>
 
