@@ -31,6 +31,8 @@ class EmployeeController extends Controller
         }
 
         $listsStaff = $builder->orderby('name','asc')->paginate(env('LIMIT_RECORD_PAGE',20));
+
+
         return view('admin.employee.list', compact('listsStaff'));
     }
 

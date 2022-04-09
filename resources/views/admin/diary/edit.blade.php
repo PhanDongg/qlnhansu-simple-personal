@@ -37,26 +37,26 @@
                 numeralThousandsGroupStyle: 'thousand'
             });
 
-            // $('#applicable_date').change(function() {
-            //     loadEmployees();
-            // })
-            // $('#end_date').change(function() {
-            //     loadEmployees();
-            // });
-
-            $('#employee').click(function() {
+            $('#applicable_date').change(function() {
+                loadEmployees();
+            })
+            $('#end_date').change(function() {
                 loadEmployees();
             });
+
 
             function loadEmployees() {
                 var applicable_date = $('#applicable_date').val();
                 var end_date = $('#end_date').val();
+                var id = $('#employee').val();
+                console.log(id);
                 $.ajax({
                     type: "GET",
-                    url: "{{ route('getEmployee') }}",
+                    url: "{{ route('diary.edit.employee') }}",
                     data: {
                         applicable_date: applicable_date,
                         end_date: end_date,
+                        id: id,
                     },
                 }).done(function(data) {
                     var html_option = '';
@@ -64,7 +64,7 @@
                         html_option = '<option value="">--Chọn nhân viên--</option>';
                     } else {
                         data.forEach(function(item, index) {
-                            html_option += '<option value="' + item.id + '">' + item.name +
+                            html_option += '<option value="' + item.id + '"  {{'+ $item.id  == id+' ? "selected" : "" }} >' + item.name +
                                 '</option>';
                         });
                         $('#employee').html(html_option);
