@@ -25,7 +25,7 @@ class SalaryController extends Controller
         if (!$user->isAdmin() && !$user->isAccountant()) {
             return view('errors.403');
         }
-
+        
         $builder = Salary::filterWhere('month', '=', $request->month)
         ->filterWhere('year', '=', $request->year);
 
@@ -35,7 +35,7 @@ class SalaryController extends Controller
             });
         }
 
-        $salary = $builder->orderby('year', 'desc', 'month', 'asc')->paginate(10);
+        $salary = $builder->orderby('year', 'desc', 'month', 'asc')->paginate(env('LIMIT_RECORD_PAGE',20));
         // dd($salary);
         //sortBy('employee.name')
 
@@ -77,7 +77,7 @@ class SalaryController extends Controller
             return response()->json("Duyệt thành công lương của một nhóm nhân viên được chọn");
         }
         catch(\Exception $e) {
-            throw $e;
+            //throw $e;
             return response()->json($e);
         }
 
@@ -481,7 +481,7 @@ class SalaryController extends Controller
        }
        catch(\Exception $e)
        {
-           throw $e;
+           //throw $e;
            return response()->json($e);
        }
     }

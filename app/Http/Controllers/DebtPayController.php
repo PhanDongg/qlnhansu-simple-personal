@@ -32,7 +32,7 @@ class DebtPayController extends Controller {
         if ($pay_date != null) {
             $search_data = $search_data->where('pay_date', $pay_date);
         }
-        $search_data = $search_data->orderBy('debt_pays.id', 'desc')->paginate(10);
+        $search_data = $search_data->orderBy('debt_pays.id', 'desc')->paginate(env('LIMIT_RECORD_PAGE',20));
         return view('admin.debt-pay.list')->with(['list_pay' => $search_data, 'total_share' => 0]);
     }
 

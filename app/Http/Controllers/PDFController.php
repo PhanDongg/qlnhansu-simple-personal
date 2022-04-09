@@ -131,8 +131,8 @@ class PDFController extends Controller
             return response()->json(['Gửi mail thành công']);
         }
         catch (\Exception $e){
-            throw $e;
-            return response()->json([$e]);
+            //throw $e;
+            return response()->json($e);
         }
 
     }

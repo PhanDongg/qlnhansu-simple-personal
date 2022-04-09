@@ -30,7 +30,7 @@ class EmployeeController extends Controller
             $builder->where('name', 'like', '%'.$request->name.'%');
         }
 
-        $listsStaff = $builder->orderby('name','asc')->paginate(10);
+        $listsStaff = $builder->orderby('name','asc')->paginate(env('LIMIT_RECORD_PAGE',20));
         return view('admin.employee.list', compact('listsStaff'));
     }
 
@@ -79,8 +79,8 @@ class EmployeeController extends Controller
                 return redirect()->back()->with('success', 'Tạo mới thành công');
             }
             catch  (\Exception $e){
-                throw $e;
-                return redirect()->back()->with('error',  $e);
+                //throw $e;
+                return redirect()->back()->with('error',  $e->getMessage());
             }
         }
     }
@@ -159,8 +159,8 @@ class EmployeeController extends Controller
 
         }
         catch  (\Exception $e){
-            throw $e;
-            return redirect()->back()->with('error',  $e);
+            //throw $e;
+            return redirect()->back()->with('error',  $e->getMessage());
         }
     }
 

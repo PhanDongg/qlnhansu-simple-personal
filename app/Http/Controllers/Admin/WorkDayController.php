@@ -223,8 +223,8 @@ class WorkDayController extends Controller {
                         }
                     }
                 } catch (\Exception $e) {
-                    throw $e;
-                    return redirect()->back()->with('error', $e);
+                    //throw $e;
+                    return redirect()->back()->with('error', $e->getMessage());
                 }
             }
         }
@@ -295,8 +295,8 @@ class WorkDayController extends Controller {
                     $workday->save();
                     return redirect()->back()->with('success', 'Cập nhật thành công');
                 } catch (\Exception $e) {
-                    throw $e;
-                    return redirect()->back()->with('error', $e);
+                    //throw $e;
+                    return redirect()->back()->with('error', $e->getMessage());
                 }
             }
         }
@@ -318,8 +318,8 @@ class WorkDayController extends Controller {
             WorkDay::find($id)->delete();
             return Redirect()->back()->with('success', 'Xóa thành công');
         } catch (\Exception $e) {
-            throw $e;
-            return redirect()->back()->with('error', $e);
+            //throw $e;
+            return redirect()->back()->with('error', $e->getMessage());
         }
     }
 

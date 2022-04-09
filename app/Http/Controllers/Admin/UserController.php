@@ -27,7 +27,7 @@ class UserController extends Controller
             return view('errors.403');
         }
 
-        $users = User::orderBy('name','asc')->paginate(20);
+        $users = User::orderBy('name','asc')->paginate(env('LIMIT_RECORD_PAGE',20));
         return view('admin.user.list')->with([
             'users' => $users
         ]);
@@ -84,8 +84,8 @@ class UserController extends Controller
             return redirect()->back()->with('success', 'Tạo mới thành công');;
         }catch (\Exception $e){
             DB::rollBack();
-            throw $e;
-            return redirect()->back()->with('error',  $e);;
+            //throw $e;
+            return redirect()->back()->with('error',  $e->getMessage());;
         }
     }
 
@@ -168,7 +168,7 @@ class UserController extends Controller
         }catch (\Exception $e){
 
             DB::rollBack();
-            throw $e;
+            //throw $e;
             return redirect()->back()->with('error', 'Cập nhật không thành công');;
         }
     }

@@ -39,9 +39,9 @@ class DebtController extends Controller
             ->filterWhere('start_date', '=', $start_date)
         ->filterWhere('end_date', '=', $end_date)
         ->orderBy('id', 'desc')
-        ->paginate(10); // Xử lý phân trang
+        ->paginate(env('LIMIT_RECORD_PAGE',20)); // Xử lý phân trang
         // dd($debts);
-        $customers = Customer::take(10)->get();
+        $customers = Customer::take(env('LIMIT_RECORD_PAGE',20))->get();
         return view('admin.debts.list')->with(['debts' => $debts, 'customers' => $customers]);
         //
     }

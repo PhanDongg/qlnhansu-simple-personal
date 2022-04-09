@@ -28,7 +28,7 @@ class CustomerController extends Controller
             ->filterWhere('potential', '=', $customer_potential)
             ->filterWhere('file', '=', $customer_file)
             ->orderBy('name')
-            ->paginate(10);
+            ->paginate(env('LIMIT_RECORD_PAGE',20));
         return view('admin.customers.list')->with(['customers' => $customers]);
     }
 
