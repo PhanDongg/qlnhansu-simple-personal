@@ -4,17 +4,32 @@
 @endsection
 
 @section('js_after')
+    <script src="{{'/assets/js/functions/confirmDelete.js'}}"></script>
+    <script src="{{'/assets/js/functions/searchAjax.js'}}"></script>
+
     <script type="text/javascript">
-        $(document).ready(function() {
-            $('#reset').click(function() {
-                console.log('hello');
-                $('#name').val("");
-                $('#trang-thai').val("");
-            })
+    $(document).ready(function() {
+        let timeout = null;
+        let url = "{{ route('mailSearchAjax') }}";
+
+        $('#search_title').keyup(function (e) {
+            clearTimeout(timeout);
+            timeout = setTimeout(() => {
+                let query = $(this).val();
+                let _token = $('input[name="_token"]').val();
+                let selector = 'title';
+                searchAjax(url, _token, query, selector)
+                // this function in /assets/js/functions/searchAjax.js
+            }, 100);
+        })
+        $('.submit_delete').click(function (e) {
+            e.preventDefault();
+            var form = $(this).closest("form");
+            submitDelete(form)
+            // this function in /assets/js/functions/confirmDelete.js
         });
-    </script>
-    @include('../../function/dropConfirm')
-    @include('../../function/searchTitle')
+    });
+</script>
 @endsection
 
 @section('content')
@@ -42,7 +57,7 @@
 
                                 <div class="col-xs-3 col-sm-4 col-md-3 col-lg-3 ">
                                     <div class="form-group">
-                                        @include('../../components/inputTitle')
+                                        @include('admin.components.inputTitle')
                                     </div>
                                 </div>
 

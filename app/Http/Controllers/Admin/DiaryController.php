@@ -33,7 +33,7 @@ class DiaryController extends Controller
                 $q->where('name', 'like', '%'.$request->name.'%');
             });
         }
-        $diary = $builder->orderBy('end_date', 'desc')->orderBy('end_date', 'asc')->paginate(10);
+        $diary = $builder->orderBy('end_date', 'desc')->paginate(env('LIMIT_RECORD_PAGE',20));
         return view('admin.diary.list', compact('diary','employee'));
     }
 
@@ -212,8 +212,8 @@ class DiaryController extends Controller
             return Redirect()->back()->with('success', 'Xóa thành công');
         }
         catch(\Exception $e) {
-            throw $e;
-            return redirect()->back()->with('error',  $e);
+            //throw $e;
+            return redirect()->back()->with('error',  $e->getMessage());
         }
     }
 

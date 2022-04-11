@@ -24,7 +24,7 @@ class EmailController extends Controller
         $emails = Email::whereFullLike('title', $email_title)
                 ->filterWhere('recipients', '=', $email_recipients)
                 ->orderBy('id', 'desc')
-                ->paginate(10);
+                ->paginate(env('LIMIT_RECORD_PAGE',20));
         return view('admin.mails.list')->with(['mails' => $emails]);
     }
 

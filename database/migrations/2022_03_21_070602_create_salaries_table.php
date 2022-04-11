@@ -16,11 +16,11 @@ class CreateSalariesTable extends Migration
         Schema::create('salaries', function (Blueprint $table) {
             $table->increments('id');
             $table->unsignedInteger('employee_id');
-            $table->string('month');
-            $table->string('year');
-            $table->string('data_salary', 1000);
-            $table->string('status');
-            $table->date('approval_date');
+            $table->string('month',4);
+            $table->string('year',10);
+            $table->longText('data_salary');
+            $table->tinyInteger('status');
+            $table->date('approval_date')->nullable();
             $table->foreign('employee_id')->references('id')->on('employees');
             $table->timestamps();
         });

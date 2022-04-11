@@ -27,7 +27,7 @@ class WorkDayController extends Controller {
                 ->filterWhere('month', '=', $request->month) //lọc theo tháng
                 ->filterWhere('year', '=', $request->year); //lọc theo năm
 
-        $workday = $builder->orderby('year', 'asc')->orderby('month', 'desc')->orderby('week', 'asc')->paginate(10);
+        $workday = $builder->orderby('year', 'asc')->orderby('month', 'desc')->orderby('week', 'asc')->paginate(env('LIMIT_RECORD_PAGE',20));
         $count = $workday->sum('number_day');
         return view('admin.workday.list', compact('workday', 'count'));
     }
@@ -77,7 +77,7 @@ class WorkDayController extends Controller {
             return view('errors.403');
         }
         $request->validate([
-            'applicable_date' => 'date',
+            'applicable_date' => '  date',
             'end_date' => 'date | after_or_equal:applicable_date',
                 ], [
             'end_date.after_or_equal' => 'Ngày kết thúc không hợp lệ',
@@ -90,12 +90,12 @@ class WorkDayController extends Controller {
             if($applicable_date->month != $end_date->month || $applicable_date->year != $end_date->year) {
                 // Lấy ngày cuối tháng cũ
                 $date = new DateTime($applicable_date->year.'-'.$applicable_date->month.'-1');
-                $date->modify('last day of this month');
+        $date->modify('last day of this month');
                 $last_day_old_month = $date->format('Y-m-d');
                 // Lấy ngày đầu tháng 1 mới
                 $newDate = new DateTime($end_date->year.'-'.$end_date->month.'-1');
                 $newDate->modify('first day of this month');
-                $first_day_new_month =$newDate->format('Y-m-d');
+                $first_day_new_month = $newDate->format('Y-m-d');
                 // Số ngày của tháng cũ
                 $number_old_month = round( strtotime($last_day_old_month)- strtotime($request->applicable_date)) /86400;
                 // Số ngày của tháng mới
@@ -111,12 +111,12 @@ class WorkDayController extends Controller {
                 else {
                     $data = [
                         [
-                        'week' => $request->week,
+                            'week' => $request->week,
                         'month' => $applicable_date->month,
                         'year' => $applicable_date->year,
-                        'applicable_date' => $request->applicable_date,
-                        'end_date' => $last_day_old_month,
-                        'number_day' =>  $number_old_month + 1,
+                            'applicable_date' => $request->applicable_date,
+                            'end_date' => $last_day_old_month,
+                            'number_day' => $number_old_month + 1,
                         ],
                         [
                             'week' => $end_date->weekOfMonth,
@@ -124,14 +124,14 @@ class WorkDayController extends Controller {
                             'year' => $end_date->year,
                             'applicable_date' => $first_day_new_month,
                             'end_date' => $request->end_date,
-                            'number_day' =>   $number_new_month + 1,
+                            'number_day' => $number_new_month + 1,
                         ],
                     ];
-                    foreach($data as $dt) {
+                    foreach ($data as $dt) {
                         $data = json_decode(json_encode($dt), true);
                         $workday =  WorkDay::create($data);
                     }
-                    if($workday) {
+                    if ($workday) {
                         return redirect()->back()->with('success', 'Dữ liệu vừa nhập vào đã được tách ra thành 2 tuần');
                     }
                     else{
@@ -139,15 +139,15 @@ class WorkDayController extends Controller {
                     }
                 }
 
-            }
+                    }
             else {
                 $check = WorkDay::where([ ['week','=', $request->week],
                 ['month','=', $request->month], ['year','=', $request->year] ])->get();
-                if(count($check)) {
-                    return redirect()->back()->with('error', 'Tuần này đã được sử dụng');
+            if (count($check)) {
+                return redirect()->back()->with('error', 'Tuần này đã được sử dụng');
                 }
                 else {
-                    try {
+                try {
                         $workday = WorkDay::create($request->all());
                         if ($workday) {
                             return redirect()->back()->with('success', 'Tạo thành công');
@@ -156,12 +156,12 @@ class WorkDayController extends Controller {
                         }
                     }
                     catch(\Exception $e) {
-                        throw $e;
-                        return redirect()->back()->with('error',  $e);
-                    }
+                    //throw $e;
+                    return redirect()->back()->with('error', $e->getMessage());
                 }
             }
         }
+    }
         else {
             return redirect()->back()->with('error', 'Vượt quá 7 ngày / tuần');
         }
@@ -205,7 +205,7 @@ class WorkDayController extends Controller {
      */
     public function update(Request $request, $id) {
         $request->validate([
-            'applicable_date' => 'date',
+            'applicable_date' => '  date',
             'end_date' => 'date | after_or_equal:applicable_date',
                 ], [
             'end_date.after_or_equal' => 'Ngày kết thúc không hợp lệ',
@@ -298,7 +298,7 @@ class WorkDayController extends Controller {
                         try {
                             $workday = WorkDay::findOrFail($id)->update($request->all());
                             if($workday) {
-                                return redirect()->back()->with('success', 'Cập nhật thành công');
+            return redirect()->back()->with('success', 'Cập nhật thành công');
                             }
                             else{
                                 return redirect()->back()->with('error', 'Cập nhật không thành công');
@@ -319,7 +319,7 @@ class WorkDayController extends Controller {
             // Giá trị tuần tháng và năm có sự thay đổi
             if($number_day <= 7) {
                 if($applicable_date->month != $end_date->month || $applicable_date->year != $end_date->year) {
-                    if(count($check)) {
+            if (count($check)) {
                         return redirect()->back()->with('error', 'Cập nhật không thành công! Tuần đã tồn tại');
                     }
                     else {
@@ -340,22 +340,22 @@ class WorkDayController extends Controller {
                         return redirect()->back()->with('error', 'Tuần này đã tồn tại');
                     }
                     else {
-                        try {
+                try {
                             $workday = WorkDay::findOrFail($id)->update($request->all());
                             if($workday) {
-                                return redirect()->back()->with('success', 'Cập nhật thành công');
+                    return redirect()->back()->with('success', 'Cập nhật thành công');
                             }
                             else{
                                 return redirect()->back()->with('error', 'Cập nhật không thành công');
                             }
                         }
                         catch(\Exception $e) {
-                            throw $e;
-                            return redirect()->back()->with('error',  $e);
-                        }
-                    }
+                    //throw $e;
+                    return redirect()->back()->with('error', $e->getMessage());
                 }
             }
+        }
+    }
             else {
                 return redirect()->back()->with('error', 'Vượt quá 7 ngày / tuần');
             }
@@ -378,8 +378,8 @@ class WorkDayController extends Controller {
             WorkDay::find($id)->delete();
             return Redirect()->back()->with('success', 'Xóa thành công');
         } catch (\Exception $e) {
-            throw $e;
-            return redirect()->back()->with('error', $e);
+            //throw $e;
+            return redirect()->back()->with('error', $e->getMessage());
         }
     }
 
