@@ -28,7 +28,7 @@ class CustomerController extends Controller
             ->filterWhere('potential', '=', $customer_potential)
             ->filterWhere('file', '=', $customer_file)
             ->orderBy('name')
-            ->paginate(env('LIMIT_RECORD_PAGE',20));
+            ->paginate(env('LIMIT_RECORD_PAGE', 20));
         return view('admin.customers.list')->with(['customers' => $customers]);
     }
 
@@ -82,7 +82,7 @@ class CustomerController extends Controller
             [
                 'name' =>  'bail|required|regex:/^([a-zA-Z0-9_ ]*)$/|max: 30|min:4',
                 'phone' => 'bail|required|regex:/^([0-9\s\-\+]*)$/|min:6|max:15',
-                'email' => 'bail|required|unique:customers,email,' . $this->route('customer') . '|email',
+                'email' => 'bail|required|unique:customers,email,' . $request->route('customer') . '|email',
                 'address' => 'required'
             ],
             [

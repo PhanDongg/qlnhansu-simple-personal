@@ -13,7 +13,9 @@
             })
         });
         function onLoad(id, url) {
+            console.log(123)
             const payments = JSON.parse( document.getElementById('debt_payment_money'+id).value)
+            console.log(payments)
             let row = ""
             let total = 0
             payments.map(element => {
@@ -28,7 +30,7 @@
         }
     </script>
 
-@include('../../function/dropConfirm')
+{{-- @include('../../function/dropConfirm') --}}
 <script type="text/javascript">
     $(document).ready(function() {
     let timeout = null;
@@ -299,11 +301,13 @@
                                             href="{{ route('debt.edit', $debt->id) }}">
                                             <i class="fas fa-pen"></i>
                                         </a>
+
                                         <button class="dt-button buttons-copy btn btn-html5 btn-sm btn-warning table-btn details "
-                                        data-target= "#details_modal" data-toggle="modal"
+                                        data-target="#details_modal" data-toggle="modal"
                                             onclick="onLoad({{$debt->id}}, '{{ route('payment.show',$debt->id) }}')" title="details">
                                             <i class="fas fa-info-circle"></i>
                                         </button>
+
                                         <form action="{{ route('debt.destroy', $debt->id) }}" method="post">
                                             @csrf
                                             @method("DELETE")
