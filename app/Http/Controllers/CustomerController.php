@@ -80,7 +80,7 @@ class CustomerController extends Controller
 
         $request->validate(
             [
-                'name' =>  'bail|required|regex:/^([a-zA-Z0-9_ ]*)$/|max: 30|min:4',
+                'name' =>  'bail|required|regex:/^[^!@#\$%\^\&*\)\(+=._-]{2,}$/|max: 30|min:4',
                 'phone' => 'bail|required|regex:/^([0-9\s\-\+]*)$/|min:6|max:15',
                 'email' => 'bail|required|unique:customers,email,' . $request->route('customer') . '|email',
                 'address' => 'required'
