@@ -51,7 +51,7 @@
                 var end_date = $('#end_date').val();
                 $.ajax({
                     type: "GET",
-                    url: "{{ route('getEmployee') }}",
+                    url: "{{ route('diary.employee') }}",
                     data: {
                         applicable_date: applicable_date,
                         end_date: end_date,
