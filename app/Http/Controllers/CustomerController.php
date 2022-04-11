@@ -77,12 +77,15 @@ class CustomerController extends Controller
 
     public function update(Request $request, $id)
     {
+        // return 1;
+
+        // dd($request->route('customer'));
 
         $request->validate(
             [
                 'name' =>  'bail|required|regex:/^([a-zA-Z0-9_ ]*)$/|max: 30|min:4',
                 'phone' => 'bail|required|regex:/^([0-9\s\-\+]*)$/|min:6|max:15',
-                'email' => 'bail|required|unique:customers,email,' . $this->route('customer') . '|email',
+                'email' => 'bail|required|unique:customers,email,' . $request->route('customer') . '|email',
                 'address' => 'required'
             ],
             [
@@ -103,6 +106,8 @@ class CustomerController extends Controller
         $data = array();
         $data = $request->all();
         $customer = Customer::find($id)->update($data);
+        // return 1;
+
         if ($customer) {
             return Redirect()->back()->with('success', 'Cập nhật thành công');
         } else {

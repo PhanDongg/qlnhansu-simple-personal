@@ -252,10 +252,10 @@
                                         </form>
                                         @endif
 
-                                        <button class="dt-button buttons-copy btn btn-html5 btn-sm btn-primary"
+                                        <a class="dt-button buttons-copy btn btn-html5 btn-sm btn-primary"
                                             href="{{ route('debt-pay.edit', $pay->id) }}"  title="Sửa">
                                            <i class="fas fa-pen"></i>
-                                        </button>
+                                        </a>
 
                                         <form action="{{ route('debt-pay.destroy', $pay->id)}}" method="post">
                                             @csrf
