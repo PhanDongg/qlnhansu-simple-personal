@@ -77,6 +77,9 @@ class CustomerController extends Controller
 
     public function update(Request $request, $id)
     {
+        // return 1;
+
+        // dd($request->route('customer'));
 
         $request->validate(
             [
@@ -103,6 +106,8 @@ class CustomerController extends Controller
         $data = array();
         $data = $request->all();
         $customer = Customer::find($id)->update($data);
+        // return 1;
+
         if ($customer) {
             return Redirect()->back()->with('success', 'Cập nhật thành công');
         } else {
