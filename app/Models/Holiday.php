@@ -14,7 +14,6 @@ class Holiday extends Model
     }
 
     protected $fillable = [
-        'id',
         'category_id',
         'number_day',
         'applicable_date',

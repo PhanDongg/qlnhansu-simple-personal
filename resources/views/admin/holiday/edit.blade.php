@@ -2,7 +2,8 @@
    <div class="modal fade" id="edit-holiday" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
        <div class="modal-dialog nomal">
            <div class="modal-content">
-               <form action="" id="form-update" method="post" role="form">
+               <form action="" id="form-update" method="put" role="form">
+                   @csrf
                    <div class="modal-header">
                        <h5 class="modal-title " id="exampleModalLabel">Cập nhật ngày</h5>
                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close">
@@ -62,8 +63,7 @@
                                            <div class="custom-control custom-switch custom-control-lg mb-2">
                                                <input type="checkbox"
                                                    class="custom-control-input edit_status update-status"
-                                                   id="edit-status" name="status"
-                                                   {{ old('status') ? 'checked' : '' }}>
+                                                   id="edit-status" name="status" value="1"/>
                                                <label class="custom-control-label" for="edit-status"></label>
                                            </div>
                                        </div>
@@ -74,7 +74,7 @@
                    </div>
                    <div class="modal-footer">
                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Đóng</button>
-                       <button type="submit" class="btn btn-primary ">Cập nhật</button>
+                       <button type="button" class="btn btn-primary" id="update-form-holiday">Cập nhật</button>
                    </div>
                </form>
            </div>

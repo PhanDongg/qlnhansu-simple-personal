@@ -9,17 +9,16 @@ use Exception;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 
-class HolidayController extends Controller
-{
+class HolidayController extends Controller {
+
     /**
      * Display a listing of the resource.
      *
      * @return \Illuminate\Http\Response
      */
-    public function index(Request $request)
-    {
+    public function index(Request $request) {
         $user = Auth::user();
-        if(!$user->isAdmin() && !$user->isAccountant()){
+        if (!$user->isAdmin() && !$user->isAccountant()) {
             return view('errors.403');
         }
         $holidays = Holiday::filterWhereYear('applicable_date', '=', $request->year)->get();
@@ -32,13 +31,11 @@ class HolidayController extends Controller
      *
      * @return \Illuminate\Http\Response
      */
-    public function create()
-    {
+    public function create() {
         $user = Auth::user();
-        if(!$user->isAdmin() && !$user->isAccountant()){
+        if (!$user->isAdmin() && !$user->isAccountant()) {
             return view('errors.403');
         }
-
     }
 
     /**
@@ -47,10 +44,9 @@ class HolidayController extends Controller
      * @param  \Illuminate\Http\Request  $request
      * @return \Illuminate\Http\Response
      */
-    public function store(Request $request)
-    {
+    public function store(Request $request) {
         $user = Auth::user();
-        if(!$user->isAdmin() && !$user->isAccountant()){
+        if (!$user->isAdmin() && !$user->isAccountant()) {
             return view('errors.403');
         }
 
@@ -67,19 +63,15 @@ class HolidayController extends Controller
         $number_day = $diff + 1;
         $data = $request->all();
         $data['number_day'] = $number_day;
-
-
-        // dd($data);
+        $data['status'] = isset($data['status']) ? $data['status'] : 0;
         try {
             $category = Holiday::create($data);
-            if($category) {
-                return response()->json( 'Tạo mới thành công');
+            if ($category) {
+                return response()->json('Tạo mới thành công');
+            } else {
+                return response()->json('Tạo mới thất bại');
             }
-            else {
-                return response()->json( 'Tạo mới thất bại');
-            }
-        }
-        catch (Exception $e) {
+        } catch (Exception $e) {
             throw $e;
         }
     }
@@ -90,10 +82,9 @@ class HolidayController extends Controller
      * @param  int  $id
      * @return \Illuminate\Http\Response
      */
-    public function show($id)
-    {
+    public function show($id) {
         $user = Auth::user();
-        if(!$user->isAdmin() && !$user->isAccountant()){
+        if (!$user->isAdmin() && !$user->isAccountant()) {
             return view('errors.403');
         }
 
@@ -107,13 +98,11 @@ class HolidayController extends Controller
      * @param  int  $id
      * @return \Illuminate\Http\Response
      */
-    public function edit($id)
-    {
+    public function edit($id) {
         $user = Auth::user();
-        if(!$user->isAdmin() && !$user->isAccountant()){
+        if (!$user->isAdmin() && !$user->isAccountant()) {
             return view('errors.403');
         }
-
     }
 
     /**
@@ -123,10 +112,9 @@ class HolidayController extends Controller
      * @param  int  $id
      * @return \Illuminate\Http\Response
      */
-    public function update(Request $request, $id)
-    {
+    public function update(Request $request, $id) {
         $user = Auth::user();
-        if(!$user->isAdmin() && !$user->isAccountant()){
+        if (!$user->isAdmin() && !$user->isAccountant()) {
             return view('errors.403');
         }
 
@@ -137,23 +125,21 @@ class HolidayController extends Controller
             'end_date.after_or_equal' => 'Ngày kết thúc không hợp lệ',
         ]);
 
-
         $applicable_date = strtotime($request->applicable_date);
         $end_date = strtotime($request->end_date);
         $diff = round($end_date - $applicable_date) / 86400;
         $number_day = $diff + 1;
         $data = $request->all();
         $data['number_day'] = $number_day;
+        $data['status'] = isset($data['status']) ? $data['status'] : 0;
         try {
             $category = Holiday::find($id)->update($data);
-            if($category) {
-                return response()->json( 'Cập nhật thành công');
+            if ($category) {
+                return response()->json('Cập nhật thành công');
+            } else {
+                return response()->json('Cập nhật thất bại');
             }
-            else {
-                return response()->json( 'Cập nhật thất bại');
-            }
-        }
-        catch (Exception $e) {
+        } catch (Exception $e) {
             throw $e;
         }
     }
@@ -164,20 +150,18 @@ class HolidayController extends Controller
      * @param  int  $id
      * @return \Illuminate\Http\Response
      */
-    public function destroy($id)
-    {
+    public function destroy($id) {
         $user = Auth::user();
-        if(!$user->isAdmin() && !$user->isAccountant()){
+        if (!$user->isAdmin() && !$user->isAccountant()) {
             return view('errors.403');
         }
 
-        $delete =    Holiday::find($id)->delete($id);
-         if($delete) {
+        $delete = Holiday::find($id)->delete($id);
+        if ($delete) {
             return redirect()->back()->with('success', 'Xóa thành công');
-        }
-        else {
+        } else {
             return redirect()->back()->with('error', 'Xóa thất bại');
-
         }
     }
+
 }
