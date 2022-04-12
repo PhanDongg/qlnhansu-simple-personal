@@ -26,7 +26,8 @@ class SalaryController extends Controller {
         }
 
         $builder = Salary::filterWhere('month', '=', $request->month)
-                ->filterWhere('year', '=', $request->year);
+                ->filterWhere('year', '=', $request->year)
+                ->filterWhere('status', '=', $request->status);
 
         if ($request->name) {
             $builder->whereHas('employee', function($q) use ($request) {
