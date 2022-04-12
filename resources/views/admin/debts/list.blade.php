@@ -4,16 +4,14 @@
 @endsection
 
 @section('js_after')
+    <script src="{{'/assets/js/functions/confirmDelete.js'}}"></script>
+    <script src="{{'/assets/js/functions/searchAjax.js'}}"></script>
+
     <script type="text/javascript">
-        $(document).ready(function() {
-            $('#reset').click(function() {
-                console.log('hello');
-                $('#name').val("");
-                $('#trang-thai').val("");
-            })
-        });
         function onLoad(id, url) {
+            console.log(123)
             const payments = JSON.parse( document.getElementById('debt_payment_money'+id).value)
+            console.log(payments)
             let row = ""
             let total = 0
             payments.map(element => {
@@ -28,42 +26,30 @@
         }
     </script>
 
-@include('../../function/dropConfirm')
-<script type="text/javascript">
-    $(document).ready(function() {
-    let timeout = null;
-    $('#search_name').keyup(function (e) {
-        clearTimeout(timeout);
-        timeout = setTimeout(() => {
-            let query = $(this).val();
-            let _token = $('input[name="_token"]').val();
-            $.ajax({
-                headers: {
-                    'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
-                    },
-                type: 'POST',
-                url: '{{ route('debtSearchAjax') }}',
-                dataType: 'text',
-                data: {
-                    _token:_token,
-                    query:query,
-                },
-                success: function (response) {
-                    const result = JSON.parse(response)
-                    // convert JSON to javascript object
-                    // console.log(response)
-                    let option_list = "";
-                    result.map(element => {
-                        option_list += '<option value="'+ element.name +'">'
+    <script type="text/javascript">
+            $(document).ready(function() {
+                let timeout = null;
+                let url = "{{ route('debtSearchAjax') }}";
+
+                $('#search_name').keyup(function (e) {
+                    clearTimeout(timeout);
+                    timeout = setTimeout(() => {
+                        let query = $(this).val();
+                        let _token = $('input[name="_token"]').val();
+                        searchAjax(url, _token, query);
+                        // this function in /assets/js/functions/searchAjax.js
+                    }, 100);
+                })
+
+
+                $('.submit_delete').click(function (e) {
+                    e.preventDefault();
+                    var form = $(this).closest("form");
+                    submitDelete(form)
+                    // this function in /assets/js/functions/confirmDelete.js
                     });
-                    // console.log(option_list)
-                    $('#datalist-customer').html(option_list)
-                }
             });
-        }, 100);
-    });
-    });
-</script>
+    </script>
 
 @endsection
 
@@ -134,7 +120,7 @@
 
                                 <div class="col-xs-4 col-sm-4 col-md-4 col-lg-4 mb-2">
                                     <div class="form-group">
-                                       @include('../../components/inputName')
+                                       @include('admin.components/inputName')
                                     </div>
                                 </div>
 
@@ -299,11 +285,13 @@
                                             href="{{ route('debt.edit', $debt->id) }}">
                                             <i class="fas fa-pen"></i>
                                         </a>
+
                                         <button class="dt-button buttons-copy btn btn-html5 btn-sm btn-warning table-btn details "
-                                        data-target= "#details_modal" data-toggle="modal"
+                                        data-target="#details_modal" data-toggle="modal"
                                             onclick="onLoad({{$debt->id}}, '{{ route('payment.show',$debt->id) }}')" title="details">
                                             <i class="fas fa-info-circle"></i>
                                         </button>
+
                                         <form action="{{ route('debt.destroy', $debt->id) }}" method="post">
                                             @csrf
                                             @method("DELETE")

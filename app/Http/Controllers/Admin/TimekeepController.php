@@ -37,7 +37,7 @@ class TimekeepController extends Controller
                 $q->where('name', 'like', '%' . $request->name . '%');
             });
         }
-       $timekeeps = $builder->orderby('id', 'desc')->paginate(10);
+       $timekeeps = $builder->orderby('id', 'desc')->paginate(env('LIMIT_RECORD_PAGE',20));
 
         $count = $builder->sum('number_days_off');
 
@@ -87,8 +87,8 @@ class TimekeepController extends Controller
 
         }
         catch(\Exception $e) {
-            throw $e;
-            return redirect()->back()->with('error', $e);
+            //throw $e;
+            return redirect()->back()->with('error', $e->getMessage());
         }
     }
 
@@ -141,8 +141,8 @@ class TimekeepController extends Controller
             return redirect()->back()->with('success', 'Cập nhật thành công');;
         }
         catch(\Exception $e) {
-            throw $e;
-            return redirect()->back()->with('error', $e);;
+            //throw $e;
+            return redirect()->back()->with('error', $e->getMessage());;
         }
     }
 
@@ -163,8 +163,8 @@ class TimekeepController extends Controller
             return redirect()->back()->with('success', 'Xóa thành công');
         }
         catch(\Exception $e) {
-            return redirect()->back()->with('error', $e );
-            throw $e;
+            return redirect()->back()->with('error', $e->getMessage() );
+           // throw $e;
 
         }
     }

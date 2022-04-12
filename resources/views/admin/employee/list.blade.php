@@ -98,12 +98,13 @@
                             <th>Giới tính</th>
                             <th style="text-align: center" width="120px">Loại nhân viên</th>
                             <th style="text-align: center">Tài khoản đăng nhập</th>
+                            <th style="text-align: center" width="100px">Hành động</th>
                             <th style="text-align: center">Ngày học việc</th>
                             <th style="text-align: center">Ngày thử việc</th>
                             <th style="text-align: center">Ngày làm chính thức</th>
                             <th>Trạng thái </th>
                             <th style="text-align: center">Ngày nghỉ việc</th>
-                            <th style="text-align: center" width="100px">Lựa chọn</th>
+                            
                         </tr>
                     </thead>
                     <tbody>
@@ -134,9 +135,21 @@
                                 <td>
                                     {{ $ls->username }}
                                 </td>
-                                {{-- <td>
-                                    {{ $ls->password }}
-                                </td> --}}
+                                <td style="text-align: center">
+                                    <a class="dt-button buttons-copy btn btn-html5 btn-sm btn-primary" title="Sửa"
+                                        style="width: 40px; height: 32px;" href="{{ route('employee.edit', $ls->id) }}">
+                                        <i class="fas fa-edit " style="font-size: 14px"></i>
+                                    </a>
+                                    <form action="{{ route('employee.destroy', $ls->id) }}" method="post">
+                                        @csrf
+                                        @method("DELETE")
+                                        <button
+                                            class="dt-button buttons-copy btn btn-html5 btn-sm btn-primary submit_delete"
+                                            title="Xóa" style="margin-top: 5px;width: 40px; height: 32px;" type="submit" >
+                                            <i class="fas fa-trash-alt text-danger"></i>
+                                        </button>
+                                    </form>
+                                </td>
 
                                 <td>
                                     @if ($ls->apprentice_day != null)
@@ -169,6 +182,7 @@
                                         {{ $ls->quit_job_day }}
                                     @endif
                                 </td>
+<<<<<<< HEAD
                                 <td style="text-align: center">
                                     <a class="dt-button buttons-copy btn btn-html5 btn-sm btn-primary" title="Sửa"
                                         style="width: 40px; height: 32px;" href="{{ route('employee.edit', $ls->id) }}">
@@ -184,6 +198,9 @@
                                         </button>
                                     </form>
                                 </td>
+=======
+                                
+>>>>>>> c59d9952a717dd47c030fd7adcc9703d33d92a51
 
                             </tr>
                         @endforeach
