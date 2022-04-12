@@ -165,62 +165,69 @@
         <div class="block block-rounded" style="overflow-x: auto">
             <div>
                 <div class="block-header">
-                    <div class="form-search">
-                        <form action="{{ route('salary.index') }}" class="tree-most" method="get">
-                            <div class="orderby-wrapper row">
-                                <div class="col-lg-6">
-                                    <input type="text" class="orderby form-search-input" id="name"
-                                        value="{{ old('name', request()->name) }}" name="name" placeholder="Nhập tên">
-                                </div>
-                                <div class="col-lg-6">
-                                    <select name="month" class="form-search-select" id="month">
-                                        <option value="">--Chọn tháng--</option>
-                                        @for ($i = 1; $i <= 12; $i++)
-                                            <option value="{{ $i }}"
-                                                @if (app('request')->month == $i) selected="selected" @endif>
-                                                {{ $i }}
-                                            </option>
-                                        @endfor
-                                    </select>
-                                </div>
-                                <div class="col-lg-6">
-                                    <select name="year" class="form-search-select" id="year">
-                                        <option value="">--Chọn năm--</option>
-                                        @for ($i = -2; $i <= 2; $i++)
-                                            <option value="{{ Carbon::now()->year + $i }}"
-                                                @if (Carbon::now()->year + $i == app('request')->year) selected="selected" @endif>
-                                                {{ Carbon::now()->year + $i }}
-                                            </option>
-                                        @endfor
-                                    </select>
-                                </div>
-                                <div class="col-lg-6 form-search-btn">
+                    <div class="row">
+                        <div class="col-lg-6 col-md-6">
+                            <div class="form-search">
+                                <form action="{{ route('salary.index') }}" class="tree-most" method="get">
+                                    <div class="orderby-wrapper row">
+                                        <div class="col-lg-6">
+                                            <input type="text" class="orderby form-search-input" id="name"
+                                                value="{{ old('name', request()->name) }}" name="name"
+                                                placeholder="Nhập tên">
+                                        </div>
+                                        <div class="col-lg-6">
+                                            <select name="month" class="form-search-select" id="month">
+                                                <option value="">--Chọn tháng--</option>
+                                                @for ($i = 1; $i <= 12; $i++)
+                                                    <option value="{{ $i }}"
+                                                        @if (app('request')->month == $i) selected="selected" @endif>
+                                                        {{ $i }}
+                                                    </option>
+                                                @endfor
+                                            </select>
+                                        </div>
+                                        <div class="col-lg-6">
+                                            <select name="year" class="form-search-select" id="year">
+                                                <option value="">--Chọn năm--</option>
+                                                @for ($i = -2; $i <= 2; $i++)
+                                                    <option value="{{ Carbon::now()->year + $i }}"
+                                                        @if (Carbon::now()->year + $i == app('request')->year) selected="selected" @endif>
+                                                        {{ Carbon::now()->year + $i }}
+                                                    </option>
+                                                @endfor
+                                            </select>
+                                        </div>
+                                        <div class="col-lg-6 form-search-btn">
 
-                                    <button class="btn-primary btn-search ml-2" id="submit">
-                                        <i class="fas fa-search"></i> Tìm kiếm
-                                    </button>
-                                    <a class="btn-secondary btn-reset ml-2" href="{{ route('salary.index') }}">
-                                        <i class="fas fa-sync-alt"></i>
-                                        Đặt lại
-                                    </a>
-                                </div>
+                                            <button class="btn-primary btn-search ml-2" id="submit">
+                                                <i class="fas fa-search"></i> Tìm kiếm
+                                            </button>
+                                            <a class="btn-secondary btn-reset ml-2" href="{{ route('salary.index') }}">
+                                                <i class="fas fa-sync-alt"></i>
+                                                Đặt lại
+                                            </a>
+                                        </div>
+                                    </div>
+                                </form>
                             </div>
-                        </form>
+                        </div>
+                        <div class="col-lg-6 col-md-6 list-add">
+                            <div class="form-feature">
+                                <a class="dt-button-left list-add-btn buttons-copy btn btn-html5 btn-sm btn-primary disabled btn-check-submit"
+                                    id="checkboxArticles" title="Duyệt">
+                                    <i class="fas fa-check"></i>
+                                </a>
+                                <a class="dt-button buttons-copy list-add-btn btn btn-html5 btn-sm btn-primary disabled btn-check-submit"
+                                    id="checkboxAllEmail" title="Gửi mail">
+                                    <i class="fas fa-envelope"></i>
+                                </a>
+                            </div>
+                            <a class="dt-button buttons-copy btn btn-html5 list-add-btn btn-sm btn-primary"
+                                href="{{ route('salary.create') }}" title="Thêm mới">
+                                <i class="fas fa-plus"></i>
+                            </a>
+                        </div>
                     </div>
-                    <div class="form-feature">
-                        <a class="dt-button-left buttons-copy btn btn-html5 btn-sm btn-primary disabled btn-check-submit"
-                            id="checkboxArticles" title="Duyệt">
-                            <i class="fas fa-check"></i>
-                        </a>
-                        <a class="dt-button buttons-copy btn btn-html5 btn-sm btn-primary disabled btn-check-submit"
-                            id="checkboxAllEmail" title="Gửi mail">
-                            <i class="fas fa-envelope"></i>
-                        </a>
-                    </div>
-                    <a class="dt-button buttons-copy btn btn-html5 btn-sm btn-primary"
-                        href="{{ route('salary.create') }}" title="Thêm mới">
-                        <i class="fas fa-plus"></i>
-                    </a>
                 </div>
                 <div class="block-content block-content-full">
                     <!-- DataTables init on table by adding .js-dataTable-full class, functionality is initialized in js/pages/tables_datatables.js -->
@@ -309,20 +316,23 @@
                                         </form>
                                     </td>
                                     <td style="text-align: center">
-                                        <a style="margin-top: 5px" href="{{ URL::to('admin/create/export', $sal->id) }}" title="Xuất pdf"
+                                        <a style="margin-top: 5px" href="{{ URL::to('admin/create/export', $sal->id) }}"
+                                            title="Xuất pdf"
                                             class="dt-button buttons-copy btn-link-pdf btn btn-html5 btn-sm btn-primary">
                                             <i class="fas fa-file-export"></i>
                                         </a>
                                     </td>
                                     <td style="text-align: center;">
                                         <div style="display: flex; justify-content: center; align-items: center">
-                                            <a  href="{{ route('sendmail', $sal->id) }}" title="Gủi mail"
+                                            <a href="{{ route('sendmail', $sal->id) }}" title="Gủi mail"
                                                 class="dt-button btn-link-mail buttons-copy btn btn-html5 btn-sm btn-primary">
                                                 <i class="fas fa-envelope" style="font-size: 16px"></i>
                                             </a>
                                             <input type="checkbox" {{ $sal->status ? 'checked' : '' }}
-                                                class="toggle-class" data-id="{{ $sal->id }}" style="width: 40px; height: 32px;"
-                                                data-toggle="toggle" title="Trạng thái" data-on="<i class='fas fa-power-off text-success'></i>" data-off="<i class='fas fa-power-off text-danger'></i>" >
+                                                class="toggle-class" data-id="{{ $sal->id }}"
+                                                style="width: 40px; height: 32px;" data-toggle="toggle" title="Trạng thái"
+                                                data-on="<i class='fas fa-power-off text-success'></i>"
+                                                data-off="<i class='fas fa-power-off text-danger'></i>">
                                         </div>
                                     </td>
                                 </tr>

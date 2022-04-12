@@ -1,30 +1,39 @@
 @media (max-width:1400px) {
+    .detail-title {
+        font-size: 20px !important;
+    }
+
     .system-diary-title {
         line-height: 27px;
         height: 54px;
         display: inline-block;
     }
-        .form-search {
-            margin-right: 20px;
-        }
 
-        .form-feature {
-            display: flex;
-            margin-right: 8px;
-        }
-        .dt-button-left {
-            margin-right: 8px;
-        }
+    .form-search {
+        margin-right: 20px;
+    }
 
-        .form-search-btn {
-            text-align: left !important;
-        }
+    .form-feature {
+        display: flex;
+        margin-right: 8px;
+    }
 
-        .btn-search {
-            margin: 0px !important;
-         }
+    .dt-button-left {
+        margin-right: 8px;
+    }
 
-         .form-search-select, .form-search-input {
-            margin: 6px 0px;
-        }
+    .form-search-btn {
+        text-align: left !important;
+    }
+
+    .btn-search {
+        margin: 0px !important;
+    }
+
+    .form-search-select,
+    .form-search-input {
+        margin: 6px 0px;
+    }
 }
+
+@media (min-width: 500px) {}

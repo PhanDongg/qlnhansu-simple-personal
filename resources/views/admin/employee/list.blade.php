@@ -48,33 +48,41 @@
         <!-- Dynamic Table Full -->
         <div class="block block-rounded" style="overflow-x: auto">
             <div class="block-header">
-                <div class="form-search">
-                    <form action="{{ route('employee.index') }}" class="tree-most" method="get">
-                        <div class="orderby-wrapper row">
-                            <div class="col-lg-6">
-                                <input type="text" class="orderby form-search-input" id="name"
-                                    value="{{ old('name', request()->name) }}" name="name" placeholder="Nhập tên">
-                            </div>
-                            <div class="col-lg-6">
-                                <?php echo Helper::renderStatusEmployee('status', app('request')->status, '', 'orderby form-search-select', 0); ?>
-                            </div>
+                <div class="row">
+                    <div class="col-lg-6 col-md-6">
+                        <div class="form-search">
+                            <form action="{{ route('employee.index') }}" class="tree-most" method="get">
+                                <div class="orderby-wrapper row">
+                                    <div class="col-lg-6">
+                                        <input type="text" class="orderby form-search-input" id="name"
+                                            value="{{ old('name', request()->name) }}" name="name" placeholder="Nhập tên">
+                                    </div>
+                                    <div class="col-lg-6">
+                                        <?php echo Helper::renderStatusEmployee('status', app('request')->status, '', 'orderby form-search-select', 0); ?>
+                                    </div>
 
-                            <div class="col-lg-6 form-search-btn">
-                                <button class="btn-primary btn-search ml-2" id="submit"><i class="fas fa-search"></i>
-                                    Tìm kiếm
-                                </button>
-                                <a class="btn-secondary btn-reset ml-2" href="{{ route('employee.index') }}" id="reset">
-                                    <i class="fas fa-sync-alt"></i>
-                                    Đặt lại
-                                </a>
-                            </div>
+                                    <div class="col-lg-6 form-search-btn">
+                                        <button class="btn-primary btn-search ml-2" id="submit"><i
+                                                class="fas fa-search"></i>
+                                            Tìm kiếm
+                                        </button>
+                                        <a class="btn-secondary btn-reset ml-2" href="{{ route('employee.index') }}"
+                                            id="reset">
+                                            <i class="fas fa-sync-alt"></i>
+                                            Đặt lại
+                                        </a>
+                                    </div>
+                                </div>
+                            </form>
                         </div>
-                    </form>
+                    </div>
+                    <div class="col-lg-6 col-md-6 list-add">
+                        <a class="dt-button buttons-copy btn list-add-btn btn-html5 btn-sm btn-primary"
+                            href="{{ route('employee.create') }}" title="Thêm mới">
+                            <i class="fas fa-plus"></i>
+                        </a>
+                    </div>
                 </div>
-                <a class="dt-button buttons-copy btn btn-html5 btn-sm btn-primary" href="{{ route('employee.create') }}"
-                    title="Thêm mới">
-                    <i class="fas fa-plus"></i>
-                </a>
             </div>
             <div class="block-content ">
                 <!-- DataTables init on table by adding .js-dataTable-full class, functionality is initialized in js/pages/tables_datatables.js -->
@@ -82,7 +90,7 @@
                     <thead>
                         <tr>
                             {{-- <th class="text-center">#</th> --}}
-                            <th width="10%">Họ tên</th>
+                            <th width="200px">Họ tên</th>
                             <th style="width: 100px">Chức vụ</th>
                             <th>Số điện thoại</th>
                             <th>Ngày sinh</th>
@@ -171,7 +179,7 @@
                                         @method("DELETE")
                                         <button
                                             class="dt-button buttons-copy btn btn-html5 btn-sm btn-primary submit_delete"
-                                            title="Xóa" style="margin-top: 5px;width: 40px; height: 32px;" type="submit" >
+                                            title="Xóa" style="margin-top: 5px;width: 40px; height: 32px;" type="submit">
                                             <i class="fas fa-trash-alt text-danger"></i>
                                         </button>
                                     </form>
@@ -181,7 +189,7 @@
                         @endforeach
                     </tbody>
                 </table>
-                 {{ $listsStaff->links() }}
+                {{ $listsStaff->links() }}
             </div>
         </div>
         <!-- END Dynamic Table Full -->

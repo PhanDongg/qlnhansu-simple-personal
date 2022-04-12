@@ -52,12 +52,14 @@
         <!-- Dynamic Table Full -->
         <div class="block block-rounded" style="overflow-x: auto">
             <div class="block-header">
-                <div class="">
-
+                <div class="row">
+                    <div class="col-lg-6 col-md-6"></div>
+                    <div class="col-lg-6 col-md-6 list-add">
+                        <a class="dt-button buttons-copy btn list-add-btn btn-html5 btn-sm btn-primary" href="{{ route('user.create') }}" title="Thêm mới" >
+                            <i class="fas fa-plus"></i>
+                        </a>
+                    </div>
                 </div>
-                <a class="dt-button buttons-copy btn btn-html5 btn-sm btn-primary" href="{{ route('user.create') }}" title="Thêm mới" >
-                    <i class="fas fa-plus"></i>
-                </a>
             </div>
             <div class="col-xs-6 col-sm-6 col-md-6 col-lg-6">
 

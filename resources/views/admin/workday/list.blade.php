@@ -62,60 +62,66 @@
         <div class="block block-rounded" style="overflow-x: auto">
             <form action="">
                 <div class="block-header">
-                    <div class="form-search">
-                        <form action="{{ route('workday.index') }}" class="tree-most" method="get">
-                            <div class="orderby-wrapper row">
-                                <div class="col-lg-6">
-                                    <select name="week" id="week" class="form-search-select">
-                                        <option value="">--Chọn tuần--</option>
-                                        @for ($i = 1; $i <= 5; $i++)
-                                            <option value="{{ $i }}"
-                                                @if (app('request')->week == $i) selected="selected" @endif>
-                                                {{ $i }}
-                                            </option>
-                                        @endfor
-                                    </select>
-                                </div>
-                                <div class="col-lg-6">
-                                    <select name="month" id="month" class="form-search-select">
-                                        <option value="">--Chọn tháng--</option>
-                                        @for ($i = 1; $i <= 12; $i++)
-                                            <option value="{{ $i }}"
-                                                @if (app('request')->month == $i) selected="selected" @endif>
-                                                {{ $i }}
-                                            </option>
-                                        @endfor
-                                    </select>
-                                </div>
-                                <div class="col-lg-6">
-                                    <select name="year" id="year" class="form-search-select">
-                                        <option value="">--Chọn năm-- </option>
-                                        @for ($i = -2; $i <= 2; $i++)
-                                            <option value="{{ Carbon::now()->year + $i }}"
-                                                @if (Carbon::now()->year + $i == app('request')->year) selected="selected" @endif>
-                                                {{ Carbon::now()->year + $i }}
-                                            </option>
-                                        @endfor
-                                    </select>
-                                </div>
-                                <div class="col-lg-6 form-search-btn">
-                                    <button class="btn-primary btn-search ml-2" id="submit">
-                                        <i class="fas fa-search"></i>
-                                        Tìm kiếm
-                                    </button>
-                                    <a class="btn-secondary btn-reset ml-2" href="{{ route('workday.index') }}"
-                                        id="reset">
-                                        <i class="fas fa-sync-alt"></i>
-                                        Reset
-                                    </a>
-                                </div>
+                    <div class="row">
+                        <div class="col-lg-6 col-md-6">
+                            <div class="form-search">
+                                <form action="{{ route('workday.index') }}" class="tree-most" method="get">
+                                    <div class="orderby-wrapper row">
+                                        <div class="col-lg-6">
+                                            <select name="week" id="week" class="form-search-select">
+                                                <option value="">--Chọn tuần--</option>
+                                                @for ($i = 1; $i <= 5; $i++)
+                                                    <option value="{{ $i }}"
+                                                        @if (app('request')->week == $i) selected="selected" @endif>
+                                                        {{ $i }}
+                                                    </option>
+                                                @endfor
+                                            </select>
+                                        </div>
+                                        <div class="col-lg-6">
+                                            <select name="month" id="month" class="form-search-select">
+                                                <option value="">--Chọn tháng--</option>
+                                                @for ($i = 1; $i <= 12; $i++)
+                                                    <option value="{{ $i }}"
+                                                        @if (app('request')->month == $i) selected="selected" @endif>
+                                                        {{ $i }}
+                                                    </option>
+                                                @endfor
+                                            </select>
+                                        </div>
+                                        <div class="col-lg-6">
+                                            <select name="year" id="year" class="form-search-select">
+                                                <option value="">--Chọn năm-- </option>
+                                                @for ($i = -2; $i <= 2; $i++)
+                                                    <option value="{{ Carbon::now()->year + $i }}"
+                                                        @if (Carbon::now()->year + $i == app('request')->year) selected="selected" @endif>
+                                                        {{ Carbon::now()->year + $i }}
+                                                    </option>
+                                                @endfor
+                                            </select>
+                                        </div>
+                                        <div class="col-lg-6 form-search-btn">
+                                            <button class="btn-primary btn-search ml-2" id="submit">
+                                                <i class="fas fa-search"></i>
+                                                Tìm kiếm
+                                            </button>
+                                            <a class="btn-secondary btn-reset ml-2" href="{{ route('workday.index') }}"
+                                                id="reset">
+                                                <i class="fas fa-sync-alt"></i>
+                                                Reset
+                                            </a>
+                                        </div>
+                                    </div>
+                                </form>
                             </div>
-                        </form>
+                        </div>
+                        <div class="col-lg-6 col-md-6 list-add">
+                            <a class="dt-button buttons-copy btn btn-html5 btn-sm btn-primary list-add-btn"
+                                href="{{ route('workday.create') }}" title="Thêm mới">
+                                <i class="fas fa-plus"></i>
+                            </a>
+                        </div>
                     </div>
-                    <a class="dt-button buttons-copy btn btn-html5 btn-sm btn-primary"
-                        href="{{ route('workday.create') }}" title="Thêm mới">
-                        <i class="fas fa-plus"></i>
-                    </a>
                 </div>
                 <div class="col-xs-6 col-sm-6 col-md-6 col-lg-6" style="padding: 0px 20px">
                     @if (request()->input())

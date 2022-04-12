@@ -35,14 +35,14 @@
                     });
             })
 
-            $('#btn-submit').click(function() {
-                var name = $('.name').val();
-                var id = $('#id').val();
+            $('#form-update').submit(function() {
+                var url = $(this).attr('data-url');
+
                 $.ajax({
                     type: "PUT",
-                    url: "/admin/category/"+id,
+                    url: url,
                     data: {
-                        name: name,
+                        name: $('.edit-name').val(),
                     },
                     success: function(response) {
                         location.reload(alert(response));
@@ -52,15 +52,26 @@
 
             // edit category
             $('.edit-category').click(function(event) {
+
+                var url = $(this).attr('data-url');
+                $('#edit-category').modal('show');
                 event.preventDefault();
-                $tr = $(this).closest('tr');
+                $.ajax({
+                    //phương thức get
+                    type: 'get',
+                    url: url,
+                    success: function(response) {
+                        var status = response.data.status;
+                        //đưa dữ liệu controller gửi về điền vào input trong form edit.
+                        $('#edit-name-category').val( response.data.name);
+                        $('#form-update').attr('data-url', '{{ asset('admin/category') }}/'+response.data.id)
+                        console.log(status);
 
-                var data = $tr.children("td").map(function() {
-                    return $(this).text();
-                }).get();
+                    },
+                    error: function(error) {
 
-                $('#id').val(data[0]);
-                $('.name').val(data[1]);
+                    }
+                })
             })
         });
     </script>
@@ -111,9 +122,9 @@
 
                                 <td style="text-align: center">
                                     <button type="button"
-                                        class="dt-button edit-category buttons-copy btn btn-html5 btn-sm btn-primary"
-                                        data-bs-toggle="modal" data-bs-target="#exampleModal" title="Sửa"
-                                        style="width: 40px; height: 32px;" data-id="{{ $cate->id }}">
+                                        class="dt-button edit-category buttons-copy btn btn-html5 btn-sm btn-primary btn-edit"
+                                        data-bs-toggle="modal" data-bs-target="#edit-category" title="Sửa"
+                                        data-url="{{route('category.update', $cate->id)}}">
                                         <i class="fas fa-edit " style="font-size: 14px"></i>
                                     </button>
 
@@ -121,8 +132,8 @@
                                         @csrf
                                         @method("DELETE")
                                         <button
-                                            class="dt-button buttons-copy btn btn-html5 btn-sm btn-primary submit_delete"
-                                            title="Xóa" style="margin-top: 5px;width: 40px; height: 32px;" type="submit">
+                                            class="dt-button buttons-copy btn btn-html5 btn-sm btn-primary submit_delete btn-delete"
+                                            title="Xóa" type="submit">
                                             <i class="fas fa-trash-alt text-danger"></i>
                                         </button>
                                     </form>
@@ -137,29 +148,8 @@
         <!-- END Dynamic Table Full -->
         <!-- Button trigger modal -->
 
-
-        <!-- Modal -->
-        <div class="modal fade" id="exampleModal" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
-            <div class="modal-dialog">
-                <div class="modal-content">
-                    <div class="modal-header">
-                        <h5 class="modal-title" id="exampleModalLabel">Cập nhật danh mục nghỉ lễ</h5>
-                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
-                    </div>
-                    <div class="modal-body">
-                        <input type="hidden" name="id" id="id">
-                        <div class="form-group">
-                            <label for="">Tên danh mục </label>
-                            <input type="text"  value="" class=" name form-control" name="name">
-                        </div>
-                    </div>
-                    <div class="modal-footer">
-                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Đóng</button>
-                        <button type="button" class="btn btn-primary" id="btn-submit">Cập nhật</button>
-                    </div>
-                </div>
-            </div>
-        </div>
+        {{-- edit category --}}
+       @include('admin.category.edit')
     </div>
     <!-- END Page Content -->
 @endsection
