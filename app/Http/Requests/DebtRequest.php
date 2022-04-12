@@ -26,6 +26,7 @@ class DebtRequest extends FormRequest
         return [
             //
             'product_name' => 'bail|required|regex:/^[^!@#\$%\^\&*\)\(+=._-]{2,}$/|max: 255',
+            'total_price' => 'required',
             'start_date' => 'required',
             'end_date' => 'required',
         ];
@@ -34,6 +35,7 @@ class DebtRequest extends FormRequest
     {
         return [
             'product_name.required' => 'Không được để trống trường này',
+            'total_price.required' => 'Không được để trống trường này',
             'product_name.regex' => 'Tên chỉ chấp nhận các kí tự là chữ, chữ số và khoảng trắng',
             'product_name.max' => 'Tên không được vượt quá 255 kí tự',
             'start_date.required' => 'Không được để trống trường này',
