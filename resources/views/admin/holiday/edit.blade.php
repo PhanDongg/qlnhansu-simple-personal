@@ -57,10 +57,10 @@
                                    </div>
                                    <div class="col-lg-12">
                                        <div class="form-group">
-                                           <label>Trạng thái mới</label>
+                                           <label>Trạng thái</label>
 
                                            <div class="custom-control custom-switch custom-control-lg mb-2">
-                                               <input type="checkbox"
+                                               <input type="checkbox" value="1"
                                                    class="custom-control-input edit_status update-status"
                                                    id="edit-status" name="status"
                                                    {{ old('status') ? 'checked' : '' }}>

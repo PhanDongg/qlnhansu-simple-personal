@@ -136,7 +136,7 @@
             // submit update holiday
             $('#form-update').submit(function() {
                 var url = $(this).attr('data-url');
-                console.log('hello');
+
                 $.ajax({
                     type: "put",
                     url: url,

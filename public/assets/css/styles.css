@@ -136,20 +136,32 @@
 .system-diary-list {
     border: 2px solid #333333;
     margin: 20px !important;
+    position: relative;
 }
 
-.system-diary-title {
+.system-header-title {
+    position: absolute;
+    top: -15px;
+    left: 50%;
+    transform: translateX(-50%);
     height: 27px;
     line-height: 27px;
     margin-bottom: 6px;
-    font-size: 18px;
-    font-weight: 500
+    font-size: 24px;
+    font-weight: 500;
+    padding: 0px 4px;
+    background-color: #fff;
 }
 
 .system-diary-item {
     padding: 0px 20px;
     align-items: center;
     text-align: center;
+}
+
+.system-diary-item h3{
+    padding: 20px 20px;
+    margin: 0px;
 }
 
 .input-holiday {

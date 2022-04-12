@@ -36,4 +36,10 @@
     }
 }
 
-@media (min-width: 500px) {}
+@media (max-width: 750px) {
+    .system-header-title {
+        font-size: 18px;
+        width: 240px;
+        text-align: center;
+    }
+}

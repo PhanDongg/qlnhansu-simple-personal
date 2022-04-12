@@ -33,44 +33,48 @@
         <!-- Dynamic Table Full -->
         <div class="block block-rounded" style="overflow-x: auto">
             <div class="block-header">
-                <div class="">
-                    <form action="{{ route('view.salary') }}" class="tree-most" method="get">
-                        @csrf
-                        <div class="orderby-wrapper row">
-                            <div class="col-lg-6">
-                                <select name="month" class="form-search-select" id="month">
-                                    <option value="">--Chọn tháng--</option>
-                                    @for ($i = 1; $i <= 12; $i++)
-                                        <option value="{{ $i }}"
-                                            @if (app('request')->month == $i) selected="selected" @endif>
-                                            {{ $i }}
-                                        </option>
-                                    @endfor
-                                </select>
-                            </div>
-                            <div class="col-lg-6">
-                                <select name="year" class="form-search-select" id="year">
-                                    <option value="">--Chọn năm--</option>
-                                    @for ($i = -2; $i <= 2; $i++)
-                                        <option value="{{ Carbon::now()->year + $i }}"
-                                            @if (Carbon::now()->year + $i == app('request')->year) selected="selected" @endif>
-                                            {{ Carbon::now()->year + $i }}
-                                        </option>
-                                    @endfor
-                                </select>
-                            </div>
-                            <div class="col-lg-6 form-search-btn">
+                <div class="row">
+                    <div class="col-lg-6 col-md-6">
+                        <div class="">
+                            <form action="{{ route('view.salary') }}" class="tree-most" method="get">
+                                @csrf
+                                <div class="orderby-wrapper row">
+                                    <div class="col-lg-6">
+                                        <select name="month" class="form-search-select" id="month">
+                                            <option value="">--Chọn tháng--</option>
+                                            @for ($i = 1; $i <= 12; $i++)
+                                                <option value="{{ $i }}"
+                                                    @if (app('request')->month == $i) selected="selected" @endif>
+                                                    {{ $i }}
+                                                </option>
+                                            @endfor
+                                        </select>
+                                    </div>
+                                    <div class="col-lg-6">
+                                        <select name="year" class="form-search-select" id="year">
+                                            <option value="">--Chọn năm--</option>
+                                            @for ($i = -2; $i <= 2; $i++)
+                                                <option value="{{ Carbon::now()->year + $i }}"
+                                                    @if (Carbon::now()->year + $i == app('request')->year) selected="selected" @endif>
+                                                    {{ Carbon::now()->year + $i }}
+                                                </option>
+                                            @endfor
+                                        </select>
+                                    </div>
+                                    <div class="col-lg-6 form-search-btn">
 
-                                <button class="btn-primary btn-search " id="submit">
-                                    <i class="fas fa-search"></i> Tìm kiếm
-                                </button>
-                                <a class="btn-secondary btn-reset ml-2" href="{{ route('view.salary') }}">
-                                    <i class="fas fa-sync-alt"></i>
-                                    Đặt lại
-                                </a>
-                            </div>
+                                        <button class="btn-primary btn-search " id="submit">
+                                            <i class="fas fa-search"></i> Tìm kiếm
+                                        </button>
+                                        <a class="btn-secondary btn-reset ml-2" href="{{ route('view.salary') }}">
+                                            <i class="fas fa-sync-alt"></i>
+                                            Đặt lại
+                                        </a>
+                                    </div>
+                                </div>
+                            </form>
                         </div>
-                    </form>
+                    </div>
                 </div>
             </div>
             <div class="col-xs-6 col-sm-6 col-md-6 col-lg-6" style="padding: 0px 20px">

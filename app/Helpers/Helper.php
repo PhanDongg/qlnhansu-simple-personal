@@ -61,4 +61,14 @@ class Helper
          return self::renderSelect($name,$arraySelect,$valueSelected,$validate,$tabIndex,$class);
     }
 
+    // render status salary
+    public static function renderStatusSalary($name,$valueSelected,$validate,$class,$tabIndex){
+        $arrayStatus = [
+            ['value'=>'','title'=>'--Mặc định--'],
+            ['value'=>'1','title'=>'Đã duyệt'],
+            ['value'=>'0','title'=>'Chưa duyệt']
+        ];
+        return self::renderSelect($name,$arrayStatus,$valueSelected,$validate,$tabIndex,$class);
+    }
+
 }
