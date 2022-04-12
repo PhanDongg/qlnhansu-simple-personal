@@ -122,7 +122,7 @@ class PDFController extends Controller
             $title = "Thông báo lương tháng $month/$year";
             $noti = "thong-bao-luong.$month$year-$name.pdf";
                 Mail::send('sendMails',$data,function($message)  use($data, $pdf,$noti,$title) {
-                    $message->from('tluong.1998@gmail.com', 'Fgct Mail')
+                    $message->from(env('ADMIN_SENDER_EMAIL', 'test.fgc@gmail.com'), env('ADMIN_SENDER_NAME', 'Admin'))
                             ->to($data['email'])
                             ->subject($title)
                             ->attachData($pdf->output(), "$noti");

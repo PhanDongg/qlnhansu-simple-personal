@@ -94,14 +94,16 @@
     padding-right: 8px;
     margin: 0px !important;
     width: 45%;
+    height: 30px;
 }
 
 .btn-reset {
     display: inline-block;
-    padding: 6px 0px;
+    padding: 3px 0px;
     margin: 0px !important;
     text-align: center;
     width: 45%;
+    height: 30px;
 }
 
 .toggle.btn {
@@ -150,4 +152,86 @@
     text-align: center;
 }
 
-/*# sourceMappingURL=styles.css.map */
+.input-holiday {
+    background-color:#e9ecef !important;
+}
+
+.list-add {
+    display: flex;
+    justify-content: flex-end;
+}
+
+.list-add-btn {
+    height: 30px;
+    margin-left: 8px;
+}
+
+.btn-edit {
+    width: 40px;
+    height: 32px;
+}
+
+.btn-show {
+    margin-top: 5px;
+    width: 40px;
+    height: 32px;
+}
+.btn-delete {
+    margin-top: 5px;
+    width: 40px;
+    height: 32px;
+}
+
+/* detail holiday */
+
+.holiday-detail-header {
+    background-color: #E0E0E0;
+    height: 50px;
+    display: flex;
+    align-items: center;
+}
+
+.header-left {
+    padding-left: 18px;
+    width: 50%;
+}
+
+.header-right {
+    width: 50%;
+    padding-left: 18px;
+}
+
+.holiday-detail-main {
+    display: flex;
+    align-items: center;
+    border: 1px solid #E0E0E0;
+}
+
+.detail-left {
+    padding: 18px;
+    width: 50%;
+    border-right: 1px solid #E0E0E0;
+}
+
+.detail-right {
+    padding: 18px;
+    width: 50%;
+}
+
+.detail-left p, .detail-right p {
+    margin:  0px;
+    font-size: 16px;
+}
+
+.m-t-30 {
+    margin-top: 30px;
+}
+
+.detail-title {
+    font-size: 26px;
+}
+.detail-text {
+    display: flex;
+    align-items: center;
+}
+ /*# sourceMappingURL=styles.css.map */

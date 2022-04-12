@@ -57,50 +57,60 @@
         <!-- Dynamic Table Full -->
         <div class="block block-rounded" style="overflow-x: auto">
             <div class="block-header">
-                <div class="form-search">
-                    <form action="{{ route('timekeep.index') }}" class="tree-most" method="get">
-                        <div class="orderby-wrapper row">
-                            <div class="col-lg-6">
-                                <?php echo Helper::renderSelectEmployee('name', $employee, app('request')->name, '', 'orderby form-search-select', 0); ?>
-                            </div>
-                            <div class="col-lg-6">
-                                <select name="month" class="form-search-select" id="thang">
-                                    <option value="">--Chọn tháng--</option>
-                                    @for ($i = 1; $i <= 12; $i++)
-                                        <option value="{{ $i }}"
-                                            @if (app('request')->month == $i) selected="selected" @endif>
-                                            {{ $i }}
-                                        </option>
-                                    @endfor
-                                </select>
-                            </div>
-                            <div class="col-lg-6">
-                                <select name="year" class="form-search-select" id="year">
-                                    <option value="">--Chọn năm--</option>
-                                    @for ($i = -2; $i <= 2; $i++)
-                                        <option value="{{ Carbon::now()->year + $i }}"
-                                            @if (Carbon::now()->year + $i == app('request')->year) selected="selected" @endif>
-                                            {{ Carbon::now()->year + $i }}
-                                        </option>
-                                    @endfor
-                                </select>
-                            </div>
-                            <div class="col-lg-6 form-search-btn">
-                                <button class="btn-primary btn-search ml-2" id="submit"><i class="fas fa-search"></i>
-                                    Tìm kiếm
-                                </button>
-                                <a class="btn-secondary btn-reset ml-2" href="{{ route('timekeep.index') }}" id="reset">
-                                    <i class="fas fa-sync-alt"></i>
-                                    Reset
-                                </a>
-                            </div>
+                <div class="row">
+                    <div class="col-lg-6 col-md-6">
+                        <div class="form-search">
+                            <form action="{{ route('timekeep.index') }}" class="tree-most" method="get">
+                                <div class="orderby-wrapper row">
+                                    <div class="col-lg-6">
+                                        <?php echo Helper::renderSelectEmployee('name', $employee, app('request')->name, '', 'orderby form-search-select', 0); ?>
+                                    </div>
+                                    <div class="col-lg-6">
+                                        <select name="month" class="form-search-select" id="thang">
+                                            <option value="">--Chọn tháng--</option>
+                                            @for ($i = 1; $i <= 12; $i++)
+                                                <option value="{{ $i }}"
+                                                    @if (app('request')->month == $i) selected="selected" @endif>
+                                                    {{ $i }}
+                                                </option>
+                                            @endfor
+                                        </select>
+                                    </div>
+                                    <div class="col-lg-6">
+                                        <select name="year" class="form-search-select" id="year">
+                                            <option value="">--Chọn năm--</option>
+                                            @for ($i = -2; $i <= 2; $i++)
+                                                <option value="{{ Carbon::now()->year + $i }}"
+                                                    @if (Carbon::now()->year + $i == app('request')->year) selected="selected" @endif>
+                                                    {{ Carbon::now()->year + $i }}
+                                                </option>
+                                            @endfor
+                                        </select>
+                                    </div>
+                                    <div class="col-lg-6 form-search-btn">
+                                        <button class="btn-primary btn-search ml-2" id="submit"><i
+                                                class="fas fa-search"></i>
+                                            Tìm kiếm
+                                        </button>
+                                        <a class="btn-secondary btn-reset ml-2" href="{{ route('timekeep.index') }}"
+                                            id="reset">
+                                            <i class="fas fa-sync-alt"></i>
+                                            Reset
+                                        </a>
+                                    </div>
+                                </div>
+                            </form>
                         </div>
-                    </form>
+                    </div>
+                    <div class="col-lg-6 col-md-6 list-add">
+                        <a class="dt-button buttons-copy btn list-add-btn btn-html5 btn-sm btn-primary"
+                            href="{{ route('timekeep.create') }}" title="Thêm mới">
+                            <i class="fas fa-plus"></i>
+                        </a>
+                    </div>
                 </div>
-                <a class="dt-button buttons-copy btn btn-html5 btn-sm btn-primary" href="{{ route('timekeep.create') }}"
-                    title="Thêm mới">
-                    <i class="fas fa-plus"></i>
-                </a>
+
+
             </div>
             <div class="col-xs-6 col-sm-6 col-md-6 col-lg-6" style="padding: 0px 20px">
                 @if (request()->input())
@@ -142,8 +152,8 @@
                                 </td>
 
                                 <td style="text-align: center">
-                                    <a class="dt-button buttons-copy btn btn-html5 btn-sm btn-primary" title="Sửa" style="width: 40px; height: 32px;"
-                                        href="{{ route('timekeep.edit', $tk->id) }}">
+                                    <a class="dt-button buttons-copy btn btn-html5 btn-sm btn-primary" title="Sửa"
+                                        style="width: 40px; height: 32px;" href="{{ route('timekeep.edit', $tk->id) }}">
                                         <i class="fas fa-edit " style="font-size: 14px"></i>
                                     </a>
                                     <form action="{{ route('timekeep.destroy', $tk->id) }}" method="post">
@@ -151,7 +161,7 @@
                                         @method("DELETE")
                                         <button
                                             class="dt-button buttons-copy btn btn-html5 btn-sm btn-primary submit_delete"
-                                            title="Xóa"  style="margin-top: 5px;width: 40px; height: 32px;" type="submit">
+                                            title="Xóa" style="margin-top: 5px;width: 40px; height: 32px;" type="submit">
                                             <i class="fas fa-trash-alt text-danger"></i>
                                         </button>
                                     </form>
@@ -161,7 +171,7 @@
                         @endforeach
                     </tbody>
                 </table>
-                {{$timekeeps->links()}}
+                {{ $timekeeps->links() }}
             </div>
         </div>
         <!-- END Dynamic Table Full -->

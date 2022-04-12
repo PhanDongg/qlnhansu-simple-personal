@@ -69,11 +69,14 @@ class CategoryController extends Controller
      */
     public function show($id)
     {
-        //
+
         $user = Auth::user();
         if(!$user->isAdmin() && !$user->isAccountant()){
             return view('errors.403');
         }
+
+        $category = Category::findOrFail($id);
+        return response()->json(['data' => $category]);
     }
 
     /**

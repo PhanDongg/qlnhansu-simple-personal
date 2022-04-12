@@ -5120,6 +5120,10 @@ a.close.disabled {
     max-width: 500px;
     margin: 1.75rem auto;
   }
+  .modal-dialog.nomal {
+      max-width: 1000px !important;
+
+  }
 
   .modal-dialog-scrollable {
     max-height: calc(100% - 3.5rem);
@@ -12727,7 +12731,7 @@ a.badge-secondary:focus, a.badge-secondary.focus {
 #page-container.main-content-narrow > #page-header .content,
 #page-container.main-content-narrow > #main-container .content,
 #page-container.main-content-narrow > #page-footer .content {
-    width: 92%;
+    width: 100%;
   }
 }
 #page-container.main-content-boxed > #page-header .content-header,
@@ -12866,10 +12870,10 @@ a.badge-secondary:focus, a.badge-secondary.focus {
 }
 
 .block-header {
-  display: flex;
+  /* display: flex;
   flex-direction: row;
   justify-content: space-between;
-  align-items: center;
+  align-items: center; */
   padding: 0.625rem 1.25rem;
   transition: opacity 0.25s ease-out;
 }

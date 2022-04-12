@@ -45,37 +45,47 @@
     <div class="content">
         <!-- Dynamic Table Full -->
         <div class="block block-rounded" style="overflow-x: auto">
-            <div class="block-header" >
-                <div class="form-search">
-                    <form action="{{ route('diary.index') }}" class="tree-most" method="get">
-                        <div class="orderby-wrapper row">
-                            <div class="col-lg-6">
-                                <?php echo Helper::renderSelectEmployee('name', $employee, app('request')->name, '', 'orderby form-search-select', 0); ?>
-                            </div>
-                            <div class="col-lg-6">
-                                <input type="date" class="orderby form-search-input" id="name"
-                                    value="{{ old('applicable_date', request()->applicable_date) }}" name="applicable_date" title="Ngày áp dụng">
-                            </div>
-                            <div class="col-lg-6">
-                                <input type="date" class="orderby form-search-input" id="name"
-                                    value="{{ old('end_date', request()->end_date) }}" name="end_date" title="Ngày kết thúc">
-                            </div>
-                            <div class="col-lg-6 form-search-btn">
-                                <button class="btn-primary btn-search ml-2" id="submit"><i class="fas fa-search"></i>
-                                    Tìm kiếm
-                                </button>
-                                <a class="btn-secondary btn-reset ml-2" href="{{ route('diary.index') }}" id="reset">
-                                    <i class="fas fa-sync-alt"></i>
-                                    Reset
-                                </a>
-                            </div>
+            <div class="block-header">
+                <div class="row">
+                    <div class="col-lg-6 col-md-6">
+                        <div class="form-search">
+                            <form action="{{ route('diary.index') }}" class="tree-most" method="get">
+                                <div class="orderby-wrapper row">
+                                    <div class="col-lg-6">
+                                        <?php echo Helper::renderSelectEmployee('name', $employee, app('request')->name, '', 'orderby form-search-select', 0); ?>
+                                    </div>
+                                    <div class="col-lg-6">
+                                        <input type="date" class="orderby form-search-input" id="name"
+                                            value="{{ old('applicable_date', request()->applicable_date) }}"
+                                            name="applicable_date" title="Ngày áp dụng">
+                                    </div>
+                                    <div class="col-lg-6">
+                                        <input type="date" class="orderby form-search-input" id="name"
+                                            value="{{ old('end_date', request()->end_date) }}" name="end_date"
+                                            title="Ngày kết thúc">
+                                    </div>
+                                    <div class="col-lg-6 form-search-btn">
+                                        <button class="btn-primary btn-search ml-2" id="submit"><i
+                                                class="fas fa-search"></i>
+                                            Tìm kiếm
+                                        </button>
+                                        <a class="btn-secondary btn-reset ml-2" href="{{ route('diary.index') }}"
+                                            id="reset">
+                                            <i class="fas fa-sync-alt"></i>
+                                            Reset
+                                        </a>
+                                    </div>
+                                </div>
+                            </form>
                         </div>
-                    </form>
+                    </div>
+                    <div class="col-lg-6 col-md-6 list-add">
+                        <a class="dt-button buttons-copy btn list-add-btn btn-html5 btn-sm btn-primary"
+                            href="{{ route('diary.create') }}" title="Thêm mới">
+                            <i class="fas fa-plus"></i>
+                        </a>
+                    </div>
                 </div>
-                <a class="dt-button buttons-copy btn btn-html5 btn-sm btn-primary" href="{{ route('diary.create') }}"
-                    title="Thêm mới">
-                    <i class="fas fa-plus"></i>
-                </a>
             </div>
             <div class="block-content block-content-full">
                 <!-- DataTables init on table by adding .js-dataTable-full class, functionality is initialized in js/pages/tables_datatables.js -->
