@@ -64,7 +64,7 @@
                         var status = response.data.status;
                         //đưa dữ liệu controller gửi về điền vào input trong form edit.
                         $('#edit-name-category').val( response.data.name);
-                        $('#form-update').attr('data-url', '{{ asset('admin/category') }}/'+response.data.id)
+                        $('#form-update').attr('data-url', '{{ asset('/admin/category') }}/'+response.data.id)
                         console.log(status);
 
                     },

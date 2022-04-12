@@ -123,7 +123,7 @@
                         $('.edit_end_date').val(response.data.end_date);
                         $('.edit_note').val(response.data.note);
                         $('.edit_status').prop('checked', status);
-                        $('#form-update').attr('data-url', '{{ asset('admin/holiday') }}/'+response.data.id)
+                        $('#form-update').attr('data-url', '{{ asset('/admin/holiday') }}/'+response.data.id)
                         console.log(status);
 
                     },
