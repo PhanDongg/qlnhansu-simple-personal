@@ -9,6 +9,9 @@ class Category extends Model
 {
     use HasFactory;
 
+    public function holiday() {
+        return $this->hasMany('App\Models\Holiday', 'category_id', 'id');
+    }
     protected $fillable = [
         'id',
         'name',

@@ -57,22 +57,32 @@ class HolidayController extends Controller {
             'end_date.after_or_equal' => 'Ngày kết thúc không hợp lệ',
         ]);
 
-        $applicable_date = strtotime($request->applicable_date);
-        $end_date = strtotime($request->end_date);
-        $diff = round($end_date - $applicable_date) / 86400;
-        $number_day = $diff + 1;
-        $data = $request->all();
-        $data['number_day'] = $number_day;
-        $data['status'] = isset($data['status']) ? $data['status'] : 0;
-        try {
-            $category = Holiday::create($data);
-            if ($category) {
-                return response()->json('Tạo mới thành công');
-            } else {
-                return response()->json('Tạo mới thất bại');
+        $check = Holiday::where('category_id', '=', $request->category_id)
+        ->orWhere([ ['applicable_date', '<=', $request->applicable_date], ['end_date', '>=', $request->applicable_date] ])
+        ->orWhere([ ['applicable_date', '<=', $request->end_date], ['end_date', '>=', $request->end_date] ])
+        ->whereYear('applicable_date', '=', $request->applicable_date)->get();
+
+        if(count($check)) {
+            return response()->json(['error' => 'Lịch nghỉ lễ đã tồn tại trong năm này!']);
+        }
+        else {
+            $applicable_date = strtotime($request->applicable_date);
+            $end_date = strtotime($request->end_date);
+            $diff = round($end_date - $applicable_date) / 86400;
+            $number_day = $diff + 1;
+            $data = $request->all();
+            $data['number_day'] = $number_day;
+            $data['status'] = isset($data['status']) ? $data['status'] : 0;
+            try {
+                $category = Holiday::create($data);
+                if ($category) {
+                    return response()->json(['success' => 'Tạo mới thành công']);
+                } else {
+                    return response()->json(['error' => 'Tạo mới thất bại']);
+                }
+            } catch (Exception $e) {
+                throw $e;
             }
-        } catch (Exception $e) {
-            throw $e;
         }
     }
 
@@ -125,22 +135,33 @@ class HolidayController extends Controller {
             'end_date.after_or_equal' => 'Ngày kết thúc không hợp lệ',
         ]);
 
-        $applicable_date = strtotime($request->applicable_date);
-        $end_date = strtotime($request->end_date);
-        $diff = round($end_date - $applicable_date) / 86400;
-        $number_day = $diff + 1;
-        $data = $request->all();
-        $data['number_day'] = $number_day;
-        $data['status'] = isset($data['status']) ? $data['status'] : 0;
-        try {
-            $category = Holiday::find($id)->update($data);
-            if ($category) {
-                return response()->json('Cập nhật thành công');
-            } else {
-                return response()->json('Cập nhật thất bại');
+        $check = Holiday::where( [ ['id', '!=', $id],['category_id', '=', $request->category_id]])
+        ->orWhere([ ['id', '!=', $id], ['applicable_date', '<=', $request->applicable_date], ['end_date', '>=', $request->applicable_date] ])
+        ->orWhere([ ['id', '!=', $id], ['applicable_date', '<=', $request->end_date], ['end_date', '>=', $request->end_date] ])
+        ->whereYear('applicable_date', '=', $request->applicable_date)
+        ->get();
+
+        if(count($check)){
+            return response()->json(['error' => 'Lịch nghỉ lễ đã tồn tại trong năm này!']);
+        }
+        else {
+            $applicable_date = strtotime($request->applicable_date);
+            $end_date = strtotime($request->end_date);
+            $diff = round($end_date - $applicable_date) / 86400;
+            $number_day = $diff + 1;
+            $data = $request->all();
+            $data['number_day'] = $number_day;
+            $data['status'] = isset($data['status']) ? $data['status'] : 0;
+            try {
+                $category = Holiday::find($id)->update($data);
+                if ($category) {
+                    return response()->json(['success' => 'Cập nhật thành công']);
+                } else {
+                    return response()->json(['error' => 'Cập nhật thất bại']);
+                }
+            } catch (Exception $e) {
+                throw $e;
             }
-        } catch (Exception $e) {
-            throw $e;
         }
     }
 

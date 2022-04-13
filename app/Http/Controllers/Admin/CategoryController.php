@@ -52,12 +52,19 @@ class CategoryController extends Controller
             return view('errors.403');
         }
 
-        $category = Category::create($request->all());
-        if($category) {
-            return response()->json( 'Tạo mới thành công');
+        $check = Category::where([ ['name', '=', $request->name]])->get();
+
+        if(count($check)) {
+            return  response()->json( ['error' => 'Danh mục đã tồn tại']);
         }
         else {
-            return response()->json( 'Tạo mới thất bại');
+            $category = Category::create($request->all());
+            if($category) {
+                return response()->json( ['success' =>'Tạo mới thành công']);
+            }
+            else {
+                return response()->json( ['error' => 'Tạo mới thất bại']);
+            }
         }
     }
 
@@ -107,12 +114,20 @@ class CategoryController extends Controller
         if(!$user->isAdmin() && !$user->isAccountant()){
             return view('errors.403');
         }
-        $category = Category::find($id)->update($request->all());
-        if($category) {
-            return response()->json( 'Cập nhật thành công');
+        $check = Category::where('name', '=', $request->name)
+        ->where('id', '!=', $id)->get();
+
+        if(count($check)) {
+            return response()->json( ['error'=> 'Danh mục đã tồn tại!']);
         }
         else {
-            return response()->json('Cập nhật thất bại');
+            $category = Category::find($id)->update($request->all());
+            if($category) {
+                return response()->json( ['success' => 'Cập nhật thành công']);
+            }
+            else {
+                return response()->json(['error' => 'Cập nhật thất bại']);
+            }
         }
     }
 
@@ -129,14 +144,18 @@ class CategoryController extends Controller
             return view('errors.403');
         }
 
-
-         $delete =    Category::find($id)->delete($id);
-         if($delete) {
-            return redirect()->back()->with('success', 'Xóa thành công');
+        $check = Category::find($id)->holiday()->get();
+        if(count($check)) {
+            return redirect()->back()->with('error', 'Xóa thất bại. Danh mục đang được sử dụng!');
         }
         else {
-            return redirect()->back()->with('error', 'Xóa thất bại');
-
+            $delete =    Category::find($id)->delete($id);
+            if($delete) {
+               return redirect()->back()->with('success', 'Xóa thành công');
+           }
+           else {
+               return redirect()->back()->with('error', 'Xóa thất bại');
+           }
         }
     }
 }

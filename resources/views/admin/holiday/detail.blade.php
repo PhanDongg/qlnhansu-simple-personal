@@ -46,25 +46,23 @@
                     <div class="holiday-detail-box m-t-30">
                         <div class="holiday-detail-header">
                             <div class="header-left">
-                                <strong>Lí do nghỉ</strong>
+                                <strong>Ghi chú</strong>
                             </div>
                             <div class="header-right">
-                                <strong>Ghi chú</strong>
+                                <strong></strong>
                             </div>
                         </div>
                         <div class="holiday-detail-main">
                             <div class="detail-left">
                                 <div  class="detail-text">
-                                    <p class="detail-category">
+                                    <p class="detail-note">
 
                                     </p>
                                 </div>
                             </div>
                             <div class="detail-right">
                                 <div>
-                                    <p class="detail-note">
 
-                                    </p>
                                 </div>
                             </div>
                         </div>
@@ -72,7 +70,7 @@
                 </div>
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-secondary ">Trở lại</button>
+
                 <button type="button" class="btn bg-danger text-light" data-bs-dismiss="modal">Đóng</button>
             </div>
         </div>

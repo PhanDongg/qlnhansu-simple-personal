@@ -63,7 +63,6 @@ Route::group(['prefix' => 'admin'], function () {
         Route::resource('holiday', HolidayController::class);
 
         Route::resource('category', CategoryController::class);
-        Route::get('store-category', [CategoryController::class, 'store'])->name('category.store');
 
         Route::resource('diary', DiaryController::class);
         Route::get('diary-create-employee', [DiaryController::class, 'getEmployee'])->name('diary.employee');
