@@ -96,6 +96,7 @@ Route::group(['prefix' => 'admin'], function () {
         Route::resource('customer', CustomerController::class);
         Route::group(['prefix' => 'customer'], function (): void {
             Route::post('/search', [CustomerController::class, 'searchAjax'])->name('customerSearchAjax');
+            Route::post('/drop', [CustomerController::class, 'dropAjax'])->name('customerDropAjax');
         });
 
         Route::resource('debt', DebtController::class);

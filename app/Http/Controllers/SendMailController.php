@@ -83,7 +83,7 @@ class SendMailController extends Controller
             return Redirect()->back()->with('sent', 'Gửi mail thành công');
         } catch (\Exception $e) {
             throw $e;
-            return Redirect()->back()->with('error', 'Email sent fail');
+            // return Redirect()->back()->with('error', 'Email sent fail');
         }
 
     }
