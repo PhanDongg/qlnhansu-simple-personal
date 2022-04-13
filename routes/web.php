@@ -167,6 +167,8 @@ Route::group(['middleware' => 'employee'], function() {
             return view('system.403');
         }
     });
+
+    Route::get('view-holiday', [StaffController::class, 'viewHoliday'])->name('view.holiday');
 });
 
 Auth::routes();

@@ -1,0 +1,124 @@
+@extends('system.backend')
+@section('css_before')
+    <link rel="stylesheet" href="{{ asset('assets/css/styles.css') }}">;
+    <link rel="stylesheet" href="{{ asset('assets/css/responsive.css') }}">;
+@endsection
+@section('js_after')
+
+@endsection
+
+@section('content')
+    <?php
+
+    use Carbon\Carbon;
+    use App\Helpers\Helper;
+    ?>
+    @include('sweetalert::alert')
+    <!-- Hero -->
+    <div class="bg-body-light">
+        <div class="content content-full">
+            <div class="d-flex flex-column flex-sm-row justify-content-sm-between align-items-sm-center">
+                <h1 class="flex-sm-fill h3 my-2">
+                    Quản lý lịch nghỉ lễ
+                </h1>
+            </div>
+        </div>
+    </div>
+    <!-- END Hero -->
+
+    <!-- Page Content -->
+    <div class="content">
+        <!-- Dynamic Table Full -->
+        <div class="block block-rounded" style="overflow-x: auto">
+            <div class="block-header">
+                <div class="row">
+                    <div class="col-lg-6 col-md-6">
+                        <div class="form-search">
+                            <form action="{{ route('view.holiday') }}" class="tree-most" method="get">
+                                <div class="orderby-wrapper row">
+                                    <div class="col-lg-6">
+                                        <select name="year" id="year" class="form-search-select">
+                                            <option value="">--Chọn năm-- </option>
+                                            @for ($i = -2; $i <= 2; $i++)
+                                                <option value="{{ Carbon::now()->year + $i }}"
+                                                    @if (Carbon::now()->year + $i == app('request')->year) selected="selected" @endif>
+                                                    {{ Carbon::now()->year + $i }}
+                                                </option>
+                                            @endfor
+                                        </select>
+                                    </div>
+                                    <div class="col-lg-6 form-search-btn">
+                                        <button class="btn-primary btn-search ml-2" id="submit"><i
+                                                class="fas fa-search"></i>
+                                            Tìm kiếm
+                                        </button>
+                                        <a class="btn-secondary btn-reset ml-2" href="{{ route('view.holiday') }}"
+                                            id="reset">
+                                            <i class="fas fa-sync-alt"></i>
+                                            Reset
+                                        </a>
+                                    </div>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+            <div class="block-content block-content-full">
+                <!-- DataTables init on table by adding .js-dataTable-full class, functionality is initialized in js/pages/tables_datatables.js -->
+                <table class="table table-bordered table-striped table-vcenter ">
+                    <thead>
+                        <tr>
+                            {{-- <th class="text-center">Id</th> --}}
+                            <th class="d-none d-sm-table-cell" style="text-align: center">Tên danh mục</th>
+                            <th style="text-align: center">Số ngày</th>
+                            <th style="text-align: center">Ngày áp dụng</th>
+                            <th style="text-align: center">Ngày kết thúc</th>
+                            <th style="text-align: center">Thứ</th>
+                            <th style="text-align: center">Trạng thái</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach ($holidays as $hol)
+                            <tr key="{{ $hol->id }}">
+                                <td class="" style="text-align: center">
+                                    {{ $hol->category->name }}
+                                </td>
+                                <td style="text-align: center">
+                                    <em class="bg-success" style="padding: 2px 16px; border-radius: 4px">
+                                        {{ $hol->number_day }}
+                                    </em>
+                                </td>
+                                <td style="text-align: center">
+                                    {{ date('d/m/Y', strtotime($hol->applicable_date)) }}
+
+                                </td>
+                                <td style="text-align: center">
+                                    {{ date('d/m/Y', strtotime($hol->end_date)) }}
+                                </td>
+                                <td style="text-align: center">
+                                    {{ $hol->note }}
+                                </td>
+                                <td style="text-align: center">
+                                    <em
+                                        class="badge @if ($hol->status == 1) badge-info @else badge-danger @endif">
+                                        <?php
+                                        if ($hol->status == 1) {
+                                            echo 'Hiện';
+                                        } elseif ($hol->status == 0) {
+                                            echo 'Ẩn';
+                                        }
+                                        ?>
+                                    </em>
+                                </td>
+                            </tr>
+                        @endforeach
+                    </tbody>
+                </table>
+                {{-- {{ $diary->links() }} --}}
+            </div>
+        </div>
+    </div>
+    <!-- END Page Content -->
+@endsection
