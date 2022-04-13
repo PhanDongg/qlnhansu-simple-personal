@@ -40,6 +40,15 @@ class Helper
         ];
         return self::renderSelect($name,$arrayStatus,$valueSelected,$validate,$tabIndex,$class);
     }
+    public static function renderSelectPayment($name, $valueSelected, $validate, $class, $tabIndex = 0)
+    {
+        $arrayStatus = [
+            ['value' => '', 'title' => '----'],
+            ['value' => '0', 'title' => 'Chưa hoàn thành'],
+            ['value' => '1', 'title' => 'Đã hoàn thành']
+        ];
+        return self::renderSelect($name, $arrayStatus, $valueSelected, $validate, $tabIndex, $class);
+    }
 
     /**
      * Render select status employee
