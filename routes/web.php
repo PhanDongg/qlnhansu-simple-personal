@@ -74,6 +74,7 @@ Route::group(['prefix' => 'admin'], function () {
         Route::get('get-number', [SalaryController::class, 'getNumber'])->name('getNumber');
         Route::get('change-status', [SalaryController::class, 'changeStatus'])->name('change.status');
         Route::get('check-all-articles', [SalaryController::class, 'checkArticles'])->name('checkArticles');
+        Route::get('check-delete', [SalaryController::class, 'deleteAll'])->name('checkDelete');
 
         Route::resource('user', UserController::class);
         Route::resource('timekeep', TimekeepController::class);
