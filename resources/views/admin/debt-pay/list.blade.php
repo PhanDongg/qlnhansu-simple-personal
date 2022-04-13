@@ -172,13 +172,13 @@
                         })
                     </script>
                 @endif
-                @if (Session::has('not_exist'))
+                @if (Session::has('paid'))
                     <script>
                         Swal.fire({
                         icon: 'info',
                         title: 'Done!',
                         text: 'Các khoản nợ đã được thanh toán.',
-                        footer: '<a href="{{route()}}">Xem chi tiết</a>'
+                        footer: '<a href="#">Xem chi tiết</a>'
                         })
                     </script>
                 @endif

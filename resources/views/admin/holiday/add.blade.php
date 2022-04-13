@@ -1,8 +1,10 @@
    <!-- Modal create category -->
    <div class="modal fade" id="add-holiday" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
+       
        <div class="modal-dialog nomal">
            <div class="modal-content">
                <form action="" data-url="{{ route('holiday.store') }}" id="form-add" method="post" role="form">
+                   @csrf
                    <div class="modal-header">
                        <h5 class="modal-title" id="exampleModalLabel">Thêm ngày</h5>
                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close">
@@ -57,8 +59,8 @@
                                        <div class="form-group">
                                            <label>Trạng thái mới</label>
                                            <div class="custom-control custom-switch custom-control-lg mb-2">
-                                               <input type="checkbox" class="custom-control-input status"
-                                                   id="add-status" name="status" {{ old('status') ? 'checked' : '' }}>
+                                               <input type="checkbox" class="custom-control-input status" value="1"
+                                                   id="add-status" name="status" />
                                                <label class="custom-control-label" for="add-status"></label>
                                            </div>
                                        </div>

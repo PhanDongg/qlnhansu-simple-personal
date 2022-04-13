@@ -24,6 +24,7 @@ class DebtPaymentLogProductController extends Controller
 
     public function store(Request $request)
     {
+        // dd('ok');
         $total_payment = 0;
         $debtPayInfo = DebtPay::with(['debtPaymentLogProduct'])->where('id', $request->debt_pay_id)->first();
         // lấy các bản ghi của _pays có id được trỏ tới và tất cả các bản ghi trong bảng debt_payment_log_products có debt_pay_id đang được gọi
@@ -49,6 +50,7 @@ class DebtPaymentLogProductController extends Controller
             // lấy ra tất cả các khoản nợ của khác hàng phù hợp với các tiêu chí
             // trạng thái mở
             // chưa được đánh dấu là đã hoàn thành
+            // dd($records);
 
             if (count($records) > 0) {
                 // nếu tồn tại các khoản nợ
@@ -105,8 +107,9 @@ class DebtPaymentLogProductController extends Controller
                 $debtPayInfo->total_share += $total_share; //Phải cộng dồn thì mới đúng
                 $debtPayInfo->save();
                 return Redirect()->back()->with('shared', 'Đã phân bổ vào công nợ khách hàng');
+                // return (1);
             } else {
-                return Redirect()->back()->with('not_exist', 'Không còn khoản nợ nào của khách hàng cần phân bổ');
+                return Redirect()->back()->with('paid', 'Các khoản nợ đã được thanh toán');
             }
         } else {
             return Redirect()->back()->with('shared_not', 'Số tiền đã được phân bổ hết vào công nợ');

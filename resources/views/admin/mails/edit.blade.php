@@ -111,10 +111,10 @@
                         <div class="form-group">
                             <label> Đối tượng gửi </label>
                             <div class="custom-control custom-switch custom-control-lg mb-2">
-                                <select name="customer_id" tabindex="5" class="form-control" id="">
-                                    <option @if($mail->recipients == 0) selected @endif value="0">Tất cả</option>
-                                    <option @if($mail->recipients == 1) selected @endif value="1">Trong nước</option>
-                                    <option @if($mail->recipients == 2) selected @endif value="2">Quốc tế</option>
+                                <select name="recipients" tabindex="5" class="form-control" id="">
+                                    <option @if($mail->recipients == 2) selected @endif value="2">Tất cả</option>
+                                    <option @if($mail->recipients == 0) selected @endif value="0">Trong nước</option>
+                                    <option @if($mail->recipients == 1) selected @endif value="1">Quốc tế</option>
                                 </select>
                             </div>
                         </div>

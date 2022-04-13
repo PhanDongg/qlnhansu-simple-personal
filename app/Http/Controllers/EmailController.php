@@ -64,6 +64,7 @@ class EmailController extends Controller
         $data = $request->all();
         $data['content'] = isset($data['editordata']) ? $data['editordata'] : '';
         unset($data['editordata']);
+        // dd($request->recipients);
         $mail = Email::find($id)->update($data);
         if ($mail) {
             return Redirect()->back()->with('success', 'Cập nhật thành công');
