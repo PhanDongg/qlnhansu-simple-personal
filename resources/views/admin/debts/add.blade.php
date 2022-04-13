@@ -86,7 +86,7 @@
                             <div class="form-group">
                                 <label for="example-text-input">Tên mặt hàng <span class="text-danger">*</span></label>
                                 <input type="text" class="form-control @error('product_name') is-invalid @enderror"
-                                    id="example-text-input" name="product_name" placeholder="Nhập tên mặt hàng"
+                                    id="example-text-input" required name="product_name" placeholder="Nhập tên mặt hàng"
                                     value="{{ old('product_name') }}">
                                 @error('product_name')
                                     <span class="invalid-feedback">
@@ -98,7 +98,7 @@
                             <div class="form-group">
                                 <label for="example-text-input">Tổng tiền (VNĐ)<span class="text-danger">*</span></label>
                                 <input type="text" class="form-control @error('total_price') is-invalid @enderror"
-                                    id="total-price" name="total_price" placeholder="Nhập tổng số tiền"
+                                    id="total-price" required name="total_price" placeholder="Nhập tổng số tiền"
                                     value="{{ old('total_price') }}">
                                 @error('total_price')
                                     <span class="invalid-feedback">
@@ -116,7 +116,7 @@
                                 <label for="example-text-input">Ngày mua<span class="text-danger">*</span></label>
                                 <input type="date" class="form-control @error('start_date') is-invalid @enderror"
                                     id="example-text-input" name="start_date" placeholder="Skype"
-                                    value="{{ old('') }}">
+                                    value="{{ old('start_date') }}">
                                     @error('start_date')
                                     <span class="invalid-feedback">
                                         <strong>{{ $message }}</strong>
@@ -128,7 +128,7 @@
                                 <label for="example-text-input">Ngày kết thúc<span class="text-danger">*</span></label>
                                 <input type="date" class="form-control @error('end_date') is-invalid @enderror"
                                     id="example-text-input" name="end_date" placeholder="Skype"
-                                    value="{{ old('') }}">
+                                    value="{{ old('end_date') }}">
                                     @error('end_date')
                                     <span class="invalid-feedback">
                                         <strong>{{ $message }}</strong>
