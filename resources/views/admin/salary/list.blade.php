@@ -72,8 +72,6 @@
                         $('#success').html(data);
                     }
                 })
-
-
             })
 
             // checkbox all email
@@ -97,6 +95,39 @@
 
                 // console.log($('input[name="options[]"]:checked').length);
                 console.log(allids);
+            })
+
+            // checkbox all delete
+            $('#checkboxDelete').click(function(event) {
+                event.preventDefault();
+                swal({
+                        title: `Bạn có chắc chắn muốn xóa bản ghi?`,
+                        text: "Nếu bạn xóa, nó sẽ biến mất.",
+                        icon: "warning",
+                        buttons: true,
+                        dangerMode: true,
+                    })
+                    .then((willDelete) => {
+                        if (willDelete) {
+                            var allids = [];
+                            $('input[name="options[]"]:checked').each(function() {
+                                allids.push($(this).val());
+                            })
+
+                            console.log(allids);
+                            $.ajax({
+                                type: "GET",
+                                url: "{{ route('checkDelete') }}",
+                                data: {
+                                    options: allids,
+                                },
+                                success: function(response) {
+                                    location.reload(alert(response));
+                                }
+                            })
+                        }
+                    });
+
             })
 
             // toggle button change
@@ -216,6 +247,10 @@
                         </div>
                         <div class="col-lg-6 col-md-6 list-add">
                             <div class="form-feature">
+                                <a class="dt-button-left list-add-btn buttons-copy btn btn-html5 btn-sm btn-primary disabled btn-check-submit"
+                                    id="checkboxDelete" title="Xóa">
+                                    <i class="fas fa-trash-alt text-danger"></i>
+                                </a>
                                 <a class="dt-button-left list-add-btn buttons-copy btn btn-html5 btn-sm btn-primary disabled btn-check-submit"
                                     id="checkboxArticles" title="Duyệt">
                                     <i class="fas fa-check"></i>

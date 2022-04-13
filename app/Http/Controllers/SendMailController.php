@@ -17,7 +17,7 @@ class SendMailController extends Controller {
     public function sendAndSave(Request $request) {
         // dd(env('EMAIL_SENDER', 'fgct.test@gmail.com'));
         if ($request->recipients == 1 || $request->recipients == 0) {
-            $customers = Customer::where('potential', $request->recipients)->get();
+            $customers = Customer::where('file', $request->recipients)->get();
         } else if ($request->recipients == 2) {
             $customers = Customer::all();
         }
@@ -48,7 +48,7 @@ class SendMailController extends Controller {
         // đối tượng khách hàng là quốc tê
         if ($email->recipients == 1 || $email->recipients == 0) {
             //Quốc tế hoặc trong nước
-            $customers = Customer::where('potential', $email->recipients)->get();
+            $customers = Customer::where('file', $email->recipients)->get();
         } else {
             //Tất cả
             $customers = Customer::all();

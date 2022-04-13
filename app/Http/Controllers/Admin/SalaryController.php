@@ -474,4 +474,19 @@ class SalaryController extends Controller {
         }
     }
 
+    public function deleteAll(Request $request) {
+
+        $ids = $request->options;
+
+        $salary = Salary::find($ids);
+        try {
+            foreach ($salary as $sa) {
+                  $sa->delete();
+            }
+            return response()->json("Xóa thành công lương của một nhóm nhân viên được chọn");
+        } catch (\Exception $e) {
+            throw $e;
+        }
+    }
+
 }

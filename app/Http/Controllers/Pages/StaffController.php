@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Pages;
 use App\Http\Controllers\Controller;
 use App\Models\Diary;
 use App\Models\Employee;
+use App\Models\Holiday;
 use App\Models\Salary;
 use Carbon\Carbon;
 use Illuminate\Http\Request;
@@ -168,5 +169,14 @@ class StaffController extends Controller
             return view('errors.error', compact('title', 'desc'));
         }
 
+    }
+
+    // xem danh sách nghỉ lễ
+    public function viewHoliday(Request $request) {
+        $current = Carbon::now();
+        $builder = Holiday::filterWhereYear('applicable_date', '=', $request->year);
+
+        $holidays = $builder->get();
+        return view('system.view-holiday', compact('holidays'));
     }
 }
