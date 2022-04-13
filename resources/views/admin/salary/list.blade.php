@@ -145,6 +145,7 @@
     <!-- Hero -->
     <?php
     use Carbon\Carbon;
+    use App\Helpers\Helper;
     ?>
     @include('sweetalert::alert')
     <div class="bg-body-light">
@@ -197,8 +198,10 @@
                                                 @endfor
                                             </select>
                                         </div>
+                                        <div class="col-lg-6">
+                                            <?php echo Helper::renderStatusSalary('status', app('request')->status, '', 'orderby form-search-select', 0); ?>
+                                        </div>
                                         <div class="col-lg-6 form-search-btn">
-
                                             <button class="btn-primary btn-search ml-2" id="submit">
                                                 <i class="fas fa-search"></i> Tìm kiếm
                                             </button>

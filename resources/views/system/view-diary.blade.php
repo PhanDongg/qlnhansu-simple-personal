@@ -36,64 +36,65 @@
         <!-- Dynamic Table Full -->
         <div class="block block-rounded" style="overflow-x: auto">
             <div class="block-header">
-                <div class="">
-                    <form action="{{ route('view.diary') }}" class="tree-most" method="get">
-                        <div class="orderby-wrapper row">
-                            <div class="col-lg-6">
-                                <select name="month" class="form-search-select" id="month">
-                                    <option value="">--Chọn tháng--</option>
-                                    @for ($i = 1; $i <= 12; $i++)
-                                        <option value="{{ $i }}"
-                                            @if (app('request')->month == $i) selected="selected" @endif>
-                                            {{ $i }}
-                                        </option>
-                                    @endfor
-                                </select>
-                            </div>
-                            <div class="col-lg-6">
-                                <select name="year" class="form-search-select" id="year">
-                                    <option value="">--Chọn năm--</option>
-                                    @for ($i = -2; $i <= 2; $i++)
-                                        <option value="{{ Carbon::now()->year + $i }}"
-                                            @if (Carbon::now()->year + $i == app('request')->year) selected="selected" @endif>
-                                            {{ Carbon::now()->year + $i }}
-                                        </option>
-                                    @endfor
-                                </select>
-                            </div>
-                            <div class="col-lg-6 form-search-btn">
-                                <button class="btn-primary btn-search " id="submit">
-                                    <i class="fas fa-search"></i> Tìm kiếm
-                                </button>
-                                <a class="btn-secondary btn-reset ml-2" href="{{ route('view.diary') }}">
-                                    <i class="fas fa-sync-alt"></i>
-                                    Đặt lại
-                                </a>
-                            </div>
+                <div class="row">
+                    <div class="col-lg-6 col-md-6">
+                        <div class="">
+                            <form action="{{ route('view.diary') }}" class="tree-most" method="get">
+                                <div class="orderby-wrapper row">
+                                    <div class="col-lg-6">
+                                        <select name="month" class="form-search-select" id="month">
+                                            <option value="">--Chọn tháng--</option>
+                                            @for ($i = 1; $i <= 12; $i++)
+                                                <option value="{{ $i }}"
+                                                    @if (app('request')->month == $i) selected="selected" @endif>
+                                                    {{ $i }}
+                                                </option>
+                                            @endfor
+                                        </select>
+                                    </div>
+                                    <div class="col-lg-6">
+                                        <select name="year" class="form-search-select" id="year">
+                                            <option value="">--Chọn năm--</option>
+                                            @for ($i = -2; $i <= 2; $i++)
+                                                <option value="{{ Carbon::now()->year + $i }}"
+                                                    @if (Carbon::now()->year + $i == app('request')->year) selected="selected" @endif>
+                                                    {{ Carbon::now()->year + $i }}
+                                                </option>
+                                            @endfor
+                                        </select>
+                                    </div>
+                                    <div class="col-lg-6 form-search-btn">
+                                        <button class="btn-primary btn-search " id="submit">
+                                            <i class="fas fa-search"></i> Tìm kiếm
+                                        </button>
+                                        <a class="btn-secondary btn-reset ml-2" href="{{ route('view.diary') }}">
+                                            <i class="fas fa-sync-alt"></i>
+                                            Đặt lại
+                                        </a>
+                                    </div>
+                                </div>
+                            </form>
                         </div>
-                    </form>
+                    </div>
                 </div>
             </div>
             <div class="row system-diary-list" style="padding: 10px 0px">
+                <div class="text-warning system-header-title">Tổng hợp nghỉ năm
+                    [{{ $break_year }}]</div>
                 <div class="col-xs-3 col-sm-3 col-md-3 col-lg-3 system-diary-item">
-                    <div class="system-diary-title"></div>
                     <h3 style="color: blue; font-size: 15px !important;"> Tổng số ngày được nghỉ phép: ({{ $offDay }})
                     </h3>
                 </div>
                 <div class="col-xs-3 col-sm-3 col-md-3 col-lg-3 system-diary-item ">
-                    <div class="text-warning system-diary-title" >Tổng hợp nghỉ năm
-                        [{{ $break_year }}]</div>
                     <h3 style="color: blue; font-size: 15px !important;"> Tổng số ngày nghỉ thường:
                         ({{ $countDay }})</h3>
                 </div>
-                <div class="col-xs-3 col-sm-3 col-md-3 col-lg-3 system-diary-item" >
-                    <div class="system-diary-title"></div>
+                <div class="col-xs-3 col-sm-3 col-md-3 col-lg-3 system-diary-item">
                     <h3 style="color: blue; font-size: 15px !important;"> Tổng số ngày nghỉ thai sản:
                         ({{ $countMaternity }})</h3>
 
                 </div>
-                <div class="col-xs-3 col-sm-3 col-md-3 col-lg-3 system-diary-item" >
-                    <div class="system-diary-title"></div>
+                <div class="col-xs-3 col-sm-3 col-md-3 col-lg-3 system-diary-item">
                     <h3 style="color: blue; font-size: 15px !important;"> Nghỉ vượt phép: ({{ $extraLeave }})</h3>
                 </div>
             </div>
