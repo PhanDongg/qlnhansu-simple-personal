@@ -18,7 +18,6 @@ class SendMailController extends Controller {
         // dd(env('EMAIL_SENDER', 'fgct.test@gmail.com'));
         if ($request->recipients == 1 || $request->recipients == 0) {
             $customers = Customer::where('file', $request->recipients)->get();
-            dd($customers);
         } else if ($request->recipients == 2) {
             $customers = Customer::all();
         }
