@@ -35,17 +35,21 @@
                     });
         })
 
+        // add category
         $('#btn-submit-category').click(function () {
-            var name = $('.name').val();
+            var url = $("#form-add-category").attr('data-url');
 
             $.ajax({
-                type: "GET",
-                url: "{{ route('category.store') }}",
-                data: {
-                    name: name,
-                },
+                type: "post",
+                url: url,
+                data: $("#form-add-category").serialize(),
                 success: function (response) {
-                    location.reload(alert(response));
+                    if(response.error) {
+                        alert(response.error);
+                    }
+                    else {
+                        location.reload(alert(response.success));
+                    }
                 }
             })
         })
@@ -53,14 +57,18 @@
         // add holiday
         $('#btn-submit-holiday').click(function () {
             var url = $("#form-add").attr('data-url');
-            console.log('url', url);
+
             $.ajax({
                 type: "post",
                 url: url,
-                data: $("#form-add").serialize()
-                ,
+                data: $("#form-add").serialize(),
                 success: function (response) {
-                    location.reload(alert(response));
+                    if(response.error) {
+                        alert(response.error);
+                    }
+                    else {
+                        location.reload(alert(response.success));
+                    }
                 },
                 error: function (reject) {
                     var response = $.parseJSON(reject.responseText);
@@ -132,7 +140,12 @@
                 data: $('#form-update').serialize()
                 ,
                 success: function (response) {
-                    location.reload();
+                    if(response.error) {
+                       alert(response.error);
+                    }
+                    else {
+                        location.reload(alert(response.success));
+                    }
                 },
                 error: function (reject) {
                     var response = $.parseJSON(reject.responseText);
@@ -141,6 +154,14 @@
                     })
                 }
             })
+        })
+
+        // btn close reload
+        $('#btn-close-add').click(function() {
+            location.reload();
+        })
+        $('#btn-close-edit').click(function() {
+            location.reload();
         })
 
     });
@@ -221,7 +242,7 @@ use App\Helpers\Helper;
         <table class="table table-bordered table-striped table-vcenter ">
             <thead>
                 <tr>
-                    <th class="text-center">Id</th>
+                    {{-- <th class="text-center">Id</th> --}}
                     <th class="d-none d-sm-table-cell" style="text-align: center">Tên danh mục</th>
                     <th style="text-align: center">Số ngày</th>
                     <th style="text-align: center">Ngày áp dụng</th>
@@ -235,7 +256,7 @@ use App\Helpers\Helper;
             <tbody>
                 @foreach ($holidays as $hol)
                 <tr key="{{$hol->id}}">
-                    <td class="text-center">{{ $hol->id }}</td>
+                    {{-- <td class="text-center">{{ $hol->id }}</td> --}}
                     <td class="" style="text-align: center">
                         {{ $hol->category->name }}
                     </td>
@@ -255,7 +276,7 @@ use App\Helpers\Helper;
                         {{ $hol->note }}
                     </td>
                     <td style="text-align: center">
-                        <em class="badge @if($hol->status == 'true' ) badge-info @else badge-danger @endif">
+                        <em class="badge @if($hol->status == 1 ) badge-info @else badge-danger @endif">
                             <?php
                             if ($hol->status == 1) {
                                 echo 'Hiện';

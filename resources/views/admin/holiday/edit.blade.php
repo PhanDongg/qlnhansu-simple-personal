@@ -59,11 +59,10 @@
                                    <div class="col-lg-12">
                                        <div class="form-group">
                                            <label>Trạng thái</label>
-
                                            <div class="custom-control custom-switch custom-control-lg mb-2">
                                                <input type="checkbox" value="1"
                                                    class="custom-control-input edit_status update-status"
-                                                   id="edit-status" name="status" value="1"/>
+                                                   id="edit-status" name="status" />
                                                <label class="custom-control-label" for="edit-status"></label>
                                            </div>
                                        </div>
@@ -73,7 +72,7 @@
                        </div>
                    </div>
                    <div class="modal-footer">
-                       <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Đóng</button>
+                       <button type="button" class="btn btn-secondary" id="btn-close-edit" data-bs-dismiss="modal">Đóng</button>
                        <button type="button" class="btn btn-primary" id="update-form-holiday">Cập nhật</button>
                    </div>
                </form>

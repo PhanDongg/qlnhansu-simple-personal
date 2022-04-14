@@ -173,6 +173,12 @@
                                     <span class="nav-main-link-name">Nhật ký nghỉ</span>
                                 </a>
                             </li>
+                            <li class="nav-main-item open">
+                                <a class="nav-main-link" href="{{route('view.holiday')}}">
+                                    <i class="nav-main-link-icon fas fa-holly-berry"></i>
+                                    <span class="nav-main-link-name">Lịch nghỉ lễ</span>
+                                </a>
+                            </li>
                         </ul>
                     </div>
                     <!-- END Side Navigation -->

@@ -35,17 +35,20 @@
                     });
             })
 
-            $('#form-update').submit(function() {
-                var url = $(this).attr('data-url');
-
+            $('#submit-form-category').click(function() {
+                var url = $('#form-update').attr('action');
+                console.log(url);
                 $.ajax({
                     type: "PUT",
                     url: url,
-                    data: {
-                        name: $('.edit-name').val(),
-                    },
+                    data: $('#form-update').serialize(),
                     success: function(response) {
-                        location.reload(alert(response));
+                        if(response.error) {
+                           alert(response.error);
+                        }
+                        else {
+                            location.reload(alert(response.success));
+                        }
                     }
                 })
             })
@@ -63,10 +66,8 @@
                     success: function(response) {
                         var status = response.data.status;
                         //đưa dữ liệu controller gửi về điền vào input trong form edit.
-                        $('#edit-name-category').val( response.data.name);
-                        $('#form-update').attr('data-url', '{{ asset('/admin/category') }}/'+response.data.id)
-                        console.log(status);
-
+                        $('#edit-name').val( response.data.name);
+                        $('#form-update').attr('action', '{{ asset('admin/category') }}/' + response.data.id);
                     },
                     error: function(error) {
 
@@ -106,17 +107,16 @@
                 <table class="table table-bordered table-striped table-vcenter ">
                     <thead>
                         <tr>
-                            <th class="text-center">#</th>
-                            <th class="d-none d-sm-table-cell">Tên danh mục</th>
+                            {{-- <th class="text-center" width="100px">Id</th> --}}
+                            <th class="d-none d-sm-table-cell" style="text-align: center">Tên danh mục</th>
                             <th style="text-align: center" width="100px">Lựa chọn</th>
                         </tr>
                     </thead>
                     <tbody>
                         @foreach ($category as $cate)
                             <tr >
-                                {{-- <td class="text-center">{{ $cate->id }}</td> --}}
-                                <td>{{ $cate->id }}</td>
-                                <td class="">
+                                {{-- <td style="text-align: center">{{ $cate->id }}</td> --}}
+                                <td class=""  style="text-align: center">
                                     <em class="text-muted">{{ $cate->name }}</em>
                                 </td>
 
@@ -124,7 +124,7 @@
                                     <button type="button"
                                         class="dt-button edit-category buttons-copy btn btn-html5 btn-sm btn-primary btn-edit"
                                         data-bs-toggle="modal" data-bs-target="#edit-category" title="Sửa"
-                                        data-url="{{route('category.update', $cate->id)}}">
+                                        data-url="{{route('category.show', $cate->id)}}">
                                         <i class="fas fa-edit " style="font-size: 14px"></i>
                                     </button>
 

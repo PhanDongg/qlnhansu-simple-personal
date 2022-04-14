@@ -151,6 +151,12 @@
                                         <?php echo \App\Helpers\Helper::renderSelectStatus('status',app('request')->status,'','orderby form-control',0);?>
                                     </div>
                                 </div>
+                                <div class="col-xs-4 col-sm-4 col-md-4 col-lg-4 mb-2">
+                                    <div class="form-group">
+                                        <label for="">Tiến độ thanh toán</label> <br>
+                                        <?php echo \App\Helpers\Helper::renderSelectPayment('paid',app('request')->paid,'','orderby form-control',0);?>
+                                    </div>
+                                </div>
 
                                 <div class="col-xs-4 col-sm-4 col-md-4 col-lg-4 mb-2">
                                     <div class="orderby-wrapper__item" >

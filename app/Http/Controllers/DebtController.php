@@ -24,6 +24,7 @@ class DebtController extends Controller
         $start_date = $request->start_date;
         $end_date = $request->end_date;
         $status = $request->status;
+        $paid = $request->paid;
 
         // $debts = Debt::with('customer')->whereHas('customer', function ($query) use ($search_name) {
         //     $query->where('name', 'like', '%' . $search_name . '%');
@@ -36,6 +37,7 @@ class DebtController extends Controller
         }) //filter where thay cho việc check if end_date có giá trị hay ko
             ->filterWhere('pay_type', '=', $pay_type)
             ->filterWhere('status', '=', $status)
+            ->filterWhere('paid', '=', $paid)
             ->filterWhere('start_date', '=', $start_date)
         ->filterWhere('end_date', '=', $end_date)
         ->orderBy('id', 'desc')

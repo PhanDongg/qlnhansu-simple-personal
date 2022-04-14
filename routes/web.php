@@ -63,7 +63,6 @@ Route::group(['prefix' => 'admin'], function () {
         Route::resource('holiday', HolidayController::class);
 
         Route::resource('category', CategoryController::class);
-        Route::get('store-category', [CategoryController::class, 'store'])->name('category.store');
 
         Route::resource('diary', DiaryController::class);
         Route::get('diary-create-employee', [DiaryController::class, 'getEmployee'])->name('diary.employee');
@@ -75,6 +74,7 @@ Route::group(['prefix' => 'admin'], function () {
         Route::get('get-number', [SalaryController::class, 'getNumber'])->name('getNumber');
         Route::get('change-status', [SalaryController::class, 'changeStatus'])->name('change.status');
         Route::get('check-all-articles', [SalaryController::class, 'checkArticles'])->name('checkArticles');
+        Route::get('check-delete', [SalaryController::class, 'deleteAll'])->name('checkDelete');
 
         Route::resource('user', UserController::class);
         Route::resource('timekeep', TimekeepController::class);
@@ -103,6 +103,7 @@ Route::group(['prefix' => 'admin'], function () {
         Route::resource('customer', CustomerController::class);
         Route::group(['prefix' => 'customer'], function (): void {
             Route::post('/search', [CustomerController::class, 'searchAjax'])->name('customerSearchAjax');
+            Route::post('/drop', [CustomerController::class, 'dropAjax'])->name('customerDropAjax');
         });
 
         Route::resource('debt', DebtController::class);
@@ -167,6 +168,8 @@ Route::group(['middleware' => 'employee'], function() {
             return view('system.403');
         }
     });
+
+    Route::get('view-holiday', [StaffController::class, 'viewHoliday'])->name('view.holiday');
 });
 
 Auth::routes();
