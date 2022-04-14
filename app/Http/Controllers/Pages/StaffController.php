@@ -164,19 +164,32 @@ class StaffController extends Controller
             }
         }
         else {
-            $title = "Lỗi!";
-            $desc = "Chưa có nhật kí lương nhân viên";
-            return view('errors.error', compact('title', 'desc'));
+            $countDay = 0;
+            $offDay = 0;
+            $extraLeave = 0;
+            $countMaternity = 0;
+            $break_year = 0;
+            $lists = Employee::findOrFail($data->id)->timekeep()
+            ->filterWhereMonth('break_time', '=', $request->month)
+            ->filterWhereYear('break_time', '=', $request->year)
+            ->orderby('id', 'desc')->get();
+            return view('system.view-diary', compact('lists','countDay','offDay','extraLeave','countMaternity', 'break_year'));
+            // $title = "Lỗi!";
+            // $desc = "Chưa có nhật kí lương nhân viên";
+            // return view('errors.error', compact('title', 'desc'));
         }
 
     }
 
     // xem danh sách nghỉ lễ
     public function viewHoliday(Request $request) {
-        $current = Carbon::now();
-        $builder = Holiday::filterWhereYear('applicable_date', '=', $request->year);
-
-        $holidays = $builder->get();
+        $holidays = Holiday::where('status', 1)->filterWhereYear('applicable_date', '=', $request->year)->get();
         return view('system.view-holiday', compact('holidays'));
+    }
+
+    // xem chi tiết nghỉ lễ
+    public function showHoliday($id) {
+        $holiday = Holiday::findOrFail($id);
+        return response()->json(['data' => $holiday]);
     }
 }

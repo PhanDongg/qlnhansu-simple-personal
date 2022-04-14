@@ -53,16 +53,11 @@
                             </div>
                         </div>
                         <div class="holiday-detail-main">
-                            <div class="detail-left">
+                            <div class="detail-left-full">
                                 <div  class="detail-text">
                                     <p class="detail-note">
 
                                     </p>
-                                </div>
-                            </div>
-                            <div class="detail-right">
-                                <div>
-
                                 </div>
                             </div>
                         </div>
