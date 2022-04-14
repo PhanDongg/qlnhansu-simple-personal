@@ -73,7 +73,13 @@
                         <label for="exampleInputEmail1" class="form-label">Email </label>
                         <input type="email" tabindex="3" class="form-control" name="email" required
                             value="{{ old('email') }}" aria-describedby="emailHelp">
-                        <div id="emailHelp" class="form-text"></div>
+                            <div id="emailHelp" class="form-text">
+                                <span style="color: red">
+                                    @error('email')
+                                        {{ $message }}
+                                    @enderror
+                                </span>
+                            </div>
                     </div>
                     <div class="mb-3 col-lg-6">
                         <label for="exampleInputEmail1" class="form-label">Chi nhánh</label>

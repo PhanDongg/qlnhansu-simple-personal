@@ -19,13 +19,13 @@ class CreateEmployeesTable extends Migration
             $table->string('position');
             $table->string('phone');
             $table->date('date_of_birth');
-            $table->string('email');
+            $table->string('email')->unique();
             $table->string('sex',6);
             $table->string('type_of_employee');
             $table->string('account_name');
             $table->string('account_number');
             $table->string('branch');
-            $table->string('username');
+            $table->string('username')->unique();
             $table->string('password');
             $table->date('apprentice_day')->nullable();
             $table->date('probation_day')->nullable();

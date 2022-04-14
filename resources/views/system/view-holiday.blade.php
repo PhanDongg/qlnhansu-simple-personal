@@ -1,10 +1,49 @@
 @extends('system.backend')
 @section('css_before')
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css">
     <link rel="stylesheet" href="{{ asset('assets/css/styles.css') }}">;
     <link rel="stylesheet" href="{{ asset('assets/css/responsive.css') }}">;
 @endsection
 @section('js_after')
+    <script src="//ajax.googleapis.com/ajax/libs/jquery/1.9.1/jquery.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.10.2/dist/umd/popper.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.min.js"></script>
+    <script type="text/javascript">
+        window.onload = function() {
+            $.ajaxSetup({
+                headers: {
+                    'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
+                }
+            });
+        }
+    </script>
+    <script type="text/javascript">
+        $(document).ready(function() {
+            // show holiday
+            $('.show-holiday').click(function() {
+                var url = $(this).attr('data-url');
 
+                $.ajax({
+                    type: 'get',
+                    url: url,
+                    success: function(response) {
+                        var applicable = new Date(response.data.applicable_date)
+                            .toLocaleDateString();
+                        var end = new Date(response.data.end_date).toLocaleDateString();
+
+                        $('.detail-applicable-date').text(applicable);
+                        $('.detail-end-date').text(end);
+                        $('.detail-note').text(response.data.note);
+                        $('.detail-category').text(response.data.category_id);
+                        $('.detail-number-day').text(response.data.number_day);
+                    },
+                    error: function(jqXHR, textStatus, errorThrown) {
+                        //xử lý lỗi tại đây
+                    }
+                })
+            })
+        });
+    </script>
 @endsection
 
 @section('content')
@@ -75,8 +114,8 @@
                             <th style="text-align: center">Số ngày</th>
                             <th style="text-align: center">Ngày áp dụng</th>
                             <th style="text-align: center">Ngày kết thúc</th>
-                            <th style="text-align: center">Thứ</th>
-                            <th style="text-align: center">Trạng thái</th>
+                            <th style="text-align: center">Ghi chú</th>
+                            <th style="text-align: center">Chi tiết</th>
                         </tr>
                     </thead>
                     <tbody>
@@ -101,16 +140,12 @@
                                     {{ $hol->note }}
                                 </td>
                                 <td style="text-align: center">
-                                    <em
-                                        class="badge @if ($hol->status == 1) badge-info @else badge-danger @endif">
-                                        <?php
-                                        if ($hol->status == 1) {
-                                            echo 'Hiện';
-                                        } elseif ($hol->status == 0) {
-                                            echo 'Ẩn';
-                                        }
-                                        ?>
-                                    </em>
+                                    <button
+                                        class="dt-button buttons-copy btn btn-html5 btn-sm btn-primary bg-secondary show-holiday btn-show"
+                                        id="show-holiday" data-url="{{ route('show.holiday', $hol->id) }}"
+                                        data-bs-toggle="modal" data-bs-target="#detail-holiday" title="Chi tiết">
+                                        <i class="fas fa-eye"></i>
+                                    </button>
                                 </td>
                             </tr>
                         @endforeach
@@ -121,4 +156,7 @@
         </div>
     </div>
     <!-- END Page Content -->
+
+    <!-- Modal detail holiday -->
+    @include('system.detail-holiday')
 @endsection
