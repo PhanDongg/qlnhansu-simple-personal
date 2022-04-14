@@ -16,6 +16,18 @@ class DebtController extends Controller
         return parent::searchNameAjax($request);
     }
 
+    public function dropAjax(Request $request)
+    {
+        try {
+            foreach ($request->itemsCheck as $item) {
+                Debt::find($item)->delete();
+            }
+            return 1;
+        } catch (\Exception $e) {
+            return 0;
+        }
+    }
+
     public function index(Request $request)
     {
         //

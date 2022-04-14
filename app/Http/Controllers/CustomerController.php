@@ -23,8 +23,8 @@ class CustomerController extends Controller
         try {
             foreach ($request->itemsCheck as $item) {
                 Customer::find($item)->delete();
-                return 1;
             }
+            return 1;
         } catch (\Exception $e) {
             return 0;
         }

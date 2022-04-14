@@ -109,17 +109,20 @@ Route::group(['prefix' => 'admin'], function () {
         Route::resource('debt', DebtController::class);
         Route::group(['prefix' => 'debt'], function (): void {
             Route::post('/search', [DebtController::class, 'searchAjax'])->name('debtSearchAjax');
+            Route::post('/drop', [DebtController::class, 'dropAjax'])->name('debtDropAjax');
         });
 
         Route::resource('mail', EmailController::class);
         Route::group(['prefix' => 'mail'], function (): void {
             Route::post('/search-title-ajax', [EmailController::class, 'searchAjax'])->name('mailSearchAjax');
+            Route::post('/drop', [EmailController::class, 'dropAjax'])->name('mailDropAjax');
         });
 
         Route::resource('debt-pay', DebtPayController::class);
         Route::group(['prefix' => 'debt-pay'], function (): void {
             Route::get('/quick-update/{id}', [DebtPayController::class, 'quickUpdate'])->name('quickUpdate');
             Route::post('/quick-search', [DebtPayController::class, 'searchAjax'])->name('debtPaySearchAjax');
+            Route::post('/drop', [DebtPayController::class, 'dropAjax'])->name('debtPayDropAjax');
         });
 
         Route::post('send-and-save', [SendMailController::class, 'sendAndSave'])->name('sendAndSave');
