@@ -225,6 +225,12 @@
     border-right: 1px solid #E0E0E0;
 }
 
+.detail-left-full {
+    padding: 18px;
+    width: 100%;
+
+}
+
 .detail-right {
     padding: 18px;
     width: 50%;

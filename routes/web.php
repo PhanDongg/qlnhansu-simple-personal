@@ -170,6 +170,7 @@ Route::group(['middleware' => 'employee'], function() {
     });
 
     Route::get('view-holiday', [StaffController::class, 'viewHoliday'])->name('view.holiday');
+    Route::get('detail-holiday/{id}', [StaffController::class, 'showHoliday'])->name('show.holiday');
 });
 
 Auth::routes();

@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Admin;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\EmployeeRequest;
 use App\Models\Employee;
+use Illuminate\Validation\Rule;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Hash;
@@ -137,6 +138,9 @@ class EmployeeController extends Controller
                 'phone' => 'regex:/^([0-9\s\-\+\(\)]*)$/|min:10',
                 'account_number' => 'regex:/^([0-9\s\-\+\(\)]*)$/',
                 'password_confirmation' => 'required_with:password|same:password',
+                'username' => [Rule::unique('employees')->ignore($id)],
+
+                'email' => [Rule::unique('employees')->ignore($id)],
             ],
             [
                 "name.not_regex" => 'Lỗi kí tự',
@@ -144,6 +148,8 @@ class EmployeeController extends Controller
                 'phone.min' => 'Nhập tối thiểu 10 số',
                 'account_number.regex' => 'Chỉ được nhập chữ số',
                 'same' => 'Mật khẩu không trùng khớp',
+                'username.unique' => 'Tài khoản đã tồn tại',
+                'email.unique' => 'Email đã tồn tại'
             ]
         );
         $employee = Employee::findOrFail($id);
