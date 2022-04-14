@@ -9,12 +9,25 @@ use App\Models\DebtPay;
 use App\Models\Email;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Redirect;
+// use App\Http\Controllers\Exception;
 
 class CustomerController extends Controller
 {
     public function searchAjax(Request $request)
     {
         return parent::searchNameAjax($request);
+    }
+
+    public function dropAjax(Request $request)
+    {
+        try {
+            foreach ($request->itemsCheck as $item) {
+                Customer::find($item)->delete();
+                return 1;
+            }
+        } catch (\Exception $e) {
+            return 0;
+        }
     }
 
     public function index(Request $request)
@@ -126,7 +139,7 @@ class CustomerController extends Controller
         if (count($debt) > 0) {
             return Redirect()->back()->with('exist', 'Bản ghi này đang được sử dụng');
         }
-        if (count($debt) > 0) {
+        if (count($pay) > 0) {
             return Redirect()->back()->with('exist', 'Bản ghi này đang được sử dụng');
         } else {
             $customer = Customer::find($id);
