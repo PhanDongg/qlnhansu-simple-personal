@@ -16,6 +16,18 @@ class EmailController extends Controller
         return parent::searchTitleAjax($request);
     }
 
+    public function dropAjax(Request $request)
+    {
+        try {
+            foreach ($request->itemsCheck as $item) {
+                Email::find($item)->delete();
+            }
+            return 1;
+        } catch (\Exception $e) {
+            return 0;
+        }
+    }
+
     public function index(Request $request)
     {
         //

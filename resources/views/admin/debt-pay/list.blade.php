@@ -8,6 +8,91 @@
     <script src="{{'/assets/js/functions/searchAjax.js'}}"></script>
     <script type="text/javascript">
         $(document).ready(function() {
+
+            var checkboxAll = $('#selectAll');
+            var checkboxItem = $('input[name="options[]"]')
+            var checkboxSubmit = $('.btn-check-submit');
+            // console.log(checkboxItem)
+
+            // checkbox all checked
+            checkboxAll.change(function() {
+                var isCheckedAll = $(this).prop('checked');
+                // console.log(isCheckedAll)
+                checkboxItem.prop('checked', isCheckedAll);
+                // thay đổi thuộc tính checked của các checkbox item thành đang check
+                renderCheckAllSubmitBtn();
+            });
+
+            // checkbox item checked
+            checkboxItem.change(function() {
+                var isCheckedAll = checkboxItem.length === $('input[name="options[]"]:checked').length
+                // so sánh số lượng item đang được check và số lượng item (bản ghi)
+                // nếu số lượng bằng nhau thì isCheckAll = true || false
+                console.log(checkboxItem)
+                checkboxAll.prop('checked', isCheckedAll);
+                renderCheckAllSubmitBtn();
+            })
+
+            // render check all submit changed
+            function renderCheckAllSubmitBtn() {
+                var checkedCount = $('input[name="options[]"]:checked').length;
+                // lấy số lượng item đang được check
+                // nếu có ít nhất 1 item đang được check thì nút xóa sẽ được gỡ phong ấn
+                // còn không thì phong ấn nó lại
+                if (checkedCount > 0) {
+                    checkboxSubmit.removeClass('disabled');
+                } else {
+                    checkboxSubmit.addClass('disabled');
+                }
+            }
+
+            $('#checkboxArticles').click(function(e) {
+                    e.preventDefault();
+                    let itemsCheck = [];
+
+                    $('input[name="options[]"]:checked').each(function() {
+                        itemsCheck.push($(this).val());
+                    })
+
+                    console.log(itemsCheck)
+                    let _token = $('input[name="_token"]').val();
+                    $.ajax({
+                            headers: {
+                                'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
+                            },
+                            type: "POST",
+                            url: "{{ route('debtPayDropAjax') }}",
+                            data: {
+                                _token: _token,
+                                itemsCheck: itemsCheck
+                            },
+                            success: function(response) {
+                                // alert(response);
+                                // location.reload(alert(response));
+                                if (response == 1) {
+                                    location.reload(
+                                        Swal.fire({
+                                            position: 'center',
+                                            icon: 'success',
+                                            title: 'Xóa bản ghi thành công',
+                                            showConfirmButton: false,
+                                            timer: 1500
+                                        })
+                                    );
+
+                            }
+                            else {
+                                Swal.fire({
+                                    icon: 'error',
+                                    title: 'Oops...',
+                                    text: 'Xóa bản ghi thất bại!',
+                                    footer: '<a href="">Đi đến trang trợ giúp.</a>'
+                                })
+                            }
+                        }
+                    })
+            });
+
             let timeout = null;
             let url = "{{ route('debtPaySearchAjax') }}";
 
@@ -105,6 +190,10 @@
                             </div>
                         </div>
                     </form>
+                    <a class="dt-button-left buttons-copy btn btn-html5 btn-sm btn-danger disabled btn-check-submit"
+                    id="checkboxArticles" title="Xóa">
+                        <i class="fas fa-trash-alt"></i>
+                    </a>
                 </div>
             </div>
 
@@ -198,6 +287,12 @@
                     <table class="table table-bordered table-striped table-vcenter ">
                         <thead>
                             <tr>
+                                <th style="text-align: center; align-items: center;">
+                                    <span class="custom-checkbox">
+                                        <input type="checkbox" id="selectAll">
+                                        <label for="selectAll"></label>
+                                    </span>
+                                </th>
                                 <th class="text-center">#</th>
                                 <th>Tên khách hàng</th>
                                 <th>Số tiền</th>
@@ -213,6 +308,12 @@
 
                             @foreach ($list_pay as $index => $pay)
                                 <tr>
+                                    <td style="text-align: center">
+                                        <span class="custom-checkbox">
+                                            <input type="checkbox" name="options[]" value="{{ $pay->id }}">
+                                            <label for="checkbox1"></label>
+                                        </span>
+                                    </td>
                                     <td class="text-center">{{ number_format($index + 1) }}</td>
 
                                     <td class="">
