@@ -46,7 +46,6 @@
                     checkboxSubmit.removeClass('disabled');
                 } else {
                     checkboxSubmit.addClass('disabled');
-
                 }
             }
             // checkbox all articles
