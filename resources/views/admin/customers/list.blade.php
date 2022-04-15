@@ -6,6 +6,7 @@
 @section('js_after')
     <script src="{{ '/assets/js/functions/confirmDelete.js' }}"></script>
     <script src="{{ '/assets/js/functions/searchAjax.js' }}"></script>
+    <script src="{{ '/assets/js/functions/multiDelete.js' }}"></script>
 
     <script type="text/javascript">
         $(document).ready(function() {
