@@ -66,10 +66,7 @@
                         location.reload(alert(response));
                     }
                 }).done(function(data) {
-                    var html_option = '';
-                    if (data) {
-                        $('#success').html(data);
-                    }
+
                 })
             })
 
@@ -81,6 +78,8 @@
                     allids.push($(this).val());
                 })
 
+                $('.loading-noti').addClass('display-b');
+
                 $.ajax({
                     type: "GET",
                     url: "{{ route('sendmailall') }}",
@@ -88,6 +87,9 @@
                         options: allids,
                     },
                     success: function(response) {
+                        if (response) {
+                            $('.loading-noti').removeClass('display-b');
+                        }
                         location.reload(alert(response));
                     }
                 })
@@ -178,7 +180,7 @@
             // check value search
             var month = $('#month').val();
             var year = $('#year').val();
-            console.log('search',month, year);
+            console.log('search', month, year);
             if (month != '' && year != '') {
                 $('.btn-export').removeClass('display');
             }
@@ -312,6 +314,9 @@
                             </a>
                         </div>
                     </div>
+                    <div class="loading-noti text-primary">
+                        <i class="fas fa-spinner text-primary loading-icon"></i> Đang gửi mail...
+                    </div>
                 </div>
                 <div class="block-content block-content-full">
                     <!-- DataTables init on table by adding .js-dataTable-full class, functionality is initialized in js/pages/tables_datatables.js -->
@@ -408,10 +413,12 @@
                                     </td>
                                     <td style="text-align: center;">
                                         <div style="display: flex; justify-content: center; align-items: center">
+
                                             <a href="{{ route('sendmail', $sal->id) }}" title="Gủi mail"
-                                                class="dt-button btn-link-mail buttons-copy btn btn-html5 btn-sm btn-primary">
+                                                class="dt-button btn-link-mail buttons-copy btn btn-html5 btn-sendmail-link btn-sm btn-primary">
                                                 <i class="fas fa-envelope" style="font-size: 16px"></i>
                                             </a>
+
                                             <input type="checkbox" {{ $sal->status ? 'checked' : '' }}
                                                 class="toggle-class" data-id="{{ $sal->id }}"
                                                 style="width: 40px; height: 32px;" data-toggle="toggle" title="Trạng thái"
