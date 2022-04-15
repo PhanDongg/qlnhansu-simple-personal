@@ -166,6 +166,48 @@
                     });
             })
 
+            // check btn search submit
+            $('.btn-search').click(function() {
+                var month = $('#month').val();
+                var year = $('#year').val();
+                if (month != '' && year != '') {
+                    $('.btn-export').addClass('display');
+                }
+            })
+
+            // check value search
+            var month = $('#month').val();
+            var year = $('#year').val();
+            console.log('search',month, year);
+            if (month != '' && year != '') {
+                $('.btn-export').removeClass('display');
+            }
+
+            // export salary
+            $('.btn-export').click(function() {
+                var month = $('#month').val();
+                var year = $('#year').val();
+                if (month != '' && year != '') {
+                    $.ajax({
+                        type: "GET",
+                        url: "{{ route('export.salary') }}",
+                        data: {
+                            month: month,
+                            year: year,
+                        },
+                        xhrFields: {
+                            responseType: 'blob'
+                        },
+                        success: function(response) {
+                            var blob = new Blob([response]);
+                            var link = document.createElement('a');
+                            link.href = window.URL.createObjectURL(blob);
+                            link.download = `Danh-sach-luong-thang-${+ month}-${+ year}.xlsx`;
+                            link.click();
+                        }
+                    })
+                }
+            })
 
         });
     </script>
@@ -238,6 +280,11 @@
                                             <a class="btn-secondary btn-reset ml-2" href="{{ route('salary.index') }}">
                                                 <i class="fas fa-sync-alt"></i>
                                                 Đặt lại
+                                            </a>
+                                        </div>
+                                        <div class="col-lg-6 form-search-btn">
+                                            <a class="btn-primary btn-export display ml-2 bg-success" title="Xuất excel">
+                                                Xuất Excel
                                             </a>
                                         </div>
                                     </div>
