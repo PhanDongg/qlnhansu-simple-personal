@@ -114,7 +114,7 @@
                             <th style="text-align: center">Số ngày</th>
                             <th style="text-align: center">Ngày áp dụng</th>
                             <th style="text-align: center">Ngày kết thúc</th>
-                            <th style="text-align: center">Ghi chú</th>
+                            <th style="text-align: center">Thứ</th>
                             <th style="text-align: center">Chi tiết</th>
                         </tr>
                     </thead>

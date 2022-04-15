@@ -11,7 +11,8 @@ use App\Models\WorkDay;
 use Carbon\Carbon;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
-
+use Maatwebsite\Excel\Facades\Excel;
+use App\Exports\ExportSalary;
 class SalaryController extends Controller {
 
     /**
@@ -487,6 +488,11 @@ class SalaryController extends Controller {
         } catch (\Exception $e) {
             throw $e;
         }
+    }
+
+    // export excel
+    public function export(Request $request) {
+        return Excel::download(new ExportSalary($request), 'salary.xlsx');
     }
 
 }

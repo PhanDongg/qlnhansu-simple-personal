@@ -56,10 +56,10 @@ Route::group(['prefix' => 'admin'], function () {
 
         // route resource
         Route::resource('payment', DebtPaymentLogProductController::class);
-        Route::resource('employee', EmployeeController::class);
 
         // route resource
         Route::resource('employee', EmployeeController::class);
+
         Route::resource('holiday', HolidayController::class);
 
         Route::resource('category', CategoryController::class);
@@ -69,12 +69,13 @@ Route::group(['prefix' => 'admin'], function () {
         Route::get('diary-edit-employee', [DiaryController::class, 'getEditEmployee'])->name('diary.edit.employee');
 
         Route::resource('salary', SalaryController::class);
-        Route::post('update-salary/{id}', [SalaryController::class, 'update'])->name('salary.update');
+        // Route::post('update-salary/{id}', [SalaryController::class, 'update'])->name('salary.update');
         Route::get('salary-employee', [SalaryController::class, 'getEmployee'])->name('getEmployee');
         Route::get('get-number', [SalaryController::class, 'getNumber'])->name('getNumber');
         Route::get('change-status', [SalaryController::class, 'changeStatus'])->name('change.status');
         Route::get('check-all-articles', [SalaryController::class, 'checkArticles'])->name('checkArticles');
         Route::get('check-delete', [SalaryController::class, 'deleteAll'])->name('checkDelete');
+        Route::get('export-salary', [SalaryController::class, 'export'])->name('export.salary');
 
         Route::resource('user', UserController::class);
         Route::resource('timekeep', TimekeepController::class);

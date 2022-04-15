@@ -95,6 +95,27 @@
     margin: 0px !important;
     width: 45%;
     height: 30px;
+    border: none !important;
+
+}
+
+.btn-export {
+    padding: 2px 0px;
+    margin: 0px !important;
+    width: 45%;
+    height: 30px;
+    border: none !important;
+    text-align: center;
+    cursor: pointer;
+
+}
+
+.display {
+    display: none;
+}
+
+.btn-export:hover {
+    background-color:#17a76f !important ;
 }
 
 .btn-reset {
@@ -104,6 +125,8 @@
     text-align: center;
     width: 45%;
     height: 30px;
+    border: none !important;
+
 }
 
 .toggle.btn {
@@ -228,7 +251,6 @@
 .detail-left-full {
     padding: 18px;
     width: 100%;
-
 }
 
 .detail-right {
@@ -251,5 +273,9 @@
 .detail-text {
     display: flex;
     align-items: center;
+}
+
+.display-n {
+    display: none !important;
 }
  /*# sourceMappingURL=styles.css.map */
