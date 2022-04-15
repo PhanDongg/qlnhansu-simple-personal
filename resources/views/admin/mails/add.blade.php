@@ -21,7 +21,7 @@
             });
             //On.helper('summernote');
             $('#send').click(function (e) {
-                 
+
                 e.preventDefault();
                 //var token = $('input[name="_token"]').val()
                 var title = $('#title').val();
@@ -32,6 +32,23 @@
                             alert('Hãy nhập tiêu đề')
                         }
                         else {
+
+                              Swal.fire({
+                        position: 'center',
+                        icon: 'success',
+                        title: 'Thêm bản ghi thành công',
+                        showConfirmButton: false,
+                        timer: 1500
+                        })
+                        Swal.fire({
+                        title: 'Đã kích hoạt trạng thái gửi thư điện thử ',
+                        icon: 'info',
+                        html:
+                             "Vui lòng chờ trong giây lát.",
+                        showCloseButton: true,
+                        showCancelButton: true,
+                        focusConfirm: false,
+                        })
                             $.ajax({
                                 headers: {
                                 'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
@@ -47,13 +64,15 @@
                                     recipients : recipients
                                 },
                                 success : function (response){
-                                    Swal.fire({
-                                    position: 'center',
-                                    icon: 'success',
-                                    title: 'Gửi E-mail thành công',
-                                    showConfirmButton: false,
-                                    timer: 1500
-                                    })
+                                    location.reload(
+                                        Swal.fire({
+                                        position: 'center',
+                                        icon: 'success',
+                                        title: 'Gửi E-mail thành công',
+                                        showConfirmButton: false,
+                                        timer: 1500
+                                        })
+                                    )
                                 }
                             });
                         }
@@ -61,7 +80,7 @@
         });
     </script>
 
- 
+
 
 @endsection
 @section('content')
@@ -119,7 +138,7 @@
                             <div class="form-group">
                                 <label for="exampleInputEmail1" class="form-label">Nội dung </label>
                                 <textarea id="summernote" name="editordata"></textarea>
-                               
+
                             </div>
 
                             <div class="form-group">
@@ -142,5 +161,5 @@
             </div>
         </div>
     </div>
-    
+
 @endsection
