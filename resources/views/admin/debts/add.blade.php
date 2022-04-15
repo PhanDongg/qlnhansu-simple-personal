@@ -4,7 +4,9 @@
 <script src="{{ asset('js/plugins/datatables/jquery.dataTables.min.js') }}"></script>
 
 <!-- CLEAVE -->
-<script src="{{'/assets/cleave/dist/cleave.min.js'}}"></script>
+
+
+
 <script type="text/javascript">
     $(document).ready(function () {
         var cleave = new Cleave('#total-price', {
