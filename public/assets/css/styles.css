@@ -268,7 +268,7 @@
 .detail-left {
     padding: 18px;
     width: 50%;
-    border-right: 1px solid #E0E0E0;
+
 }
 
 .detail-left-full {
@@ -279,6 +279,7 @@
 .detail-right {
     padding: 18px;
     width: 50%;
+    border-left: 1px solid #E0E0E0;
 }
 
 .detail-left p, .detail-right p {

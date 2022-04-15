@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Admin;
 use App\Http\Controllers\Controller;
 use App\Models\Category;
 use App\Models\Holiday;
+use Carbon\Carbon;
 use Exception;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
@@ -57,6 +58,15 @@ class HolidayController extends Controller {
             'end_date.after_or_equal' => 'Ngày kết thúc không hợp lệ',
         ]);
 
+        $applicable_date = Carbon::create($request->applicable_date);
+        $end_date = Carbon::create($request->end_date);
+
+        $applicateDay = $applicable_date->dayOfWeek;
+        $endDay = $end_date->dayOfWeek;
+
+        $fistDay = Holiday::getDayOfWeek($applicateDay);
+        $lastDay = Holiday::getDayOfWeek($endDay);
+
         $check = Holiday::where('category_id', '=', $request->category_id)
         ->orWhere([ ['applicable_date', '<=', $request->applicable_date], ['end_date', '>=', $request->applicable_date] ])
         ->orWhere([ ['applicable_date', '<=', $request->end_date], ['end_date', '>=', $request->end_date] ])
@@ -73,6 +83,7 @@ class HolidayController extends Controller {
             $data = $request->all();
             $data['number_day'] = $number_day;
             $data['status'] = isset($data['status']) ? $data['status'] : 0;
+            $data['day_of_week'] = "Nghỉ từ : $fistDay -  $lastDay";
             try {
                 $category = Holiday::create($data);
                 if ($category) {
@@ -135,6 +146,15 @@ class HolidayController extends Controller {
             'end_date.after_or_equal' => 'Ngày kết thúc không hợp lệ',
         ]);
 
+        $applicable_date = Carbon::create($request->applicable_date);
+        $end_date = Carbon::create($request->end_date);
+
+        $applicateDay = $applicable_date->dayOfWeek;
+        $endDay = $end_date->dayOfWeek;
+
+        $fistDay = Holiday::getDayOfWeek($applicateDay);
+        $lastDay = Holiday::getDayOfWeek($endDay);
+
         $check = Holiday::where( [ ['id', '!=', $id],['category_id', '=', $request->category_id]])
         ->orWhere([ ['id', '!=', $id], ['applicable_date', '<=', $request->applicable_date], ['end_date', '>=', $request->applicable_date] ])
         ->orWhere([ ['id', '!=', $id], ['applicable_date', '<=', $request->end_date], ['end_date', '>=', $request->end_date] ])
@@ -152,6 +172,7 @@ class HolidayController extends Controller {
             $data = $request->all();
             $data['number_day'] = $number_day;
             $data['status'] = isset($data['status']) ? $data['status'] : 0;
+            $data['day_of_week'] = "Nghỉ từ : $fistDay -  $lastDay";
             try {
                 $category = Holiday::find($id)->update($data);
                 if ($category) {

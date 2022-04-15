@@ -93,6 +93,7 @@
                     $('.detail-applicable-date').text(applicable);
                     $('.detail-end-date').text(end);
                     $('.detail-note').text(response.data.note);
+                    $('.detail-dayoff').text(response.data.day_of_week);
                     $('.detail-category').text(response.data.category_id);
                     $('.detail-number-day').text(response.data.number_day);
                 },
@@ -248,6 +249,7 @@ use App\Helpers\Helper;
                     <th style="text-align: center">Ngày áp dụng</th>
                     <th style="text-align: center">Ngày kết thúc</th>
                     <th style="text-align: center">Thứ</th>
+                    <th style="text-align: center">Ghi chú</th>
                     <th style="text-align: center">Trạng thái</th>
                     <th style="text-align: center">Lựa chọn</th>
                     <th style="text-align: center">Chi tiết</th>
@@ -271,6 +273,9 @@ use App\Helpers\Helper;
                     </td>
                     <td style="text-align: center">
                         {{ date('d/m/Y', strtotime($hol->end_date)) }}
+                    </td>
+                    <td style="text-align: center">
+                        {{ $hol->day_of_week }}
                     </td>
                     <td style="text-align: center">
                         {{ $hol->note }}
