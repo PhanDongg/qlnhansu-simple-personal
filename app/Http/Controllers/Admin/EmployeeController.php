@@ -202,4 +202,6 @@ class EmployeeController extends Controller
             return Redirect()->back()->with('success', 'Xóa thành công');
         }
     }
+
+
 }

@@ -147,8 +147,9 @@
         <!-- END Info -->
         <!-- Dynamic Table Full -->
         <div class="container">
-            <form style="width: 100%" action="{{ route('salary.update', $salary->id) }}" method="POST">
+            <form style="width: 100%" action="{{ route('salary.update', $salary->id) }}" method="post">
                 @csrf
+                @method('put')
                 <div class="row">
                     <div class="mb-3 col-lg-6">
                         <label for="exampleInputEmail1" class="form-label">Tháng</label>
@@ -235,7 +236,7 @@
                     </div>
                     <div class="mb-3 col-lg-6">
                         <label for="exampleInputEmail1" class="form-label">Ngày duyệt</label>
-                        <input type="date" tabindex="4" class="form-control" name="approval_date" 
+                        <input type="date" tabindex="4" class="form-control" name="approval_date"
                             value="{{ old('approval_date', $salary->approval_date) }}" aria-describedby="emailHelp">
                     </div>
                     <input type="hidden" id="input_employee_id" name="input_employee_id"
