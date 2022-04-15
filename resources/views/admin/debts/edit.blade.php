@@ -18,8 +18,7 @@
 
     <!-- Page JS Code -->
     <script src="{{ asset('js/pages/tables_datatables.js') }}"></script>
-      <!-- CLEAVE -->
-    <script src="{{'/assets/cleave/dist/cleave.min.js'}}"></script>
+
     <script type="text/javascript">
         $(document).ready(function () {
             var cleave = new Cleave('#count_money', {

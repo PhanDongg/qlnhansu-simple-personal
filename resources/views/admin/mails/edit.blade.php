@@ -18,6 +18,7 @@
 
     <!-- Page JS Code -->
     <script src="{{ asset('js/pages/tables_datatables.js') }}"></script>
+
     <script>
     ClassicEditor
         .create( document.querySelector( '#editor' ) )

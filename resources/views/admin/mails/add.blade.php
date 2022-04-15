@@ -11,25 +11,44 @@
     <script src="{{ asset('js/plugins/datatables/buttons/buttons.colVis.min.js') }}"></script>
     <!-- Page JS Code -->
     <script src="{{ asset('js/pages/tables_datatables.js') }}"></script>
-
+    <link href="/js/plugins/summernote/summernote.css" rel="stylesheet">
+    <script src="/js/plugins/summernote/summernote.js"></script>
     <script type="text/javascript">
 
         $(function () {
+            $('#summernote').summernote({
+                height: 450
+            });
+            //On.helper('summernote');
             $('#send').click(function (e) {
+
                 e.preventDefault();
-                var token = $('input[name="_token"]').val()
-                var title = $('#title').val()
-                var recipients = $('#recipients').val()
-                var content = editor.getData();
-                console.log(token)
-                console.log(title)
-                console.log(recipients)
-                console.log(content)
+                //var token = $('input[name="_token"]').val()
+                var title = $('#title').val();
+                var recipients = $('#recipients').val();
+                var content = $("#summernote").val();
 
                 if(title == "") {
                             alert('Hãy nhập tiêu đề')
                         }
                         else {
+
+                              Swal.fire({
+                        position: 'center',
+                        icon: 'success',
+                        title: 'Thêm bản ghi thành công',
+                        showConfirmButton: false,
+                        timer: 1500
+                        })
+                        Swal.fire({
+                        title: 'Đã kích hoạt trạng thái gửi thư điện thử ',
+                        icon: 'info',
+                        html:
+                             "Vui lòng chờ trong giây lát.",
+                        showCloseButton: true,
+                        showCancelButton: true,
+                        focusConfirm: false,
+                        })
                             $.ajax({
                                 headers: {
                                 'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
@@ -39,19 +58,21 @@
 
                                 dataType:'text',
                                 data : {
-                                    _token: token,
+                                    //_token: token,
                                     title : title,
                                     content: content,
                                     recipients : recipients
                                 },
                                 success : function (response){
-                                    Swal.fire({
-                                    position: 'center',
-                                    icon: 'success',
-                                    title: 'Gửi E-mail thành công',
-                                    showConfirmButton: false,
-                                    timer: 1500
-                                    })
+                                    location.reload(
+                                        Swal.fire({
+                                        position: 'center',
+                                        icon: 'success',
+                                        title: 'Gửi E-mail thành công',
+                                        showConfirmButton: false,
+                                        timer: 1500
+                                        })
+                                    )
                                 }
                             });
                         }
@@ -105,8 +126,8 @@
                 <form action="{{ route('mail.store') }}" method="POST" enctype="multipart/form-data">
                     {{ csrf_field() }}
                     <div class="row push">
-                        <div class="col-lg-4"></div>
-                        <div class="col-lg-8 col-xl-5">
+                        <div class="col-lg-2"></div>
+                        <div class="col-lg-8 col-xl-8">
 
                             <div class="form-group">
                                 <label for="example-text-input">Tiêu đề </label>
@@ -116,21 +137,8 @@
 
                             <div class="form-group">
                                 <label for="exampleInputEmail1" class="form-label">Nội dung </label>
-                             <textarea name="content" class="" id="js-ckeditor">
-                                    &lt;p&gt;&lt;/p&gt;
-                                </textarea>
-                                <script type="text/javascript">
+                                <textarea id="summernote" name="editordata"></textarea>
 
-                                    var editor = CKEDITOR.replace('js-ckeditor', {
-                                    filebrowserBrowseUrl: '/ckfinder/ckfinder.html',
-                                    filebrowserImageBrowseUrl: '/ckfinder/ckfinder.html?Type=Images',
-                                    filebrowserUploadUrl: '/ckfinder/core/connector/php/connector.php?command=QuickUpload&type=Files',
-                                    filebrowserImageUploadUrl: '/ckfinder/core/connector/php/connector.php?command=QuickUpload&type=Images',
-                                    filebrowserWindowWidth : '1000',
-                                    filebrowserWindowHeight : '700'
-                                    })
-
-                                </script>
                             </div>
 
                             <div class="form-group">
@@ -153,4 +161,5 @@
             </div>
         </div>
     </div>
+
 @endsection
