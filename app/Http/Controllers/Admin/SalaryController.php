@@ -478,7 +478,6 @@ class SalaryController extends Controller {
     public function deleteAll(Request $request) {
 
         $ids = $request->options;
-
         $salary = Salary::find($ids);
         try {
             foreach ($salary as $sa) {

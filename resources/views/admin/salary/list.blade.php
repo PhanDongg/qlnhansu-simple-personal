@@ -189,6 +189,7 @@
             $('.btn-export').click(function() {
                 var month = $('#month').val();
                 var year = $('#year').val();
+                var status = $('.search-status').val();
                 if (month != '' && year != '') {
                     $.ajax({
                         type: "GET",
@@ -196,6 +197,7 @@
                         data: {
                             month: month,
                             year: year,
+                            status: status,
                         },
                         xhrFields: {
                             responseType: 'blob'
@@ -273,7 +275,7 @@
                                             </select>
                                         </div>
                                         <div class="col-lg-6">
-                                            <?php echo Helper::renderStatusSalary('status', app('request')->status, '', 'orderby form-search-select', 0); ?>
+                                            <?php echo Helper::renderStatusSalary('status', app('request')->status, '', 'orderby search-status form-search-select', 0); ?>
                                         </div>
                                         <div class="col-lg-6 form-search-btn">
                                             <button class="btn-primary btn-search ml-2" id="submit">
