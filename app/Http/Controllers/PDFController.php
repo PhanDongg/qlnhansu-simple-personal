@@ -35,6 +35,7 @@ class PDFController extends Controller
         if(!$user->isAdmin() && !$user->isAccountant()){
             return view('errors.403');
         }
+
         $salary = Salary::find($id);
         $data_salary = json_decode($salary->data_salary);
         $data["email"] = $salary->employee->email;

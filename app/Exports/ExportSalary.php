@@ -20,11 +20,9 @@ class ExportSalary implements FromView
     public function view(): View
     {
         $salary = Salary::select("*")
-        ->where('month', '=', $this->request->month)
-        ->where('year', '=',  $this->request->year)
-        ->get();
-
-        // dd($salary);
+        ->filterWhere('month', '=', $this->request->month)
+        ->filterWhere('year', '=',  $this->request->year)
+        ->filterWhere('status', '=',  $this->request->status)->get();
         return view('admin.exports.excel-salary', [
             'salary' => $salary
         ]);
