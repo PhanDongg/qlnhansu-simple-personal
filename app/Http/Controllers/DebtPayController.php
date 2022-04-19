@@ -56,7 +56,7 @@ class DebtPayController extends Controller
 
     public function create()
     {
-        $customers = Customer::all();
+        $customers = Customer::take(10)->select('id', 'name')->get();
         return view('admin.debt-pay.add')->with(['customers' => $customers]);
     }
 
@@ -80,7 +80,7 @@ class DebtPayController extends Controller
 
     public function edit($id)
     {
-        $customers = Customer::all();
+        $customers = Customer::take(10)->select('id', 'name')->get();
         $pay = DebtPay::find($id);
         return view('admin.debt-pay.edit')->with(['pay' => $pay, 'customers' => $customers]);
     }

@@ -55,14 +55,14 @@ class DebtController extends Controller
         ->orderBy('id', 'desc')
         ->paginate(env('LIMIT_RECORD_PAGE',20)); // Xử lý phân trang
         // dd($debts);
-        $customers = Customer::take(env('LIMIT_RECORD_PAGE',20))->get();
+        $customers = Customer::take(env('LIMIT_RECORD_PAGE', 20))->get();
         return view('admin.debts.list')->with(['debts' => $debts, 'customers' => $customers]);
         //
     }
 
     public function create()
     {
-        $customers = Customer::all();
+        $customers = Customer::take(10)->get();
         return view('admin.debts.add')->with(['customers' => $customers]);;
     }
 
@@ -102,20 +102,20 @@ class DebtController extends Controller
     public function edit($id)
     {
         //
-        $customers = Customer::all();
+        $customers = Customer::take(10)->select('id', 'name')->get();
         $debt = Debt::find($id);
         return view('admin.debts.edit')->with(['customers' => $customers, 'debt' => $debt]);
     }
 
     public function update(DebtRequest $request, $id)
     {
+        // dd($request->all());
         $request->validated();
         $data = array();
         $data = $request->all();
         $data['total_price'] = str_replace(',', "", $request->total_price);
         $debt = Debt::find($id)->update($data);
         if ($debt) {
-
             return Redirect()->back()->with('success', 'Cập nhật thành công');
         } else {
             return Redirect()->back()->with('error', 'Cập nhật thất bại');
