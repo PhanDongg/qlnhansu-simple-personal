@@ -46,14 +46,21 @@
                     <div class="holiday-detail-box m-t-30">
                         <div class="holiday-detail-header">
                             <div class="header-left">
-                                <strong>Ghi chú</strong>
+                                <strong>Thứ</strong>
                             </div>
                             <div class="header-right">
-                                <strong></strong>
+                                <strong>Ghi chú</strong>
                             </div>
                         </div>
                         <div class="holiday-detail-main">
-                            <div class="detail-left-full">
+                            <div class="detail-left">
+                                <div  class="detail-text">
+                                    <p class="detail-dayoff">
+
+                                    </p>
+                                </div>
+                            </div>
+                            <div class="detail-right">
                                 <div  class="detail-text">
                                     <p class="detail-note">
 

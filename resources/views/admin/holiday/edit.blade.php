@@ -73,7 +73,7 @@
                    </div>
                    <div class="modal-footer">
                        <button type="button" class="btn btn-secondary" id="btn-close-edit" data-bs-dismiss="modal">Đóng</button>
-                       <button type="button" class="btn btn-primary" id="update-form-holiday">Cập nhật</button>
+                       <button type="submit" class="btn btn-primary" id="update-form-holiday">Cập nhật</button>
                    </div>
                </form>
            </div>

@@ -71,7 +71,7 @@
                    </div>
                    <div class="modal-footer">
                        <button type="button" class="btn btn-secondary" id="btn-close-add" data-bs-dismiss="modal">Đóng</button>
-                       <button type="button" class="btn btn-primary" id="btn-submit-holiday">Thêm mới</button>
+                       <button type="submit" class="btn btn-primary" id="btn-submit-holiday">Thêm mới</button>
                    </div>
                </form>
            </div>

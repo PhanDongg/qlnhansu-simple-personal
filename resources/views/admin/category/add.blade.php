@@ -16,7 +16,7 @@
                 </div>
                 <div class="modal-footer">
                     <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Đóng</button>
-                    <button type="button" class="btn btn-primary" id="btn-submit-category">Thêm mới</button>
+                    <button type="submit" class="btn btn-primary" id="btn-submit-category">Thêm mới</button>
                 </div>
             </form>
         </div>
