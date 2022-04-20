@@ -12,17 +12,13 @@ function searchAjax(url, token, query, selector = 'name', dataList = "#datalist"
         },
         success: function (response) {
             if (response) {
-                // console.log(123)
-                console.log(response)
                 const result = JSON.parse(response)
-                console.log(url)
                 // convert JSON to javascript object
                 // console.log(response)
                 let option_list = "";
                 result.map(element => {
                     // console.log(element)
                     if (selector == 'title') {
-                        console.log(123)
                         option_list += '<option value="' + element.title + '">'
                     }
                     if (selector == 'name') {
