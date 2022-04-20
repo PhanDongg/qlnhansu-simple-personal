@@ -297,15 +297,15 @@
                                             </a>
                                             <div>
                                                 <div class="form-feature">
-                                                    <a class="dt-button-left list-add-btn buttons-copy btn btn-html5 btn-sm btn-primary disabled btn-check-submit"
+                                                    <a class="dt-button-left btn-options buttons-copy btn btn-html5 btn-sm btn-primary disabled btn-check-submit"
                                                         id="checkboxDelete" title="Xóa">
                                                         <i class="fas fa-trash-alt text-danger"></i>
                                                     </a>
-                                                    <a class="dt-button-left list-add-btn buttons-copy btn btn-html5 btn-sm btn-primary disabled btn-check-submit"
+                                                    <a class="dt-button-left btn-options buttons-copy btn btn-html5 btn-sm btn-primary disabled btn-check-submit"
                                                         id="checkboxArticles" title="Duyệt">
                                                         <i class="fas fa-check"></i>
                                                     </a>
-                                                    <a class="dt-button buttons-copy list-add-btn btn btn-html5 btn-sm btn-primary disabled btn-check-submit"
+                                                    <a class="dt-button buttons-copy btn-options btn btn-html5 btn-sm btn-primary disabled btn-check-submit"
                                                         id="checkboxAllEmail" title="Gửi mail">
                                                         <i class="fas fa-envelope"></i>
                                                     </a>
@@ -341,9 +341,8 @@
                                 <th>Tên chủ tài khoản</th>
                                 <th>Số tài khoản</th>
                                 <th>Chi nhánh</th>
-                                <th style="text-align: center">Trạng thái</th>
+                                <th style="text-align: center; Width:100px">Trạng thái</th>
                                 <th style="text-align: center">Lựa chọn</th>
-                                <th style="text-align: center">Xem nhanh</th>
                                 <th style="text-align: center">
                                     <a class="dt-button buttons-copy btn btn-html5 list-add-btn btn-sm btn-primary"
                                         href="{{ route('salary.create') }}" title="Thêm mới">
@@ -391,40 +390,39 @@
                                         <em class="text-muted">{{ $sal->employee->branch }} </em>
                                     </td>
                                     <td style="text-align: center">
-                                        <input type="checkbox" {{ $sal->status ? 'checked' : '' }} class="toggle-class"
-                                            data-id="{{ $sal->id }}" style="width: 40px; height: 32px;"
+                                        <input type="checkbox" {{ $sal->status ? 'checked' : '' }}
+                                            class="toggle-class btn-options" data-id="{{ $sal->id }}"
                                             data-toggle="toggle" title="Trạng thái"
                                             data-on="<i class='fas fa-power-off text-success'></i>"
                                             data-off="<i class='fas fa-power-off text-danger'></i>" />
                                     </td>
                                     <td style="text-align: center">
-                                        <a class="dt-button buttons-copy btn btn-html5 btn-sm btn-options btn-primary" title="Sửa"
-                                            href="{{ route('salary.edit', $sal->id) }}">
-                                            <i class="fas fa-edit " style="font-size: 14px"></i>
-                                        </a>
-                                        <form action="{{ route('salary.destroy', $sal->id) }}" method="post">
-                                            @csrf
-                                            <input name="_method" type="hidden" value="DELETE">
-                                            <button
-                                                class="dt-button buttons-copy btn btn-html5 btn-sm btn-options m-t-5 btn-primary submit_delete"
-                                                data-toggle="tooltip" title="Xóa">
-                                                <i class="fas fa-trash-alt text-danger"></i>
-                                            </button>
-                                        </form>
-                                        <a href="{{ route('sendmail', $sal->id) }}" style="" title="Gủi mail"
-                                            class="dt-button btn-link-mail buttons-copy btn btn-html5 btn-options m-t-5 btn-sendmail-link btn-sm btn-primary">
-                                            <i class="fas fa-envelope" style="font-size: 16px"></i>
-                                        </a>
+                                        <div class="display-flex">
+                                            <a class="dt-button buttons-copy btn btn-html5 btn-sm btn-options btn-primary"
+                                                title="Sửa" href="{{ route('salary.edit', $sal->id) }}">
+                                                <i class="fas fa-edit " style="font-size: 14px"></i>
+                                            </a>
+                                            <form action="{{ route('salary.destroy', $sal->id) }}" method="post">
+                                                @csrf
+                                                <input name="_method" type="hidden" value="DELETE">
+                                                <button
+                                                    class="dt-button buttons-copy btn btn-html5 btn-sm btn-options  btn-primary submit_delete"
+                                                    data-toggle="tooltip" title="Xóa">
+                                                    <i class="fas fa-trash-alt text-danger"></i>
+                                                </button>
+                                            </form>
+                                            <a href="{{ route('sendmail', $sal->id) }}" style="" title="Gủi mail"
+                                                class="dt-button btn-link-mail buttons-copy btn btn-html5 btn-options  btn-sendmail-link btn-sm btn-primary">
+                                                <i class="fas fa-envelope" style="font-size: 16px"></i>
+                                            </a>
+                                        </div>
                                     </td>
                                     <td style="text-align: center">
-                                        <a style="margin-top: 5px" href="{{ URL::to('admin/create/export', $sal->id) }}"
+                                        <a href="{{ URL::to('admin/create/export', $sal->id) }}"
                                             title="Xem nhanh"
-                                            class="dt-button buttons-copy btn-link-pdf btn btn-html5 btn-sm btn-primary">
+                                            class="dt-button buttons-copy btn-link-pdf btn btn-html5 btn-options btn-sm btn-primary">
                                             <i class="fas fa-eye"></i>
                                         </a>
-                                    </td>
-                                    <td style="text-align: center;">
-
                                     </td>
                                 </tr>
                             @endforeach

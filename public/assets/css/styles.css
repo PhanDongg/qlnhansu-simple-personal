@@ -57,7 +57,7 @@
 }
 
 .toggle.btn {
-    width: 40px !important;
+    width: 32px !important;
     min-width: 0px !important;
     border: 1px solid #5179d6 !important;
 }
@@ -67,12 +67,10 @@
 }
 
 .toggle-off {
+    width: 32px !important;
     padding: 6px 0px !important;
 }
 
-.btn-link-mail {
-    width: 40px !important;
-}
 
 /* input */
 .form-search label {
@@ -94,8 +92,9 @@
 }
 
 .btn-options {
-    width: 40px;
+    width: 32px;
     height: 32px;
+    padding: 5px 7px !important;
 }
 
 .m-t-5 {
@@ -165,7 +164,7 @@
 }
 
 .toggle.btn {
-    width: 40px !important;
+    width: 32px !important;
     height: 32px !important;
     margin: 0 !important;
     padding: 0px !important;
@@ -173,7 +172,7 @@
 
 .toggle-on,
 .toggle-off {
-    width: 40px !important;
+    width: 32px !important;
     padding: 4px 8px !important;
     border: 0px !important;
 }
@@ -182,9 +181,10 @@
     text-align: center;
 }
 
-.btn-link-pdf {
-    width: 40px;
-    height: 34px;
+.display-flex {
+    display: flex;
+    align-items: center;
+    justify-content: space-evenly;
 }
 
 .system-diary-list {
@@ -228,12 +228,12 @@
 }
 
 .list-add-btn {
+    width:32px;
     height: 30px;
-    margin-left: 8px;
 }
 
 .btn-edit {
-    width: 40px;
+    width: 32px;
     height: 32px;
 }
 
