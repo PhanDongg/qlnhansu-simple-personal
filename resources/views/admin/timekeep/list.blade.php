@@ -58,14 +58,16 @@
         <div class="block block-rounded" style="overflow-x: auto">
             <div class="block-header">
                 <div class="row">
-                    <div class="col-lg-6 col-md-6">
+                    <div class="col-lg-12 col-md-12">
                         <div class="form-search">
                             <form action="{{ route('timekeep.index') }}" class="tree-most" method="get">
                                 <div class="orderby-wrapper row">
-                                    <div class="col-lg-6">
+                                    <div class="col-lg-4">
+                                        <label for="">Nhân viên</label>
                                         <?php echo Helper::renderSelectEmployee('name', $employee, app('request')->name, '', 'orderby form-search-select', 0); ?>
                                     </div>
-                                    <div class="col-lg-6">
+                                    <div class="col-lg-4">
+                                        <label for="">Tháng</label>
                                         <select name="month" class="form-search-select" id="thang">
                                             <option value="">--Chọn tháng--</option>
                                             @for ($i = 1; $i <= 12; $i++)
@@ -76,7 +78,8 @@
                                             @endfor
                                         </select>
                                     </div>
-                                    <div class="col-lg-6">
+                                    <div class="col-lg-4">
+                                        <label for="">Năm</label>
                                         <select name="year" class="form-search-select" id="year">
                                             <option value="">--Chọn năm--</option>
                                             @for ($i = -2; $i <= 2; $i++)
@@ -87,7 +90,7 @@
                                             @endfor
                                         </select>
                                     </div>
-                                    <div class="col-lg-6 form-search-btn">
+                                    <div class="col-lg-4 form-search-btn">
                                         <button class="btn-primary btn-search ml-2" id="submit"><i
                                                 class="fas fa-search"></i>
                                             Tìm kiếm
@@ -103,10 +106,7 @@
                         </div>
                     </div>
                     <div class="col-lg-6 col-md-6 list-add">
-                        <a class="dt-button buttons-copy btn list-add-btn btn-html5 btn-sm btn-primary"
-                            href="{{ route('timekeep.create') }}" title="Thêm mới">
-                            <i class="fas fa-plus"></i>
-                        </a>
+
                     </div>
                 </div>
 
@@ -128,7 +128,12 @@
                             <th>Số ngày nghỉ</th>
                             <th>Chế độ thai sản</th>
                             <th>Lí do nghỉ</th>
-                            <th style="width: 10%; text-align: center">Lựa chọn</th>
+                            <th style="width: 10%; text-align: center">
+                                <a class="dt-button buttons-copy btn list-add-btn btn-html5 btn-sm btn-primary"
+                                    href="{{ route('timekeep.create') }}" title="Thêm mới">
+                                    <i class="fas fa-plus"></i>
+                                </a>
+                            </th>
                         </tr>
                     </thead>
                     <tbody>

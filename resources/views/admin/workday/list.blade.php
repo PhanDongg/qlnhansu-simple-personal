@@ -63,11 +63,12 @@
             <form action="">
                 <div class="block-header">
                     <div class="row">
-                        <div class="col-lg-6 col-md-6">
+                        <div class="col-lg-12 col-md-12">
                             <div class="form-search">
                                 <form action="{{ route('workday.index') }}" class="tree-most" method="get">
                                     <div class="orderby-wrapper row">
-                                        <div class="col-lg-6">
+                                        <div class="col-lg-4">
+                                            <label for="">Tuần</label>
                                             <select name="week" id="week" class="form-search-select">
                                                 <option value="">--Chọn tuần--</option>
                                                 @for ($i = 1; $i <= 5; $i++)
@@ -78,7 +79,8 @@
                                                 @endfor
                                             </select>
                                         </div>
-                                        <div class="col-lg-6">
+                                        <div class="col-lg-4">
+                                            <label for="">Tháng</label>
                                             <select name="month" id="month" class="form-search-select">
                                                 <option value="">--Chọn tháng--</option>
                                                 @for ($i = 1; $i <= 12; $i++)
@@ -89,7 +91,8 @@
                                                 @endfor
                                             </select>
                                         </div>
-                                        <div class="col-lg-6">
+                                        <div class="col-lg-4">
+                                            <label for="">Năm</label>
                                             <select name="year" id="year" class="form-search-select">
                                                 <option value="">--Chọn năm-- </option>
                                                 @for ($i = -2; $i <= 2; $i++)
@@ -100,7 +103,7 @@
                                                 @endfor
                                             </select>
                                         </div>
-                                        <div class="col-lg-6 form-search-btn">
+                                        <div class="col-lg-4 form-search-btn">
                                             <button class="btn-primary btn-search ml-2" id="submit">
                                                 <i class="fas fa-search"></i>
                                                 Tìm kiếm
@@ -116,10 +119,7 @@
                             </div>
                         </div>
                         <div class="col-lg-6 col-md-6 list-add">
-                            <a class="dt-button buttons-copy btn btn-html5 btn-sm btn-primary list-add-btn"
-                                href="{{ route('workday.create') }}" title="Thêm mới">
-                                <i class="fas fa-plus"></i>
-                            </a>
+
                         </div>
                     </div>
                 </div>
@@ -140,7 +140,12 @@
                                 <th style="text-align: center">Ngày bắt đầu</th>
                                 <th style="text-align: center">Ngày kết thúc</th>
                                 <th style="text-align: center">Số ngày</th>
-                                <th style="text-align: center" width="10%">Lựa chọn</th>
+                                <th style="text-align: center" width="10%">
+                                    <a class="dt-button buttons-copy btn btn-html5 btn-sm btn-primary list-add-btn"
+                                        href="{{ route('workday.create') }}" title="Thêm mới">
+                                        <i class="fas fa-plus"></i>
+                                    </a>
+                                </th>
                             </tr>
                         </thead>
                         <tbody>
