@@ -18,12 +18,27 @@
 
     <!-- Page JS Code -->
     <script src="{{ asset('js/pages/tables_datatables.js') }}"></script>
+    <script src="{{'/assets/js/functions/searchAjax.js'}}"></script>
 
     <script type="text/javascript">
         $(document).ready(function () {
             var cleave = new Cleave('#count_money', {
                 numeral: true,
                 numeralThousandsGroupStyle: 'thousand'
+            });
+
+            $('#select_name').select2();
+            $(document).on('keyup', '.select2-search__field', function(){
+            let timeout = null;
+            let url = "{{ route('debtSearchAjax') }}";
+
+            clearTimeout(timeout);
+            timeout = setTimeout(() => {
+                let query = $(this).val();
+                let _token = $('input[name="_token"]').val();
+                searchAjax(url, _token, query, 'select', '#select_name');
+                // this function in /assets/js/functions/searchAjax.js
+            }, 100);
             });
         });
     </script>
@@ -81,10 +96,10 @@
                         <div class="form-group">
                             <label>Tên khách hàng <span class="text-danger">*</span></label>
                             <div class="custom-control custom-switch custom-control-lg mb-2">
-                                <select name="customer_id" tabindex="5" class="form-control" id="">
+                                <select name="customer_id" id="select_name" tabindex="5" class="form-control" id="">
+                                    <option value="{{$debt->customer->id}}">{{$debt->customer->name}}</option>
                                     @foreach ($customers as $customer)
-                                        <option @if ($debt->customer->id == $customer->id) selected @endif
-                                            value="{{ $customer->id }}">
+                                        <option value="{{ $customer->id }}">
                                             {{ $customer->name }}
                                         </option>
                                     @endforeach

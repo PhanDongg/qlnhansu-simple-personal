@@ -1,4 +1,4 @@
-function searchAjax(url, token, query, selector = 'name') {
+function searchAjax(url, token, query, selector = 'name', dataList = "#datalist") {
     $.ajax({
         headers: {
             'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
@@ -12,7 +12,7 @@ function searchAjax(url, token, query, selector = 'name') {
         },
         success: function (response) {
             if (response) {
-                console.log(123)
+                // console.log(123)
                 console.log(response)
                 const result = JSON.parse(response)
                 console.log(url)
@@ -20,16 +20,21 @@ function searchAjax(url, token, query, selector = 'name') {
                 // console.log(response)
                 let option_list = "";
                 result.map(element => {
+                    // console.log(element)
                     if (selector == 'title') {
                         console.log(123)
                         option_list += '<option value="' + element.title + '">'
                     }
-                    else {
+                    if (selector == 'name') {
                         option_list += '<option value="' + element.name + '">'
                     }
+                    if (selector == 'select') {
+                        option_list += '<option value="' + element.id + '">' + element.name + '</option>'
+                    }
+
                 });
                 // console.log(option_list)
-                $('#datalist').html(option_list)
+                $(dataList).html(option_list)
             }
         }
     });
