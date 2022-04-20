@@ -6,11 +6,13 @@ use App\Http\Requests\DebtRequest;
 use App\Models\Customer;
 use App\Models\Debt;
 use App\Models\DebtPaymentLogProduct;
+use Facade\FlareClient\Http\Response;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 
 class DebtController extends Controller
 {
+
     public function searchAjax(Request $request)
     {
         return parent::searchNameAjax($request);
@@ -38,10 +40,10 @@ class DebtController extends Controller
         $status = $request->status;
         $paid = $request->paid;
 
-        // $debts = Debt::with('customer')->whereHas('customer', function ($query) use ($search_name) {
-        //     $query->where('name', 'like', '%' . $search_name . '%');
-        // });
-        // dd($debts->toSql());
+        $send_mail = false;
+        if ($search_name != "" && $paid == 0) {
+            $send_mail = true;
+        }
 
         $debts = Debt::with('customer')
         ->whereHas('customer', function ($query) use ($search_name) {
@@ -56,7 +58,7 @@ class DebtController extends Controller
         ->paginate(env('LIMIT_RECORD_PAGE',20)); // Xử lý phân trang
         // dd($debts);
         $customers = Customer::take(env('LIMIT_RECORD_PAGE', 20))->get();
-        return view('admin.debts.list')->with(['debts' => $debts, 'customers' => $customers]);
+        return view('admin.debts.list')->with(['debts' => $debts, 'customers' => $customers, 'send_mail' => $send_mail]);
         //
     }
 
@@ -126,13 +128,19 @@ class DebtController extends Controller
     {
         $exist = DebtPaymentLogProduct::where('debt_id', $id)->get();
         if (count($exist) > 0) {
-            return Redirect()->back()->with('exist', 'Xóa thành công');
+            return response([
+                'status' => 'exits'
+            ]);
         } else {
             $debt = Debt::find($id)->delete();
             if ($debt) {
-                return Redirect()->back()->with('success', 'Xóa thành công');
+                return response([
+                    'status' => "success"
+                ]);
             } else {
-                return Redirect()->back()->with('error', 'Xóa không thành công');
+                return response([
+                    'status' => "error"
+                ]);
             }
         }
     }

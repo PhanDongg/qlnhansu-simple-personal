@@ -128,6 +128,7 @@ Route::group(['prefix' => 'admin'], function () {
 
         Route::post('send-and-save', [SendMailController::class, 'sendAndSave'])->name('sendAndSave');
         Route::post('send-old-mail/{id}', [SendMailController::class, 'sendOldMail'])->name('sendOldMail');
+        Route::post('send-debt-mail', [SendMailController::class, 'sendDebtMail'])->name('sendDebtMail');
         // BACH END
 
 });
@@ -180,3 +181,7 @@ Route::group(['middleware' => 'employee'], function() {
 Auth::routes();
 
 Route::get('/home', [App\Http\Controllers\HomeController::class, 'index'])->name('home');
+
+Route::get('mail-debt', function () {
+    return view('admin/mails/sendDebtMail');
+});

@@ -73,4 +73,30 @@ class SendMailController extends Controller {
         }
     }
 
+    public function sendDebtMail(Request $request)
+    {
+
+        $total_debt = 0;
+        foreach ($request->products as $index => $item) {
+            $short = $request->totals[$index] - $request->paid[$index];
+            $total_debt += $short;
+        }
+
+        // dd($request->mails[0]);
+
+        $data = [
+            'mail' => $request->mails[0],
+            'name' => $request->customers[0],
+            'products' => $request->products,
+            'totals' => $request->totals,
+            'paid' => $request->paid,
+            'total_debt' => $total_debt,
+        ];
+        Mail::send('admin.mails.sendDebtMail', $data, function ($message) use ($data) {
+            $message->from(env('ADMIN_SENDER_EMAIL', 'test.fgc@gmail.com'), env('ADMIN_SENDER_NAME', 'Admin'))
+                ->to($data['mail'])
+                ->subject(env('ADMIN_SUBJECT_DEBT', 'Công nợ FGC'));
+        });
+    }
+
 }

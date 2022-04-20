@@ -24,6 +24,8 @@
             document.getElementById('modal_content').innerHTML = row + "<tr><td>Tổng tiền: </td> <td> "+total + "</td></tr>"
             document.getElementById('modal-view-details').innerHTML = '<a class="dt-button buttons-copy btn btn-html5 btn-primary table-btn"href="'+url+'">Xem chi tiết</a>'
         }
+
+
     </script>
 
     <script type="text/javascript">
@@ -131,8 +133,82 @@
                     var form = $(this).closest("form");
                     submitDelete(form)
                     // this function in /assets/js/functions/confirmDelete.js
-                    });
+                });
+
+                $(document).on('click', '#send_mail', function(e) {
+                    e.preventDefault();
+                    let response = [];
+                    let formData = new FormData($('#form-debt')[0]);
+                    formData.append('_method', 'post');
+                    console.log(formData)
+                       $.ajax({
+                            headers: {
+                                'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
+                            },
+                            type: "POST",
+                            url: "{{ route('sendDebtMail') }}",
+                            contentType: false,
+                            processData: false,
+                            data: formData,
+
+                        }).done(function (response) {
+                            alert('ok');
+                        }).fail(function (response) {
+                            alert('error');
+                            return;
+                        });
+                })
+
+                $(document).on('click', '#delete_item', function (e) {
+                    e.preventDefault()
+                    id = $(this).data('id');
+                    console.log(id)
+
+                    url = $(this).data('url')
+                    Swal.fire({
+                        title: 'Bạn có chắc chắn muốn xóa bản ghi này?',
+                        text: "Bạn không thể hoàn tác hành động của mình!",
+                        icon: 'warning',
+                        showCancelButton: true,
+                        confirmButtonColor: '#3085d6',
+                        cancelButtonColor: '#d33',
+                        confirmButtonText: 'Có! Hãy xóa nó.'
+                    })
+                    .then((result) => {
+                        if (result.isConfirmed) {
+                       $.ajax({
+                            headers: {
+                                'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
+                            },
+                            type: "DELETE",
+                            url: url,
+                            contentType: false,
+                            processData: false,
+                            data: id,
+
+                        }).done(function (response) {
+                            location.reload(
+                                            Swal.fire({
+                                                position: 'center',
+                                                icon: 'success',
+                                                title: 'Xóa bản ghi thành công',
+                                                showConfirmButton: false,
+                                                timer: 1500
+                                            })
+                                        );
+                        }).fail(function (response) {
+                            if(response == 0) {
+
+                                alert('error');
+                            }
+
+                        });
+                        }
+                    })
+                })
+
             });
+
     </script>
 
 @endsection
@@ -154,49 +230,50 @@
     <!-- Page Content -->
     <div class="content">
 
-    <!-- The Modal -->
-    <div class="modal" id="details_modal">
-        <div class="modal-dialog">
-            <div class="modal-content">
-            <!-- Modal Header -->
-            <div class="modal-header">
-                <h4 class="modal-title">Lịch sử thanh toán</h4>
-                <button type="button" class="close" data-dismiss="modal">&times;</button>
-            </div>
-            <!-- Modal body -->
-            <div class="modal-body">
-                <div class="table-responsive">
-                    <table class="table table-bordered table-striped table-vcenter ">
-                        <thead>
-                            <tr>
-                               <th>
-                                   Ngày trả
-                               </th>
-                               <th>
-                                   Số tiền (VNĐ)
-                               </th>
-                            </tr>
-                        </thead>
-                        <tbody id="modal_content">
-                        </tbody>
-                    </table>
+        <!-- The Modal -->
+        <div class="modal" id="details_modal">
+            <div class="modal-dialog">
+                <div class="modal-content">
+                <!-- Modal Header -->
+                <div class="modal-header">
+                    <h4 class="modal-title">Lịch sử thanh toán</h4>
+                    <button type="button" class="close" data-dismiss="modal">&times;</button>
                 </div>
-            </div>
-            <!-- Modal footer -->
-            <div class="modal-footer">
-                <div id="modal-view-details">
+                <!-- Modal body -->
+                <div class="modal-body">
+                    <div class="table-responsive">
+                        <table class="table table-bordered table-striped table-vcenter ">
+                            <thead>
+                                <tr>
+                                <th>
+                                    Ngày trả
+                                </th>
+                                <th>
+                                    Số tiền (VNĐ)
+                                </th>
+                                </tr>
+                            </thead>
+                            <tbody id="modal_content">
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+                <!-- Modal footer -->
+                <div class="modal-footer">
+                    <div id="modal-view-details">
 
+                    </div>
+                    <button type="button" class="btn btn-danger" data-dismiss="modal">Close</button>
                 </div>
-                <button type="button" class="btn btn-danger" data-dismiss="modal">Close</button>
-            </div>
+                </div>
             </div>
         </div>
-    </div>
+
 
         <!-- Dynamic Table Full -->
         <div class="block block-rounded" style="overflow-x: auto">
             <div class="block-header">
-              <div class="" style="width: 100%">
+                <div class="" style="width: 100%">
 
                     <form action="{{route('debt.index')}}" class="tree-most" method="GET" >
                         <div class="orderby-wrapper">
@@ -204,7 +281,7 @@
 
                                 <div class="col-xs-4 col-sm-4 col-md-4 col-lg-4 mb-2">
                                     <div class="form-group">
-                                       @include('admin.components/inputName')
+                                        @include('admin.components/inputName')
                                     </div>
                                 </div>
 
@@ -244,8 +321,8 @@
 
                                 <div class="col-xs-4 col-sm-4 col-md-4 col-lg-4 mb-2">
                                     <div class="orderby-wrapper__item" >
-                                        <button class="btn-primary button mr-2" id="submit" type="submit"><i class="fas fa-search"></i> <span>Tìm kiếm</span></button>
-                                        <a href="{{route('debt.index')}}" class="button btn-secondary mr-2" style="display: inline-block; padding: 3px 8px" id="reset"><i
+                                        <button class="btn btn-primary  mr-2" id="submit" type="submit"><i class="fas fa-search"></i> <span>Tìm kiếm</span></button>
+                                        <a href="{{route('debt.index')}}" class=" btn btn-secondary mr-2" style="display: inline-block; padding: 3px 8px" id="reset"><i
                                                 class="fas fa-sync-alt"></i> <span>Trở lại</span></a>
                                         <a class="dt-button buttons-copy btn btn-html5 btn-sm btn-primary  btn-add mr-2" href="{{ route('debt.create') }}">
                                             <i class="fas fa-plus"></i>
@@ -258,7 +335,13 @@
                                         <a class="dt-button buttons-copy btn btn-html5 btn-sm btn-primary" href="{{route('debt.create')}}">
                                             Thêm
                                         </a>
+                                        @if($send_mail == true)
+                                        <a  data-toggle="modal" data-target="#debt_modal" id="send_mail" class="dt-button buttons-copy btn btn-html5 btn-sm btn-primary ml-3" href="{{route('debt.create')}}">
+                                            Gửi mail
+                                        </a>
+                                        @endif
                                     </div>
+
                                 </div>
 
                             </div>
@@ -316,6 +399,8 @@
             <div class="block-content ">
                 <!-- DataTables init on table by adding .js-dataTable-full class, functionality is initialized in js/pages/tables_datatables.js -->
                 <div class="table-responsive">
+                    <form id="form-debt" method="post">
+
                     <table class="table table-bordered table-striped table-vcenter ">
                         <thead>
                             <tr>
@@ -340,7 +425,7 @@
                             </tr>
                         </thead>
                         <tbody>
-                            @foreach ($debts as $index => $debt)
+                                @foreach ($debts as $index => $debt)
                                 <tr>
                                     <td style="text-align: center">
                                         <span class="custom-checkbox">
@@ -351,18 +436,25 @@
                                     <td class="text-center">{{ number_format($index + 1) }}</td>
                                     <td class="">
                                         {{ $debt->customer->name }}
+                                        <input name="customers[]" hidden  value="{{ $debt->customer->name }}" >
+                                        <input name="mails[]" hidden value="{{ $debt->customer->email }}" >
                                     </td>
                                     <td class="d-none d-sm-table-cell">
                                         {{ $debt->product_name }}
+                                        <input name="products[]" hidden  value="{{ $debt->product_name}}" >
+
                                     </td>
                                     <td>
                                         {{ number_format($debt->total_price)." VNĐ" }}
-                                        <input type="hidden" name="debt_total_price{{'debt->id'}}" value="{{ number_format($debt->total_price)." VNĐ" }}" />
+                                        <!--<input type="hidden" name="debt_total_price{{'debt->id'}}" value="{{ number_format($debt->total_price)." VNĐ" }}" /> -->
+                                        <input name="totals[]" hidden value="{{ $debt->total_price }}" >
                                     </td>
                                     <td>
                                         {{  number_format($debt->debtPaymentLogProduct->sum('money')). " VNĐ" }}
                                         {{-- {{$debt->debtPaymentLogProduct}} --}}
                                         <input type="hidden" id="debt_payment_money{{$debt->id}}" value="{{$debt->debtPaymentLogProduct}}" />
+                                        <input name="paid[]" hidden  value="{{ $debt->debtPaymentLogProduct->sum('money') }}" >
+
                                     </td>
                                     <td>
                                         {!! $debt->paid == 0 ? '<span class="badge badge-warning"> Chưa hoàn thành</span>' : '<span class="badge badge-success"> Đã hoàn thành</span>' !!}
@@ -398,22 +490,20 @@
                                             <i class="fas fa-info-circle"></i>
                                         </button>
 
-                                        <form action="{{ route('debt.destroy', $debt->id) }}" method="post">
-                                            @csrf
-                                            @method("DELETE")
-                                            <button style="margin-top: 5px"
-                                                class="dt-button buttons-copy btn btn-html5 btn-sm btn-danger table-btn submit_delete">
-                                                <i class="fas fa-trash"></i>
-                                            </button>
-                                        </form>
+                                        <a id="delete_item" data-id="{{$debt->customer->id}}" data-url="{{ route('debt.destroy', $debt->id) }}"  class="dt-button buttons-copy btn btn-html5 btn-sm btn-danger table-btn ">
+                                            <i class="fas fa-trash"></i>
+                                        </a>
+
                                     </td>
                                 </tr>
-                            @endforeach
+                                @endforeach
                         </tbody>
                     </table>
+                    </form>
+
                 </div>
                 <nav aria-label="Page navigation">
-                  <ul class="pagination modal-1">
+                    <ul class="pagination modal-1">
                     {!!$debts->render('vendor.pagination.bootstrap-4',['elements' => $debts])!!}
                 </ul>
                 </nav>
