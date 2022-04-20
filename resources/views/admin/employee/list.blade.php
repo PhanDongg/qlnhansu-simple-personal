@@ -54,10 +54,12 @@
                             <form action="{{ route('employee.index') }}" class="tree-most" method="get">
                                 <div class="orderby-wrapper row">
                                     <div class="col-lg-6">
+                                        <label for="">Tên nhân viên:</label>
                                         <input type="text" class="orderby form-search-input" id="name"
                                             value="{{ old('name', request()->name) }}" name="name" placeholder="Nhập tên">
                                     </div>
                                     <div class="col-lg-6">
+                                        <label for="">Trạng thái:</label>
                                         <?php echo Helper::renderStatusEmployee('status', app('request')->status, '', 'orderby form-search-select', 0); ?>
                                     </div>
 
