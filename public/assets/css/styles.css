@@ -57,7 +57,7 @@
 }
 
 .toggle.btn {
-    width: 40px !important;
+    width: 32px !important;
     min-width: 0px !important;
     border: 1px solid #5179d6 !important;
 }
@@ -67,15 +67,15 @@
 }
 
 .toggle-off {
+    width: 32px !important;
     padding: 6px 0px !important;
 }
 
-.btn-link-mail {
-    width: 40px !important;
-}
 
 /* input */
-
+.form-search label {
+    margin: 0;
+}
 .form-search-select,
 .form-search-input {
     height: 30px;
@@ -87,7 +87,18 @@
     text-align: left;
     display: flex;
     justify-content: space-between;
+    align-items: flex-end;
     margin: 6px 0px;
+}
+
+.btn-options {
+    width: 32px;
+    height: 32px;
+    padding: 5px 7px !important;
+}
+
+.m-t-5 {
+    margin-top: 5px;
 }
 
 .btn-search {
@@ -153,7 +164,7 @@
 }
 
 .toggle.btn {
-    width: 40px !important;
+    width: 32px !important;
     height: 32px !important;
     margin: 0 !important;
     padding: 0px !important;
@@ -161,22 +172,19 @@
 
 .toggle-on,
 .toggle-off {
-    width: 40px !important;
+    width: 32px !important;
     padding: 4px 8px !important;
     border: 0px !important;
 }
 
 .btn-link-mail {
     text-align: center;
-    margin-right: 8px;
-    width: 40px;
-    height: 34px;
-    padding: 6px 8px !important;
 }
 
-.btn-link-pdf {
-    width: 40px;
-    height: 34px;
+.display-flex {
+    display: flex;
+    align-items: center;
+    justify-content: space-evenly;
 }
 
 .system-diary-list {
@@ -216,16 +224,16 @@
 
 .list-add {
     display: flex;
-    justify-content: flex-end;
+    /* justify-content: flex-end; */
 }
 
 .list-add-btn {
+    width:32px;
     height: 30px;
-    margin-left: 8px;
 }
 
 .btn-edit {
-    width: 40px;
+    width: 32px;
     height: 32px;
 }
 

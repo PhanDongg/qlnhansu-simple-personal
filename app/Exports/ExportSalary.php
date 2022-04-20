@@ -23,8 +23,13 @@ class ExportSalary implements FromView
         ->filterWhere('month', '=', $this->request->month)
         ->filterWhere('year', '=',  $this->request->year)
         ->filterWhere('status', '=',  $this->request->status)->get();
+
+        $month = $this->request->month;
+        $year = $this->request->year;
         return view('admin.exports.excel-salary', [
-            'salary' => $salary
+            'salary' => $salary,
+            'month' => $month,
+            'year'=> $year,
         ]);
     }
 }

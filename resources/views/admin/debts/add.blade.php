@@ -2,16 +2,26 @@
 
 @section('js_after')
 <script src="{{ asset('js/plugins/datatables/jquery.dataTables.min.js') }}"></script>
-
-<!-- CLEAVE -->
-
-
+<script src="{{'/assets/js/functions/searchAjax.js'}}"></script>
 
 <script type="text/javascript">
     $(document).ready(function () {
         var cleave = new Cleave('#total-price', {
             numeral: true,
             numeralThousandsGroupStyle: 'thousand'
+        });
+        $('#select_customer').select2();
+        $(document).on('keyup', '.select2-search__field', function(){
+            let timeout = null;
+            let url = "{{ route('debtSearchAjax') }}";
+
+            clearTimeout(timeout);
+            timeout = setTimeout(() => {
+                let query = $(this).val();
+                let _token = $('input[name="_token"]').val();
+                searchAjax(url, _token, query, 'select', '#select_customer');
+                // this function in /assets/js/functions/searchAjax.js
+            }, 100);
         });
     });
 </script>
@@ -74,8 +84,7 @@
                             <div class="form-group">
                                 <label>Tên khách hàng<span class="text-danger">*</span></label>
                                 <div class="custom-control custom-switch custom-control-lg mb-2">
-                                    <select name="customer_id" tabindex="5" class="form-control" required value="{{ old('') }}"
-                                    id="">
+                                    <select name="customer_id" id="select_customer"  tabindex="5" class="form-control" required value="{{ old('') }}">
                                     @foreach ($customers as $customer )
                                     <option value="{{$customer -> id}}">
                                         {{$customer-> name}}

@@ -47,24 +47,27 @@
         <div class="block block-rounded" style="overflow-x: auto">
             <div class="block-header">
                 <div class="row">
-                    <div class="col-lg-6 col-md-6">
+                    <div class="col-lg-12 col-md-12">
                         <div class="form-search">
                             <form action="{{ route('diary.index') }}" class="tree-most" method="get">
                                 <div class="orderby-wrapper row">
-                                    <div class="col-lg-6">
+                                    <div class="col-lg-4">
+                                        <label for="">Nhân viên</label>
                                         <?php echo Helper::renderSelectEmployee('name', $employee, app('request')->name, '', 'orderby form-search-select', 0); ?>
                                     </div>
-                                    <div class="col-lg-6">
-                                        <input type="date" class="orderby form-search-input" id="name"
+                                    <div class="col-lg-4">
+                                        <label for="">Ngày áp dụng</label>
+                                        <input type="date" class="orderby form-search-input"
                                             value="{{ old('applicable_date', request()->applicable_date) }}"
                                             name="applicable_date" title="Ngày áp dụng">
                                     </div>
-                                    <div class="col-lg-6">
-                                        <input type="date" class="orderby form-search-input" id="name"
+                                    <div class="col-lg-4">
+                                        <label for="">Ngày kết thúc</label>
+                                        <input type="date" class="orderby form-search-input"
                                             value="{{ old('end_date', request()->end_date) }}" name="end_date"
                                             title="Ngày kết thúc">
                                     </div>
-                                    <div class="col-lg-6 form-search-btn">
+                                    <div class="col-lg-4 form-search-btn">
                                         <button class="btn-primary btn-search ml-2" id="submit"><i
                                                 class="fas fa-search"></i>
                                             Tìm kiếm
@@ -80,10 +83,7 @@
                         </div>
                     </div>
                     <div class="col-lg-6 col-md-6 list-add">
-                        <a class="dt-button buttons-copy btn list-add-btn btn-html5 btn-sm btn-primary"
-                            href="{{ route('diary.create') }}" title="Thêm mới">
-                            <i class="fas fa-plus"></i>
-                        </a>
+
                     </div>
                 </div>
             </div>
@@ -102,7 +102,12 @@
                             <th>Lương trung bình năm trước</th>
                             <th>Ngày áp dụng</th>
                             <th>Ngày kết thúc</th>
-                            <th style="text-align: center">Lựa chọn</th>
+                            <th style="text-align: center">
+                                <a class="dt-button buttons-copy btn list-add-btn btn-html5 btn-sm btn-primary"
+                                    href="{{ route('diary.create') }}" title="Thêm mới">
+                                    <i class="fas fa-plus"></i>
+                                </a>
+                            </th>
                         </tr>
                     </thead>
                     <tbody>

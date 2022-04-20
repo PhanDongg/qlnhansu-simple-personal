@@ -1,8 +1,8 @@
 <table>
     <thead>
         <tr>
-            <td rowspan="2" colspan="16" style="font-family: 'Times New Roman'; text-align:center; font-size: 16px">
-                <b>Danh sách lương nhân viên tháng 3 năm 2022</b>
+            <td rowspan="2" colspan="16" style="font-family: 'Times New Roman'; text-align:center; font-size: 16px;">
+                <b >Danh sách lương nhân viên tháng {{ $month }} năm {{ $year }}</b>
             </td>
         </tr>
         <tr></tr>
@@ -116,6 +116,12 @@
                 <b>(Tp)</b>
             </td>
             <td colspan="3">Ngày nghỉ phép có lương</td>
+        </tr>
+        <tr>
+            <td style="text-align: center">
+                <b>(Tn)</b>
+            </td>
+            <td colspan="3">Ngày nghỉ phép không nhận lương</td>
         </tr>
         <tr>
             <td style="text-align: center">
