@@ -6,6 +6,7 @@
 @section('js_after')
     <script src="{{'/assets/js/functions/confirmDelete.js'}}"></script>
     <script src="{{'/assets/js/functions/searchAjax.js'}}"></script>
+    <script src="{{'/assets/js/functions/notification.js'}}"></script>
 
     <script type="text/javascript">
         function onLoad(id, url) {
@@ -128,13 +129,6 @@
                     }, 100);
                 })
 
-                $('.submit_delete').click(function (e) {
-                    e.preventDefault();
-                    var form = $(this).closest("form");
-                    submitDelete(form)
-                    // this function in /assets/js/functions/confirmDelete.js
-                });
-
                 $(document).on('click', '#send_mail', function(e) {
                     e.preventDefault();
                     let response = [];
@@ -176,7 +170,7 @@
                     })
                     .then((result) => {
                         if (result.isConfirmed) {
-                       $.ajax({
+                        $.ajax({
                             headers: {
                                 'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
                             },
@@ -187,21 +181,21 @@
                             data: id,
 
                         }).done(function (response) {
-                            location.reload(
-                                            Swal.fire({
-                                                position: 'center',
-                                                icon: 'success',
-                                                title: 'Xóa bản ghi thành công',
-                                                showConfirmButton: false,
-                                                timer: 1500
-                                            })
-                                        );
-                        }).fail(function (response) {
-                            if(response == 0) {
-
-                                alert('error');
+                            switch(response.status) {
+                                case 'success':
+                                    dropSuccess();
+                                    location.reload()
+                                    break;
+                                case 'error' :
+                                    dropError();
+                                    break;
+                                case 'exits':
+                                    recordExits();
+                                    break;
                             }
-
+                        }).fail(function (response) {
+                            console.log()
+                            alert('error');
                         });
                         }
                     })
@@ -484,11 +478,11 @@
                                             <i class="fas fa-pen"></i>
                                         </a>
 
-                                        <button class="dt-button buttons-copy btn btn-html5 btn-sm btn-warning table-btn details "
+                                        <a class="dt-button buttons-copy btn btn-html5 btn-sm btn-warning table-btn details "
                                         data-target="#details_modal" data-toggle="modal"
                                             onclick="onLoad({{$debt->id}}, '{{ route('payment.show',$debt->id) }}')" title="details">
                                             <i class="fas fa-info-circle"></i>
-                                        </button>
+                                        </a>
 
                                         <a id="delete_item" data-id="{{$debt->customer->id}}" data-url="{{ route('debt.destroy', $debt->id) }}"  class="dt-button buttons-copy btn btn-html5 btn-sm btn-danger table-btn ">
                                             <i class="fas fa-trash"></i>
