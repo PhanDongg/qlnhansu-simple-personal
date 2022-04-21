@@ -129,12 +129,12 @@ function paySuccess() {
     })
 }
 
-function recordExits() {
+function recordExits(router) {
     Swal.fire({
         icon: 'info',
         title: 'Done!',
         text: 'Bản ghi này đã tồn tại.',
-        footer: '<a href="{{route()}}">Xem chi tiết</a>'
+        footer: '<a href="'+router+'">Xem chi tiết</a>'
     })
 }
 
