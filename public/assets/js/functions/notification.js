@@ -129,6 +129,14 @@ function lostOfTitle() {
         timer: 1500
     })
 }
+function recordExits(router) {
+    Swal.fire({
+        icon: 'info',
+        title: 'Done!',
+        text: 'Bản ghi này đã tồn tại.',
+        footer: '<a href="' + router + '">Xem chi tiết</a>'
+    })
+}
 
 function paySuccess(link = "#") {
     Swal.fire({
