@@ -2,12 +2,8 @@
 
 @section('css_before')
 @endsection
-
 @section('js_after')
-    <script src="{{ '/assets/js/functions/confirmDelete.js' }}"></script>
     <script src="{{ '/assets/js/functions/searchAjax.js' }}"></script>
-    <script src="{{ '/assets/js/functions/multiDelete.js' }}"></script>
-
     <script type="text/javascript">
         $(document).ready(function() {
 
@@ -30,7 +26,6 @@
                 var isCheckedAll = checkboxItem.length === $('input[name="options[]"]:checked').length
                 // so sánh số lượng item đang được check và số lượng item (bản ghi)
                 // nếu số lượng bằng nhau thì isCheckAll = true || false
-                console.log(checkboxItem)
                 checkboxAll.prop('checked', isCheckedAll);
                 renderCheckAllSubmitBtn();
             })
@@ -73,23 +68,12 @@
                                 // location.reload(alert(response));
                                 if (response == 1) {
                                     location.reload(
-                                        Swal.fire({
-                                            position: 'center',
-                                            icon: 'success',
-                                            title: 'Xóa bản ghi thành công',
-                                            showConfirmButton: false,
-                                            timer: 1500
-                                        })
+                                       dropSuccess()
                                     );
 
                             }
                             else {
-                                Swal.fire({
-                                    icon: 'error',
-                                    title: 'Oops...',
-                                    text: 'Xóa bản ghi thất bại!',
-                                    footer: '<a href="">Đi đến trang trợ giúp.</a>'
-                                })
+                                dropError()
                             }
                         }
                     })
@@ -223,32 +207,17 @@
         <div class="col-xs-6 col-sm-6 col-md-6 col-lg-6" style="padding: 0px 20px">
             @if (Session::has('success'))
                 <script>
-                    Swal.fire({
-                        position: 'center',
-                        icon: 'success',
-                        title: 'Xóa bản ghi thành công',
-                        showConfirmButton: false,
-                        timer: 1500
-                    })
+                    dropSuccess()
                 </script>
             @endif
             @if (Session::has('error'))
                 <script>
-                    Swal.fire({
-                        icon: 'error',
-                        title: 'Oops...',
-                        text: 'Xóa bản ghi thất bại!',
-                        footer: '<a href="">Đi đến trang trợ giúp.</a>'
-                    })
+                    dropError()
                 </script>
             @endif
             @if (Session::has('exist'))
                 <script>
-                    Swal.fire({
-                        icon: 'warning',
-                        title: 'Used!',
-                        text: 'Bản ghi này đang được sử dụng.',
-                    })
+                    recordUsed()
                 </script>
             @endif
         </div>

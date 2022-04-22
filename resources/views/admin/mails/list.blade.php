@@ -6,7 +6,6 @@
 @section('js_after')
     <script src="{{'/assets/js/functions/confirmDelete.js'}}"></script>
     <script src="{{'/assets/js/functions/searchAjax.js'}}"></script>
-
     <script type="text/javascript">
     $(document).ready(function() {
 
@@ -48,51 +47,39 @@
         }
 
         $('#checkboxArticles').click(function(e) {
-                e.preventDefault();
-                let itemsCheck = [];
+            e.preventDefault();
+            let itemsCheck = [];
 
-                $('input[name="options[]"]:checked').each(function() {
-                    itemsCheck.push($(this).val());
-                })
+            $('input[name="options[]"]:checked').each(function() {
+                itemsCheck.push($(this).val());
+            })
 
-                console.log(itemsCheck)
-                let _token = $('input[name="_token"]').val();
-                $.ajax({
-                        headers: {
-                            'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
-                        },
-                        type: "POST",
-                        url: "{{ route('mailDropAjax') }}",
-                        data: {
-                            _token: _token,
-                            itemsCheck: itemsCheck
-                        },
-                        success: function(response) {
-                            // alert(response);
-                            // location.reload(alert(response));
-                            if (response == 1) {
-                                location.reload(
-                                    Swal.fire({
-                                        position: 'center',
-                                        icon: 'success',
-                                        title: 'Xóa bản ghi thành công',
-                                        showConfirmButton: false,
-                                        timer: 1500
-                                    })
-                                );
-
+            console.log(itemsCheck)
+            let _token = $('input[name="_token"]').val();
+            $.ajax({
+                    headers: {
+                        'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
+                    },
+                    type: "POST",
+                    url: "{{ route('mailDropAjax') }}",
+                    data: {
+                        _token: _token,
+                        itemsCheck: itemsCheck
+                    },
+                    success: function(response) {
+                        // alert(response);
+                        // location.reload(alert(response));
+                        if (response == 1) {
+                            location.reload(
+                                dropSuccess()
+                            );
                         }
                         else {
-                            Swal.fire({
-                                icon: 'error',
-                                title: 'Oops...',
-                                text: 'Xóa bản ghi thất bại!',
-                                footer: '<a href="">Đi đến trang trợ giúp.</a>'
-                            })
+                            dropError()
                         }
                     }
                 })
-        });
+            });
 
 
         let timeout = null;
@@ -182,34 +169,17 @@
              <div class="col-xs-6 col-sm-6 col-md-6 col-lg-6" style="padding: 0px 20px">
                 @if (Session::has('success'))
                     <script>
-                        Swal.fire({
-                            position: 'center',
-                            icon: 'success',
-                            title: 'Xóa bản ghi thành công',
-                            showConfirmButton: false,
-                            timer: 1500
-                            })
+                        sendSuccess()
                     </script>
                 @endif
                 @if (Session::has('sent'))
                     <script>
-                    Swal.fire({
-                        position: 'center',
-                        icon: 'success',
-                        title: 'Gửi E-mail thành công',
-                        showConfirmButton: false,
-                        timer: 1500
-                        })
+                        dropSuccess()
                     </script>
                 @endif
                 @if (Session::has('error'))
                     <script>
-                        Swal.fire({
-                        icon: 'error',
-                        title: 'Oops...',
-                        text: 'Xóa bản ghi thất bại!',
-                        footer: '<a href="">Đi đến trang trợ giúp.</a>'
-                        })
+                        dropError()
                     </script>
                 @endif
             </div>

@@ -19,7 +19,6 @@
     <!-- Page JS Code -->
     <script src="{{ asset('js/pages/tables_datatables.js') }}"></script>
     <script src="{{'/assets/js/functions/searchAjax.js'}}"></script>
-
     <script type="text/javascript">
         $(document).ready(function () {
             var cleave = new Cleave('#count_money', {
@@ -68,23 +67,12 @@
         <div class="container">
             @if (Session::has('success'))
             <script>
-                Swal.fire({
-                    position: 'center',
-                    icon: 'success',
-                    title: 'Cập nhật bản ghi thành công',
-                    showConfirmButton: false,
-                    timer: 1500
-                    })
+                updateSuccess();
             </script>
             @endif
             @if (Session::has('error'))
             <script>
-                Swal.fire({
-                    icon: 'error',
-                    title: 'Oops...',
-                    text: 'Cập nhật bản ghi thất bại!',
-                    footer: '<a href="">Đi đến trang trợ giúp.</a>'
-                    })
+                updateError();
             </script>
             @endif
 

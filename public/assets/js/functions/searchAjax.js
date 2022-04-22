@@ -14,10 +14,8 @@ function searchAjax(url, token, query, selector = 'name', dataList = "#datalist"
             if (response) {
                 const result = JSON.parse(response)
                 // convert JSON to javascript object
-                // console.log(response)
                 let option_list = "";
                 result.map(element => {
-                    // console.log(element)
                     if (selector == 'title') {
                         option_list += '<option value="' + element.title + '">'
                     }
@@ -27,9 +25,7 @@ function searchAjax(url, token, query, selector = 'name', dataList = "#datalist"
                     if (selector == 'select') {
                         option_list += '<option value="' + element.id + '">' + element.name + '</option>'
                     }
-
                 });
-                // console.log(option_list)
                 $(dataList).html(option_list)
             }
         }

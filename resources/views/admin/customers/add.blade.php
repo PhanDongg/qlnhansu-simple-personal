@@ -15,34 +15,18 @@
             </div>
             @if (Session::has('success'))
                 <script>
-                    Swal.fire({
-                    position: 'center',
-                    icon: 'success',
-                    title: 'Thêm bản ghi thành công',
-                    showConfirmButton: false,
-                    timer: 1500
-                    })
+                   addSuccess()
                 </script>
 
             @endif
             @if (Session::has('error'))
                 <script>
-                    Swal.fire({
-                    icon: 'error',
-                    title: 'Oops...',
-                    text: 'Thêm bản ghi thất bại!',
-                    footer: '<a href="">Đi đến trang trợ giúp.</a>'
-                    })
+                   addError()
                 </script>
             @endif
             @if (Session::has('exits'))
                 <script>
-                    Swal.fire({
-                    icon: 'info',
-                    title: 'Done!',
-                    text: 'Bản ghi này đã tồn tại.',
-                    footer: '<a href="{{route()}}">Xem chi tiết</a>'
-                    })
+                   recordExits()
                 </script>
             @endif
         </div>

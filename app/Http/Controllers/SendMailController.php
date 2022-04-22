@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Mail\SendMail;
 use App\Models\Customer;
+use App\Models\Debt;
 // use Illuminate\Mail;
 use Illuminate\Http\Request;
 use App\Models\Email;
@@ -11,6 +12,8 @@ use Illuminate\Support\Facades\Session;
 // use Illuminate\Support\Facades\Mail;
 use Illuminate\Support\Facades\Mail;
 use Illuminate\Support\Facades\Redirect;
+use App\Http\Controllers\DB;
+use Illuminate\Support\Facades\DB as FacadesDB;
 
 class SendMailController extends Controller {
 
@@ -75,28 +78,31 @@ class SendMailController extends Controller {
 
     public function sendDebtMail(Request $request)
     {
-
-        $total_debt = 0;
-        foreach ($request->products as $index => $item) {
-            $short = $request->totals[$index] - $request->paid[$index];
-            $total_debt += $short;
-        }
-
-        // dd($request->mails[0]);
-
-        $data = [
-            'mail' => $request->mails[0],
-            'name' => $request->customers[0],
-            'products' => $request->products,
-            'totals' => $request->totals,
-            'paid' => $request->paid,
-            'total_debt' => $total_debt,
-        ];
-        Mail::send('admin.mails.sendDebtMail', $data, function ($message) use ($data) {
-            $message->from(env('ADMIN_SENDER_EMAIL', 'test.fgc@gmail.com'), env('ADMIN_SENDER_NAME', 'Admin'))
+        $customer = Customer::find($request->id);
+        if ($customer) {
+            $customer_name = $customer->name;
+            $customer_mail = $customer->email;
+            $debts = Debt::where('customer_id', $request->id)->where('paid', 0)->get();
+            $total_debt = $debts->sum('total_price');
+            $total_paid = 0;
+            foreach ($debts as $debt) {
+                $total_paid +=  $debt->debtPaymentLogProduct->sum('money');
+            }
+            $data = [
+                'mail' => $customer_mail,
+                'name' => $customer_name,
+                'debts' => $debts,
+                'total_debt' => $total_debt,
+                'total_paid' => $total_paid
+            ];
+            Mail::send('admin.mails.sendDebtMail', $data, function ($message) use ($data) {
+                $message->from(env('ADMIN_SENDER_EMAIL', 'test.fgc@gmail.com'), env('ADMIN_SENDER_NAME', 'Admin'))
                 ->to($data['mail'])
                 ->subject(env('ADMIN_SUBJECT_DEBT', 'Công nợ FGC'));
-        });
+            });
+        } else {
+            return Redirect()->back()->with('send_error', 'Email sent fail');
+        }
     }
 
 }

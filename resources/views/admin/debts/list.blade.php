@@ -4,15 +4,10 @@
 @endsection
 
 @section('js_after')
-    <script src="{{'/assets/js/functions/confirmDelete.js'}}"></script>
     <script src="{{'/assets/js/functions/searchAjax.js'}}"></script>
-    <script src="{{'/assets/js/functions/notification.js'}}"></script>
-
     <script type="text/javascript">
         function onLoad(id, url) {
-            console.log(123)
             const payments = JSON.parse( document.getElementById('debt_payment_money'+id).value)
-            console.log(payments)
             let row = ""
             let total = 0
             payments.map(element => {
@@ -20,7 +15,6 @@
                 row += "<tr> <td>" + element.date_log + "</td> <td>" + money +  "</td> </tr>"
                 total += element.money
             });
-            // console.log(result)\
             total = total.toLocaleString('it-IT', {style : 'currency', currency : 'VND'});
             document.getElementById('modal_content').innerHTML = row + "<tr><td>Tổng tiền: </td> <td> "+total + "</td></tr>"
             document.getElementById('modal-view-details').innerHTML = '<a class="dt-button buttons-copy btn btn-html5 btn-primary table-btn"href="'+url+'">Xem chi tiết</a>'
@@ -119,7 +113,7 @@
                 let timeout = null;
                 let url = "{{ route('debtSearchAjax') }}";
 
-                $('#search_name').keyup(function (e) {
+                $(document).on('keyup', '#search_name', function (e) {
                     clearTimeout(timeout);
                     timeout = setTimeout(() => {
                         let query = $(this).val();
@@ -131,33 +125,27 @@
 
                 $(document).on('click', '#send_mail', function(e) {
                     e.preventDefault();
-                    let response = [];
-                    let formData = new FormData($('#form-debt')[0]);
-                    formData.append('_method', 'post');
-                    console.log(formData)
+                    var id = $('input[name="input_customer_id"]').val()
+                    const url = $(this).data('link')
+                    activeMailSuccess()
                        $.ajax({
                             headers: {
                                 'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
                             },
                             type: "POST",
-                            url: "{{ route('sendDebtMail') }}",
-                            contentType: false,
-                            processData: false,
-                            data: formData,
+                            url: url,
+                            data: {id},
 
                         }).done(function (response) {
-                            alert('ok');
+                            sendSuccess()
                         }).fail(function (response) {
-                            alert('error');
-                            return;
+                           sendError()
                         });
                 })
 
                 $(document).on('click', '#delete_item', function (e) {
                     e.preventDefault()
                     id = $(this).data('id');
-                    console.log(id)
-
                     url = $(this).data('url')
                     Swal.fire({
                         title: 'Bạn có chắc chắn muốn xóa bản ghi này?',
@@ -190,12 +178,11 @@
                                     dropError();
                                     break;
                                 case 'exits':
-                                    recordExits();
+                                    recordUsed();
                                     break;
                             }
                         }).fail(function (response) {
-                            console.log()
-                            alert('error');
+                            dropError();
                         });
                         }
                     })
@@ -330,7 +317,7 @@
                                             Thêm
                                         </a>
                                         @if($send_mail == true)
-                                        <a  data-toggle="modal" data-target="#debt_modal" id="send_mail" class="dt-button buttons-copy btn btn-html5 btn-sm btn-primary ml-3" href="{{route('debt.create')}}">
+                                        <a  data-toggle="modal" data-target="#debt_modal" data-link= "{{ route('sendDebtMail') }}" id="send_mail" class="dt-button buttons-copy btn btn-html5 btn-sm btn-primary ml-3" href="{{route('debt.create')}}">
                                             Gửi mail
                                         </a>
                                         @endif
@@ -351,41 +338,27 @@
             <div class="col-xs-6 col-sm-6 col-md-6 col-lg-6" style="padding: 0px 20px">
                 @if (Session::has('success'))
                     <script>
-                        Swal.fire({
-                            position: 'center',
-                            icon: 'success',
-                            title: 'Xóa bản ghi thành công',
-                            showConfirmButton: false,
-                            timer: 1500
-                            })
+                       dropSuccess()
                     </script>
                 @endif
                 @if (Session::has('error'))
                     <script>
-                        Swal.fire({
-                        icon: 'error',
-                        title: 'Oops...',
-                        text: 'Xóa bản ghi thất bại!',
-                        footer: '<a href="">Đi đến trang trợ giúp.</a>'
-                        })
+                      dropError();
                     </script>
                 @endif
                 @if (Session::has('exist'))
                     <script>
-                        Swal.fire({
-                        icon: 'warning',
-                        title: 'Used!',
-                        text: 'Bản ghi này đang được sử dụng.',
-                        })
+                      recordUsed();
                     </script>
                 @endif
                 @if (Session::has('not_exist'))
                     <script>
-                        Swal.fire({
-                        icon: 'warning',
-                        title: 'Not exist!',
-                        text: 'Thông tin không tồn tại.',
-                        })
+                       infoEmpty();
+                    </script>
+                @endif
+                @if (Session::has('send_error'))
+                    <script>
+                       sendError();
                     </script>
                 @endif
             </div>
@@ -419,78 +392,69 @@
                             </tr>
                         </thead>
                         <tbody>
-                                @foreach ($debts as $index => $debt)
-                                <tr>
-                                    <td style="text-align: center">
-                                        <span class="custom-checkbox">
-                                            <input type="checkbox" name="options[]" value="{{ $debt->id }}">
-                                            <label for="checkbox1"></label>
-                                        </span>
-                                    </td>
-                                    <td class="text-center">{{ number_format($index + 1) }}</td>
-                                    <td class="">
-                                        {{ $debt->customer->name }}
-                                        <input name="customers[]" hidden  value="{{ $debt->customer->name }}" >
-                                        <input name="mails[]" hidden value="{{ $debt->customer->email }}" >
-                                    </td>
-                                    <td class="d-none d-sm-table-cell">
-                                        {{ $debt->product_name }}
-                                        <input name="products[]" hidden  value="{{ $debt->product_name}}" >
-
-                                    </td>
-                                    <td>
-                                        {{ number_format($debt->total_price)." VNĐ" }}
-                                        <!--<input type="hidden" name="debt_total_price{{'debt->id'}}" value="{{ number_format($debt->total_price)." VNĐ" }}" /> -->
-                                        <input name="totals[]" hidden value="{{ $debt->total_price }}" >
-                                    </td>
-                                    <td>
-                                        {{  number_format($debt->debtPaymentLogProduct->sum('money')). " VNĐ" }}
-                                        {{-- {{$debt->debtPaymentLogProduct}} --}}
-                                        <input type="hidden" id="debt_payment_money{{$debt->id}}" value="{{$debt->debtPaymentLogProduct}}" />
-                                        <input name="paid[]" hidden  value="{{ $debt->debtPaymentLogProduct->sum('money') }}" >
-
-                                    </td>
-                                    <td>
-                                        {!! $debt->paid == 0 ? '<span class="badge badge-warning"> Chưa hoàn thành</span>' : '<span class="badge badge-success"> Đã hoàn thành</span>' !!}
-                                    </td>
-                                    <td>
-                                        {{-- {{$debt->pay_type}} --}}
-                                        @if($debt->pay_type  == '0') Trọn gói @endif
-                                        @if($debt->pay_type  == '1') Theo tháng @endif
-                                        @if($debt->pay_type  == '2') Theo quý @endif
-                                        @if($debt->pay_type  == '3') Theo năm @endif
-                                    </td>
-                                    <td>
-                                        {{ $debt->start_date }}
-                                    </td>
-                                    <td>
-                                        {{ $debt->end_date }}
-                                    </td>
-                                    <td>
-                                        {{ $debt->note }}
-                                    </td>
-                                    <td>
-                                        {{ $debt->status == "0" ? "Đóng" : "Mở" }}
-                                    </td>
-                                    <td>
-                                        <a class="dt-button buttons-copy btn btn-html5 btn-sm btn-primary table-btn"
-                                            href="{{ route('debt.edit', $debt->id) }}">
-                                            <i class="fas fa-pen"></i>
-                                        </a>
-
-                                        <a class="dt-button buttons-copy btn btn-html5 btn-sm btn-warning table-btn details "
-                                        data-target="#details_modal" data-toggle="modal"
-                                            onclick="onLoad({{$debt->id}}, '{{ route('payment.show',$debt->id) }}')" title="details">
-                                            <i class="fas fa-info-circle"></i>
-                                        </a>
-
-                                        <a id="delete_item" data-id="{{$debt->customer->id}}" data-url="{{ route('debt.destroy', $debt->id) }}"  class="dt-button buttons-copy btn btn-html5 btn-sm btn-danger table-btn ">
-                                            <i class="fas fa-trash"></i>
-                                        </a>
-
-                                    </td>
-                                </tr>
-                                @endforeach
+                            @foreach ($debts as $index => $debt)
+                            <tr>
+                                <td style="text-align: center">
+                                    <span class="custom-checkbox">
+                                        <input type="checkbox" name="options[]" value="{{ $debt->id }}">
+                                        <label for="checkbox1"></label>
+                                    </span>
+                                </td>
+                                <td class="text-center">
+                                    {{ number_format($index + 1) }}
+                                    <input type="hidden" name="input_customer_id" value="{{$debt->customer->id}}">
+                                </td>
+                                <td class="">
+                                    {{ $debt->customer->name }}
+                                </td>
+                                <td class="d-none d-sm-table-cell">
+                                    {{ $debt->product_name }}
+                                </td>
+                                <td>
+                                    {{ number_format($debt->total_price)." VNĐ" }}
+                                </td>
+                                <td>
+                                    {{  number_format($debt->debtPaymentLogProduct->sum('money')). " VNĐ" }}
+                                    <input type="hidden" id="debt_payment_money{{$debt->id}}" value="{{$debt->debtPaymentLogProduct}}" />
+                                </td>
+                                <td>
+                                    {!! $debt->paid == 0 ? '<span class="badge badge-warning"> Chưa hoàn thành</span>' : '<span class="badge badge-success"> Đã hoàn thành</span>' !!}
+                                </td>
+                                <td>
+                                    {{-- {{$debt->pay_type}} --}}
+                                    @if($debt->pay_type  == '0') Trọn gói @endif
+                                    @if($debt->pay_type  == '1') Theo tháng @endif
+                                    @if($debt->pay_type  == '2') Theo quý @endif
+                                    @if($debt->pay_type  == '3') Theo năm @endif
+                                </td>
+                                <td>
+                                    {{ $debt->start_date }}
+                                </td>
+                                <td>
+                                    {{ $debt->end_date }}
+                                </td>
+                                <td>
+                                    {{ $debt->note }}
+                                </td>
+                                <td>
+                                    {{ $debt->status == "0" ? "Đóng" : "Mở" }}
+                                </td>
+                                <td>
+                                    <a class="dt-button buttons-copy btn btn-html5 btn-sm btn-primary table-btn"
+                                        href="{{ route('debt.edit', $debt->id) }}">
+                                        <i class="fas fa-pen"></i>
+                                    </a>
+                                    <a class="dt-button buttons-copy btn btn-html5 btn-sm btn-warning table-btn details "
+                                    data-target="#details_modal" data-toggle="modal"
+                                        onclick="onLoad({{$debt->id}}, '{{ route('payment.show',$debt->id) }}')" title="details">
+                                        <i class="fas fa-info-circle"></i>
+                                    </a>
+                                    <a id="delete_item" data-id="{{$debt->customer->id}}" data-url="{{ route('debt.destroy', $debt->id) }}"  class="dt-button buttons-copy btn btn-html5 btn-sm btn-danger table-btn ">
+                                        <i class="fas fa-trash"></i>
+                                    </a>
+                                </td>
+                            </tr>
+                            @endforeach
                         </tbody>
                     </table>
                     </form>
