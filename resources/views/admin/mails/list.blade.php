@@ -174,6 +174,11 @@
                 @endif
                 @if (Session::has('sent'))
                     <script>
+                        sendSuccess()
+                    </script>
+                @endif
+                 @if (Session::has('drop_success'))
+                    <script>
                         dropSuccess()
                     </script>
                 @endif

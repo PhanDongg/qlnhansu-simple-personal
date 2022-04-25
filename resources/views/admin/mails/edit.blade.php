@@ -20,13 +20,39 @@
     <script src="{{ asset('js/pages/tables_datatables.js') }}"></script>
     <link href="/js/plugins/summernote/summernote.css" rel="stylesheet">
     <script src="/js/plugins/summernote/summernote.js"></script>
+    <script src="{{'/assets/js/functions/searchAjax.js'}}"></script>
     <script type="text/javascript">
-            $(function () {
+        $(function () {
             $('#summernote').summernote({
                 height: 450
             });
-            //On.helper('summernote');
-            });
+            $('#customer_ids').select2();
+
+            $(document).on('change', '#recipients', function(e) {
+                e.preventDefault()
+                let timeout = null;
+                let url = $(this).data('url')
+                let recipients = $(this).val()
+                let _token = $('input[name="_token"]').val();
+                clearTimeout(timeout);
+                timeout = setTimeout(() => {
+                searchAjax(url, _token, recipients, 'select', '#customer_ids');
+                }, 100);
+            })
+
+            $(document).on('keyup', '.select2-search__field', function(e) {
+                let timeout = null;
+                let url = "{{ route('getCustomerName') }}"
+                let file = $('#recipients').val()
+                clearTimeout(timeout);
+                timeout = setTimeout(() => {
+                    let query = $(this).val();
+                    let _token = $('input[name="_token"]').val();
+                    searchAjax(url, _token, query, 'select', '#customer_ids', file);
+                    // this function in /assets/js/functions/searchAjax.js
+                }, 100);
+            })
+        });
 
     </script>
 @endsection
@@ -64,7 +90,7 @@
                 </script>
             @endif
 
-            <form style="width: 100%" action="{{ route('mail.update', $mail->id) }}" method="post">
+            <form style="width: 100%" action="{{ route('mail.update', $mail->id) }}" method="POST">
                 @csrf
                 @method('put')
                 <div class="row">
@@ -100,10 +126,29 @@
                         <div class="form-group">
                             <label> Đối tượng gửi </label>
                             <div class="custom-control custom-switch custom-control-lg mb-2">
-                                <select name="recipients" tabindex="5" class="form-control" id="">
+                                <select id="recipients" data-url="{{ route('getCustomerIds') }}" name="recipients" tabindex="5" class="form-control" id="">
                                     <option @if($mail->recipients == 2) selected @endif value="2">Tất cả</option>
                                     <option @if($mail->recipients == 0) selected @endif value="0">Trong nước</option>
                                     <option @if($mail->recipients == 1) selected @endif value="1">Quốc tế</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="mb-3 col-lg-12">
+                        <div class="form-group">
+                            <label> Khách hàng cụ thể </label>
+                            <div class="custom-control custom-switch custom-control-lg mb-2">
+                                <select id="customer_ids" class="form-control" name="customer_ids[]" multiple="multiple">
+
+                                    @foreach ($customer_selected as $item)
+                                        <option selected value="{{ $item->id }}">{{ $item->name }}</option>
+                                    @endforeach
+
+                                    @foreach ($customers as $customer)
+                                        <option value="{{ $customer->id }}" >{{ $customer->name }}</option>
+                                    @endforeach
+
                                 </select>
                             </div>
                         </div>

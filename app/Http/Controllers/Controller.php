@@ -7,8 +7,6 @@ use Illuminate\Foundation\Bus\DispatchesJobs;
 use Illuminate\Foundation\Validation\ValidatesRequests;
 use Illuminate\Routing\Controller as BaseController;
 use RealRashid\SweetAlert\Facades\Alert;
-
-use App\Http\Controllers\Customer;
 use App\Models\Customer as ModelsCustomer;
 use App\Models\Email;
 
@@ -31,20 +29,37 @@ class Controller extends BaseController
     }
     public function searchNameAjax($request)
     {
-        if ($query = $request->get('query')) {
-
-            $search_data = ModelsCustomer::where('name', 'like', "%$query%")->select('id', 'name')->take(10)->get();
-            // dd($search_data);
+        $query = $request->get('query');
+        $file = $request->get('file');
+        if ($request) {
+            $search_data = ModelsCustomer::take(10);
+            if ($query) {
+                $search_data = $search_data->where('name', 'like', "%$query%");
+            }
+            if ($file != null) {
+                $search_data = $search_data->where('file', $file);
+            }
+            $search_data = $search_data->select('id', 'name')->get();
             return json_encode($search_data);
         }
     }
     public function searchTitleAjax($request)
     {
         if ($query = $request->get('query')) {
-
             $search_data = Email::where('title', 'like', "%$query%")->take(10)->get();
-            // dd($search_data);
             return json_encode($search_data);
         }
+    }
+    public function searchGroupCustomers($request)
+    {
+        $query = $request->get('query');
+
+        if ($query == 2) {
+            dd($request->query);
+            $customers = ModelsCustomer::select('name', 'id')->take(10)->get();
+        } else {
+            $customers = ModelsCustomer::where('file', $query)->take(10)->select('name', 'id')->get();
+        }
+        return json_encode($customers);
     }
 }
