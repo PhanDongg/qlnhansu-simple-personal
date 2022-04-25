@@ -168,4 +168,21 @@ class TimekeepController extends Controller
 
         }
     }
+
+    public function deleteAll(Request $request) {
+        $user = Auth::user();
+        if(!$user->isAdmin() && !$user->isAccountant()){
+            return view('errors.403');
+        }
+        $ids = $request->options;
+        $timekeep = Timekeep::find($ids);
+        try {
+            foreach ($timekeep as $time) {
+                  $time->delete();
+            }
+            return response()->json("Xóa thành công một nhóm bản ghi được chọn");
+        } catch (\Exception $e) {
+            throw $e;
+        }
+    }
 }

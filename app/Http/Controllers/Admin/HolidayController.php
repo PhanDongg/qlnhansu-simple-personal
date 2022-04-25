@@ -206,4 +206,21 @@ class HolidayController extends Controller {
         }
     }
 
+    public function deleteAll(Request $request) {
+        $user = Auth::user();
+        if(!$user->isAdmin() && !$user->isAccountant()){
+            return view('errors.403');
+        }
+        $ids = $request->options;
+        $holiday = Holiday::find($ids);
+        try {
+            foreach ($holiday as $hol) {
+                  $hol->delete();
+            }
+            return response()->json("Xóa thành công một nhóm bản ghi được chọn");
+        } catch (\Exception $e) {
+            throw $e;
+        }
+    }
+
 }
