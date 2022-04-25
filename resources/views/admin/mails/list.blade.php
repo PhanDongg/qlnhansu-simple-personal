@@ -221,7 +221,11 @@
                                         {{ $mail->title }}
                                     </td>
                                     <td>
-                                        {{ $mail->recipients == 0 ? 'Trong nước' : "Quốc tế" }}
+
+                                            @if($mail->recipients == 0) Trong nước @endif
+                                            @if($mail->recipients == 1) Quốc tế @endif
+                                            @if($mail->recipients == 2) Tất cả @endif
+
                                     </td>
                                     <td class="table__button">
                                         <a class="dt-button mr-2 buttons-copy btn btn-html5 btn-sm btn-primary"
