@@ -55,9 +55,7 @@
                 <div class="row">
                     <div class="col-lg-6 col-md-6"></div>
                     <div class="col-lg-6 col-md-6 list-add">
-                        <a class="dt-button buttons-copy btn list-add-btn btn-html5 btn-sm btn-primary" href="{{ route('user.create') }}" title="Thêm mới" >
-                            <i class="fas fa-plus"></i>
-                        </a>
+
                     </div>
                 </div>
             </div>
@@ -73,9 +71,14 @@
                             <th>Họ tên</th>
                             <th>Email</th>
                             <th>Số điện thoại</th>
-                            <th>Nhóm</th>
-                            <th>Trạng thái</th>
-                            <th style="text-align: center" width="10%">Lựa chọn</th>
+                            <th style="text-align:center">Nhóm</th>
+                            <th style="text-align:center">Trạng thái</th>
+                            <th style="text-align: center" width="10%">
+                                <a class="dt-button buttons-copy btn list-add-btn btn-html5 btn-sm btn-primary"
+                                    href="{{ route('user.create') }}" title="Thêm mới">
+                                    <i class="fas fa-plus"></i>
+                                </a>
+                            </th>
                         </tr>
                     </thead>
                     <tbody>
@@ -92,10 +95,10 @@
                                     <em class="text-muted">{{ $user->phone }} </em>
                                 </td>
 
-                                <td>
+                                <td style="text-align:center">
                                     <em class="text-muted">{{ $user->group_name }} </em>
                                 </td>
-                                <td>
+                                <td style="text-align:center">
                                     <em
                                         class="badge @if ($user->status) badge-info @else badge-danger @endif">{{ $user->status_name }}
                                     </em>
@@ -103,17 +106,21 @@
 
 
                                 <td style="text-align: center">
-                                    <a class="dt-button buttons-copy btn btn-html5 btn-sm btn-primary" title="Sửa" style="width: 40px; height: 32px;"
-                                        href="{{ route('user.edit', $user->id) }}">
-                                        <i class="fas fa-edit " style="font-size: 14px"></i>
-                                    </a>
-                                    <form action="{{ route('user.destroy', $user->id) }}" method="post">
-                                        @csrf
-                                        @method("DELETE")
-                                        <button class="dt-button buttons-copy btn btn-html5 btn-sm  btn-primary submit_delete" title="Xóa"  style="margin-top: 5px;width: 40px; height: 32px;" type="submit">
-                                            <i class="fas fa-trash-alt text-danger"></i>
-                                        </button>
-                                    </form>
+                                    <div class="display-center">
+                                        <a class="dt-button buttons-copy btn btn-html5 btn-sm btn-options btn-primary" title="Sửa"
+                                            href="{{ route('user.edit', $user->id) }}">
+                                            <i class="fas fa-edit " style="font-size: 14px"></i>
+                                        </a>
+                                        <form action="{{ route('user.destroy', $user->id) }}" method="post">
+                                            @csrf
+                                            @method("DELETE")
+                                            <button
+                                                class="dt-button buttons-copy btn btn-html5 btn-sm btn-options btn-primary submit_delete"
+                                                title="Xóa" type="submit">
+                                                <i class="fas fa-trash-alt text-danger"></i>
+                                            </button>
+                                        </form>
+                                    </div>
                                 </td>
 
                             </tr>

@@ -128,8 +128,8 @@
                             <th>Số ngày nghỉ</th>
                             <th>Chế độ thai sản</th>
                             <th>Lí do nghỉ</th>
-                            <th style="width: 10%; text-align: center">
-                                <a class="dt-button buttons-copy btn list-add-btn btn-html5 btn-sm btn-primary"
+                            <th style="width: 100px; text-align: center">
+                                <a class="dt-button buttons-copy btn btn-options btn-html5 btn-sm btn-primary"
                                     href="{{ route('timekeep.create') }}" title="Thêm mới">
                                     <i class="fas fa-plus"></i>
                                 </a>
@@ -157,21 +157,22 @@
                                 </td>
 
                                 <td style="text-align: center">
-                                    <a class="dt-button buttons-copy btn btn-html5 btn-sm btn-primary" title="Sửa"
-                                        style="width: 40px; height: 32px;" href="{{ route('timekeep.edit', $tk->id) }}">
-                                        <i class="fas fa-edit " style="font-size: 14px"></i>
-                                    </a>
-                                    <form action="{{ route('timekeep.destroy', $tk->id) }}" method="post">
-                                        @csrf
-                                        @method("DELETE")
-                                        <button
-                                            class="dt-button buttons-copy btn btn-html5 btn-sm btn-primary submit_delete"
-                                            title="Xóa" style="margin-top: 5px;width: 40px; height: 32px;" type="submit">
-                                            <i class="fas fa-trash-alt text-danger"></i>
-                                        </button>
-                                    </form>
+                                    <div class="display-center">
+                                        <a class="dt-button buttons-copy btn btn-html5 btn-options btn-sm btn-primary" title="Sửa"
+                                            href="{{ route('timekeep.edit', $tk->id) }}">
+                                            <i class="fas fa-edit " style="font-size: 14px"></i>
+                                        </a>
+                                        <form action="{{ route('timekeep.destroy', $tk->id) }}" method="post">
+                                            @csrf
+                                            @method("DELETE")
+                                            <button
+                                                class="dt-button buttons-copy btn btn-html5 btn-options btn-sm btn-primary submit_delete"
+                                                title="Xóa" type="submit">
+                                                <i class="fas fa-trash-alt text-danger"></i>
+                                            </button>
+                                        </form>
+                                    </div>
                                 </td>
-
                             </tr>
                         @endforeach
                     </tbody>

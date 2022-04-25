@@ -90,6 +90,13 @@
     align-items: flex-end;
     margin: 6px 0px;
 }
+.form-search-btn.left {
+    justify-content: flex-start !important;
+}
+
+.form-search-btn .btn-form-add {
+    margin-right: 8px;
+}
 
 .btn-options {
     width: 32px;
@@ -187,6 +194,15 @@
     justify-content: space-evenly;
 }
 
+.display-center {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+.display-center .btn-options {
+    margin: 0px 4px;
+}
+
 .system-diary-list {
     border: 2px solid #333333;
     margin: 20px !important;
@@ -225,11 +241,18 @@
 .list-add {
     display: flex;
     /* justify-content: flex-end; */
+    align-items: center;
+}
+
+.form-feature {
+    display: flex;
+    align-items: center;
+    justify-content: space-evenly;
 }
 
 .list-add-btn {
     width:32px;
-    height: 30px;
+    height: 32px;
 }
 
 .btn-edit {
@@ -237,16 +260,16 @@
     height: 32px;
 }
 
-.btn-show {
+/* .btn-show {
     margin-top: 5px;
     width: 40px;
     height: 32px;
-}
-.btn-delete {
+} */
+/* .btn-delete {
     margin-top: 5px;
     width: 40px;
     height: 32px;
-}
+} */
 
 /* detail holiday */
 

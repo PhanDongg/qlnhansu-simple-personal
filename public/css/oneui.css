@@ -12404,7 +12404,7 @@ a.badge-secondary:focus, a.badge-secondary.focus {
   .content {
     width: 100%;
     margin: 0 auto;
-    padding: 1.875rem 1.875rem 1px;
+    padding: 0.875rem 0.875rem 1px;
     overflow-x: visible;
   }
   .content > .pull-t,
@@ -12759,7 +12759,7 @@ a.badge-secondary:focus, a.badge-secondary.focus {
   box-shadow: none;
 }
 #page-container.page-header-fixed #main-container {
-  padding-top: 4rem;
+  padding-top: 3rem;
 }
 @media (min-width: 992px) {
   #page-container.page-header-fixed.sidebar-o #page-header {
