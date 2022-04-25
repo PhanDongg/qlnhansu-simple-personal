@@ -143,19 +143,21 @@
                                     <em class="text-muted">{{ date('d/m/Y', strtotime($dry->end_date)) }} </em>
                                 </td>
                                 <td style="text-align: center">
-                                    <a class="dt-button buttons-copy btn btn-html5 btn-sm btn-primary" title="Sửa"
-                                        style="width: 40px; height: 32px;" href="{{ route('diary.edit', $dry->id) }}">
-                                        <i class="fas fa-edit " style="font-size: 14px"></i>
-                                    </a>
-                                    <form action="{{ route('diary.destroy', $dry->id) }}" method="post">
-                                        @csrf
-                                        @method("DELETE")
-                                        <button
-                                            class="dt-button buttons-copy btn btn-html5 btn-sm btn-primary submit_delete"
-                                            title="Xóa" style="margin-top: 5px;width: 40px; height: 32px;" type="submit">
-                                            <i class="fas fa-trash-alt text-danger"></i>
-                                        </button>
-                                    </form>
+                                    <div class="display-center">
+                                        <a class="dt-button buttons-copy btn btn-html5 btn-options btn-sm btn-primary" title="Sửa"
+                                            href="{{ route('diary.edit', $dry->id) }}">
+                                            <i class="fas fa-edit " style="font-size: 14px"></i>
+                                        </a>
+                                        <form action="{{ route('diary.destroy', $dry->id) }}" method="post">
+                                            @csrf
+                                            @method("DELETE")
+                                            <button
+                                                class="dt-button buttons-copy btn btn-options btn-html5 btn-sm btn-primary submit_delete"
+                                                title="Xóa" type="submit">
+                                                <i class="fas fa-trash-alt text-danger"></i>
+                                            </button>
+                                        </form>
+                                    </div>
                                 </td>
                             </tr>
                         @endforeach

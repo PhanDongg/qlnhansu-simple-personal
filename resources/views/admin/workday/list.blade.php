@@ -151,7 +151,7 @@
                         <tbody>
                             @foreach ($workday as $wk)
                                 <tr id="sid{{ $wk->id }}">
-                                    {{-- <td class="text-center">{{ $wk->id }}</td> --}}
+
                                     <td style="text-align: center">
                                         <em class="text-muted">{{ $wk->week }} </em>
                                     </td>
@@ -174,21 +174,21 @@
                                     </td>
 
                                     <td style="text-align: center">
-                                        <a class="dt-button buttons-copy btn btn-html5 btn-sm btn-primary" title="Sửa"
-                                            style="width: 40px; height: 32px;"
-                                            href="{{ route('workday.edit', $wk->id) }}">
-                                            <i class="fas fa-edit " style="font-size: 14px"></i>
-                                        </a>
-                                        <form action="{{ route('workday.destroy', $wk->id) }}" method="post">
-                                            @csrf
-                                            @method("DELETE")
-                                            <button
-                                                class="dt-button buttons-copy btn btn-html5 btn-sm btn-primary submit_delete submit_delete"
-                                                title="Xóa" style="margin-top: 5px;width: 40px; height: 32px;"
-                                                type="submit">
-                                                <i class="fas fa-trash-alt text-danger"></i>
-                                            </button>
-                                        </form>
+                                        <div class="display-center">
+                                            <a class="dt-button buttons-copy btn btn-html5 btn-options btn-sm btn-primary" title="Sửa"
+                                                href="{{ route('workday.edit', $wk->id) }}">
+                                                <i class="fas fa-edit " style="font-size: 14px"></i>
+                                            </a>
+                                            <form action="{{ route('workday.destroy', $wk->id) }}" method="post">
+                                                @csrf
+                                                @method("DELETE")
+                                                <button
+                                                    class="dt-button buttons-copy btn btn-html5 btn-options btn-sm btn-primary submit_delete submit_delete"
+                                                    title="Xóa" type="submit">
+                                                    <i class="fas fa-trash-alt text-danger"></i>
+                                                </button>
+                                            </form>
+                                        </div>
                                     </td>
 
                                 </tr>

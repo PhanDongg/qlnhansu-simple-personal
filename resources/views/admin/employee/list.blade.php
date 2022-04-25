@@ -49,21 +49,21 @@
         <div class="block block-rounded" style="overflow-x: auto">
             <div class="block-header">
                 <div class="row">
-                    <div class="col-lg-6 col-md-6">
+                    <div class="col-lg-12 col-md-12">
                         <div class="form-search">
                             <form action="{{ route('employee.index') }}" class="tree-most" method="get">
                                 <div class="orderby-wrapper row">
-                                    <div class="col-lg-6">
+                                    <div class="col-lg-4">
                                         <label for="">Tên nhân viên:</label>
                                         <input type="text" class="orderby form-search-input" id="name"
                                             value="{{ old('name', request()->name) }}" name="name" placeholder="Nhập tên">
                                     </div>
-                                    <div class="col-lg-6">
+                                    <div class="col-lg-4">
                                         <label for="">Trạng thái:</label>
                                         <?php echo Helper::renderStatusEmployee('status', app('request')->status, '', 'orderby form-search-select', 0); ?>
                                     </div>
 
-                                    <div class="col-lg-6 form-search-btn">
+                                    <div class="col-lg-4 form-search-btn">
                                         <button class="btn-primary btn-search ml-2" id="submit"><i
                                                 class="fas fa-search"></i>
                                             Tìm kiếm
@@ -79,10 +79,7 @@
                         </div>
                     </div>
                     <div class="col-lg-6 col-md-6 list-add">
-                        <a class="dt-button buttons-copy btn list-add-btn btn-html5 btn-sm btn-primary"
-                            href="{{ route('employee.create') }}" title="Thêm mới">
-                            <i class="fas fa-plus"></i>
-                        </a>
+
                     </div>
                 </div>
             </div>
@@ -94,96 +91,64 @@
 
                             {{-- <th class="text-center">#</th> --}}
                             <th width="200px">Họ tên</th>
-                            <th style="width: 100px">Chức vụ</th>
                             <th>Số điện thoại</th>
-                            <th>Ngày sinh</th>
                             <th>Email</th>
+                            <th>Ngày sinh</th>
                             <th>Giới tính</th>
+                            <th style="width: 100px">Chức vụ</th>
                             <th style="text-align: center" width="120px">Loại nhân viên</th>
-                            <th style="text-align: center">Tài khoản đăng nhập</th>
-                            <th style="text-align: center">Ngày học việc</th>
-                            <th style="text-align: center">Ngày thử việc</th>
-                            <th style="text-align: center">Ngày làm chính thức</th>
                             <th>Trạng thái </th>
-                            <th style="text-align: center">Ngày nghỉ việc</th>
-                            <th style="text-align: center" width="100px">Hành động</th>
+                            <th style="text-align: center" width="100px">
+                                <a class="dt-button buttons-copy btn list-add-btn btn-html5 btn-sm btn-primary"
+                                    href="{{ route('employee.create') }}" title="Thêm mới">
+                                    <i class="fas fa-plus"></i>
+                                </a>
+                            </th>
                         </tr>
                     </thead>
                     <tbody>
                         @foreach ($listsStaff as $ls)
                             <tr>
-                                {{-- <td class="text-center">{{ $ls->id }}</td> --}}
-
                                 <td class="">
                                     {{ $ls->name }}
-                                </td>
-                                <td class="d-none d-sm-table-cell">
-                                    {{ $ls->position }}
                                 </td>
                                 <td>
                                     {{ $ls->phone }}
                                 </td>
                                 <td>
-                                    {{ date('d/m/Y', strtotime($ls->date_of_birth)) }}
-                                </td>
-                                <td>
                                     {{ $ls->email }}
                                 </td>
                                 <td>
+                                    {{ date('d/m/Y', strtotime($ls->date_of_birth)) }}
+                                </td>
+                                <td>
                                     {{ $ls->sex }}
+                                </td>
+                                <td >
+                                    {{ $ls->position }}
                                 </td>
                                 <td>
                                     {{ $ls->type_of_employee }}
                                 </td>
                                 <td>
-                                    {{ $ls->username }}
-                                </td>
-
-                                <td>
-                                    @if ($ls->apprentice_day != null)
-                                        {{ date('d/m/Y', strtotime($ls->apprentice_day)) }}
-                                    @else
-                                        {{ $ls->apprentice_day }}
-                                    @endif
-                                </td>
-                                <td>
-                                    @if ($ls->ngay_thu_viec != null)
-                                        {{ date('d/m/Y', strtotime($ls->ngay_thu_viec)) }}
-                                    @else
-                                        {{ $ls->ngay_thu_viec }}
-                                    @endif
-                                </td>
-                                <td>
-                                    @if ($ls->official_day != null)
-                                        {{ date('d/m/Y', strtotime($ls->official_day)) }}
-                                    @else
-                                        {{ $ls->official_day }}
-                                    @endif
-                                </td>
-                                <td>
                                     {{ $ls->status }}
                                 </td>
-                                <td>
-                                    @if ($ls->quit_job_day != null)
-                                        {{ date('d/m/Y', strtotime($ls->quit_job_day)) }}
-                                    @else
-                                        {{ $ls->quit_job_day }}
-                                    @endif
-                                </td>
                                 <td style="text-align: center">
-                                    <a class="dt-button buttons-copy btn btn-html5 btn-sm btn-primary" title="Sửa"
-                                        style="width: 40px; height: 32px;" href="{{ route('employee.edit', $ls->id) }}">
-                                        <i class="fas fa-edit " style="font-size: 14px"></i>
-                                    </a>
-                                    <form action="{{ route('employee.destroy', $ls->id) }}" method="post">
-                                        @csrf
-                                        @method("DELETE")
-                                        <button
-                                            class="dt-button buttons-copy btn btn-html5 btn-sm btn-primary submit_delete"
-                                            title="Xóa" style="margin-top: 5px;width: 40px; height: 32px;" type="submit">
-                                            <i class="fas fa-trash-alt text-danger"></i>
-                                        </button>
-                                    </form>
+                                    <div class="display-center">
+                                        <a class="dt-button buttons-copy btn btn-html5 btn-options btn-sm btn-primary" title="Sửa"
+                                            href="{{ route('employee.edit', $ls->id) }}">
+                                            <i class="fas fa-edit " style="font-size: 14px"></i>
+                                        </a>
+                                        <form action="{{ route('employee.destroy', $ls->id) }}" method="post">
+                                            @csrf
+                                            @method("DELETE")
+                                            <button
+                                                class="dt-button buttons-copy btn btn-html5 btn-options btn-sm btn-primary submit_delete"
+                                                title="Xóa"type="submit">
+                                                <i class="fas fa-trash-alt text-danger"></i>
+                                            </button>
+                                        </form>
+                                    </div>
                                 </td>
 
                             </tr>
