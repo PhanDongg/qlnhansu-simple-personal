@@ -117,6 +117,8 @@ Route::group(['prefix' => 'admin'], function () {
         Route::group(['prefix' => 'mail'], function (): void {
             Route::post('/search-title-ajax', [EmailController::class, 'searchAjax'])->name('mailSearchAjax');
             Route::post('/drop', [EmailController::class, 'dropAjax'])->name('mailDropAjax');
+            Route::post('/get-customer-ids', [EmailController::class, 'getCustomerIds'])->name('getCustomerIds');
+            Route::post('/get-customer-name', [EmailController::class, 'getCustomerName'])->name('getCustomerName');
         });
 
         Route::resource('debt-pay', DebtPayController::class);

@@ -1,4 +1,4 @@
-function searchAjax(url, token, query, selector = 'name', dataList = "#datalist") {
+function searchAjax(url, token, query, selector = 'name', dataList = "#datalist", file = null) {
     $.ajax({
         headers: {
             'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
@@ -8,6 +8,7 @@ function searchAjax(url, token, query, selector = 'name', dataList = "#datalist"
         dataType: 'text',
         data: {
             _token: token,
+            file: file,
             query: query,
         },
         success: function (response) {

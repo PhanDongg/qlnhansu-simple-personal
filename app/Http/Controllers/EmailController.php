@@ -28,6 +28,16 @@ class EmailController extends Controller
         }
     }
 
+    public function getCustomerIds(Request $request)
+    {
+        return parent::searchGroupCustomers($request);
+    }
+
+    public function getCustomerName(Request $request)
+    {
+        return parent::searchNameAjax($request);
+    }
+
     public function index(Request $request)
     {
         //
@@ -44,8 +54,10 @@ class EmailController extends Controller
         $user = Auth::user();
         if (!$user->isAdmin() && !$user->isAccountant()) {
             return view('errors.403');
+
         }
-        return view('admin.mails.add');
+        $customers = Customer::take(10)->select('name', 'id')->get();
+        return view('admin.mails.add')->with(['customers' => $customers]);
     }
 
     public function store(Request $request) {
@@ -67,14 +79,17 @@ class EmailController extends Controller
 
     public function edit($id) {
         $mail = Email::find($id);
-        $customers = Customer::all();
-        return view('admin.mails.edit')->with(['mail' => $mail, 'customers' => $customers]);
+        $customer_selected = Customer::whereIn('id', json_decode($mail->customer_ids, true))->get();
+        // get the customers has selected on a record in mails table
+        $customers = Customer::wherenotIn('id', json_decode($mail->customer_ids, true))->orwherenotIn('id', json_decode($mail->customer_ids, true))->take(10)->get();
+        return view('admin.mails.edit')->with(['mail' => $mail, 'customers' => $customers, 'customer_selected' =>  $customer_selected]);
     }
 
     public function update(Request $request, $id) {
         $data = array();
         $data = $request->all();
         $data['content'] = isset($data['editordata']) ? $data['editordata'] : '';
+        $data['customer_ids'] = json_encode($request->customer_ids);
         unset($data['editordata']);
         // dd($request->recipients);
         $mail = Email::find($id)->update($data);
@@ -89,9 +104,9 @@ class EmailController extends Controller
         //
         $mail = Email::find($id)->delete();
         if ($mail) {
-            return Redirect()->back()->with('success', 'Xóa thành công');
+            return Redirect()->back()->with('drop_success', 'Xóa thành công');
         } else {
-            return Redirect()->back()->with('fail', 'Xóa không thành công');
+            return Redirect()->back()->with('error', 'Xóa không thành công');
         }
     }
 
