@@ -113,12 +113,17 @@
                 let timeout = null;
                 let url = "{{ route('debtSearchAjax') }}";
 
-                $(document).on('keyup', '#search_name', function (e) {
+                $('#customer_ids').select2();
+
+                $(document).on('keyup', '.select2-search__field', function(e) {
+                    let timeout = null;
+                    let url = "{{ route('getCustomerName') }}"
+                    let file = $('#recipients').val()
                     clearTimeout(timeout);
                     timeout = setTimeout(() => {
                         let query = $(this).val();
                         let _token = $('input[name="_token"]').val();
-                        searchAjax(url, _token, query);
+                        searchAjax(url, _token, query, 'select', '#customer_ids', file);
                         // this function in /assets/js/functions/searchAjax.js
                     }, 100);
                 })
@@ -135,7 +140,6 @@
                             type: "POST",
                             url: url,
                             data: {id},
-
                         }).done(function (response) {
                             sendSuccess()
                         }).fail(function (response) {
@@ -187,9 +191,7 @@
                         }
                     })
                 })
-
             });
-
     </script>
 
 @endsection
@@ -262,7 +264,15 @@
 
                                 <div class="col-xs-4 col-sm-4 col-md-4 col-lg-4 mb-2">
                                     <div class="form-group">
-                                        @include('admin.components/inputName')
+                                        <label for="">Tên khách hàng</label><br>
+                                        <select id="customer_ids" class="form-control" id="search_name" name="search_name">
+                                            @foreach ($customers as $customer)
+                                                <option value="{{ $customer->id }}">{{ $customer->name }}</option>
+                                            @endforeach
+                                        </select>
+                                        {{-- <input type="text" class="orderby form-control" list="datalist" value="{{ old('search_name',request()->search_name) }}" id="search_name" name="search_name"placeholder="Nhập tên khách hàng">
+                                        <datalist id="datalist">
+                                        </datalist> --}}
                                     </div>
                                 </div>
 
@@ -458,7 +468,6 @@
                         </tbody>
                     </table>
                     </form>
-
                 </div>
                 <nav aria-label="Page navigation">
                     <ul class="pagination modal-1">
