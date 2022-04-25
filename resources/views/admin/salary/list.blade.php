@@ -336,15 +336,15 @@
                                             <i class="fas fa-plus"></i>
                                         </a>
                                         <a class="dt-button-left btn-options buttons-copy btn btn-html5 btn-sm btn-primary disabled btn-check-submit"
-                                            id="checkboxDelete" title="Xóa">
+                                            id="checkboxDelete" title="Xóa bản ghi được chọn ">
                                             <i class="fas fa-trash-alt text-danger"></i>
                                         </a>
                                         <a class="dt-button-left btn-options buttons-copy btn btn-html5 btn-sm btn-primary disabled btn-check-submit"
-                                            id="checkboxArticles" title="Duyệt">
+                                            id="checkboxArticles" title="Duyệt bản ghi được chọn">
                                             <i class="fas fa-check"></i>
                                         </a>
                                         <a class="dt-button-left buttons-copy btn-options btn btn-html5 btn-sm btn-primary disabled btn-check-submit"
-                                            id="checkboxAllEmail" title="Gửi mail">
+                                            id="checkboxAllEmail" title="Gửi mail bản ghi được chọn">
                                             <i class="fas fa-envelope"></i>
                                         </a>
                                     </div>

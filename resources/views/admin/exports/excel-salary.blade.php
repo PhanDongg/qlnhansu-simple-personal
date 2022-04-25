@@ -14,47 +14,47 @@
             </td>
             <td style="font-family: 'Times New Roman'; text-align:center;">
                 <b>
-                    T
+                    T (Ngày)
                 </b>
             </td>
-            <td style="font-family: 'Times New Roman'; text-align:center;">
-                <b> Tp</b>
+            <td style="font-family: 'Times New Roman'; text-align:center;  width: 80px">
+                <b> Tp (Ngày)</b>
             </td>
-            <td style="font-family: 'Times New Roman'; text-align:center;">
-                <b> Tn</b>
+            <td style="font-family: 'Times New Roman'; text-align:center;  width: 80px">
+                <b> Tn (Ngày)</b>
             </td>
-            <td style="font-family: 'Times New Roman'; text-align:center;">
-                <b> Lt</b>
+            <td style="font-family: 'Times New Roman'; text-align:center;  width: 80px">
+                <b> Lt (VNĐ)</b>
             </td>
             <td style="font-family: 'Times New Roman'; text-align:center;  width: 100px">
-                <b> L1</b>
+                <b> L1 (VNĐ)</b>
             </td>
-            <td style="font-family: 'Times New Roman'; text-align:center;  width: 50px">
-                <b>L2</b>
+            <td style="font-family: 'Times New Roman'; text-align:center;  width: 80px">
+                <b>L2 (VNĐ)</b>
             </td>
-            <td style="font-family: 'Times New Roman'; text-align:center;  width: 50px">
-                <b>Lp</b>
+            <td style="font-family: 'Times New Roman'; text-align:center;  width: 80px">
+                <b>Lp (VNĐ)</b>
             </td>
-            <td style="font-family: 'Times New Roman'; text-align:center;  width: 70px">
-                <b>Lh</b>
+            <td style="font-family: 'Times New Roman'; text-align:center;  width: 80px">
+                <b>Lh (VNĐ)</b>
             </td>
-            <td style="font-family: 'Times New Roman'; text-align:center;  width: 70px">
-                <b> Lt</b>
+            <td style="font-family: 'Times New Roman'; text-align:center;  width: 80px">
+                <b> Lt (VNĐ)</b>
             </td>
-            <td style="font-family: 'Times New Roman'; text-align:center;  width: 70px">
-                <b> Th</b>
+            <td style="font-family: 'Times New Roman'; text-align:center;  width: 80px">
+                <b> Th (VNĐ)</b>
             </td>
-            <td style="font-family: 'Times New Roman'; text-align:center;">
-                <b>Bh</b>
+            <td style="font-family: 'Times New Roman'; text-align:center; width: 80px">
+                <b>Bh (VNĐ)</b>
             </td>
-            <td style="font-family: 'Times New Roman'; text-align:center;">
-                <b>Cd</b>
+            <td style="font-family: 'Times New Roman'; text-align:center; width: 80px">
+                <b>Cd (VNĐ)</b>
             </td>
             <td style="font-family: 'Times New Roman'; text-align:center; width: 100px">
-                <b>Lu</b>
+                <b>Lu (VNĐ)</b>
             </td>
-            <td style="font-family: 'Times New Roman'; text-align:center; width: 150px">
-                <b>Tổng thực nhận</b>
+            <td style="font-family: 'Times New Roman'; text-align:center; width: 170px">
+                <b>Tổng thực nhận (VNĐ)</b>
             </td>
         </tr>
     </thead>
@@ -72,22 +72,21 @@
                 <td style="text-align:center;">{{ $data_salary->work_day }}</td>
                 <td style="text-align:center;">{{ $data_salary->paid_leave }}</td>
                 <td style="text-align:center;">{{ $data_salary->unpaid_leave }}</td>
-                <td style="text-align:center;">{{ number_format($data_salary->salary_last_year, 0, '.', ',') }}</td>
-                <td style="text-align:center;">{{ number_format($data_salary->month_salary, 0, '.', ',') }}</td>
-                <td style="text-align:center;">{{ number_format($data_salary->total_subsidy, 0, '.', ',') }}</td>
-                <td style="text-align:center;">{{ number_format($data_salary->leave_salary, 0, '.', ',') }}</td>
-                <td style="text-align:center;">{{ number_format($data_salary->project_manager_salary, 0, '.', ',') }}
+                <td style="text-align:right;">{{ number_format($data_salary->salary_last_year, 0, '.', ',') }}</td>
+                <td style="text-align:right;">{{ number_format($data_salary->month_salary, 0, '.', ',') }}</td>
+                <td style="text-align:right;">{{ number_format($data_salary->total_subsidy, 0, '.', ',') }}</td>
+                <td style="text-align:right;">{{ number_format($data_salary->leave_salary, 0, '.', ',') }}</td>
+                <td style="text-align:right;">{{ number_format($data_salary->project_manager_salary, 0, '.', ',') }}
                 </td>
-                <td style="text-align:center;">{{ number_format($data_salary->overtime_pay, 0, '.', ',') }}</td>
-                <td style="text-align:center;">{{ number_format($data_salary->bonus_work_result, 0, '.', ',') }}</td>
-                <td style="text-align:center;">{{ number_format($data_salary->insurance, 0, '.', ',') }}</td>
-                <td style="text-align:center;">{{ number_format($data_salary->union_fund, 0, '.', ',') }}</td>
-                <td style="text-align:center;">{{ number_format($data_salary->improvised, 0, '.', ',') }}</td>
-                <td style="text-align:center;">{{ $data_salary->received_salary }}</td>
+                <td style="text-align:right;">{{ number_format($data_salary->overtime_pay, 0, '.', ',') }}</td>
+                <td style="text-align:right;">{{ number_format($data_salary->bonus_work_result, 0, '.', ',') }}</td>
+                <td style="text-align:right;">{{ number_format($data_salary->insurance, 0, '.', ',') }}</td>
+                <td style="text-align:right;">{{ number_format($data_salary->union_fund, 0, '.', ',') }}</td>
+                <td style="text-align:right;">{{ number_format($data_salary->improvised, 0, '.', ',') }}</td>
+                <td style="text-align:right;">{{ $data_salary->received_salary }}</td>
 
                 <?php
-                $total_cost += str_replace(',', '', $data_salary->received_salary);
-
+                    $total_cost += str_replace(',', '', $data_salary->received_salary);
                 ?>
             </tr>
         @endforeach
@@ -95,7 +94,7 @@
             <td colspan="15" style="text-align: right;">
                 <b>Tổng chi phí lương</b>
             </td>
-            <td style="text-align: center">
+            <td style="text-align: right">
                 <b> {{ number_format($total_cost, 0, '.', ',') }}</b>
             </td>
         </tr>
