@@ -27,7 +27,7 @@ class DebtPaymentLogProductController extends Controller
         // dd('ok');
         $total_payment = 0;
         $debtPayInfo = DebtPay::with(['debtPaymentLogProduct'])->where('id', $request->debt_pay_id)->first();
-        // lấy các bản ghi của _pays có id được trỏ tới và tất cả các bản ghi trong bảng debt_payment_log_products có debt_pay_id đang được gọi
+        // lấy các bản ghi của debt_pays có id được trỏ tới và tất cả các bản ghi trong bảng debt_payment_log_products có debt_pay_id đang được gọi
 
         //Lấy khoản khách hàng đã trả trừ đi khoản đã phân bổ vào các sản phẩm trước đó thì sẽ ra được khoản còn dư của khách hàng
         $total_paid = 0;

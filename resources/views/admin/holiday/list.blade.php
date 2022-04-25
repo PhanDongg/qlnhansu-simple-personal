@@ -1,341 +1,343 @@
 @extends('layouts.backend')
 @section('css_before')
-<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css">
 @endsection
 @section('js_after')
-<script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.10.2/dist/umd/popper.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/sweetalert/2.1.0/sweetalert.min.js"></script>
-<script type="text/javascript">
-    window.onload = function () {
-        $.ajaxSetup({
-            headers: {
-                'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
-            }
-        });
-    }
-</script>
-<script type="text/javascript">
-    $(document).ready(function () {
-        // confirm delete
-        $('.submit_delete').click(function (event) {
-            var form = $(this).closest("form");
-            event.preventDefault();
-            swal({
-                title: `Bạn có chắc chắn muốn xóa bản ghi?`,
-                text: "Nếu bạn xóa, nó sẽ biến mất.",
-                icon: "warning",
-                buttons: true,
-                dangerMode: true,
-            })
+    <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.10.2/dist/umd/popper.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/sweetalert/2.1.0/sweetalert.min.js"></script>
+    <script type="text/javascript">
+        window.onload = function() {
+            $.ajaxSetup({
+                headers: {
+                    'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
+                }
+            });
+        }
+    </script>
+    <script type="text/javascript">
+        $(document).ready(function() {
+            // confirm delete
+            $('.submit_delete').click(function(event) {
+                var form = $(this).closest("form");
+                event.preventDefault();
+                swal({
+                        title: `Bạn có chắc chắn muốn xóa bản ghi?`,
+                        text: "Nếu bạn xóa, nó sẽ biến mất.",
+                        icon: "warning",
+                        buttons: true,
+                        dangerMode: true,
+                    })
                     .then((willDelete) => {
                         if (willDelete) {
                             form.submit();
                         }
                     });
-        })
-
-        // add category
-        $('#btn-submit-category').click(function () {
-            var url = $("#form-add-category").attr('data-url');
-
-            $.ajax({
-                type: "post",
-                url: url,
-                data: $("#form-add-category").serialize(),
-                success: function (response) {
-                    if(response.error) {
-                        alert(response.error);
-                    }
-                    else {
-                        location.reload(alert(response.success));
-                    }
-                }
             })
-        })
 
-        // add holiday
-        $('#btn-submit-holiday').click(function () {
-            var url = $("#form-add").attr('data-url');
+            // add category
+            $('#btn-submit-category').click(function() {
+                var url = $("#form-add-category").attr('data-url');
 
-            $.ajax({
-                type: "post",
-                url: url,
-                data: $("#form-add").serialize(),
-                success: function (response) {
-                    if(response.error) {
-                        alert(response.error);
+                $.ajax({
+                    type: "post",
+                    url: url,
+                    data: $("#form-add-category").serialize(),
+                    success: function(response) {
+                        if (response.error) {
+                            alert(response.error);
+                        } else {
+                            location.reload(alert(response.success));
+                        }
                     }
-                    else {
-                        location.reload(alert(response.success));
-                    }
-                },
-                error: function (reject) {
-                    var response = $.parseJSON(reject.responseText);
-                    $.each(response.errors, function (key, val) {
-                        $("#enddate_error").text(val[0]);
-                    })
-                }
+                })
             })
-        })
 
-        // show holiday
-        $('.show-holiday').click(function () {
-            var url = $(this).attr('data-url');
+            // add holiday
+            $('#btn-submit-holiday').click(function() {
+                var url = $("#form-add").attr('data-url');
 
-            $.ajax({
-                type: 'get',
-                url: url,
-                success: function (response) {
-                    var applicable = new Date(response.data.applicable_date).toLocaleDateString();
-                    var end = new Date(response.data.end_date).toLocaleDateString();
-
-                    $('.detail-applicable-date').text(applicable);
-                    $('.detail-end-date').text(end);
-                    $('.detail-note').text(response.data.note);
-                    $('.detail-dayoff').text(response.data.day_of_week);
-                    $('.detail-category').text(response.data.category_id);
-                    $('.detail-number-day').text(response.data.number_day);
-                },
-                error: function (jqXHR, textStatus, errorThrown) {
-                    //xử lý lỗi tại đây
-                }
-            })
-        })
-
-        //edit holiday
-        $('.edit-holiday').click(function (event) {
-            var url = $(this).attr('data-url');
-            $('#edit-holiday').modal('show');
-            event.preventDefault();
-            $.ajax({
-                //phương thức get
-                type: 'get',
-                url: url,
-                success: function (response) {
-                    var status = response.data.status;
-                    //đưa dữ liệu controller gửi về điền vào input trong form edit.
-                    $('#update-id').val(response.data.id)
-                    $('.edit_category_id').val(response.data.category_id);
-                    $('.edit_applicable_date').val(response.data.applicable_date);
-                    $('.edit_end_date').val(response.data.end_date);
-                    $('.edit_note').val(response.data.note);
-                    if (status == 1) {
-                        $('.edit_status').prop('checked', status);
+                $.ajax({
+                    type: "post",
+                    url: url,
+                    data: $("#form-add").serialize(),
+                    success: function(response) {
+                        if (response.error) {
+                            alert(response.error);
+                        } else {
+                            location.reload(alert(response.success));
+                        }
+                    },
+                    error: function(reject) {
+                        var response = $.parseJSON(reject.responseText);
+                        $.each(response.errors, function(key, val) {
+                            $("#enddate_error").text(val[0]);
+                        })
                     }
-                    $('#form-update').attr('action', '{{ asset('admin/holiday') }}/' + response.data.id);
-
-                },
-                error: function (error) {
-
-                }
+                })
             })
-        })
 
-        // submit update holiday
-        $('#update-form-holiday').click(function () {
-            var url = $('#form-update').attr('action');
-            $.ajax({
-                type: "put",
-                url: url,
-                data: $('#form-update').serialize()
-                ,
-                success: function (response) {
-                    if(response.error) {
-                       alert(response.error);
+            // show holiday
+            $('.show-holiday').click(function() {
+                var url = $(this).attr('data-url');
+
+                $.ajax({
+                    type: 'get',
+                    url: url,
+                    success: function(response) {
+                        var applicable = new Date(response.data.applicable_date)
+                            .toLocaleDateString();
+                        var end = new Date(response.data.end_date).toLocaleDateString();
+
+                        $('.detail-applicable-date').text(applicable);
+                        $('.detail-end-date').text(end);
+                        $('.detail-note').text(response.data.note);
+                        $('.detail-dayoff').text(response.data.day_of_week);
+                        $('.detail-category').text(response.data.category_id);
+                        $('.detail-number-day').text(response.data.number_day);
+                    },
+                    error: function(jqXHR, textStatus, errorThrown) {
+                        //xử lý lỗi tại đây
                     }
-                    else {
-                        location.reload(alert(response.success));
-                    }
-                },
-                error: function (reject) {
-                    var response = $.parseJSON(reject.responseText);
-                    $.each(response.errors, function (key, val) {
-                        $("#update-enddate-error").text(val[0]);
-                    })
-                }
+                })
             })
-        })
 
-        // btn close reload
-        $('#btn-close-add').click(function() {
-            location.reload();
-        })
-        $('#btn-close-edit').click(function() {
-            location.reload();
-        })
+            //edit holiday
+            $('.edit-holiday').click(function(event) {
+                var url = $(this).attr('data-url');
+                $('#edit-holiday').modal('show');
+                event.preventDefault();
+                $.ajax({
+                    //phương thức get
+                    type: 'get',
+                    url: url,
+                    success: function(response) {
+                        var status = response.data.status;
+                        //đưa dữ liệu controller gửi về điền vào input trong form edit.
+                        $('#update-id').val(response.data.id)
+                        $('.edit_category_id').val(response.data.category_id);
+                        $('.edit_applicable_date').val(response.data.applicable_date);
+                        $('.edit_end_date').val(response.data.end_date);
+                        $('.edit_note').val(response.data.note);
+                        if (status == 1) {
+                            $('.edit_status').prop('checked', status);
+                        }
+                        $('#form-update').attr('action', '{{ asset('admin/holiday') }}/' +
+                            response.data.id);
 
-    });
-</script>
+                    },
+                    error: function(error) {
+
+                    }
+                })
+            })
+
+            // submit update holiday
+            $('#update-form-holiday').click(function() {
+                var url = $('#form-update').attr('action');
+                $.ajax({
+                    type: "put",
+                    url: url,
+                    data: $('#form-update').serialize(),
+                    success: function(response) {
+                        if (response.error) {
+                            alert(response.error);
+                        } else {
+                            location.reload(alert(response.success));
+                        }
+                    },
+                    error: function(reject) {
+                        var response = $.parseJSON(reject.responseText);
+                        $.each(response.errors, function(key, val) {
+                            $("#update-enddate-error").text(val[0]);
+                        })
+                    }
+                })
+            })
+
+            // btn close reload
+            $('#btn-close-add').click(function() {
+                location.reload();
+            })
+            $('#btn-close-edit').click(function() {
+                location.reload();
+            })
+
+        });
+    </script>
 @endsection
 
 @section('content')
-<?php
+    <?php
 
-use Carbon\Carbon;
-use App\Helpers\Helper;
-?>
-@include('sweetalert::alert')
-<!-- Hero -->
-<div class="bg-body-light">
-    <div class="content content-full">
-        <div class="d-flex flex-column flex-sm-row justify-content-sm-between align-items-sm-center">
-            <h1 class="flex-sm-fill h3 my-2">
-                Quản lý lịch nghỉ lễ
-            </h1>
+    use Carbon\Carbon;
+    use App\Helpers\Helper;
+    ?>
+    @include('sweetalert::alert')
+    <!-- Hero -->
+    <div class="bg-body-light">
+        <div class="content content-full">
+            <div class="d-flex flex-column flex-sm-row justify-content-sm-between align-items-sm-center">
+                <h1 class="flex-sm-fill h3 my-2">
+                    Quản lý lịch nghỉ lễ
+                </h1>
+            </div>
         </div>
     </div>
-</div>
-<!-- END Hero -->
+    <!-- END Hero -->
 
-<!-- Page Content -->
-<div class="content">
-    <!-- Dynamic Table Full -->
-    <div class="block block-rounded" style="overflow-x: auto">
-        <div class="block-header">
-            <div class="row">
-                <div class="col-lg-6 col-md-6">
-                    <div class="form-search">
-                        <form action="{{ route('holiday.index') }}" class="tree-most" method="get">
-                            <div class="orderby-wrapper row">
-                                <div class="col-lg-6">
-                                    <select name="year" id="year" class="form-search-select">
-                                        <option value="">--Chọn năm-- </option>
-                                        @for ($i = -2; $i <= 2; $i++)
-                                        <option value="{{ Carbon::now()->year + $i }}"
-                                                @if (Carbon::now()->year + $i == app('request')->year) selected="selected" @endif>
-                                                {{ Carbon::now()->year + $i }}
-                                    </option>
-                                    @endfor
-                                </select>
-                            </div>
-                            <div class="col-lg-6 form-search-btn">
-                                <button class="btn-primary btn-search ml-2" id="submit"><i
-                                        class="fas fa-search"></i>
-                                    Tìm kiếm
-                                </button>
-                                <a class="btn-secondary btn-reset ml-2" href="{{ route('holiday.index') }}"
-                                   id="reset">
-                                    <i class="fas fa-sync-alt"></i>
-                                    Reset
-                                </a>
-                            </div>
+    <!-- Page Content -->
+    <div class="content">
+        <!-- Dynamic Table Full -->
+        <div class="block block-rounded" style="overflow-x: auto">
+            <div class="block-header">
+                <div class="row">
+                    <div class="col-lg-12 col-md-12">
+                        <div class="form-search">
+                            <form action="{{ route('holiday.index') }}" class="tree-most" method="get">
+                                <div class="orderby-wrapper row">
+                                    <div class="col-lg-4">
+                                        <label for="">Năm</label>
+                                        <select name="year" id="year" class="form-search-select">
+                                            <option value="">--Chọn năm-- </option>
+                                            @for ($i = -2; $i <= 2; $i++)
+                                                <option value="{{ Carbon::now()->year + $i }}"
+                                                    @if (Carbon::now()->year + $i == app('request')->year) selected="selected" @endif>
+                                                    {{ Carbon::now()->year + $i }}
+                                                </option>
+                                            @endfor
+                                        </select>
+                                    </div>
+                                    <div class="col-lg-4 form-search-btn">
+                                        <button class="btn-primary btn-search ml-2" id="submit"><i
+                                                class="fas fa-search"></i>
+                                            Tìm kiếm
+                                        </button>
+                                        <a class="btn-secondary btn-reset ml-2" href="{{ route('holiday.index') }}"
+                                            id="reset">
+                                            <i class="fas fa-sync-alt"></i>
+                                            Reset
+                                        </a>
+                                    </div>
+                                    <div class="col-lg-4 col-md-4 form-search-btn left">
+                                        <button type="button"
+                                            class="dt-button  buttons-copy btn-form-add btn btn-html5 btn-sm btn-primary"
+                                            data-bs-toggle="modal" data-bs-target="#modal-category">
+                                            <i class="fas fa-plus"></i>
+                                            Danh mục
+                                        </button>
+                                        <button type="button"
+                                            class="dt-button buttons-copy btn-form-add btn btn-html5 btn-sm btn-primary"
+                                            data-bs-toggle="modal" data-bs-target="#add-holiday">
+                                            <i class="fas fa-plus"></i>
+                                            Thêm mới
+                                        </button>
+                                    </div>
+                                </div>
+                            </form>
                         </div>
-                    </form>
+                    </div>
+
                 </div>
             </div>
-            <div class="col-lg-6 col-md-6 list-add ">
-                <button type="button" class="dt-button list-add-btn buttons-copy btn btn-html5 btn-sm btn-primary"
-                        data-bs-toggle="modal" data-bs-target="#modal-category">
-                    <i class="fas fa-plus"></i>
-                    Danh mục
-                </button>
-                <button type="button" class="dt-button buttons-copy list-add-btn btn btn-html5 btn-sm btn-primary"
-                        data-bs-toggle="modal" data-bs-target="#add-holiday">
-                    <i class="fas fa-plus"></i>
-                    Thêm mới
-                </button>
+            <div class="block-content block-content-full">
+                <!-- DataTables init on table by adding .js-dataTable-full class, functionality is initialized in js/pages/tables_datatables.js -->
+                <table class="table table-bordered table-striped table-vcenter ">
+                    <thead>
+                        <tr>
+                            {{-- <th class="text-center">Id</th> --}}
+                            <th style="text-align: center">Tên danh mục</th>
+                            <th style="text-align: center">Số ngày</th>
+                            <th style="text-align: center">Ngày áp dụng</th>
+                            <th style="text-align: center">Ngày kết thúc</th>
+                            <th style="text-align: center">Thứ</th>
+                            <th style="text-align: center">Trạng thái</th>
+                            <th style="text-align: center">Lựa chọn</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach ($holidays as $hol)
+                            <tr key="{{ $hol->id }}">
+                                {{-- <td class="text-center">{{ $hol->id }}</td> --}}
+                                <td class="" style="text-align: center">
+                                    {{ $hol->category->name }}
+                                </td>
+                                <td style="text-align: center">
+                                    <em class="bg-success" style="padding: 2px 16px; border-radius: 4px">
+                                        {{ $hol->number_day }}
+                                    </em>
+                                </td>
+                                <td style="text-align: center">
+                                    {{ date('d/m/Y', strtotime($hol->applicable_date)) }}
+
+                                </td>
+                                <td style="text-align: center">
+                                    {{ date('d/m/Y', strtotime($hol->end_date)) }}
+                                </td>
+                                <td style="text-align: center">
+                                    {{ $hol->day_of_week }}
+                                </td>
+                                <td style="text-align: center">
+                                    <em
+                                        class="badge @if ($hol->status == 1) badge-info @else badge-danger @endif">
+                                        <?php
+                                        if ($hol->status == 1) {
+                                            echo 'Hiện';
+                                        } elseif ($hol->status == 0) {
+                                            echo 'Ẩn';
+                                        }
+                                        ?>
+                                        {{-- {{$hol->status}} --}}
+                                    </em>
+                                </td>
+
+                                <td style="text-align: center">
+                                    <div class="display-center">
+                                        <button
+                                            class="dt-button buttons-copy btn btn-html5 btn-sm btn-options btn-primary edit-holiday btn-edit"
+                                            data-url="{{ route('holiday.show', $hol->id) }}" title="Sửa"
+                                            data-bs-toggle="modal" data-bs-target="#edit-holiday">
+                                            <i class="fas fa-edit " style="font-size: 14px"></i>
+                                        </button>
+                                        <form action="{{ route('holiday.destroy', $hol->id) }}" method="post">
+                                            @csrf
+                                            @method("DELETE")
+                                            <button
+                                                class="dt-button buttons-copy btn btn-html5 btn-options btn-sm btn-primary submit_delete btn-delete"
+                                                title="Xóa" type="submit">
+                                                <i class="fas fa-trash-alt text-danger"></i>
+                                            </button>
+                                        </form>
+                                        <button
+                                            class="dt-button buttons-copy btn btn-html5 btn-sm btn-options btn-primary bg-secondary show-holiday btn-show"
+                                            id="show-holiday" data-url="{{ route('holiday.show', $hol->id) }}"
+                                            data-bs-toggle="modal" data-bs-target="#detail-holiday" title="Chi tiết">
+                                            <i class="fas fa-eye"></i>
+                                        </button>
+                                    </div>
+                                </td>
+                            </tr>
+                        @endforeach
+                    </tbody>
+                </table>
+                {{-- {{ $diary->links() }} --}}
             </div>
         </div>
+        <!-- END Dynamic Table Full -->
+        <!-- Button trigger modal -->
+
+
+        <!-- Modal create category -->
+        @include('admin.category.add')
+
+        <!-- Modal create holiday -->
+        @include('admin.holiday.add')
+
+        <!-- Modal detail holiday -->
+        @include('admin.holiday.detail')
+
+        <!-- Modal edit holiday -->
+        @include('admin.holiday.edit')
     </div>
-    <div class="block-content block-content-full">
-        <!-- DataTables init on table by adding .js-dataTable-full class, functionality is initialized in js/pages/tables_datatables.js -->
-        <table class="table table-bordered table-striped table-vcenter ">
-            <thead>
-                <tr>
-                    {{-- <th class="text-center">Id</th> --}}
-                    <th class="d-none d-sm-table-cell" style="text-align: center">Tên danh mục</th>
-                    <th style="text-align: center">Số ngày</th>
-                    <th style="text-align: center">Ngày áp dụng</th>
-                    <th style="text-align: center">Ngày kết thúc</th>
-                    <th style="text-align: center">Thứ</th>
-                    <th style="text-align: center">Ghi chú</th>
-                    <th style="text-align: center">Trạng thái</th>
-                    <th style="text-align: center">Lựa chọn</th>
-                    <th style="text-align: center">Chi tiết</th>
-                </tr>
-            </thead>
-            <tbody>
-                @foreach ($holidays as $hol)
-                <tr key="{{$hol->id}}">
-                    {{-- <td class="text-center">{{ $hol->id }}</td> --}}
-                    <td class="" style="text-align: center">
-                        {{ $hol->category->name }}
-                    </td>
-                    <td style="text-align: center">
-                        <em class="bg-success" style="padding: 2px 16px; border-radius: 4px">
-                            {{ $hol->number_day }}
-                        </em>
-                    </td>
-                    <td style="text-align: center">
-                        {{ date('d/m/Y', strtotime($hol->applicable_date)) }}
-
-                    </td>
-                    <td style="text-align: center">
-                        {{ date('d/m/Y', strtotime($hol->end_date)) }}
-                    </td>
-                    <td style="text-align: center">
-                        {{ $hol->day_of_week }}
-                    </td>
-                    <td style="text-align: center">
-                        {{ $hol->note }}
-                    </td>
-                    <td style="text-align: center">
-                        <em class="badge @if($hol->status == 1 ) badge-info @else badge-danger @endif">
-                            <?php
-                            if ($hol->status == 1) {
-                                echo 'Hiện';
-                            } elseif ($hol->status == 0) {
-                                echo 'Ẩn';
-                            }
-                            ?>
-                            {{-- {{$hol->status}} --}}
-                        </em>
-                    </td>
-
-                    <td style="text-align: center">
-                        <button class="dt-button buttons-copy btn btn-html5 btn-sm btn-primary edit-holiday btn-edit" data-url="{{route('holiday.show', $hol->id)}}"
-                                title="Sửa" data-bs-toggle="modal" data-bs-target="#edit-holiday">
-                            <i class="fas fa-edit " style="font-size: 14px"></i>
-                        </button>
-                        <form action="{{ route('holiday.destroy', $hol->id) }}" method="post">
-                            @csrf
-                            @method("DELETE")
-                            <button
-                                class="dt-button buttons-copy btn btn-html5 btn-sm btn-primary submit_delete btn-delete"
-                                title="Xóa"type="submit">
-                                <i class="fas fa-trash-alt text-danger"></i>
-                            </button>
-                        </form>
-                    </td>
-                    <td style="text-align: center">
-                        <button class="dt-button buttons-copy btn btn-html5 btn-sm btn-primary bg-secondary show-holiday btn-show" id="show-holiday"
-                                data-url="{{ route('holiday.show', $hol->id) }}"  data-bs-toggle="modal" data-bs-target="#detail-holiday" title="Chi tiết">
-                            <i class="fas fa-eye"></i>
-                        </button>
-                    </td>
-                </tr>
-                @endforeach
-            </tbody>
-        </table>
-        {{-- {{ $diary->links() }} --}}
-    </div>
-</div>
-<!-- END Dynamic Table Full -->
-<!-- Button trigger modal -->
-
-
-<!-- Modal create category -->
-@include('admin.category.add')
-
-<!-- Modal create holiday -->
-@include('admin.holiday.add')
-
-<!-- Modal detail holiday -->
-@include('admin.holiday.detail')
-
-<!-- Modal edit holiday -->
-@include('admin.holiday.edit')
-</div>
-<!-- END Page Content -->
+    <!-- END Page Content -->
 @endsection

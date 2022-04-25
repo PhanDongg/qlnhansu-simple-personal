@@ -15,10 +15,8 @@
     <script src="{{ asset('js/plugins/datatables/buttons/buttons.html5.min.js') }}"></script>
     <script src="{{ asset('js/plugins/datatables/buttons/buttons.flash.min.js') }}"></script>
     <script src="{{ asset('js/plugins/datatables/buttons/buttons.colVis.min.js') }}"></script>
-
-    <!-- Page JS Code -->
     <script src="{{ asset('js/pages/tables_datatables.js') }}"></script>
-@endsection
+    @endsection
 
 @section('content')
     <!-- Hero -->
@@ -45,23 +43,12 @@
         <div class="container">
             @if (Session::has('success'))
             <script>
-                Swal.fire({
-                    position: 'center',
-                    icon: 'success',
-                    title: 'Cập nhật bản ghi thành công',
-                    showConfirmButton: false,
-                    timer: 1500
-                    })
+                updateSuccess()
             </script>
             @endif
             @if (Session::has('error'))
             <script>
-                Swal.fire({
-                    icon: 'error',
-                    title: 'Oops...',
-                    text: 'Cập nhật bản ghi thất bại!',
-                    footer: '<a href="">Đi đến trang trợ giúp.</a>'
-                    })
+                updateError()
             </script>
             @endif
 

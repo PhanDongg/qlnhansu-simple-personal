@@ -50,6 +50,9 @@
                         <table class="table-border">
                             <thead>
                                 <th>
+                                    #
+                                </th>
+                                <th>
                                     Tên sản phẩm
                                 </th>
                                 <th>
@@ -64,29 +67,32 @@
                             </thead>
                             <tbody>
 
-                            @foreach ($products as $index => $item )
+                            @foreach ($debts as $index => $debt )
                                 <tr>
                                     <td>
-                                        {{$products[$index]}}
+                                        {{$index}}
                                     </td>
                                     <td>
-                                        {{ number_format($totals[$index]) }}
+                                        {{ $debt->product_name }}
                                     </td>
                                     <td>
-                                        {{ number_format($paid[$index]) }}
+                                        {{ number_format($debt->total_price) }}
                                     </td>
                                     <td>
-                                       {{ number_format( $totals[$index]-$paid[$index] ) }}
+                                        {{ number_format($debt->debtPaymentLogProduct->sum('money')) }}
+                                    </td>
+                                    <td>
+                                       {{ number_format( $debt->total_price-$debt->debtPaymentLogProduct->sum('money')) }}
                                     </td>
                                 </tr>
                             @endforeach
 
                                 <tr>
-                                    <td colspan="3">
+                                    <td colspan="4">
                                         Tổng tiền
                                     </td>
                                     <td>
-                                         {{ number_format($total_debt) }}
+                                         {{ number_format($total_debt-$total_paid) }}
                                     </td>
                                 </tr>
                             </tbody>

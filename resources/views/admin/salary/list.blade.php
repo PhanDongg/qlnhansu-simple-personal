@@ -296,20 +296,7 @@
                                                 Xuất Excel
                                             </a>
                                             <div>
-                                                <div class="form-feature">
-                                                    <a class="dt-button-left btn-options buttons-copy btn btn-html5 btn-sm btn-primary disabled btn-check-submit"
-                                                        id="checkboxDelete" title="Xóa">
-                                                        <i class="fas fa-trash-alt text-danger"></i>
-                                                    </a>
-                                                    <a class="dt-button-left btn-options buttons-copy btn btn-html5 btn-sm btn-primary disabled btn-check-submit"
-                                                        id="checkboxArticles" title="Duyệt">
-                                                        <i class="fas fa-check"></i>
-                                                    </a>
-                                                    <a class="dt-button buttons-copy btn-options btn btn-html5 btn-sm btn-primary disabled btn-check-submit"
-                                                        id="checkboxAllEmail" title="Gửi mail">
-                                                        <i class="fas fa-envelope"></i>
-                                                    </a>
-                                                </div>
+
 
                                             </div>
                                         </div>
@@ -334,7 +321,7 @@
                                     </span>
                                 </th>
                                 {{-- <th class="text-center">#</th> --}}
-                                <th class="d-none d-sm-table-cell">Nhân viên</th>
+                                <th >Nhân viên</th>
                                 <th>Tháng</th>
                                 <th>Năm</th>
                                 <th>Tổng lương</th>
@@ -342,12 +329,26 @@
                                 <th>Số tài khoản</th>
                                 <th>Chi nhánh</th>
                                 <th style="text-align: center; Width:100px">Trạng thái</th>
-                                <th style="text-align: center">Lựa chọn</th>
-                                <th style="text-align: center">
-                                    <a class="dt-button buttons-copy btn btn-html5 list-add-btn btn-sm btn-primary"
-                                        href="{{ route('salary.create') }}" title="Thêm mới">
-                                        <i class="fas fa-plus"></i>
-                                    </a>
+                                <th style="text-align: center; width: 180px">
+                                    <div class="display-flex">
+                                        <a class="dt-button-left buttons-copy btn btn-html5 btn-options btn-sm btn-primary"
+                                            href="{{ route('salary.create') }}" title="Thêm mới">
+                                            <i class="fas fa-plus"></i>
+                                        </a>
+                                        <a class="dt-button-left btn-options buttons-copy btn btn-html5 btn-sm btn-primary disabled btn-check-submit"
+                                            id="checkboxDelete" title="Xóa bản ghi được chọn ">
+                                            <i class="fas fa-trash-alt text-danger"></i>
+                                        </a>
+                                        <a class="dt-button-left btn-options buttons-copy btn btn-html5 btn-sm btn-primary disabled btn-check-submit"
+                                            id="checkboxArticles" title="Duyệt bản ghi được chọn">
+                                            <i class="fas fa-check"></i>
+                                        </a>
+                                        <a class="dt-button-left buttons-copy btn-options btn btn-html5 btn-sm btn-primary disabled btn-check-submit"
+                                            id="checkboxAllEmail" title="Gửi mail bản ghi được chọn">
+                                            <i class="fas fa-envelope"></i>
+                                        </a>
+                                    </div>
+
                                 </th>
                             </tr>
                         </thead>
@@ -415,14 +416,11 @@
                                                 class="dt-button btn-link-mail buttons-copy btn btn-html5 btn-options  btn-sendmail-link btn-sm btn-primary">
                                                 <i class="fas fa-envelope" style="font-size: 16px"></i>
                                             </a>
+                                            <a href="{{ URL::to('admin/create/export', $sal->id) }}" title="Xem nhanh"
+                                                class="dt-button buttons-copy btn-link-pdf btn btn-html5 btn-options btn-sm btn-primary">
+                                                <i class="fas fa-eye"></i>
+                                            </a>
                                         </div>
-                                    </td>
-                                    <td style="text-align: center">
-                                        <a href="{{ URL::to('admin/create/export', $sal->id) }}"
-                                            title="Xem nhanh"
-                                            class="dt-button buttons-copy btn-link-pdf btn btn-html5 btn-options btn-sm btn-primary">
-                                            <i class="fas fa-eye"></i>
-                                        </a>
                                     </td>
                                 </tr>
                             @endforeach

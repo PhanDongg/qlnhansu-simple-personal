@@ -9,7 +9,6 @@
     <script src="{{ asset('js/plugins/datatables/buttons/buttons.html5.min.js') }}"></script>
     <script src="{{ asset('js/plugins/datatables/buttons/buttons.flash.min.js') }}"></script>
     <script src="{{ asset('js/plugins/datatables/buttons/buttons.colVis.min.js') }}"></script>
-    <!-- Page JS Code -->
     <script src="{{ asset('js/pages/tables_datatables.js') }}"></script>
     <link href="/js/plugins/summernote/summernote.css" rel="stylesheet">
     <script src="/js/plugins/summernote/summernote.js"></script>
@@ -21,7 +20,7 @@
             });
             //On.helper('summernote');
             $('#send').click(function (e) {
-
+                // console.log(123W)
                 e.preventDefault();
                 //var token = $('input[name="_token"]').val()
                 var title = $('#title').val();
@@ -29,26 +28,10 @@
                 var content = $("#summernote").val();
 
                 if(title == "") {
-                            alert('Hãy nhập tiêu đề')
+                            lostOfTitle()
                         }
                         else {
-
-                              Swal.fire({
-                        position: 'center',
-                        icon: 'success',
-                        title: 'Thêm bản ghi thành công',
-                        showConfirmButton: false,
-                        timer: 1500
-                        })
-                        Swal.fire({
-                        title: 'Đã kích hoạt trạng thái gửi thư điện thử ',
-                        icon: 'info',
-                        html:
-                             "Vui lòng chờ trong giây lát.",
-                        showCloseButton: true,
-                        showCancelButton: true,
-                        focusConfirm: false,
-                        })
+                        activeMailSuccess()
                             $.ajax({
                                 headers: {
                                 'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
@@ -65,13 +48,7 @@
                                 },
                                 success : function (response){
                                     location.reload(
-                                        Swal.fire({
-                                        position: 'center',
-                                        icon: 'success',
-                                        title: 'Gửi E-mail thành công',
-                                        showConfirmButton: false,
-                                        timer: 1500
-                                        })
+                                        sendSuccess()
                                     )
                                 }
                             });
@@ -90,31 +67,18 @@
                 <h1 class="flex-sm-fill h3 my-2">
                     Tạo E-mail
                 </h1>
-                  <a class="dt-button buttons-copy btn btn-html5 btn-sm btn-primary"
-                href="{{ route('mail.index') }}">
-                Trở về trang chủ
-                <i class="fas fa-undo"></i>
+                <a class="dt-button buttons-copy btn btn-html5 btn-sm btn-primary" href="{{ route('mail.index') }}">
+                    Trở về trang chủ <i class="fas fa-undo"></i>
                 </a>
             </div>
             @if (Session::has('success'))
                 <script>
-                    Swal.fire({
-                        position: 'center',
-                        icon: 'success',
-                        title: 'Thêm bản ghi thành công',
-                        showConfirmButton: false,
-                        timer: 1500
-                        })
+                    addSuccess()
                 </script>
             @endif
             @if (Session::has('fail'))
                 <script>
-                    Swal.fire({
-                        icon: 'error',
-                        title: 'Oops...',
-                        text: 'Thêm bản ghi thất bại!',
-                        footer: '<a href="">Đi đến trang trợ giúp.</a>'
-                        })
+                    addError()
                 </script>
             @endif
         </div>

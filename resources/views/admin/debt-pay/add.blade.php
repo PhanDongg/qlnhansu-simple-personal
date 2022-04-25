@@ -3,7 +3,6 @@
 @section('js_after')
 <script src="{{ asset('js/plugins/datatables/jquery.dataTables.min.js') }}"></script>
 <script src="{{'/assets/js/functions/searchAjax.js'}}"></script>
-
 <script type="text/javascript">
     $(document).ready(function () {
         var cleave = new Cleave('#total-money', {
@@ -45,23 +44,12 @@
             </div>
             @if (Session::has('success'))
                 <script>
-                    Swal.fire({
-                        position: 'center',
-                        icon: 'success',
-                        title: 'Thêm bản ghi thành công',
-                        showConfirmButton: false,
-                        timer: 1500
-                        })
+                   addSuccess()
                 </script>
             @endif
             @if (Session::has('error'))
                 <script>
-                    Swal.fire({
-                        icon: 'error',
-                        title: 'Oops...',
-                        text: 'Xóa bản ghi thất bại!',
-                        footer: '<a href="">Đi đến trang trợ giúp.</a>'
-                        })
+                  addError()
                 </script>
             @endif
         </div>

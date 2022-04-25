@@ -77,6 +77,7 @@
                             <form action="{{ route('view.holiday') }}" class="tree-most" method="get">
                                 <div class="orderby-wrapper row">
                                     <div class="col-lg-6">
+                                        <label for="">Năm</label>
                                         <select name="year" id="year" class="form-search-select">
                                             <option value="">--Chọn năm-- </option>
                                             @for ($i = -2; $i <= 2; $i++)
@@ -116,7 +117,6 @@
                             <th style="text-align: center">Ngày áp dụng</th>
                             <th style="text-align: center">Ngày kết thúc</th>
                             <th style="text-align: center">Thứ</th>
-                            <th style="text-align: center">Ghi chú</th>
                             <th style="text-align: center">Chi tiết</th>
                         </tr>
                     </thead>
@@ -140,9 +140,6 @@
                                 </td>
                                 <td style="text-align: center">
                                     {{ $hol->day_of_week }}
-                                </td>
-                                <td style="text-align: center">
-                                    {{ $hol->note }}
                                 </td>
                                 <td style="text-align: center">
                                     <button

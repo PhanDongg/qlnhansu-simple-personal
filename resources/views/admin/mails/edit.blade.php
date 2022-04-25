@@ -18,7 +18,7 @@
 
     <!-- Page JS Code -->
     <script src="{{ asset('js/pages/tables_datatables.js') }}"></script>
-     <link href="/js/plugins/summernote/summernote.css" rel="stylesheet">
+    <link href="/js/plugins/summernote/summernote.css" rel="stylesheet">
     <script src="/js/plugins/summernote/summernote.js"></script>
     <script type="text/javascript">
             $(function () {
@@ -54,24 +54,13 @@
         <!-- Dynamic Table Full -->
         <div class="container">
             @if (Session::has('success'))
-               <script>
-                Swal.fire({
-                    position: 'center',
-                    icon: 'success',
-                    title: 'Cập nhật bản ghi thành công',
-                    showConfirmButton: false,
-                    timer: 1500
-                    })
-            </script>
+                <script>
+                    updateSuccess()
+                </script>
             @endif
             @if (Session::has('fail'))
                 <script>
-                Swal.fire({
-                    icon: 'error',
-                    title: 'Oops...',
-                    text: 'Cập nhật bản ghi thất bại!',
-                    footer: '<a href="">Đi đến trang trợ giúp.</a>'
-                    })
+                    updateError()
                 </script>
             @endif
 
