@@ -47,7 +47,7 @@ class DebtController extends Controller
 
         $debts = Debt::with('customer')
         ->whereHas('customer', function ($query) use ($search_name) {
-            $query->whereFullLike('name', $search_name);
+            $query->filterWhere('id', '=', $search_name);
         }) //filter where thay cho việc check if end_date có giá trị hay ko
             ->filterWhere('pay_type', '=', $pay_type)
             ->filterWhere('status', '=', $status)
@@ -56,8 +56,7 @@ class DebtController extends Controller
         ->filterWhere('end_date', '=', $end_date)
         ->orderBy('id', 'desc')
         ->paginate(env('LIMIT_RECORD_PAGE',20)); // Xử lý phân trang
-        // dd($debts);
-        $customers = Customer::take(env('LIMIT_RECORD_PAGE', 20))->get();
+        $customers = Customer::take(env('LIMIT_RECORD_PAGE', 10))->get();
         return view('admin.debts.list')->with(['debts' => $debts, 'customers' => $customers, 'send_mail' => $send_mail]);
         //
     }

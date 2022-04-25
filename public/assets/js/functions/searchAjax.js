@@ -26,6 +26,7 @@ function searchAjax(url, token, query, selector = 'name', dataList = "#datalist"
                     if (selector == 'select') {
                         option_list += '<option value="' + element.id + '">' + element.name + '</option>'
                     }
+                    console.log(123)
                 });
                 $(dataList).html(option_list)
             }
