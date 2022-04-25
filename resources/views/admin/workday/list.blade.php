@@ -17,6 +17,69 @@
     </script>
     <script type="text/javascript">
         $(document).ready(function() {
+            var checkboxAll = $('#selectAll');
+            var checkboxItem = $('input[name="options[]"]')
+            var checkboxSubmit = $('.btn-check-submit');
+
+
+            // checkbox all checked
+            checkboxAll.change(function() {
+                var isCheckedAll = $(this).prop('checked');
+                checkboxItem.prop('checked', isCheckedAll);
+                renderCheckAllSubmitBtn();
+            });
+
+            // checkbox item checked
+            checkboxItem.change(function() {
+                var isCheckedAll = checkboxItem.length === $('input[name="options[]"]:checked').length
+                checkboxAll.prop('checked', isCheckedAll);
+                renderCheckAllSubmitBtn();
+            })
+
+            // render check all submit changed
+            function renderCheckAllSubmitBtn() {
+                var checkedCount = $('input[name="options[]"]:checked').length;
+
+                if (checkedCount > 0) {
+                    checkboxSubmit.removeClass('disabled');
+                } else {
+                    checkboxSubmit.addClass('disabled');
+                }
+            }
+
+            // checkbox all delete
+            $('#checkboxDelete').click(function(event) {
+                event.preventDefault();
+                swal({
+                        title: `Bạn có chắc chắn muốn xóa bản ghi?`,
+                        text: "Nếu bạn xóa, nó sẽ biến mất.",
+                        icon: "warning",
+                        buttons: true,
+                        dangerMode: true,
+                    })
+                    .then((willDelete) => {
+                        if (willDelete) {
+                            var allids = [];
+                            $('input[name="options[]"]:checked').each(function() {
+                                allids.push($(this).val());
+                            })
+
+                            console.log(allids);
+                            $.ajax({
+                                type: "GET",
+                                url: "{{ route('delete.workday') }}",
+                                data: {
+                                    options: allids,
+                                },
+                                success: function(response) {
+                                    location.reload(alert(response));
+                                }
+                            })
+                        }
+                    });
+
+            })
+
             // confirm delete
             $('.submit_delete').click(function(event) {
                 var form = $(this).closest("form");
@@ -133,7 +196,12 @@
                     <table class="table table-bordered table-striped table-vcenter ">
                         <thead>
                             <tr>
-                                {{-- <th class="text-center">#</th> --}}
+                                <th style="text-align: center">
+                                    <span class="custom-checkbox">
+                                        <input type="checkbox" id="selectAll">
+                                        <label for="selectAll"></label>
+                                    </span>
+                                </th>
                                 <th style="text-align: center">Tuần</th>
                                 <th style="text-align: center">Tháng</th>
                                 <th style="text-align: center">Năm</th>
@@ -141,17 +209,28 @@
                                 <th style="text-align: center">Ngày kết thúc</th>
                                 <th style="text-align: center">Số ngày</th>
                                 <th style="text-align: center" width="10%">
-                                    <a class="dt-button buttons-copy btn btn-html5 btn-sm btn-primary list-add-btn"
-                                        href="{{ route('workday.create') }}" title="Thêm mới">
-                                        <i class="fas fa-plus"></i>
-                                    </a>
+                                    <div class="display-center">
+                                        <a class="dt-button buttons-copy btn-options btn btn-html5 btn-sm btn-primary list-add-btn"
+                                            href="{{ route('workday.create') }}" title="Thêm mới">
+                                            <i class="fas fa-plus"></i>
+                                        </a>
+                                        <a class="dt-button-left btn-options buttons-copy btn btn-html5 btn-sm btn-primary disabled btn-check-submit"
+                                            id="checkboxDelete" title="Xóa bản ghi được chọn ">
+                                            <i class="fas fa-trash-alt text-danger"></i>
+                                        </a>
+                                    </div>
                                 </th>
                             </tr>
                         </thead>
                         <tbody>
                             @foreach ($workday as $wk)
                                 <tr id="sid{{ $wk->id }}">
-
+                                    <td style="text-align: center">
+                                        <span class="custom-checkbox">
+                                            <input type="checkbox" name="options[]" value="{{ $wk->id }}">
+                                            <label for="checkbox1"></label>
+                                        </span>
+                                    </td>
                                     <td style="text-align: center">
                                         <em class="text-muted">{{ $wk->week }} </em>
                                     </td>
@@ -175,8 +254,8 @@
 
                                     <td style="text-align: center">
                                         <div class="display-center">
-                                            <a class="dt-button buttons-copy btn btn-html5 btn-options btn-sm btn-primary" title="Sửa"
-                                                href="{{ route('workday.edit', $wk->id) }}">
+                                            <a class="dt-button buttons-copy btn btn-html5 btn-options btn-sm btn-primary"
+                                                title="Sửa" href="{{ route('workday.edit', $wk->id) }}">
                                                 <i class="fas fa-edit " style="font-size: 14px"></i>
                                             </a>
                                             <form action="{{ route('workday.destroy', $wk->id) }}" method="post">

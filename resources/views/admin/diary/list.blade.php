@@ -3,6 +3,69 @@
     <script src="https://cdnjs.cloudflare.com/ajax/libs/sweetalert/2.1.0/sweetalert.min.js"></script>
     <script type="text/javascript">
         $(document).ready(function() {
+            var checkboxAll = $('#selectAll');
+            var checkboxItem = $('input[name="options[]"]')
+            var checkboxSubmit = $('.btn-check-submit');
+
+
+            // checkbox all checked
+            checkboxAll.change(function() {
+                var isCheckedAll = $(this).prop('checked');
+                checkboxItem.prop('checked', isCheckedAll);
+                renderCheckAllSubmitBtn();
+            });
+
+            // checkbox item checked
+            checkboxItem.change(function() {
+                var isCheckedAll = checkboxItem.length === $('input[name="options[]"]:checked').length
+                checkboxAll.prop('checked', isCheckedAll);
+                renderCheckAllSubmitBtn();
+            })
+
+            // render check all submit changed
+            function renderCheckAllSubmitBtn() {
+                var checkedCount = $('input[name="options[]"]:checked').length;
+
+                if (checkedCount > 0) {
+                    checkboxSubmit.removeClass('disabled');
+                } else {
+                    checkboxSubmit.addClass('disabled');
+                }
+            }
+
+            // checkbox all delete
+            $('#checkboxDelete').click(function(event) {
+                event.preventDefault();
+                swal({
+                        title: `Bạn có chắc chắn muốn xóa bản ghi?`,
+                        text: "Nếu bạn xóa, nó sẽ biến mất.",
+                        icon: "warning",
+                        buttons: true,
+                        dangerMode: true,
+                    })
+                    .then((willDelete) => {
+                        if (willDelete) {
+                            var allids = [];
+                            $('input[name="options[]"]:checked').each(function() {
+                                allids.push($(this).val());
+                            })
+
+                            console.log(allids);
+                            $.ajax({
+                                type: "GET",
+                                url: "{{ route('delete.diary') }}",
+                                data: {
+                                    options: allids,
+                                },
+                                success: function(response) {
+                                    location.reload(alert(response));
+                                }
+                            })
+                        }
+                    });
+
+            })
+
             // confirm delete
             $('.submit_delete').click(function(event) {
                 var form = $(this).closest("form");
@@ -92,7 +155,12 @@
                 <table class="table table-bordered table-striped table-vcenter ">
                     <thead>
                         <tr>
-                            {{-- <th class="text-center">#</th> --}}
+                            <th style="text-align: center">
+                                <span class="custom-checkbox">
+                                    <input type="checkbox" id="selectAll">
+                                    <label for="selectAll"></label>
+                                </span>
+                            </th>
                             <th class="d-none d-sm-table-cell">Nhân viên</th>
                             <th>Lương tháng</th>
                             <th>Trợ cấp quản lý</th>
@@ -103,17 +171,28 @@
                             <th>Ngày áp dụng</th>
                             <th>Ngày kết thúc</th>
                             <th style="text-align: center">
-                                <a class="dt-button buttons-copy btn list-add-btn btn-html5 btn-sm btn-primary"
-                                    href="{{ route('diary.create') }}" title="Thêm mới">
-                                    <i class="fas fa-plus"></i>
-                                </a>
+                                <div class="display-center">
+                                    <a class="dt-button buttons-copy btn-options btn list-add-btn btn-html5 btn-sm btn-primary"
+                                        href="{{ route('diary.create') }}" title="Thêm mới">
+                                        <i class="fas fa-plus"></i>
+                                    </a>
+                                    <a class="dt-button-left btn-options buttons-copy btn btn-html5 btn-sm btn-primary disabled btn-check-submit"
+                                        id="checkboxDelete" title="Xóa bản ghi được chọn ">
+                                        <i class="fas fa-trash-alt text-danger"></i>
+                                    </a>
+                                </div>
                             </th>
                         </tr>
                     </thead>
                     <tbody>
                         @foreach ($diary as $dry)
                             <tr>
-                                {{-- <td class="text-center">{{ $dry->id }}</td> --}}
+                                <td style="text-align: center">
+                                    <span class="custom-checkbox">
+                                        <input type="checkbox" name="options[]" value="{{ $dry->id }}">
+                                        <label for="checkbox1"></label>
+                                    </span>
+                                </td>
                                 <td class="">
                                     <em class="text-muted">{{ $dry->employee->name }}</em>
                                 </td>
@@ -144,8 +223,8 @@
                                 </td>
                                 <td style="text-align: center">
                                     <div class="display-center">
-                                        <a class="dt-button buttons-copy btn btn-html5 btn-options btn-sm btn-primary" title="Sửa"
-                                            href="{{ route('diary.edit', $dry->id) }}">
+                                        <a class="dt-button buttons-copy btn btn-html5 btn-options btn-sm btn-primary"
+                                            title="Sửa" href="{{ route('diary.edit', $dry->id) }}">
                                             <i class="fas fa-edit " style="font-size: 14px"></i>
                                         </a>
                                         <form action="{{ route('diary.destroy', $dry->id) }}" method="post">

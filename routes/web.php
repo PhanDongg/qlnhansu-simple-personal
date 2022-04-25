@@ -59,17 +59,20 @@ Route::group(['prefix' => 'admin'], function () {
 
         // route resource
         Route::resource('employee', EmployeeController::class);
+        Route::get('delete-all-employee', [EmployeeController::class, 'deleteAll'])->name('delete.employee');
 
         Route::resource('holiday', HolidayController::class);
+        Route::get('delete-all-holiday', [HolidayController::class, 'deleteAll'])->name('delete.holiday');
+
 
         Route::resource('category', CategoryController::class);
 
         Route::resource('diary', DiaryController::class);
         Route::get('diary-create-employee', [DiaryController::class, 'getEmployee'])->name('diary.employee');
         Route::get('diary-edit-employee', [DiaryController::class, 'getEditEmployee'])->name('diary.edit.employee');
+        Route::get('delete-all-diary', [DiaryController::class, 'deleteAll'])->name('delete.diary');
 
         Route::resource('salary', SalaryController::class);
-        // Route::post('update-salary/{id}', [SalaryController::class, 'update'])->name('salary.update');
         Route::get('salary-employee', [SalaryController::class, 'getEmployee'])->name('getEmployee');
         Route::get('get-number', [SalaryController::class, 'getNumber'])->name('getNumber');
         Route::get('change-status', [SalaryController::class, 'changeStatus'])->name('change.status');
@@ -78,9 +81,14 @@ Route::group(['prefix' => 'admin'], function () {
         Route::get('export-salary', [SalaryController::class, 'export'])->name('export.salary');
 
         Route::resource('user', UserController::class);
+        Route::get('delete-all-user', [UserController::class, 'deleteAll'])->name('delete.user');
+
         Route::resource('timekeep', TimekeepController::class);
+        Route::get('delete-all-timekeep', [TimekeepController::class, 'deleteAll'])->name('delete.timekeep');
+
         Route::resource('workday', WorkDayController::class);
         Route::get('get-workday', [WorkDayController::class, 'getWorkDay'])->name('get.workday');
+        Route::get('delete-all-workday', [WorkDayController::class, 'deleteAll'])->name('delete.workday');
 
         Route::get('create/export/{id}', function ($id) {
             $salary = Salary::find($id);
@@ -117,6 +125,8 @@ Route::group(['prefix' => 'admin'], function () {
         Route::group(['prefix' => 'mail'], function (): void {
             Route::post('/search-title-ajax', [EmailController::class, 'searchAjax'])->name('mailSearchAjax');
             Route::post('/drop', [EmailController::class, 'dropAjax'])->name('mailDropAjax');
+            Route::post('/get-customer-ids', [EmailController::class, 'getCustomerIds'])->name('getCustomerIds');
+            Route::post('/get-customer-name', [EmailController::class, 'getCustomerName'])->name('getCustomerName');
         });
 
         Route::resource('debt-pay', DebtPayController::class);

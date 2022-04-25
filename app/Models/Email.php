@@ -19,6 +19,7 @@ class Email extends Model
         'id',
         'title',
         'content',
-        'recipients'
+        'recipients',
+        'customer_ids'
     ];
 }

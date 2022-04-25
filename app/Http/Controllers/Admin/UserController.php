@@ -196,4 +196,21 @@ class UserController extends Controller
 
         }
     }
+
+    public function deleteAll(Request $request) {
+        $user = Auth::user();
+        if(!$user->isAdmin() && !$user->isAccountant()){
+            return view('errors.403');
+        }
+        $ids = $request->options;
+        $user = User::find($ids);
+        try {
+            foreach ($user as $us) {
+                  $us->delete();
+            }
+            return response()->json("Xóa thành công một nhóm bản ghi được chọn");
+        } catch (\Exception $e) {
+            throw $e;
+        }
+    }
 }

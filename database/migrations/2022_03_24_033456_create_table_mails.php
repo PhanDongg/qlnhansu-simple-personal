@@ -18,6 +18,7 @@ class CreateTableMails extends Migration
             $table->string('title');
             $table->longText('content');
             $table->integer('recipients')->default(0);
+            $table->string('customer_ids')->nullable();
             $table->timestamps();
         });
     }
