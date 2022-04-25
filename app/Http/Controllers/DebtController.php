@@ -32,7 +32,6 @@ class DebtController extends Controller
 
     public function index(Request $request)
     {
-        //
         $search_name = $request->search_name;
         $pay_type = $request->pay_type;
         $start_date = $request->start_date;
@@ -57,7 +56,7 @@ class DebtController extends Controller
         ->orderBy('id', 'desc')
         ->paginate(env('LIMIT_RECORD_PAGE',20)); // Xử lý phân trang
         $customers = Customer::take(env('LIMIT_RECORD_PAGE', 10))->get();
-        return view('admin.debts.list')->with(['debts' => $debts, 'customers' => $customers, 'send_mail' => $send_mail]);
+        return view('admin.debts.list')->with(['debts' => $debts, 'customers' => $customers, 'send_mail' => $send_mail, 'search_name' => $search_name]);
         //
     }
 

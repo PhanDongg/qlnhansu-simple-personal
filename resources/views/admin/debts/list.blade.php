@@ -266,13 +266,11 @@
                                     <div class="form-group">
                                         <label for="">Tên khách hàng</label><br>
                                         <select id="customer_ids" class="form-control" id="search_name" name="search_name">
+                                            <option></option>
                                             @foreach ($customers as $customer)
-                                                <option value="{{ $customer->id }}">{{ $customer->name }}</option>
+                                                <option @if($search_name != null && $search_name == $customer->id) selected @endif  value="{{ $customer->id }}">{{ $customer->name }}</option>
                                             @endforeach
                                         </select>
-                                        {{-- <input type="text" class="orderby form-control" list="datalist" value="{{ old('search_name',request()->search_name) }}" id="search_name" name="search_name"placeholder="Nhập tên khách hàng">
-                                        <datalist id="datalist">
-                                        </datalist> --}}
                                     </div>
                                 </div>
 
