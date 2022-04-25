@@ -90,7 +90,7 @@ class WorkDayController extends Controller {
             if($applicable_date->month != $end_date->month || $applicable_date->year != $end_date->year) {
                 // Lấy ngày cuối tháng cũ
                 $date = new DateTime($applicable_date->year.'-'.$applicable_date->month.'-1');
-        $date->modify('last day of this month');
+                 $date->modify('last day of this month');
                 $last_day_old_month = $date->format('Y-m-d');
                 // Lấy ngày đầu tháng 1 mới
                 $newDate = new DateTime($end_date->year.'-'.$end_date->month.'-1');
@@ -143,11 +143,11 @@ class WorkDayController extends Controller {
             else {
                 $check = WorkDay::where([ ['week','=', $request->week],
                 ['month','=', $request->month], ['year','=', $request->year] ])->get();
-            if (count($check)) {
+                if (count($check)) {
                 return redirect()->back()->with('error', 'Tuần này đã được sử dụng');
                 }
                 else {
-                try {
+                    try {
                         $workday = WorkDay::create($request->all());
                         if ($workday) {
                             return redirect()->back()->with('success', 'Tạo thành công');
@@ -158,10 +158,10 @@ class WorkDayController extends Controller {
                     catch(\Exception $e) {
                     //throw $e;
                     return redirect()->back()->with('error', $e->getMessage());
+                    }
                 }
             }
         }
-    }
         else {
             return redirect()->back()->with('error', 'Vượt quá 7 ngày / tuần');
         }
@@ -380,6 +380,23 @@ class WorkDayController extends Controller {
         } catch (\Exception $e) {
             //throw $e;
             return redirect()->back()->with('error', $e->getMessage());
+        }
+    }
+
+    public function deleteAll(Request $request) {
+        $user = Auth::user();
+        if(!$user->isAdmin() && !$user->isAccountant()){
+            return view('errors.403');
+        }
+        $ids = $request->options;
+        $workday = WorkDay::find($ids);
+        try {
+            foreach ($workday as $wk) {
+                  $wk->delete();
+            }
+            return response()->json("Xóa thành công một nhóm bản ghi được chọn");
+        } catch (\Exception $e) {
+            throw $e;
         }
     }
 

@@ -228,4 +228,21 @@ class DiaryController extends Controller
             'end_date' => 'date | after_or_equal:applicable_date',
         ],$message);
     }
+
+    public function deleteAll(Request $request) {
+        $user = Auth::user();
+        if(!$user->isAdmin() && !$user->isAccountant()){
+            return view('errors.403');
+        }
+        $ids = $request->options;
+        $diary = Diary::find($ids);
+        try {
+            foreach ($diary as $dia) {
+                  $dia->delete();
+            }
+            return response()->json("Xóa thành công một nhóm bản ghi được chọn");
+        } catch (\Exception $e) {
+            throw $e;
+        }
+    }
 }

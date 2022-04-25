@@ -203,5 +203,45 @@ class EmployeeController extends Controller
         }
     }
 
+    public function deleteAll(Request $request) {
+        $user = Auth::user();
+        if(!$user->isAdmin() && !$user->isAccountant()){
+            return view('errors.403');
+        }
+        $ids = $request->options;
+        $employee = Employee::find($ids);
+        $er = [];
+        $suc = [];
+        try {
+            foreach ($employee as $emp) {
+                $id = intval($emp->id);
+                $nhatky = Employee::find($id)->diary()->get();
+                $luongthang = Employee::find($id)->salary()->get();
+                $chamcong = Employee::find($id)->timekeep()->get();
+                if(count($nhatky) || count($luongthang) || Count($chamcong)){
+                    array_push($er, $emp->name );
+                }
+
+                else {
+                    $emp->delete();
+                    array_push($suc, $emp->name );
+                }
+            }
+            $string = implode(",", $er);
+            $string_suc = implode(",", $suc);
+            if(count($er) && count($suc)) {
+                return response()->json("Xóa thành công: $string_suc  - Xóa không thành công: $string :[Những nhân viên này đang được sử dụng]");
+            }
+            elseif(count($er)) {
+                return response()->json("Xóa không thành công: $string :[Những nhân viên này đang được sử dụng]");
+            }
+            else {
+                return response()->json("Xóa thành công: $string_suc");
+            }
+
+        } catch (\Exception $e) {
+            throw $e;
+        }
+    }
 
 }

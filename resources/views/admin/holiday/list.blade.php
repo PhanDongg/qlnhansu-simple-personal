@@ -17,6 +17,69 @@
     </script>
     <script type="text/javascript">
         $(document).ready(function() {
+            var checkboxAll = $('#selectAll');
+            var checkboxItem = $('input[name="options[]"]')
+            var checkboxSubmit = $('.btn-check-submit');
+
+
+            // checkbox all checked
+            checkboxAll.change(function() {
+                var isCheckedAll = $(this).prop('checked');
+                checkboxItem.prop('checked', isCheckedAll);
+                renderCheckAllSubmitBtn();
+            });
+
+            // checkbox item checked
+            checkboxItem.change(function() {
+                var isCheckedAll = checkboxItem.length === $('input[name="options[]"]:checked').length
+                checkboxAll.prop('checked', isCheckedAll);
+                renderCheckAllSubmitBtn();
+            })
+
+            // render check all submit changed
+            function renderCheckAllSubmitBtn() {
+                var checkedCount = $('input[name="options[]"]:checked').length;
+
+                if (checkedCount > 0) {
+                    checkboxSubmit.removeClass('disabled');
+                } else {
+                    checkboxSubmit.addClass('disabled');
+                }
+            }
+
+            // checkbox all delete
+            $('#checkboxDelete').click(function(event) {
+                event.preventDefault();
+                swal({
+                        title: `Bạn có chắc chắn muốn xóa bản ghi?`,
+                        text: "Nếu bạn xóa, nó sẽ biến mất.",
+                        icon: "warning",
+                        buttons: true,
+                        dangerMode: true,
+                    })
+                    .then((willDelete) => {
+                        if (willDelete) {
+                            var allids = [];
+                            $('input[name="options[]"]:checked').each(function() {
+                                allids.push($(this).val());
+                            })
+
+                            console.log(allids);
+                            $.ajax({
+                                type: "GET",
+                                url: "{{ route('delete.holiday') }}",
+                                data: {
+                                    options: allids,
+                                },
+                                success: function(response) {
+                                    location.reload(alert(response));
+                                }
+                            })
+                        }
+                    });
+
+            })
+
             // confirm delete
             $('.submit_delete').click(function(event) {
                 var form = $(this).closest("form");
@@ -245,20 +308,35 @@
                 <table class="table table-bordered table-striped table-vcenter ">
                     <thead>
                         <tr>
-                            {{-- <th class="text-center">Id</th> --}}
+                            <th style="text-align: center">
+                                <span class="custom-checkbox">
+                                    <input type="checkbox" id="selectAll">
+                                    <label for="selectAll"></label>
+                                </span>
+                            </th>
                             <th style="text-align: center">Tên danh mục</th>
                             <th style="text-align: center">Số ngày</th>
                             <th style="text-align: center">Ngày áp dụng</th>
                             <th style="text-align: center">Ngày kết thúc</th>
                             <th style="text-align: center">Thứ</th>
                             <th style="text-align: center">Trạng thái</th>
-                            <th style="text-align: center">Lựa chọn</th>
+                            <th style="text-align: center; width: 150px">
+                                <a class="dt-button-left btn-options buttons-copy btn btn-html5 btn-sm btn-primary disabled btn-check-submit"
+                                    id="checkboxDelete" title="Xóa bản ghi được chọn ">
+                                    <i class="fas fa-trash-alt text-danger"></i>
+                                </a>
+                            </th>
                         </tr>
                     </thead>
                     <tbody>
                         @foreach ($holidays as $hol)
                             <tr key="{{ $hol->id }}">
-                                {{-- <td class="text-center">{{ $hol->id }}</td> --}}
+                                <td style="text-align: center">
+                                    <span class="custom-checkbox">
+                                        <input type="checkbox" name="options[]" value="{{ $hol->id }}">
+                                        <label for="checkbox1"></label>
+                                    </span>
+                                </td>
                                 <td class="" style="text-align: center">
                                     {{ $hol->category->name }}
                                 </td>
