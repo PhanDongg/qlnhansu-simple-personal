@@ -54,20 +54,22 @@ class SendMailController extends Controller {
     }
 
     public function sendOldMail($id) {
+        // dd(1);
         $email = Email::find($id);
-        if ($email->customer_ids != null) {
+        if ($email->customer_ids != null && $email->customer_ids != "null") {
             $customer_ids = json_decode($email->customer_ids, true);
             $customers = Customer::whereIn('id', $customer_ids)->select('id', 'email')->get();
         } else if ($email->recipients == 1 || $email->recipients == 0) {
+            dd(0);
             $customers = Customer::where('file', $email->recipients)->get();
-        } else {
+        } else if ($email->recipients == 2) {
+
             $customers = Customer::all();
         }
 
         try {
             $data['content'] = $email->content;
             $data['title'] = $email->title;
-
             foreach ($customers as $customer) {
                 $data['mails'] = $customer->email;
                 $data['name'] = $customer->name;

@@ -20,14 +20,22 @@ class DebtController extends Controller
 
     public function dropAjax(Request $request)
     {
-        try {
-            foreach ($request->itemsCheck as $item) {
-                Debt::find($item)->delete();
+        $success = [];
+        $error = [];
+
+        foreach ($request->itemsCheck as $item) {
+            try {
+                $debt = Debt::find($item);
+                $debt->delete();
+                array_push($success, $debt->customer);
+            } catch (\Exception $e) {
+                array_push($error, $debt->customer);
             }
-            return 1;
-        } catch (\Exception $e) {
-            return 0;
         }
+        return Response([
+            'success' => $success,
+            'error' => $error
+        ]);
     }
 
     public function index(Request $request)

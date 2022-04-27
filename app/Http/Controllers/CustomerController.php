@@ -7,6 +7,7 @@ use App\Models\Customer;
 use App\Models\Debt;
 use App\Models\DebtPay;
 use App\Models\Email;
+use Facade\FlareClient\Http\Response;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Redirect;
 // use App\Http\Controllers\Exception;
@@ -20,14 +21,22 @@ class CustomerController extends Controller
 
     public function dropAjax(Request $request)
     {
-        try {
-            foreach ($request->itemsCheck as $item) {
-                Customer::find($item)->delete();
+        $success = [];
+        $error = [];
+
+        foreach ($request->itemsCheck as $item) {
+            try {
+                $customer = Customer::find($item);
+                $customer->delete();
+                array_push($success, $customer);
+            } catch (\Exception $e) {
+                array_push($error, $customer);
             }
-            return 1;
-        } catch (\Exception $e) {
-            return 0;
         }
+        return Response([
+            'success' => $success,
+            'error' => $error
+        ]);
     }
 
     public function index(Request $request)

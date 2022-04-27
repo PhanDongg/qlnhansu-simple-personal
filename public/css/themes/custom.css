@@ -41,7 +41,18 @@
 .font-medium {
     display: flex
 }
+.select2-selection {
+    background-color: #fff;
+    border-color: #d5dce1 !important;
+    height: 38px !important;
 
+}
+.select2-selection__rendered {
+    line-height: 36px !important;
+}
+.select2-selection__arrow {
+    height: 100% !important;
+}
 @media only screen and (max-width: 1120px) {
  .orderby-wrapper__item .button span {
      display: none;
@@ -54,4 +65,17 @@
  }
 
 
+}
+
+.response .response__body__error h4,
+.response .response__body__error span  {
+    color: red;
+}
+.response .response__body__success h4,
+.response .response__body__success span  {
+    color: green;
+}
+.response .response__body__noty h4,
+.response .response__body__noty span  {
+    color: orange;
 }
