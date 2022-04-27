@@ -22,7 +22,7 @@ function responseDelete(success_id, error_id, notification_id, response = [], mo
 
     if (response.success.length > 0 && response.error.length > 0) {
         console.log(success + error)
-        $(notification_id).html("<span>Xóa thành công</span> <br>" + success + "<span>Xóa không thành công</span> <br>" + error)
+        $(notification_id).html("<span>Xóa thành công</span> &nbsp;" + success + " <br><span>Xóa không thành công</span> &nbsp;" + error)
     }
     else {
         if (response.success.length > 0) {
@@ -32,6 +32,5 @@ function responseDelete(success_id, error_id, notification_id, response = [], mo
             $(error_id).html("<span>Xóa không thành công</span> <br>" + error)
         }
     }
-
     $(modal).modal('show')
 }
