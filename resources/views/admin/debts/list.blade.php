@@ -247,9 +247,9 @@
 
         <!-- Dynamic Table Full -->
         <div class="block block-rounded" style="overflow-x: auto">
+
             <div class="block-header">
                 <div class="" style="width: 100%">
-
                     <form action="{{route('debt.index')}}" class="tree-most" method="GET" >
                         <div class="orderby-wrapper">
                             <div class="row">
@@ -276,7 +276,7 @@
                                 <div class="col-xs-4 col-sm-4 col-md-4 col-lg-4 mb-2">
                                     <div class="form-group">
                                         <label for="">Ngày mua</label><br>
-                                    <input type="date" class="orderby form-control" id="" value=" value="{{ old('end_date',request()->end_date) }}" name="start_date">
+                                        <input type="date" class="orderby form-control" id="" value=" value="{{ old('end_date',request()->end_date) }}" name="start_date">
                                     </div>
                                 </div>
 
@@ -293,6 +293,7 @@
                                         <?php echo \App\Helpers\Helper::renderSelectStatus('status',app('request')->status,'','orderby form-control',0);?>
                                     </div>
                                 </div>
+
                                 <div class="col-xs-4 col-sm-4 col-md-4 col-lg-4 mb-2">
                                     <div class="form-group">
                                         <label for="">Tiến độ thanh toán</label> <br>
@@ -306,42 +307,40 @@
                                         <a href="{{route('debt.index')}}" title="Trở lại" class=" button btn-reset btn-secondary mr-2" style="display: inline-block; padding: 3px 8px" id="reset">
                                             <i class="fas fa-sync-alt"></i> <span>Trở lại</span>
                                         </a>
+                                    </div>
                                 </div>
 
                             </div>
                         </div>
                     </form>
-
                 </div>
             </div>
 
-            <div class="col-xs-6 col-sm-6 col-md-6 col-lg-6" style="padding: 0px 20px">
-                @if (Session::has('success'))
-                    <script>
-                       dropSuccess()
-                    </script>
-                @endif
-                @if (Session::has('error'))
-                    <script>
-                      dropError();
-                    </script>
-                @endif
-                @if (Session::has('exist'))
-                    <script>
-                      recordUsed();
-                    </script>
-                @endif
-                @if (Session::has('not_exist'))
-                    <script>
-                       infoEmpty();
-                    </script>
-                @endif
-                @if (Session::has('send_error'))
-                    <script>
-                       sendError();
-                    </script>
-                @endif
-            </div>
+            @if (Session::has('success'))
+                <script>
+                   dropSuccess()
+                </script>
+            @endif
+            @if (Session::has('error'))
+                <script>
+                  dropError();
+                </script>
+            @endif
+            @if (Session::has('exist'))
+                <script>
+                  recordUsed();
+                </script>
+            @endif
+            @if (Session::has('not_exist'))
+                <script>
+                   infoEmpty();
+                </script>
+            @endif
+            @if (Session::has('send_error'))
+                <script>
+                   sendError();
+                </script>
+            @endif
 
             <div class="block-content ">
                 <!-- DataTables init on table by adding .js-dataTable-full class, functionality is initialized in js/pages/tables_datatables.js -->
