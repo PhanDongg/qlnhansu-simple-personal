@@ -4,8 +4,9 @@
 @endsection
 
 @section('js_after')
-    <script src="{{'/assets/js/functions/confirmDelete.js'}}"></script>
     <script src="{{'/assets/js/functions/searchAjax.js'}}"></script>
+    <script src="{{ '/assets/js/functions/deleteResponse.js' }}"></script>
+
     <script type="text/javascript">
     $(document).ready(function() {
 
@@ -28,7 +29,6 @@
             var isCheckedAll = checkboxItem.length === $('input[name="options[]"]:checked').length
             // so sánh số lượng item đang được check và số lượng item (bản ghi)
             // nếu số lượng bằng nhau thì isCheckAll = true || false
-            console.log(checkboxItem)
             checkboxAll.prop('checked', isCheckedAll);
             renderCheckAllSubmitBtn();
         })
@@ -54,33 +54,32 @@
                 itemsCheck.push($(this).val());
             })
 
-            console.log(itemsCheck)
             let _token = $('input[name="_token"]').val();
             $.ajax({
-                    headers: {
-                        'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
-                    },
-                    type: "POST",
-                    url: "{{ route('mailDropAjax') }}",
-                    data: {
-                        _token: _token,
-                        itemsCheck: itemsCheck
-                    },
-                    success: function(response) {
-                        // alert(response);
-                        // location.reload(alert(response));
-                        if (response == 1) {
-                            location.reload(
-                                dropSuccess()
-                            );
-                        }
-                        else {
-                            dropError()
-                        }
-                    }
-                })
-            });
+                headers: {
+                    'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
+                },
+                type: "POST",
+                url: "{{ route('mailDropAjax') }}",
+                data: {
+                    _token: _token,
+                    itemsCheck: itemsCheck
+                },
+                success: function(response) {
+                    const success_id = '#response-success'
+                    const error_id = '#response-error'
+                    const notification_id = '#response-noty'
+                    const modal_id = '#myModal'
+                    const reason = "Nguyên nhân có thể do bản ghi không tồn tại hoặc do đường truyền không tốt.";
+                    const record = "title"
+                    responseDelete(success_id, error_id , notification_id , response, modal_id , reason, record)
+                }
+            })
+        });
 
+        $('#myModal').on('hide.bs.modal', function (e) {
+            location.reload();
+        });
 
         let timeout = null;
         let url = "{{ route('mailSearchAjax') }}";
@@ -106,6 +105,9 @@
 @endsection
 
 @section('content')
+
+    @include('admin.components.modalResponseDelete')
+
     <!-- Hero -->
     <div class="bg-body-light">
         <div class="content content-full">

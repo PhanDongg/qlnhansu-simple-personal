@@ -4,6 +4,8 @@
 @endsection
 @section('js_after')
     <script src="{{ '/assets/js/functions/searchAjax.js' }}"></script>
+    <script src="{{ '/assets/js/functions/deleteResponse.js' }}"></script>
+
     <script type="text/javascript">
         $(document).ready(function() {
 
@@ -50,8 +52,6 @@
                     $('input[name="options[]"]:checked').each(function() {
                         itemsCheck.push($(this).val());
                     })
-
-                    console.log(itemsCheck)
                     let _token = $('input[name="_token"]').val();
                     $.ajax({
                             headers: {
@@ -64,19 +64,19 @@
                                 itemsCheck: itemsCheck
                             },
                             success: function(response) {
-                                // alert(response);
-                                // location.reload(alert(response));
-                                if (response == 1) {
-                                    location.reload(
-                                       dropSuccess()
-                                    );
+                                const success_id = '#response-success'
+                                const error_id = '#response-error'
+                                const notification_id = '#response-noty'
+                                const modal_id = '#myModal'
+                                const reason = "Nguyên nhân do tồn tại dữ liệu liên quan bên nhật ký nợ và trả nợ";
+                                responseDelete(success_id, error_id , notification_id , response, modal_id , reason)
 
                             }
-                            else {
-                                dropError()
-                            }
-                        }
                     })
+            });
+
+            $('#myModal').on('hide.bs.modal', function (e) {
+                location.reload();
             });
 
 
@@ -103,6 +103,9 @@
 @endsection
 
 @section('content')
+
+    @include('admin.components.modalResponseDelete')
+
     <!-- Hero -->
     <div class="bg-body-light">
         <div class="content content-full">

@@ -18,14 +18,21 @@ class EmailController extends Controller
 
     public function dropAjax(Request $request)
     {
-        try {
-            foreach ($request->itemsCheck as $item) {
-                Email::find($item)->delete();
+        $success = [];
+        $error = [];
+        foreach ($request->itemsCheck as $item) {
+            try {
+                $email = Email::find($item);
+                $email->delete();
+                array_push($success, $email);
+            } catch (\Exception $e) {
+                array_push($error, $email);
             }
-            return 1;
-        } catch (\Exception $e) {
-            return 0;
         }
+        return Response([
+            'success' => $success,
+            'error' => $error
+        ]);
     }
 
     public function getCustomerIds(Request $request)

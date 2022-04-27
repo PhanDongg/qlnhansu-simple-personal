@@ -66,6 +66,7 @@
                                 <label>Tên khách hàng<span class="text-danger">*</span></label>
                                 <div class="custom-control custom-switch custom-control-lg mb-2">
                                     <select name="customer_id" id="select_name" tabindex="5" class="form-control" required>
+                                        <option> --- </option>
                                     @foreach ($customers as $customer )
                                     <option value="{{$customer->id}}">
                                         {{$customer-> name}}

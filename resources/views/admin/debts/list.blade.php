@@ -5,6 +5,8 @@
 
 @section('js_after')
     <script src="{{'/assets/js/functions/searchAjax.js'}}"></script>
+    <script src="{{ '/assets/js/functions/deleteResponse.js' }}"></script>
+
     <script type="text/javascript">
         function onLoad(id, url) {
             const payments = JSON.parse( document.getElementById('debt_payment_money'+id).value)
@@ -84,28 +86,12 @@
                                     itemsCheck: itemsCheck
                                 },
                                 success: function(response) {
-                                    // alert(response);
-                                    // location.reload(alert(response));
-                                    if (response == 1) {
-                                        location.reload(
-                                            Swal.fire({
-                                                position: 'center',
-                                                icon: 'success',
-                                                title: 'Xóa bản ghi thành công',
-                                                showConfirmButton: false,
-                                                timer: 1500
-                                            })
-                                        );
-
-                                }
-                                else {
-                                    Swal.fire({
-                                        icon: 'error',
-                                        title: 'Oops...',
-                                        text: 'Xóa bản ghi thất bại!',
-                                        footer: '<a href="">Đi đến trang trợ giúp.</a>'
-                                    })
-                                }
+                                const success_id = '#response-success'
+                                const error_id = '#response-error'
+                                const notification_id = '#response-noty'
+                                const modal_id = '#myModal'
+                                const reason = "Nguyên nhân do tồn tại dữ liệu liên quan bên nhật phân bổ";
+                                responseDelete(success_id, error_id , notification_id , response, modal_id , reason)
                             }
                         })
                 });
@@ -191,6 +177,10 @@
                         }
                     })
                 })
+
+                $('#myModal').on('hide.bs.modal', function (e) {
+                    location.reload();
+                });
             });
     </script>
 
@@ -198,8 +188,10 @@
 
 
 @section('content')
+
+    @include('admin.components.modalResponseDelete')
+
     <!-- Hero -->
-    {{-- @dd($debts); --}}
     <div class="bg-body-light">
         <div class="content content-full">
             <div class="d-flex flex-column flex-sm-row justify-content-sm-between align-items-sm-center">
