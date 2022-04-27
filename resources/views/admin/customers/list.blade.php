@@ -142,10 +142,12 @@
                                 <div class="form-group">
                                     <label for="">Khách hàng tiềm năng:</label><br>
                                     <select name="search_potential" class="orderby form-control" ">
-                                                <option @if (old('search_potential', request()->search_potential) == null) selected @endif value="">--- Khách hàng tiềm năng ---</option>
-                                                <option @if (old('search_potential', request()->search_potential) != null && old('search_potential', request()->search_potential) == 0) selected @endif value=" 0">Không
-                                        có tiềm năng</option>
-                                        <option @if (old('search_potential', request()->search_potential) == 1) selected @endif value="1">Có tiềm năng
+                                        <option @if (old('search_potential', request()->search_potential) == null) selected @endif value="">--- Khách hàng tiềm năng ---</option>
+                                        <option @if (old('search_potential', request()->search_potential) != null && old('search_potential', request()->search_potential) == 0) selected @endif value=" 0">
+                                            Không có tiềm năng
+                                        </option>
+                                        <option @if (old('search_potential', request()->search_potential) == 1) selected @endif value="1">
+                                            Có tiềm năng
                                         </option>
                                     </select>
                                 </div>
@@ -159,48 +161,31 @@
                                             <option value="1">Quốc tế</option>
                                         </select> --}}
                                     <select name="search_file" class="orderby form-control" ">
-                                                <option @if (old('search_file', request()->search_file) == null) selected @endif value="">--- Lựa chọn tệp khách hàng ---</option>
-                                                <option @if (old('search_file', request()->search_file) != null && old('search_file', request()->search_file) == 0) selected @endif value=" 0">Trong
-                                        nước</option>
-                                        <option @if (old('search_file', request()->search_file) == 1) selected @endif value="1">Quốc tê</option>
+                                        <option @if (old('search_file', request()->search_file) == null) selected @endif value="">--- Lựa chọn tệp khách hàng ---</option>
+                                        <option @if (old('search_file', request()->search_file) != null && old('search_file', request()->search_file) == 0) selected @endif value=" 0">
+                                            Trong nước
+                                        </option>
+                                        <option @if (old('search_file', request()->search_file) == 1) selected @endif value="1">Quốc tế</option>
                                     </select>
-                                    {{-- <?php echo \App\Helpers\Helper::renderSelectStatus('search_file', app('request')->search_file, '', 'orderby form-control', 0); ?> --}}
-                                    {{-- tìm hiểu phương thức này --}}
                                 </div>
                             </div>
 
                             <div class="col-xs-4 col-sm-4 col-md-4 col-lg-4 ">
                                 <div class="orderby-wrapper__item">
-
-                                    <button class="btn-primary button mr-2" id="submit"><i class="fas fa-search"></i>
-                                        <span>Tìm kiếm</span></button>
-                                    <a href="{{ route('customer.index') }}" class="button btn-secondary mr-2"
-                                        style="display: inline-block; padding: 3px 8px" id="reset"><i
-                                            class="fas fa-sync-alt"></i> <span>Reset</span></a>
-                                    <a class="dt-button buttons-copy btn btn-html5 btn-sm btn-primary btn-add mr-2"
-                                        href="{{ route('customer.create') }}">
-                                        <i class="fas fa-plus"></i>
-                                    </a>
-
-                                </div>
-                            </div>
-
-                            <div class="col-xs-4 col-sm-4 col-md-4 col-lg-4  orderby-wrapper__none">
-
-                                <div style="height: 100%; display: flex; align-items: center">
-                                    <a class="dt-button buttons-copy btn btn-html5 btn-sm btn-primary"
-                                        href="{{ route('customer.create') }}">
-                                        Thêm
+                                    <button class="btn-primary btn-search button mr-2 "  id="submit" title="Tìm kiếm">
+                                        <i class="fas fa-search"></i>
+                                        <span>Tìm kiếm</span>
+                                    </button>
+                                    <a href="{{ route('customer.index') }}" class="button btn-reset btn-secondary mr-2" title="Trở lại" style="display: inline-block; padding: 3px 8px" id="reset">
+                                        <i class="fas fa-sync-alt"></i> <span>Trở lại</span>
                                     </a>
                                 </div>
                             </div>
+
                         </div>
                 </div>
                 </form>
-                <a class="dt-button-left buttons-copy btn btn-html5 btn-sm btn-danger disabled btn-check-submit"
-                    id="checkboxArticles" title="Xóa">
-                    <i class="fas fa-trash-alt"></i>
-                </a>
+
             </div>
         </div>
         <div class="col-xs-6 col-sm-6 col-md-6 col-lg-6" style="padding: 0px 20px">
@@ -241,7 +226,18 @@
                             <th>Địa chỉ</th>
                             <th>Khách hàng tiềm năng</th>
                             <th>Tệp khách hàng</th>
-                            <th>Hành động</th>
+                            <th>
+                                <div class="display-center">
+                                    <a class="dt-button-left buttons-copy btn btn-html5 btn-options btn-sm btn-danger disabled btn-check-submit"
+                                        id="checkboxArticles" title="Xóa">
+                                        <i class="fas fa-trash-alt"></i>
+                                    </a>
+                                    <a class="dt-button buttons-copy btn btn-html5 btn-options btn-sm btn-primary"
+                                        href="{{ route('customer.create') }}" title="Thêm">
+                                        <i class="fas fa-plus"></i>
+                                    </a>
+                                </div>
+                            </th>
                         </tr>
                     </thead>
                     <tbody>
@@ -276,20 +272,19 @@
                                     {{ $customer->file == 0 ? 'Trong nước' : 'Quốc tế' }}
                                 </td>
                                 <td>
-                                    <a class="dt-button buttons-copy btn btn-html5 btn-sm btn-primary"
-                                        href="{{ route('customer.edit', $customer->id) }}">
-                                        <i class="fas fa-pen"></i>
-                                    </a>
+                                    <div class="display-center">
+                                        <a class="dt-button buttons-copy btn btn-html5 btn-sm btn-primary btn-options" title="Sửa" href="{{ route('customer.edit', $customer->id) }}">
+                                            <i class="fas fa-pen"></i>
+                                        </a>
 
-
-                                    <form action="{{ route('customer.destroy', $customer->id) }}" method="post">
-                                        @csrf
-                                        @method("DELETE")
-                                        <button style="margin-top: 5px"
-                                            class="dt-button buttons-copy btn btn-html5 btn-sm btn-danger submit_delete">
-                                            <i class="fas fa-trash"></i>
-                                        </button>
-                                    </form>
+                                        <form action="{{ route('customer.destroy', $customer->id) }}" method="post">
+                                            @csrf
+                                            @method("DELETE")
+                                            <button class="dt-button btn-options buttons-copy btn btn-html5 btn-sm btn-danger submit_delete" title="Xóa">
+                                                <i class="fas fa-trash"></i>
+                                            </button>
+                                        </form>
+                                    </div>
                                 </td>
 
                             </tr>

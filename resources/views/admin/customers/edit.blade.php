@@ -27,7 +27,7 @@
                     Chỉnh sửa khách hàng
                 </h1>
                 <a class="dt-button buttons-copy btn btn-html5 btn-sm btn-primary"
-                    href="{{ route('customer.index') }}">
+                    href="{{ route('customer.index') }}" title="Trở về trang chủ">
                     Trở về trang chủ
                     <i class="fas fa-undo"></i>
                 </a>
@@ -136,7 +136,7 @@
                     </div>
 
                     <div class="col-lg-12">
-                        <button type="submit" tabindex="15" class="btn btn-primary ">Submit</button>
+                        <button type="submit" tabindex="15" class="btn btn-primary ">Lưu lại</button>
                     </div>
                 </div>
             </form>

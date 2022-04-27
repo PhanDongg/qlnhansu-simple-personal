@@ -130,13 +130,13 @@
                         <div class="orderby-wrapper">
                             <div class="row row__full-width" >
 
-                                <div class="col-xs-3 col-sm-4 col-md-3 col-lg-3 ">
+                                <div class="col-xs-4 col-sm-4 col-md-4 col-lg-4 ">
                                     <div class="form-group">
                                         @include('admin.components.inputTitle')
                                     </div>
                                 </div>
 
-                                <div class="col-xs-3 col-sm-4 col-md-3 col-lg-3 ">
+                                <div class="col-xs-4 col-sm-4 col-md-4 col-lg-4 ">
                                     <div class="form-group">
                                         <label for="">Đối tượng nhận mail</label><br>
                                         <select name="search_recipients" class="orderby form-control" style="height: auto">
@@ -147,28 +147,23 @@
                                     </div>
                                 </div>
 
-                                <div class="col-xs-3 col-sm-4 col-md-3 col-lg-3 ">
+                                <div class="col-xs-4 col-sm-4 col-md-4 col-lg-4 ">
                                     <div class="orderby-wrapper__item">
-                                        <button class=" btn-primary button mr-2" id="submit"><i class="fas fa-search"></i> <span>Tìm kiếm</span></button>
-                                        <a href="{{route('mail.index')}}" class="button btn-secondary mr-2" style="display: inline-block; padding: 3px 8px" id="reset"><i
-                                                class="fas fa-sync-alt"></i> <span>Reset</span></a>
-                                        <a class="dt-button buttons-copy btn-sm btn-primary button mr-2" href="{{ route('mail.create') }}">
-                                            <i class="fas fa-plus"></i> <span>Thêm</span>
+                                        <button class=" btn-primary btn-search button mr-2" id="submit" title="Tìm kiếm"><i class="fas fa-search"></i> <span>Tìm kiếm</span></button>
+                                        <a href="{{route('mail.index')}}" title="Trở về" class="button btn-reset btn-secondary" style="display: inline-block; padding: 3px 8px" id="reset">
+                                            <i class="fas fa-sync-alt"></i>
+                                            <span>Trở về</span>
                                         </a>
                                     </div>
                                 </div>
                             </div>
                         </div>
                     </form>
-                    <a class="dt-button-left buttons-copy btn btn-html5 btn-sm btn-danger disabled btn-check-submit"
-                    id="checkboxArticles" title="Xóa">
-                        <i class="fas fa-trash-alt"></i>
-                    </a>
+
                 </div>
             </div>
             {{-- SEARCH FORM END --}}
 
-             <div class="col-xs-6 col-sm-6 col-md-6 col-lg-6" style="padding: 0px 20px">
                 @if (Session::has('success'))
                     <script>
                         sendSuccess()
@@ -179,7 +174,7 @@
                         sendSuccess()
                     </script>
                 @endif
-                 @if (Session::has('drop_success'))
+                @if (Session::has('drop_success'))
                     <script>
                         dropSuccess()
                     </script>
@@ -189,7 +184,6 @@
                         dropError()
                     </script>
                 @endif
-            </div>
 
             <div class="block-content ">
                 <!-- DataTables init on table by adding .js-dataTable-full class, functionality is initialized in js/pages/tables_datatables.js -->
@@ -206,7 +200,17 @@
                                 <th class="text-center">#</th>
                                 <th>Tiêu đề</th>
                                 <th>Nhóm khách hàng</th>
-                                <th>Hành động</th>
+                                <th>
+                                    <div class="display-center">
+                                        <a class="dt-button-left buttons-copy btn btn-html5 btn-sm btn-danger disabled btn-check-submit" title="Xóa"
+                                            id="checkboxArticles" title="Xóa">
+                                            <i class="fas fa-trash-alt"></i>
+                                        </a>
+                                        <a class="dt-button buttons-copy btn btn-html5 btn-options btn-sm btn-primary" href="{{ route('mail.create') }}" title="Thêm">
+                                            <i class="fas fa-plus"></i>
+                                        </a>
+                                    </div>
+                                </th>
                             </tr>
                         </thead>
                         <tbody>
@@ -229,26 +233,26 @@
                                             @if($mail->recipients == 2) Tất cả @endif
 
                                     </td>
-                                    <td class="table__button">
-                                        <a class="dt-button mr-2 buttons-copy btn btn-html5 btn-sm btn-primary"
-                                            href="{{ route('mail.edit', $mail->id) }}">
-                                           <i class="fas fa-pen"></i>
-                                        </a>
-                                        <form action="{{ route('sendOldMail', $mail->id)}}" method="post">
-                                            @csrf
-                                            <button class="dt-button mr-2 buttons-copy btn btn-html5 btn-sm btn-primary" title="Gửi mail">
-                                                <i class="fas fa-paper-plane"></i>
-                                            </button>
-                                        </form>
+                                    <td>
+                                        <div class="display-center">
+                                            <a class="dt-button mr-2 buttons-copy btn btn-html5 btn-sm btn-primary" title="Sửa" href="{{ route('mail.edit', $mail->id) }}">
+                                                <i class="fas fa-pen"></i>
+                                            </a>
+                                            <form action="{{ route('sendOldMail', $mail->id)}}" method="post">
+                                                @csrf
+                                                <button class="dt-button mr-2 buttons-copy btn btn-html5 btn-sm btn-primary" title="Gửi mail">
+                                                    <i class="fas fa-paper-plane"></i>
+                                                </button>
+                                            </form>
 
-                                        <form action="{{ route('mail.destroy', $mail->id) }}" method="post">
-                                            @csrf
-                                            @method("DELETE")
-                                            <button
-                                                class="dt-button buttons-copy btn btn-html5 btn-sm btn-danger submit_delete">
-                                                <i class="fas fa-trash"></i>
-                                            </button>
-                                        </form>
+                                            <form action="{{ route('mail.destroy', $mail->id) }}" method="post">
+                                                @csrf
+                                                @method("DELETE")
+                                                <button class="dt-button buttons-copy btn btn-html5 btn-sm btn-danger submit_delete" title="Xóa">
+                                                    <i class="fas fa-trash"></i>
+                                                </button>
+                                            </form>
+                                        </div>
                                     </td>
                                 </tr>
                             @endforeach

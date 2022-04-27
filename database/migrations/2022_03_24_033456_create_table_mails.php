@@ -16,7 +16,7 @@ class CreateTableMails extends Migration
         Schema::create('mails', function (Blueprint $table) {
             $table->increments('id');
             $table->string('title');
-            $table->longText('content');
+            $table->longText('content')->nullable();
             $table->integer('recipients')->default(0);
             $table->string('customer_ids')->nullable();
             $table->timestamps();

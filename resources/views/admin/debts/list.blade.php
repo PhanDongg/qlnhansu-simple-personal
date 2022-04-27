@@ -19,7 +19,7 @@
             });
             total = total.toLocaleString('it-IT', {style : 'currency', currency : 'VND'});
             document.getElementById('modal_content').innerHTML = row + "<tr><td>Tổng tiền: </td> <td> "+total + "</td></tr>"
-            document.getElementById('modal-view-details').innerHTML = '<a class="dt-button buttons-copy btn btn-html5 btn-primary table-btn"href="'+url+'">Xem chi tiết</a>'
+            document.getElementById('modal-view-details').innerHTML = '<a class="dt-button buttons-copy btn btn-html5 btn-primary table-btn" title="Xem chi tiết" href="'+url+'">Xem chi tiết</a>'
         }
 
 
@@ -212,7 +212,7 @@
                 <!-- Modal Header -->
                 <div class="modal-header">
                     <h4 class="modal-title">Lịch sử thanh toán</h4>
-                    <button type="button" class="close" data-dismiss="modal">&times;</button>
+                    <button type="button" class="close" data-dismiss="modal" title="Đóng">&times;</button>
                 </div>
                 <!-- Modal body -->
                 <div class="modal-body">
@@ -238,7 +238,7 @@
                     <div id="modal-view-details">
 
                     </div>
-                    <button type="button" class="btn btn-danger" data-dismiss="modal">Close</button>
+                    <button type="button" class="btn btn-danger" data-dismiss="modal" title="Đong">Đóng</button>
                 </div>
                 </div>
             </div>
@@ -302,36 +302,16 @@
 
                                 <div class="col-xs-4 col-sm-4 col-md-4 col-lg-4 mb-2">
                                     <div class="orderby-wrapper__item" >
-                                        <button class="btn btn-primary  mr-2" id="submit" type="submit"><i class="fas fa-search"></i> <span>Tìm kiếm</span></button>
-                                        <a href="{{route('debt.index')}}" class=" btn btn-secondary mr-2" style="display: inline-block; padding: 3px 8px" id="reset"><i
-                                                class="fas fa-sync-alt"></i> <span>Trở lại</span></a>
-                                        <a class="dt-button buttons-copy btn btn-html5 btn-sm btn-primary  btn-add mr-2" href="{{ route('debt.create') }}">
-                                            <i class="fas fa-plus"></i>
+                                        <button class="btn-primary btn-search button mr-2" id="submit" type="submit" title="Tìm kiếm"><i class="fas fa-search"></i> <span>Tìm kiếm</span></button>
+                                        <a href="{{route('debt.index')}}" title="Trở lại" class=" button btn-reset btn-secondary mr-2" style="display: inline-block; padding: 3px 8px" id="reset">
+                                            <i class="fas fa-sync-alt"></i> <span>Trở lại</span>
                                         </a>
-                                    </div>
-                                </div>
-
-                                <div class="col-xs-4 col-sm-4 col-md-4 col-lg-4 mb-2 orderby-wrapper__none">
-                                    <div class="orderby-wrapper__item">
-                                        <a class="dt-button buttons-copy btn btn-html5 btn-sm btn-primary" href="{{route('debt.create')}}">
-                                            Thêm
-                                        </a>
-                                        @if($send_mail == true)
-                                        <a  data-toggle="modal" data-target="#debt_modal" data-link= "{{ route('sendDebtMail') }}" id="send_mail" class="dt-button buttons-copy btn btn-html5 btn-sm btn-primary ml-3" href="{{route('debt.create')}}">
-                                            Gửi mail
-                                        </a>
-                                        @endif
-                                    </div>
-
                                 </div>
 
                             </div>
                         </div>
                     </form>
-                    <a class="dt-button-left buttons-copy btn btn-html5 btn-sm btn-danger disabled btn-check-submit"
-                    id="checkboxArticles" title="Xóa">
-                        <i class="fas fa-trash-alt"></i>
-                    </a>
+
                 </div>
             </div>
 
@@ -386,9 +366,22 @@
                                 <th>Hình thức thanh toán</th>
                                 <th>Ngày mua</th>
                                 <th>Ngày kết thúc</th>
-                                <th>Ghi chú</th>
                                 <th>Trạng thái</th>
-                                <th>Hành động</th>
+                                <th>
+                                    <div class="display-center">
+                                        <a class="dt-button-left buttons-copy btn btn-html5 btn-sm btn-danger btn-options disabled btn-check-submit" id="checkboxArticles" title="Xóa">
+                                            <i class="fas fa-trash-alt"></i>
+                                        </a>
+                                        <a class="dt-button buttons-copy btn-options btn btn-html5 btn-sm btn-primary" title="Thêm" href="{{route('debt.create')}}" title="Thêm">
+                                        <i class="fas fa-plus"></i>
+                                        </a>
+                                        @if($send_mail == true)
+                                            <a  data-toggle="modal" data-target="#debt_modal" title="Gửi mail" data-link= "{{ route('sendDebtMail') }}" id="send_mail" class="btn-options dt-button buttons-copy btn btn-html5 btn-sm btn-primary " href="{{route('debt.create')}}">
+                                                <i class="fab fa-telegram-plane"></i>
+                                            </a>
+                                        @endif
+                                    </div>
+                                </th>
                             </tr>
                         </thead>
                         <tbody>
@@ -434,24 +427,24 @@
                                     {{ $debt->end_date }}
                                 </td>
                                 <td>
-                                    {{ $debt->note }}
-                                </td>
-                                <td>
                                     {{ $debt->status == "0" ? "Đóng" : "Mở" }}
                                 </td>
                                 <td>
-                                    <a class="dt-button buttons-copy btn btn-html5 btn-sm btn-primary table-btn"
-                                        href="{{ route('debt.edit', $debt->id) }}">
-                                        <i class="fas fa-pen"></i>
-                                    </a>
-                                    <a class="dt-button buttons-copy btn btn-html5 btn-sm btn-warning table-btn details "
-                                    data-target="#details_modal" data-toggle="modal"
-                                        onclick="onLoad({{$debt->id}}, '{{ route('payment.show',$debt->id) }}')" title="details">
-                                        <i class="fas fa-info-circle"></i>
-                                    </a>
-                                    <a id="delete_item" data-id="{{$debt->customer->id}}" data-url="{{ route('debt.destroy', $debt->id) }}"  class="dt-button buttons-copy btn btn-html5 btn-sm btn-danger table-btn ">
-                                        <i class="fas fa-trash"></i>
-                                    </a>
+                                    <div class="display-center">
+                                        <a class="dt-button buttons-copy btn btn-html5 btn-sm btn-primary table-btn btn-options " title="Sửa"
+                                            href="{{ route('debt.edit', $debt->id) }}">
+                                            <i class="fas fa-pen"></i>
+                                        </a>
+                                        <a class="dt-button buttons-copy btn btn-html5 btn-sm btn-warning table-btn details btn-options " title="Xem nhanh"
+                                        data-target="#details_modal" data-toggle="modal"
+                                            onclick="onLoad({{$debt->id}}, '{{ route('payment.show',$debt->id) }}')" title="details">
+                                            <i class="fas fa-info-circle"></i>
+                                        </a>
+                                        <a id="delete_item" data-id="{{$debt->customer->id}}" data-url="{{ route('debt.destroy', $debt->id) }}" title="Xóa"
+                                            class="dt-button buttons-copy btn btn-html5 btn-sm btn-danger table-btn btn-options">
+                                            <i class="fas fa-trash"></i>
+                                        </a>
+                                    </div>
                                 </td>
                             </tr>
                             @endforeach

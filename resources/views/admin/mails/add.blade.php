@@ -87,8 +87,9 @@
                 <h1 class="flex-sm-fill h3 my-2">
                     Tạo E-mail
                 </h1>
-                <a class="dt-button buttons-copy btn btn-html5 btn-sm btn-primary" href="{{ route('mail.index') }}">
-                    Trở về trang chủ <i class="fas fa-undo"></i>
+                <a class="dt-button buttons-copy btn btn-html5 btn-sm btn-primary" href="{{ route('mail.index') }}" title="Trở về trang chủ">
+                    Trở về trang chủ
+                    <i class="fas fa-undo"></i>
                 </a>
             </div>
             @if (Session::has('success'))
@@ -146,8 +147,8 @@
                     </div>
                     <div class="row items-push">
                         <div class="col-lg-7 offset-lg-4">
-                            <div id="send" data-url="{{route('sendAndSave')}}" class="btn btn-alt-primary">Gửi</div>
-                            <button type="submit" class="btn btn-alt-success">Lưu lại</button>
+                            <div id="send" data-url="{{route('sendAndSave')}}" class="btn btn-alt-primary" title="Gửi">Gửi</div>
+                            <button type="submit" class="btn btn-alt-success" title="Lưu lại">Lưu lại</button>
                         </div>
                     </div>
                 </form>
