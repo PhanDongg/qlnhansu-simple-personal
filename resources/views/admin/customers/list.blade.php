@@ -35,9 +35,6 @@
             // render check all submit changed
             function renderCheckAllSubmitBtn() {
                 var checkedCount = $('input[name="options[]"]:checked').length;
-                // lấy số lượng item đang được check
-                // nếu có ít nhất 1 item đang được check thì nút xóa sẽ được gỡ phong ấn
-                // còn không thì phong ấn nó lại
                 if (checkedCount > 0) {
                     checkboxSubmit.removeClass('disabled');
                 } else {
@@ -70,7 +67,6 @@
                                 const modal_id = '#myModal'
                                 const reason = "Nguyên nhân do tồn tại dữ liệu liên quan bên nhật ký nợ và trả nợ";
                                 responseDelete(success_id, error_id , notification_id , response, modal_id , reason)
-
                             }
                     })
             });

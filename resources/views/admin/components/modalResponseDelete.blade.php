@@ -5,7 +5,7 @@
             <!-- Modal Header -->
             <div class="modal-header">
                 <h4 class="modal-title">Thông báo:</h4>
-                <button type="button" class="close" data-dismiss="modal">&times;</button>
+                <button type="button" class="close" onclick="location.reload()" data-dismiss="modal">&times;</button>
             </div>
             <!-- Modal body -->
             <div class="modal-body response">

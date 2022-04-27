@@ -60,7 +60,6 @@ class SendMailController extends Controller {
             $customer_ids = json_decode($email->customer_ids, true);
             $customers = Customer::whereIn('id', $customer_ids)->select('id', 'email')->get();
         } else if ($email->recipients == 1 || $email->recipients == 0) {
-            dd(0);
             $customers = Customer::where('file', $email->recipients)->get();
         } else if ($email->recipients == 2) {
 
