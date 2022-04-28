@@ -150,7 +150,7 @@ class DebtPaymentLogProductController extends Controller
         $debt_pay->save();
         // cập nhật lại trường total_share ở bảng debt_pay
 
-        $debt = Debt::find($id);
+        $debt = Debt::find($debt_id);
         $debt->paid = 0;
         $debt->save();
         // cập nhật lại trạng thái đã trả trong bảng debt

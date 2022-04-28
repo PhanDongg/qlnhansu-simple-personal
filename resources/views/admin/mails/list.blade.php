@@ -150,9 +150,9 @@
                                 <div class="col-xs-4 col-sm-4 col-md-4 col-lg-4 ">
                                     <div class="orderby-wrapper__item">
                                         <button class=" btn-primary btn-search button mr-2" id="submit" title="Tìm kiếm"><i class="fas fa-search"></i> <span>Tìm kiếm</span></button>
-                                        <a href="{{route('mail.index')}}" title="Trở về" class="button btn-reset btn-secondary" style="display: inline-block; padding: 3px 8px" id="reset">
+                                        <a href="{{route('mail.index')}}" title="Trở lại" class="button btn-reset btn-secondary" style="display: inline-block; padding: 3px 8px" id="reset">
                                             <i class="fas fa-sync-alt"></i>
-                                            <span>Trở về</span>
+                                            <span>Trở lại</span>
                                         </a>
                                     </div>
                                 </div>

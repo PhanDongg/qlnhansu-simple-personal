@@ -45,13 +45,13 @@ class CustomerController extends Controller
         $customer_phone = $request->search_phone;
         $customer_potential = $request->search_potential;
         $customer_file = $request->search_file;
-        $customers = Customer::whereFullLike('name', $customer_name)
+        $customers = Customer::filterWhere('id', '=', $customer_name)
             ->whereFullLike('phone', $customer_phone)
             ->filterWhere('potential', '=', $customer_potential)
             ->filterWhere('file', '=', $customer_file)
             ->orderBy('name')
             ->paginate(env('LIMIT_RECORD_PAGE', 20));
-        return view('admin.customers.list')->with(['customers' => $customers]);
+        return view('admin.customers.list')->with(['customers' => $customers, 'search_name' => $customer_name]);
     }
 
     public function create()

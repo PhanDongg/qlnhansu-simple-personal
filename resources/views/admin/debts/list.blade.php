@@ -21,8 +21,6 @@
             document.getElementById('modal_content').innerHTML = row + "<tr><td>Tổng tiền: </td> <td> "+total + "</td></tr>"
             document.getElementById('modal-view-details').innerHTML = '<a class="dt-button buttons-copy btn btn-html5 btn-primary table-btn" title="Xem chi tiết" href="'+url+'">Xem chi tiết</a>'
         }
-
-
     </script>
 
     <script type="text/javascript">
@@ -90,7 +88,7 @@
                                 const error_id = '#response-error'
                                 const notification_id = '#response-noty'
                                 const modal_id = '#myModal'
-                                const reason = "Nguyên nhân do tồn tại dữ liệu liên quan bên nhật phân bổ";
+                                const reason = "Nguyên nhân do tồn tại dữ liệu liên quan bên nhật kí phân bổ";
                                 responseDelete(success_id, error_id , notification_id , response, modal_id , reason)
                             }
                         })
@@ -257,7 +255,7 @@
                                 <div class="col-xs-4 col-sm-4 col-md-4 col-lg-4 mb-2">
                                     <div class="form-group">
                                         <label for="">Tên khách hàng</label><br>
-                                        <select id="customer_ids" class="form-control" id="search_name" name="search_name">
+                                        <select id="customer_ids" class="form-control"  name="search_name">
                                             <option></option>
                                             @foreach ($customers as $customer)
                                                 <option @if($search_name != null && $search_name == $customer->id) selected @endif  value="{{ $customer->id }}">{{ $customer->name }}</option>

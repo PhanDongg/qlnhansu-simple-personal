@@ -75,25 +75,39 @@
                 location.reload();
             });
 
+            $(document).on('keyup', '.select2-search__field', function(e) {
+                let timeout = null;
+                let url = "{{ route('getCustomerName') }}"
+                let file = $('#recipients').val()
+                clearTimeout(timeout);
+                timeout = setTimeout(() => {
+                    let query = $(this).val();
+                    let _token = $('input[name="_token"]').val();
+                    searchAjax(url, _token, query, 'select', '#customer_ids', file);
+                    // this function in /assets/js/functions/searchAjax.js
+                }, 100);
+            })
 
-        let timeout = null;
-        let url = "{{ route('customerSearchAjax') }}";
+            $('#customer_ids').select2()
 
-        $('#search_name').keyup(function(e) {
-            clearTimeout(timeout);
-            timeout = setTimeout(() => {
-                let query = $(this).val();
-                let _token = $('input[name="_token"]').val();
-                searchAjax(url, _token, query)
-                // this function in /assets/js/functions/searchAjax.js
-            }, 100);
-        });
-        $('.submit_delete').click(function(e) {
-            e.preventDefault();
-            var form = $(this).closest("form");
-            submitDelete(form)
-            // this function in /assets/js/functions/confirmDelete.js
-        });
+            let timeout = null;
+            let url = "{{ route('customerSearchAjax') }}";
+
+            $('#search_name').keyup(function(e) {
+                clearTimeout(timeout);
+                timeout = setTimeout(() => {
+                    let query = $(this).val();
+                    let _token = $('input[name="_token"]').val();
+                    searchAjax(url, _token, query)
+                    // this function in /assets/js/functions/searchAjax.js
+                }, 100);
+            });
+            $('.submit_delete').click(function(e) {
+                e.preventDefault();
+                var form = $(this).closest("form");
+                submitDelete(form)
+                // this function in /assets/js/functions/confirmDelete.js
+            });
         });
     </script>
 @endsection
@@ -125,7 +139,13 @@
                         <div class="row">
                             <div class="col-xs-4 col-sm-4 col-md-4 col-lg-4 ">
                                 <div class="form-group">
-                                    @include('admin.components/inputName')
+                                    <label for="">Tên khách hàng</label><br>
+                                    <select id="customer_ids" class="form-control" name="search_name">
+                                        <option></option>
+                                        @foreach ($customers as $customer)
+                                            <option @if($search_name != null && $search_name == $customer->id) selected @endif  value="{{ $customer->id }}">{{ $customer->name }}</option>
+                                        @endforeach
+                                    </select>
                                 </div>
                             </div>
 
@@ -156,10 +176,6 @@
                             <div class="col-xs-4 col-sm-4 col-md-4 col-lg-4 ">
                                 <div class="form-group">
                                     <label for="">Tệp khách hàng:</label><br>
-                                    {{-- <select name="search_file" id="file" class="orderby form-control" style="height: auto">
-                                            <option value="0">Trong nước</option>
-                                            <option value="1">Quốc tế</option>
-                                        </select> --}}
                                     <select name="search_file" class="orderby form-control" ">
                                         <option @if (old('search_file', request()->search_file) == null) selected @endif value="">--- Lựa chọn tệp khách hàng ---</option>
                                         <option @if (old('search_file', request()->search_file) != null && old('search_file', request()->search_file) == 0) selected @endif value=" 0">
