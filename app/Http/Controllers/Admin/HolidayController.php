@@ -188,7 +188,7 @@ class HolidayController extends Controller {
        $lastEnd = Holiday::getDayOfWeek($end_date->dayOfWeek);
 
       //  Lấy thứ của ngày bắt đầu và ngày kết thúc
-       $firstDay = Holiday::getDayOfWeek($end_date->dayOfWeek);
+       $firstDay = Holiday::getDayOfWeek($applicable_date->dayOfWeek);
        $lastDay = Holiday::getDayOfWeek($end_date->dayOfWeek);
 
         $check = Holiday::where( [ ['id', '!=', $id],['category_id', '=', $request->category_id]])
