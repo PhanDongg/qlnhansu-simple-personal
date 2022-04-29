@@ -8,15 +8,18 @@
                         <i class="fas fa-times"></i>
                     </button>
                 </div>
+                <div class="alert alert-danger print-error-msg" style="display:none">
+                    <ul></ul>
+                </div>
                 <div class="modal-body">
                     <div class="form-group">
                         <label for="">Tên danh mục a</label>
-                        <input type="text" id="name" class=" name form-control" name="name">
+                        <input type="text" required id="name" class=" name form-control" name="name">
                     </div>
                 </div>
                 <div class="modal-footer">
-                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Đóng</button>
-                    <button type="submit" class="btn btn-primary" id="btn-submit-category">Thêm mới</button>
+                    <button type="button" class="btn btn-secondary" id="btn-close-add" data-bs-dismiss="modal">Đóng</button>
+                    <button type="submit" class="btn btn-primary btn-submit-category" id="btn-submit-category">Thêm mới</button>
                 </div>
             </form>
         </div>

@@ -5,9 +5,10 @@
     <link rel="stylesheet" href="{{ asset('assets/css/responsive.css') }}">;
 @endsection
 @section('js_after')
-    <script src="//ajax.googleapis.com/ajax/libs/jquery/1.9.1/jquery.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/cleave.js/1.4.0/cleave.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.10.2/dist/umd/popper.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/sweetalert/2.1.0/sweetalert.min.js"></script>
     <script type="text/javascript">
         window.onload = function() {
             $.ajaxSetup({
@@ -22,7 +23,6 @@
             // show holiday
             $('.show-holiday').click(function() {
                 var url = $(this).attr('data-url');
-
                 $.ajax({
                     type: 'get',
                     url: url,
@@ -33,10 +33,11 @@
 
                         $('.detail-applicable-date').text(applicable);
                         $('.detail-end-date').text(end);
-                        $('.detail-note').text(response.data.note);
+                        $('.detail-system-note').text(response.data.note);
                         $('.detail-dayoff').text(response.data.day_of_week);
                         $('.detail-category').text(response.data.category_id);
                         $('.detail-number-day').text(response.data.number_day);
+                        console.log($('.detail-system-note').text(response.data.note));
                     },
                     error: function(jqXHR, textStatus, errorThrown) {
                         //xử lý lỗi tại đây

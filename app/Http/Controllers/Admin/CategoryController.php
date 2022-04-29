@@ -3,9 +3,11 @@
 namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
+use App\Http\Requests\CategoryRequest;
 use App\Models\Category;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Validation\Rule;
 
 class CategoryController extends Controller
 {
@@ -45,27 +47,20 @@ class CategoryController extends Controller
      * @param  \Illuminate\Http\Request  $request
      * @return \Illuminate\Http\Response
      */
-    public function store(Request $request)
+    public function store(CategoryRequest $request)
     {
         $user = Auth::user();
         if(!$user->isAdmin() && !$user->isAccountant()){
             return view('errors.403');
         }
-
-        $check = Category::where([ ['name', '=', $request->name]])->get();
-
-        if(count($check)) {
-            return  response()->json( ['error' => 'Danh mục đã tồn tại']);
+        $category = Category::create($request->all());
+        if($category) {
+            return response()->json( ['success' =>'Tạo mới thành công']);
         }
         else {
-            $category = Category::create($request->all());
-            if($category) {
-                return response()->json( ['success' =>'Tạo mới thành công']);
-            }
-            else {
-                return response()->json( ['error' => 'Tạo mới thất bại']);
-            }
+            return response()->json( ['error' => 'Tạo mới thất bại']);
         }
+
     }
 
     /**
@@ -114,20 +109,23 @@ class CategoryController extends Controller
         if(!$user->isAdmin() && !$user->isAccountant()){
             return view('errors.403');
         }
-        $check = Category::where('name', '=', $request->name)
-        ->where('id', '!=', $id)->get();
 
-        if(count($check)) {
-            return response()->json( ['error'=> 'Danh mục đã tồn tại!']);
+        $request->validate(
+            [
+                'name' => [Rule::unique('categories')->ignore($id)]
+            ],
+            [
+
+                'name.unique' => 'Danh mục đã tồn tại',
+            ]
+        );
+
+        $category = Category::find($id)->update($request->all());
+        if($category) {
+            return response()->json( ['success' => 'Cập nhật thành công']);
         }
         else {
-            $category = Category::find($id)->update($request->all());
-            if($category) {
-                return response()->json( ['success' => 'Cập nhật thành công']);
-            }
-            else {
-                return response()->json(['error' => 'Cập nhật thất bại']);
-            }
+            return response()->json(['error' => 'Cập nhật thất bại']);
         }
     }
 

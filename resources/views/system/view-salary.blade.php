@@ -5,11 +5,6 @@
     <link rel="stylesheet" href="{{ asset('assets/css/responsive.css') }}">;
 @endsection
 @section('js_after')
-    <script type="text/javascript">
-        $(document).ready(function() {
-
-        });
-    </script>
 @endsection
 
 @section('content')

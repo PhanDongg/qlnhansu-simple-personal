@@ -99,25 +99,34 @@
             })
 
             // add category
-            $('#btn-submit-category').click(function() {
+            $('.btn-submit-category').click(function(e) {
+                e.preventDefault();
                 var url = $("#form-add-category").attr('data-url');
-
                 $.ajax({
                     type: "post",
                     url: url,
                     data: $("#form-add-category").serialize(),
                     success: function(response) {
-                        if (response.error) {
-                            alert(response.error);
-                        } else {
+                        if ($.isEmptyObject(response.error)) {
+
                             location.reload(alert(response.success));
                         }
+                    },
+                    error: function(reject) {
+                        var response = $.parseJSON(reject.responseText);
+                        $(".print-error-msg").find("ul").html('');
+                        $(".print-error-msg").css('display', 'block');
+                        $.each(response.errors, function(key, value) {
+                            $(".print-error-msg").find("ul").append('<li>' + value +
+                                '</li>');
+                        });
                     }
                 })
             })
 
             // add holiday
-            $('#btn-submit-holiday').click(function() {
+            $('#btn-submit-holiday').click(function(e) {
+                e.preventDefault();
                 var url = $("#form-add").attr('data-url');
 
                 $.ajax({
@@ -125,17 +134,20 @@
                     url: url,
                     data: $("#form-add").serialize(),
                     success: function(response) {
-                        if (response.error) {
-                            alert(response.error);
-                        } else {
+                        if ($.isEmptyObject(response.error)) {
                             location.reload(alert(response.success));
+                        } else {
+                            alert(response.error);
                         }
                     },
                     error: function(reject) {
                         var response = $.parseJSON(reject.responseText);
-                        $.each(response.errors, function(key, val) {
-                            $("#enddate_error").text(val[0]);
-                        })
+                        $(".print-error-msg").find("ul").html('');
+                        $(".print-error-msg").css('display', 'block');
+                        $.each(response.errors, function(key, value) {
+                            $(".print-error-msg").find("ul").append('<li>' + value +
+                                '</li>');
+                        });
                     }
                 })
             })
@@ -158,6 +170,7 @@
                         $('.detail-dayoff').text(response.data.day_of_week);
                         $('.detail-category').text(response.data.category_id);
                         $('.detail-number-day').text(response.data.number_day);
+                        console.log($('.detail-note').text(response.data.note));
                     },
                     error: function(jqXHR, textStatus, errorThrown) {
                         //xử lý lỗi tại đây
@@ -196,24 +209,28 @@
             })
 
             // submit update holiday
-            $('#update-form-holiday').click(function() {
+            $('.update-form-holiday').click(function(e) {
+                e.preventDefault();
                 var url = $('#form-update').attr('action');
                 $.ajax({
                     type: "put",
                     url: url,
                     data: $('#form-update').serialize(),
                     success: function(response) {
-                        if (response.error) {
-                            alert(response.error);
-                        } else {
+                        if ($.isEmptyObject(response.error)) {
                             location.reload(alert(response.success));
+                        } else {
+                            alert(response.error);
                         }
                     },
                     error: function(reject) {
                         var response = $.parseJSON(reject.responseText);
-                        $.each(response.errors, function(key, val) {
-                            $("#update-enddate-error").text(val[0]);
-                        })
+                        $(".print-error-msg").find("ul").html('');
+                        $(".print-error-msg").css('display', 'block');
+                        $.each(response.errors, function(key, value) {
+                            $(".print-error-msg").find("ul").append('<li>' + value +
+                                '</li>');
+                        });
                     }
                 })
             })

@@ -61,7 +61,7 @@
                             </div>
                             <div class="detail-right">
                                 <div  class="detail-text">
-                                    <p class="detail-note">
+                                    <p class="detail-system-note">
                                     </p>
                                 </div>
                             </div>

@@ -291,14 +291,9 @@
                                             </a>
                                         </div>
                                         <div class="col-lg-4 form-search-btn">
-
                                             <a class="btn-primary btn-export display ml-2 bg-success" title="Xuất excel">
                                                 Xuất Excel
                                             </a>
-                                            <div>
-
-
-                                            </div>
                                         </div>
                                     </div>
                                 </form>
@@ -412,7 +407,7 @@
                                                     <i class="fas fa-trash-alt text-danger"></i>
                                                 </button>
                                             </form>
-                                            <a href="{{ route('sendmail', $sal->id) }}" style="" title="Gủi mail"
+                                            <a href="{{ route('sendmail', $sal->id) }}" style="" title="Gửi mail"
                                                 class="dt-button btn-link-mail buttons-copy btn btn-html5 btn-options  btn-sendmail-link btn-sm btn-primary">
                                                 <i class="fas fa-envelope" style="font-size: 16px"></i>
                                             </a>

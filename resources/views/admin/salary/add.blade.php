@@ -30,7 +30,7 @@
                 numeral: true,
                 numeralThousandsGroupStyle: 'thousand'
             });
-            
+
             loadEmployees();
 
             $('#month').change(function() {

@@ -26,9 +26,16 @@
         <!-- You can include a specific file from public/css/themes/ folder to alter the default color theme of the template. eg: -->
         <!-- <link rel="stylesheet" id="css-theme" href="{{ mix('/css/themes/amethyst.css') }}"> -->
         @yield('css_after')
-
+          <!-- END Page Container -->
+        <!-- OneUI Core JS -->
+        <script src="{{ mix('js/manifest.js') }}"></script>
+        <script src="{{ mix('js/vendor.js') }}"></script>
+        <script src="{{ mix('js/oneui.app.js') }}"></script>
+        <!-- Laravel Scaffolding JS -->
+        <script src="{{ mix('/js/laravel.app.js') }}"></script>
         <!-- Scripts -->
         <script>window.Laravel = {!! json_encode(['csrfToken' => csrf_token(),]) !!};</script>
+
     </head>
     <body>
         @php $employee = \Illuminate\Support\Facades\Auth::guard('employee')->user() @endphp
@@ -293,5 +300,6 @@
         <!-- <script src="{{ mix('/js/laravel.app.js') }}"></script> -->
 
         @yield('js_after')
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/popper.js/1.12.9/umd/popper.min.js"></script>
     </body>
 </html>
