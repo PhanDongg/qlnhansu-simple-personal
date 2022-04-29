@@ -174,7 +174,13 @@ class StaffController extends Controller
 
     // xem danh sách nghỉ lễ
     public function viewHoliday(Request $request) {
-        $holidays = Holiday::where('status', 1)->filterWhereYear('applicable_date', '=', $request->year)->get();
+        if($request->year) {
+            $year = $request->year;
+        }
+        else {
+            $year =  Carbon::now()->year;
+        }
+        $holidays = Holiday::where('status', 1)->filterWhereYear('applicable_date', '=', $year)->get();
         return view('system.view-holiday', compact('holidays'));
     }
 

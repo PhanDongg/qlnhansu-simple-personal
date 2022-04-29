@@ -82,10 +82,17 @@
                                         <select name="year" id="year" class="form-search-select">
                                             <option value="">--Chọn năm-- </option>
                                             @for ($i = -2; $i <= 2; $i++)
-                                                <option value="{{ Carbon::now()->year + $i }}"
-                                                    @if (Carbon::now()->year + $i == app('request')->year) selected="selected" @endif>
-                                                    {{ Carbon::now()->year + $i }}
-                                                </option>
+                                            @if (app('request')->year)
+                                            <option value="{{ Carbon::now()->year + $i }}"
+                                                @if (Carbon::now()->year + $i == app('request')->year) selected="selected" @endif>
+                                                {{ Carbon::now()->year + $i }}
+                                            </option>
+                                            @else
+                                            <option value="{{ Carbon::now()->year + $i }}"
+                                                @if (Carbon::now()->year + $i == Carbon::now()->year) selected="selected" @endif>
+                                                {{ Carbon::now()->year + $i }}
+                                            </option>
+                                        @endif
                                             @endfor
                                         </select>
                                     </div>
