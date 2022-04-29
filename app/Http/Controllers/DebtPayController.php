@@ -18,19 +18,27 @@ class DebtPayController extends Controller
 
     public function dropAjax(Request $request)
     {
-        try {
-            foreach ($request->itemsCheck as $item) {
-                DebtPay::find($item)->delete();
+        $success = [];
+        $error = [];
+
+        foreach ($request->itemsCheck as $item) {
+            try {
+                $debt = DebtPay::find($item);
+                $debt->delete();
+                array_push($success, $debt->customer);
+            } catch (\Exception $e) {
+                array_push($error, $debt->customer);
             }
-            return 1;
-        } catch (\Exception $e) {
-            return 0;
         }
+        return Response([
+            'success' => $success,
+            'error' => $error
+        ]);
     }
 
     public function index(Request $request)
     {
-        $customer_name = $request->search_name;
+        $search_name = $request->search_name;
         $pay_type = $request->search_pay_type;
         $pay_date = $request->search_pay_date;
 
@@ -41,8 +49,8 @@ class DebtPayController extends Controller
                 '=',
                 'customer_id'
             );
-        if ($customer_name) {
-            $search_data = $search_data->where('name', 'like', "%$customer_name%");
+        if ($search_name) {
+            $search_data = $search_data->where('customers.id',  $search_name);
         }
         if ($pay_type != null) {
             $search_data = $search_data->where('pay_type', $pay_type);
@@ -51,7 +59,8 @@ class DebtPayController extends Controller
             $search_data = $search_data->where('pay_date', $pay_date);
         }
         $search_data = $search_data->orderBy('debt_pays.id', 'desc')->paginate(env('LIMIT_RECORD_PAGE', 20));
-        return view('admin.debt-pay.list')->with(['list_pay' => $search_data, 'total_share' => 0]);
+        $customers = Customer::take(env('LIMIT_RECORD_PAGE', 10))->get();
+        return view('admin.debt-pay.list')->with(['list_pay' => $search_data, 'total_share' => 0, 'customers' => $customers, 'search_name' => $search_name]);
     }
 
     public function create()

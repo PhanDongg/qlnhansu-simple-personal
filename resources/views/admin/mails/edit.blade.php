@@ -66,7 +66,7 @@
                     Chỉnh sửa thư điện tử
                 </h1>
                 <a class="dt-button buttons-copy btn btn-html5 btn-sm btn-primary"
-                href="{{ route('mail.index') }}">
+                href="{{ route('mail.index') }}" title="Trở về trang chủ">
                 Trở về trang chủ
                 <i class="fas fa-undo"></i>
                 </a>
@@ -140,10 +140,12 @@
                             <label> Khách hàng cụ thể </label>
                             <div class="custom-control custom-switch custom-control-lg mb-2">
                                 <select id="customer_ids" class="form-control" name="customer_ids[]" multiple="multiple">
+                                    @if($customer_selected != null)
+                                        @foreach ($customer_selected as $item)
+                                            <option selected value="{{ $item->id }}">{{ $item->name }}</option>
+                                        @endforeach
+                                    @endif
 
-                                    @foreach ($customer_selected as $item)
-                                        <option selected value="{{ $item->id }}">{{ $item->name }}</option>
-                                    @endforeach
 
                                     @foreach ($customers as $customer)
                                         <option value="{{ $customer->id }}" >{{ $customer->name }}</option>
@@ -155,7 +157,7 @@
                     </div>
 
                     <div class="col-lg-12">
-                        <button type="submit" tabindex="15" class="btn btn-primary ">Submit</button>
+                        <button type="submit" tabindex="15" class="btn btn-primary ">Lưu lại</button>
                     </div>
 
                 </div>

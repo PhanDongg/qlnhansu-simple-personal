@@ -11,6 +11,13 @@
                 $('#name').val("");
                 $('#trang-thai').val("");
             })
+
+            $('.submit_delete').click(function (e) {
+            e.preventDefault();
+            var form = $(this).closest("form");
+            submitDelete(form)
+            // this function in /assets/js/functions/confirmDelete.js
+            });
         });
     </script>
 @endsection
@@ -42,7 +49,7 @@
                         Tên mặt hàng: <span style="color: red">{{ $list_pays->first()->debt->product_name }}</span>
                     </h3>
                     <h4>
-                        Thổng số tiền nợ: <span style="color: red">{{  number_format($list_pays->first()->debt->total_price). " VNĐ" }}</span>
+                        Tổng số tiền nợ: <span style="color: red">{{  number_format($list_pays->first()->debt->total_price). " VNĐ" }}</span>
                     </h4>
                     <h5>
                         Trạng thái trả: {!! $list_pays->first()->debt->paid == 0 ? '<span class="badge badge-warning"> Chưa hoàn thành</span>' : '<span class="badge badge-success"> Đã hoàn thành</span>' !!}
@@ -64,7 +71,7 @@
                     </script>
                 @endif
                 @if (Session::has('fail'))
-                     <script>
+                    <script>
                         alert('Xóa bản ghi thất bại');
                     </script>
                 @endif
@@ -101,12 +108,10 @@
                                     </td>
 
                                     <td>
-                                         <form action="{{ route('payment.destroy', $payment->id) }}" method="post">
+                                        <form action="{{ route('payment.destroy', $payment->id) }}" method="post">
                                             @csrf
                                             @method("DELETE")
-                                            <button type="submit"
-                                                class="dt-button buttons-copy btn btn-html5 btn-sm btn-danger"
-                                                onclick="return confirm('bạn chắc chắn muốn xóa bản ghi này')">
+                                            <button type="submit" class="dt-button buttons-copy btn btn-html5 btn-sm btn-danger submit_delete" >
                                                 <i class="fas fa-trash"></i>
                                             </button>
                                         </form>

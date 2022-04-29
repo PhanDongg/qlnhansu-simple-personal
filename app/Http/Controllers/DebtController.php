@@ -20,19 +20,26 @@ class DebtController extends Controller
 
     public function dropAjax(Request $request)
     {
-        try {
-            foreach ($request->itemsCheck as $item) {
-                Debt::find($item)->delete();
+        $success = [];
+        $error = [];
+
+        foreach ($request->itemsCheck as $item) {
+            try {
+                $debt = Debt::find($item);
+                $debt->delete();
+                array_push($success, $debt->customer);
+            } catch (\Exception $e) {
+                array_push($error, $debt->customer);
             }
-            return 1;
-        } catch (\Exception $e) {
-            return 0;
         }
+        return Response([
+            'success' => $success,
+            'error' => $error
+        ]);
     }
 
     public function index(Request $request)
     {
-        //
         $search_name = $request->search_name;
         $pay_type = $request->pay_type;
         $start_date = $request->start_date;
@@ -47,7 +54,7 @@ class DebtController extends Controller
 
         $debts = Debt::with('customer')
         ->whereHas('customer', function ($query) use ($search_name) {
-            $query->whereFullLike('name', $search_name);
+            $query->filterWhere('id', '=', $search_name);
         }) //filter where thay cho việc check if end_date có giá trị hay ko
             ->filterWhere('pay_type', '=', $pay_type)
             ->filterWhere('status', '=', $status)
@@ -56,9 +63,8 @@ class DebtController extends Controller
         ->filterWhere('end_date', '=', $end_date)
         ->orderBy('id', 'desc')
         ->paginate(env('LIMIT_RECORD_PAGE',20)); // Xử lý phân trang
-        // dd($debts);
-        $customers = Customer::take(env('LIMIT_RECORD_PAGE', 20))->get();
-        return view('admin.debts.list')->with(['debts' => $debts, 'customers' => $customers, 'send_mail' => $send_mail]);
+        $customers = Customer::take(env('LIMIT_RECORD_PAGE', 10))->get();
+        return view('admin.debts.list')->with(['debts' => $debts, 'customers' => $customers, 'send_mail' => $send_mail, 'search_name' => $search_name]);
         //
     }
 

@@ -18,14 +18,21 @@ class EmailController extends Controller
 
     public function dropAjax(Request $request)
     {
-        try {
-            foreach ($request->itemsCheck as $item) {
-                Email::find($item)->delete();
+        $success = [];
+        $error = [];
+        foreach ($request->itemsCheck as $item) {
+            try {
+                $email = Email::find($item);
+                $email->delete();
+                array_push($success, $email);
+            } catch (\Exception $e) {
+                array_push($error, $email);
             }
-            return 1;
-        } catch (\Exception $e) {
-            return 0;
         }
+        return Response([
+            'success' => $success,
+            'error' => $error
+        ]);
     }
 
     public function getCustomerIds(Request $request)
@@ -79,9 +86,15 @@ class EmailController extends Controller
 
     public function edit($id) {
         $mail = Email::find($id);
-        $customer_selected = Customer::whereIn('id', json_decode($mail->customer_ids, true))->get();
-        // get the customers has selected on a record in mails table
-        $customers = Customer::wherenotIn('id', json_decode($mail->customer_ids, true))->orwherenotIn('id', json_decode($mail->customer_ids, true))->take(10)->get();
+        if ($mail->customer_ids != "null" && $mail->customer_ids != null) {
+
+            $customer_selected = Customer::whereIn('id', json_decode($mail->customer_ids, true))->get();
+
+            $customers = Customer::wherenotIn('id', json_decode($mail->customer_ids, true))->orwherenotIn('id', json_decode($mail->customer_ids, true))->take(10)->get();
+        } else {
+            $customer_selected = null;
+            $customers = Customer::take(10)->get();
+        }
         return view('admin.mails.edit')->with(['mail' => $mail, 'customers' => $customers, 'customer_selected' =>  $customer_selected]);
     }
 

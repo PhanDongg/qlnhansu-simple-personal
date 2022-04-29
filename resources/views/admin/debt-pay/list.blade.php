@@ -4,8 +4,9 @@
 @endsection
 @section('js_after')
 
-    <script src="{{'/assets/js/functions/confirmDelete.js'}}"></script>
     <script src="{{'/assets/js/functions/searchAjax.js'}}"></script>
+    <script src="{{ '/assets/js/functions/deleteResponse.js' }}"></script>
+
     <script type="text/javascript">
         $(document).ready(function() {
 
@@ -67,28 +68,12 @@
                                 itemsCheck: itemsCheck
                             },
                             success: function(response) {
-                                // alert(response);
-                                // location.reload(alert(response));
-                                if (response == 1) {
-                                    location.reload(
-                                        Swal.fire({
-                                            position: 'center',
-                                            icon: 'success',
-                                            title: 'Xóa bản ghi thành công',
-                                            showConfirmButton: false,
-                                            timer: 1500
-                                        })
-                                    );
-
-                            }
-                            else {
-                                Swal.fire({
-                                    icon: 'error',
-                                    title: 'Oops...',
-                                    text: 'Xóa bản ghi thất bại!',
-                                    footer: '<a href="">Đi đến trang trợ giúp.</a>'
-                                })
-                            }
+                                const success_id = '#response-success'
+                                const error_id = '#response-error'
+                                const notification_id = '#response-noty'
+                                const modal_id = '#myModal'
+                                const reason = "Nguyên nhân do tồn tại dữ liệu liên quan nhật kí phân bổ";
+                                responseDelete(success_id, error_id , notification_id , response, modal_id , reason)
                         }
                     })
             });
@@ -106,6 +91,7 @@
                 }, 100);
             })
 
+            $('#customer_ids').select2();
 
             $('.submit_delete').click(function (e) {
                 e.preventDefault();
@@ -113,6 +99,20 @@
                 submitDelete(form)
                 // this function in /assets/js/functions/confirmDelete.js
             });
+
+            $(document).on('keyup', '.select2-search__field', function(e) {
+                // console.log(123)
+                    let timeout = null;
+                    let url = "{{ route('getCustomerName') }}"
+                    let file = $('#recipients').val()
+                    clearTimeout(timeout);
+                    timeout = setTimeout(() => {
+                        let query = $(this).val();
+                        let _token = $('input[name="_token"]').val();
+                        searchAjax(url, _token, query, 'select', '#customer_ids', file);
+                        // this function in /assets/js/functions/searchAjax.js
+                    }, 100);
+                })
         });
     </script>
 
@@ -120,6 +120,9 @@
 @endsection
 
 @section('content')
+
+    @include('admin.components.modalResponseDelete')
+
     <!-- Hero -->
     <div class="bg-body-light">
         <div class="content content-full">
@@ -144,7 +147,13 @@
                             <div class="row">
                                 <div class="col-xs-4 col-sm-4 col-md-4 col-lg-4 ">
                                     <div class="form-group">
-                                        @include('admin.components/inputName')
+                                        <label for="">Tên khách hàng</label><br>
+                                        <select id="customer_ids" class="form-control"  name="search_name">
+                                            <option></option>
+                                            @foreach ($customers as $customer)
+                                                <option @if($search_name != null && $search_name == $customer->id) selected @endif  value="{{ $customer->id }}">{{ $customer->name }}</option>
+                                            @endforeach
+                                        </select>
                                     </div>
                                 </div>
 
@@ -169,31 +178,20 @@
                                 <div class="col-xs-4 col-sm-4 col-md-4 col-lg-4 ">
                                     <div class="orderby-wrapper__item">
 
-                                            <button class="btn-primary button mr-2" id="submit"><i class="fas fa-search"></i> <span>Tìm kiếm</span></button>
-                                            <a href="{{route('debt-pay.index')}}" class="button btn-secondary mr-2" style="display: inline-block; padding: 3px 8px" id="reset"><i
-                                                    class="fas fa-sync-alt"></i> <span>Trở về</span></a>
-                                            <a class="dt-button buttons-copy btn btn-html5 btn-sm btn-primary btn-add mr-2" href="{{ route('debt-pay.create') }}">
-                                                <i class="fas fa-plus"></i>
-                                            </a>
-
+                                        <button class="btn-primary btn-search button mr-2" id="submit" title="Tìm kiếm">
+                                            <i class="fas fa-search"></i>
+                                            <span>Tìm kiếm</span>
+                                        </button>
+                                        <a href="{{route('debt-pay.index')}}" class="button btn-reset btn-secondary mr-2" style="display: inline-block; padding: 3px 8px" id="reset">
+                                            <i class="fas fa-sync-alt" title="Trở lại"></i> <span>Trở lại</span>
+                                        </a>
                                     </div>
                                 </div>
 
-                                <div class="col-xs-4 col-sm-4 col-md-4 col-lg-4  orderby-wrapper__none">
-
-                                    <div style="height: 100%; display: flex; align-items: center">
-                                    <a class="dt-button buttons-copy btn btn-html5 btn-sm btn-primary" href="{{ route('debt-pay.create') }}">
-                                        Thêm
-                                    </a>
-                                    </div>
-                                </div>
                             </div>
                         </div>
                     </form>
-                    <a class="dt-button-left buttons-copy btn btn-html5 btn-sm btn-danger disabled btn-check-submit"
-                    id="checkboxArticles" title="Xóa">
-                        <i class="fas fa-trash-alt"></i>
-                    </a>
+
                 </div>
             </div>
 
@@ -301,7 +299,17 @@
                                 <th>Ngày trả</th>
                                 <th>Ghi chú</th>
                                 <th>Trạng thái</th>
-                                <th>Hành động</th>
+                                <th>
+                                    <div class="display-center">
+                                        <a class="dt-button-left buttons-copy btn btn-html5 btn-sm btn-options btn-danger disabled btn-check-submit" id="checkboxArticles" title="Xóa">
+                                            <i class="fas fa-trash-alt"></i>
+                                        </a>
+
+                                        <a class="dt-button buttons-copy btn btn-html5 btn-options btn-sm btn-primary" href="{{ route('debt-pay.create') }}" title="Thêm">
+                                            <i class="fas fa-plus"></i>
+                                        </a>
+                                    </div>
+                                </th>
                             </tr>
                         </thead>
                         <tbody>
@@ -339,35 +347,32 @@
                                     </td>
 
                                     <td>
-                                        <a class="dt-button buttons-copy btn btn-html5 btn-sm btn-success"
-                                            href="{{ route('quickUpdate', $pay->id) }}" title="Duyệt">
-                                            <i class="fas fa-check"></i>
-                                        </a>
+                                        <div class="display-center">
+                                            <a class="dt-button buttons-copy btn btn-html5 btn-sm btn-success btn-options" href="{{ route('quickUpdate', $pay->id) }}" title="Duyệt">
+                                                <i class="fas fa-check"></i>
+                                            </a>
 
-                                        @if($pay->status == 1 && $pay->money- $pay->total_share != 0 )
-                                        <form action="{{route('payment.store', ['debt_pay_id'=> $pay->id, 'customer_id'=> $pay->customer_id] )}}" method="POST">
-                                            @csrf
-                                            <button class="dt-button buttons-copy btn btn-html5 btn-sm btn-warning" title="Phân bổ">
-                                                <i class="fas fa-share-alt"></i>
-                                            </button>
-                                        </form>
-                                        @endif
+                                            <a class="dt-button buttons-copy btn btn-html5 btn-sm btn-primary btn-options" href="{{ route('debt-pay.edit', $pay->id) }}"  title="Sửa">
+                                                <i class="fas fa-pen"></i>
+                                            </a>
 
-                                        <a class="dt-button buttons-copy btn btn-html5 btn-sm btn-primary"
-                                            href="{{ route('debt-pay.edit', $pay->id) }}"  title="Sửa">
-                                           <i class="fas fa-pen"></i>
-                                        </a>
+                                            <form action="{{ route('debt-pay.destroy', $pay->id)}}" method="POST">
+                                                @csrf
+                                                <input name="_method" type="hidden" value="DELETE">
+                                                <button type="submit" class="dt-button buttons-copy btn btn-html5 btn-sm btn-danger submit_delete btn-options" data-toggle="tooltip" title="Xóa">
+                                                    <i class="fas fa-trash"></i>
+                                                </button>
+                                            </form>
 
-                                        <form action="{{ route('debt-pay.destroy', $pay->id)}}" method="post">
-                                            @csrf
-                                            <input name="_method" type="hidden" value="DELETE">
-                                            <button type="submit"
-                                                class="dt-button buttons-copy btn btn-html5 btn-sm btn-danger submit_delete"
-                                                data-toggle="tooltip" title="Xóa"
-                                                style="margin-top: 5px;width: 40px; height: 32px;">
-                                                <i class="fas fa-trash"></i>
-                                            </button>
-                                        </form>
+                                            @if($pay->status == 1 && $pay->money- $pay->total_share != 0 )
+                                            <form action="{{route('payment.store', ['debt_pay_id'=> $pay->id, 'customer_id'=> $pay->customer_id] )}}" method="POST">
+                                                @csrf
+                                                <button class="dt-button buttons-copy btn btn-html5 btn-sm btn-warning btn-options" title="Phân bổ">
+                                                    <i class="fas fa-share-alt"></i>
+                                                </button>
+                                            </form>
+                                            @endif
+                                        </div>
                                     </td>
                                 </tr>
                             @endforeach

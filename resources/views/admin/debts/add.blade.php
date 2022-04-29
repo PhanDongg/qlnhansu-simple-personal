@@ -34,7 +34,7 @@
                     Thêm công nợ
                 </h1>
                 <a class="dt-button buttons-copy btn btn-html5 btn-sm btn-primary"
-                href="{{ route('debt.index') }}">
+                href="{{ route('debt.index') }}"  title="Trở về trang chủ">
                 Trở về trang chủ
                 <i class="fas fa-undo"></i>
                 </a>
@@ -68,6 +68,7 @@
                                 <label>Tên khách hàng<span class="text-danger">*</span></label>
                                 <div class="custom-control custom-switch custom-control-lg mb-2">
                                     <select name="customer_id" id="select_customer"  tabindex="5" class="form-control" required value="{{ old('') }}">
+                                        <option>---</option>
                                     @foreach ($customers as $customer )
                                     <option value="{{$customer -> id}}">
                                         {{$customer-> name}}
@@ -149,7 +150,7 @@
                     </div>
                     <div class="row items-push">
                         <div class="col-lg-7 offset-lg-4">
-                            <button type="submit" class="btn btn-alt-primary">Thêm mới</button>
+                            <button type="submit" class="btn btn-alt-primary" title="Thêm mới">Thêm mới</button>
                         </div>
                     </div>
                 </form>

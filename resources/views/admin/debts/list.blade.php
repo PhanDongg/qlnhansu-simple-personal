@@ -5,6 +5,8 @@
 
 @section('js_after')
     <script src="{{'/assets/js/functions/searchAjax.js'}}"></script>
+    <script src="{{ '/assets/js/functions/deleteResponse.js' }}"></script>
+
     <script type="text/javascript">
         function onLoad(id, url) {
             const payments = JSON.parse( document.getElementById('debt_payment_money'+id).value)
@@ -17,10 +19,8 @@
             });
             total = total.toLocaleString('it-IT', {style : 'currency', currency : 'VND'});
             document.getElementById('modal_content').innerHTML = row + "<tr><td>Tổng tiền: </td> <td> "+total + "</td></tr>"
-            document.getElementById('modal-view-details').innerHTML = '<a class="dt-button buttons-copy btn btn-html5 btn-primary table-btn"href="'+url+'">Xem chi tiết</a>'
+            document.getElementById('modal-view-details').innerHTML = '<a class="dt-button buttons-copy btn btn-html5 btn-primary table-btn" title="Xem chi tiết" href="'+url+'">Xem chi tiết</a>'
         }
-
-
     </script>
 
     <script type="text/javascript">
@@ -84,28 +84,12 @@
                                     itemsCheck: itemsCheck
                                 },
                                 success: function(response) {
-                                    // alert(response);
-                                    // location.reload(alert(response));
-                                    if (response == 1) {
-                                        location.reload(
-                                            Swal.fire({
-                                                position: 'center',
-                                                icon: 'success',
-                                                title: 'Xóa bản ghi thành công',
-                                                showConfirmButton: false,
-                                                timer: 1500
-                                            })
-                                        );
-
-                                }
-                                else {
-                                    Swal.fire({
-                                        icon: 'error',
-                                        title: 'Oops...',
-                                        text: 'Xóa bản ghi thất bại!',
-                                        footer: '<a href="">Đi đến trang trợ giúp.</a>'
-                                    })
-                                }
+                                const success_id = '#response-success'
+                                const error_id = '#response-error'
+                                const notification_id = '#response-noty'
+                                const modal_id = '#myModal'
+                                const reason = "Nguyên nhân do tồn tại dữ liệu liên quan bên nhật kí phân bổ";
+                                responseDelete(success_id, error_id , notification_id , response, modal_id , reason)
                             }
                         })
                 });
@@ -113,12 +97,17 @@
                 let timeout = null;
                 let url = "{{ route('debtSearchAjax') }}";
 
-                $(document).on('keyup', '#search_name', function (e) {
+                $('#customer_ids').select2();
+
+                $(document).on('keyup', '.select2-search__field', function(e) {
+                    let timeout = null;
+                    let url = "{{ route('getCustomerName') }}"
+                    let file = $('#recipients').val()
                     clearTimeout(timeout);
                     timeout = setTimeout(() => {
                         let query = $(this).val();
                         let _token = $('input[name="_token"]').val();
-                        searchAjax(url, _token, query);
+                        searchAjax(url, _token, query, 'select', '#customer_ids', file);
                         // this function in /assets/js/functions/searchAjax.js
                     }, 100);
                 })
@@ -135,7 +124,6 @@
                             type: "POST",
                             url: url,
                             data: {id},
-
                         }).done(function (response) {
                             sendSuccess()
                         }).fail(function (response) {
@@ -188,16 +176,20 @@
                     })
                 })
 
+                $('#myModal').on('hide.bs.modal', function (e) {
+                    location.reload();
+                });
             });
-
     </script>
 
 @endsection
 
 
 @section('content')
+
+    @include('admin.components.modalResponseDelete')
+
     <!-- Hero -->
-    {{-- @dd($debts); --}}
     <div class="bg-body-light">
         <div class="content content-full">
             <div class="d-flex flex-column flex-sm-row justify-content-sm-between align-items-sm-center">
@@ -218,7 +210,7 @@
                 <!-- Modal Header -->
                 <div class="modal-header">
                     <h4 class="modal-title">Lịch sử thanh toán</h4>
-                    <button type="button" class="close" data-dismiss="modal">&times;</button>
+                    <button type="button" class="close" data-dismiss="modal" title="Đóng">&times;</button>
                 </div>
                 <!-- Modal body -->
                 <div class="modal-body">
@@ -244,7 +236,7 @@
                     <div id="modal-view-details">
 
                     </div>
-                    <button type="button" class="btn btn-danger" data-dismiss="modal">Close</button>
+                    <button type="button" class="btn btn-danger" data-dismiss="modal" title="Đong">Đóng</button>
                 </div>
                 </div>
             </div>
@@ -253,16 +245,22 @@
 
         <!-- Dynamic Table Full -->
         <div class="block block-rounded" style="overflow-x: auto">
+
             <div class="block-header">
                 <div class="" style="width: 100%">
-
                     <form action="{{route('debt.index')}}" class="tree-most" method="GET" >
                         <div class="orderby-wrapper">
                             <div class="row">
 
                                 <div class="col-xs-4 col-sm-4 col-md-4 col-lg-4 mb-2">
                                     <div class="form-group">
-                                        @include('admin.components/inputName')
+                                        <label for="">Tên khách hàng</label><br>
+                                        <select id="customer_ids" class="form-control"  name="search_name">
+                                            <option></option>
+                                            @foreach ($customers as $customer)
+                                                <option @if($search_name != null && $search_name == $customer->id) selected @endif  value="{{ $customer->id }}">{{ $customer->name }}</option>
+                                            @endforeach
+                                        </select>
                                     </div>
                                 </div>
 
@@ -276,7 +274,7 @@
                                 <div class="col-xs-4 col-sm-4 col-md-4 col-lg-4 mb-2">
                                     <div class="form-group">
                                         <label for="">Ngày mua</label><br>
-                                    <input type="date" class="orderby form-control" id="" value=" value="{{ old('end_date',request()->end_date) }}" name="start_date">
+                                        <input type="date" class="orderby form-control" id="" value=" value="{{ old('end_date',request()->end_date) }}" name="start_date">
                                     </div>
                                 </div>
 
@@ -293,6 +291,7 @@
                                         <?php echo \App\Helpers\Helper::renderSelectStatus('status',app('request')->status,'','orderby form-control',0);?>
                                     </div>
                                 </div>
+
                                 <div class="col-xs-4 col-sm-4 col-md-4 col-lg-4 mb-2">
                                     <div class="form-group">
                                         <label for="">Tiến độ thanh toán</label> <br>
@@ -302,66 +301,44 @@
 
                                 <div class="col-xs-4 col-sm-4 col-md-4 col-lg-4 mb-2">
                                     <div class="orderby-wrapper__item" >
-                                        <button class="btn btn-primary  mr-2" id="submit" type="submit"><i class="fas fa-search"></i> <span>Tìm kiếm</span></button>
-                                        <a href="{{route('debt.index')}}" class=" btn btn-secondary mr-2" style="display: inline-block; padding: 3px 8px" id="reset"><i
-                                                class="fas fa-sync-alt"></i> <span>Trở lại</span></a>
-                                        <a class="dt-button buttons-copy btn btn-html5 btn-sm btn-primary  btn-add mr-2" href="{{ route('debt.create') }}">
-                                            <i class="fas fa-plus"></i>
+                                        <button class="btn-primary btn-search button mr-2" id="submit" type="submit" title="Tìm kiếm"><i class="fas fa-search"></i> <span>Tìm kiếm</span></button>
+                                        <a href="{{route('debt.index')}}" title="Trở lại" class=" button btn-reset btn-secondary mr-2" style="display: inline-block; padding: 3px 8px" id="reset">
+                                            <i class="fas fa-sync-alt"></i> <span>Trở lại</span>
                                         </a>
                                     </div>
-                                </div>
-
-                                <div class="col-xs-4 col-sm-4 col-md-4 col-lg-4 mb-2 orderby-wrapper__none">
-                                    <div class="orderby-wrapper__item">
-                                        <a class="dt-button buttons-copy btn btn-html5 btn-sm btn-primary" href="{{route('debt.create')}}">
-                                            Thêm
-                                        </a>
-                                        @if($send_mail == true)
-                                        <a  data-toggle="modal" data-target="#debt_modal" data-link= "{{ route('sendDebtMail') }}" id="send_mail" class="dt-button buttons-copy btn btn-html5 btn-sm btn-primary ml-3" href="{{route('debt.create')}}">
-                                            Gửi mail
-                                        </a>
-                                        @endif
-                                    </div>
-
                                 </div>
 
                             </div>
                         </div>
                     </form>
-                    <a class="dt-button-left buttons-copy btn btn-html5 btn-sm btn-danger disabled btn-check-submit"
-                    id="checkboxArticles" title="Xóa">
-                        <i class="fas fa-trash-alt"></i>
-                    </a>
                 </div>
             </div>
 
-            <div class="col-xs-6 col-sm-6 col-md-6 col-lg-6" style="padding: 0px 20px">
-                @if (Session::has('success'))
-                    <script>
-                       dropSuccess()
-                    </script>
-                @endif
-                @if (Session::has('error'))
-                    <script>
-                      dropError();
-                    </script>
-                @endif
-                @if (Session::has('exist'))
-                    <script>
-                      recordUsed();
-                    </script>
-                @endif
-                @if (Session::has('not_exist'))
-                    <script>
-                       infoEmpty();
-                    </script>
-                @endif
-                @if (Session::has('send_error'))
-                    <script>
-                       sendError();
-                    </script>
-                @endif
-            </div>
+            @if (Session::has('success'))
+                <script>
+                   dropSuccess()
+                </script>
+            @endif
+            @if (Session::has('error'))
+                <script>
+                  dropError();
+                </script>
+            @endif
+            @if (Session::has('exist'))
+                <script>
+                  recordUsed();
+                </script>
+            @endif
+            @if (Session::has('not_exist'))
+                <script>
+                   infoEmpty();
+                </script>
+            @endif
+            @if (Session::has('send_error'))
+                <script>
+                   sendError();
+                </script>
+            @endif
 
             <div class="block-content ">
                 <!-- DataTables init on table by adding .js-dataTable-full class, functionality is initialized in js/pages/tables_datatables.js -->
@@ -386,9 +363,22 @@
                                 <th>Hình thức thanh toán</th>
                                 <th>Ngày mua</th>
                                 <th>Ngày kết thúc</th>
-                                <th>Ghi chú</th>
                                 <th>Trạng thái</th>
-                                <th>Hành động</th>
+                                <th>
+                                    <div class="display-center">
+                                        <a class="dt-button-left buttons-copy btn btn-html5 btn-sm btn-danger btn-options disabled btn-check-submit" id="checkboxArticles" title="Xóa">
+                                            <i class="fas fa-trash-alt"></i>
+                                        </a>
+                                        <a class="dt-button buttons-copy btn-options btn btn-html5 btn-sm btn-primary" title="Thêm" href="{{route('debt.create')}}" title="Thêm">
+                                        <i class="fas fa-plus"></i>
+                                        </a>
+                                        @if($send_mail == true)
+                                            <a  data-toggle="modal" data-target="#debt_modal" title="Gửi mail" data-link= "{{ route('sendDebtMail') }}" id="send_mail" class="btn-options dt-button buttons-copy btn btn-html5 btn-sm btn-primary " href="{{route('debt.create')}}">
+                                                <i class="fab fa-telegram-plane"></i>
+                                            </a>
+                                        @endif
+                                    </div>
+                                </th>
                             </tr>
                         </thead>
                         <tbody>
@@ -434,31 +424,30 @@
                                     {{ $debt->end_date }}
                                 </td>
                                 <td>
-                                    {{ $debt->note }}
-                                </td>
-                                <td>
                                     {{ $debt->status == "0" ? "Đóng" : "Mở" }}
                                 </td>
                                 <td>
-                                    <a class="dt-button buttons-copy btn btn-html5 btn-sm btn-primary table-btn"
-                                        href="{{ route('debt.edit', $debt->id) }}">
-                                        <i class="fas fa-pen"></i>
-                                    </a>
-                                    <a class="dt-button buttons-copy btn btn-html5 btn-sm btn-warning table-btn details "
-                                    data-target="#details_modal" data-toggle="modal"
-                                        onclick="onLoad({{$debt->id}}, '{{ route('payment.show',$debt->id) }}')" title="details">
-                                        <i class="fas fa-info-circle"></i>
-                                    </a>
-                                    <a id="delete_item" data-id="{{$debt->customer->id}}" data-url="{{ route('debt.destroy', $debt->id) }}"  class="dt-button buttons-copy btn btn-html5 btn-sm btn-danger table-btn ">
-                                        <i class="fas fa-trash"></i>
-                                    </a>
+                                    <div class="display-center">
+                                        <a class="dt-button buttons-copy btn btn-html5 btn-sm btn-primary table-btn btn-options " title="Sửa"
+                                            href="{{ route('debt.edit', $debt->id) }}">
+                                            <i class="fas fa-pen"></i>
+                                        </a>
+                                        <a class="dt-button buttons-copy btn btn-html5 btn-sm btn-warning table-btn details btn-options " title="Xem nhanh"
+                                        data-target="#details_modal" data-toggle="modal"
+                                            onclick="onLoad({{$debt->id}}, '{{ route('payment.show',$debt->id) }}')" title="details">
+                                            <i class="fas fa-info-circle"></i>
+                                        </a>
+                                        <a id="delete_item" data-id="{{$debt->customer->id}}" data-url="{{ route('debt.destroy', $debt->id) }}" title="Xóa"
+                                            class="dt-button buttons-copy btn btn-html5 btn-sm btn-danger table-btn btn-options">
+                                            <i class="fas fa-trash"></i>
+                                        </a>
+                                    </div>
                                 </td>
                             </tr>
                             @endforeach
                         </tbody>
                     </table>
                     </form>
-
                 </div>
                 <nav aria-label="Page navigation">
                     <ul class="pagination modal-1">
