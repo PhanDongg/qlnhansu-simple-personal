@@ -10,6 +10,9 @@
                            <i class="fas fa-times"></i>
                        </button>
                    </div>
+                   <div class="alert alert-danger print-error-msg" style="display:none">
+                    <ul></ul>
+                </div>
                    <div class="modal-body">
                        <div class="row">
                            <div class="col-lg-6">
@@ -52,7 +55,7 @@
                                    <div class="col-lg-12">
                                        <div class="form-group">
                                            <label for="">Ghi chú</label>
-                                           <textarea name="note" id="update-note" required class="form-control input-holiday edit_note " cols="10"
+                                           <textarea name="note" id="update-note"  class="form-control input-holiday edit_note " cols="10"
                                                rows="3"></textarea>
                                        </div>
                                    </div>
@@ -73,7 +76,7 @@
                    </div>
                    <div class="modal-footer">
                        <button type="button" class="btn btn-secondary" id="btn-close-edit" data-bs-dismiss="modal">Đóng</button>
-                       <button type="submit" class="btn btn-primary" id="update-form-holiday">Cập nhật</button>
+                       <button type="submit" class="btn btn-primary update-form-holiday" id="update-form-holiday">Cập nhật</button>
                    </div>
                </form>
            </div>

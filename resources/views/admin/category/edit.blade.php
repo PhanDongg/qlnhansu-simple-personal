@@ -10,6 +10,9 @@
                          <i class="fas fa-times"></i>
                      </button>
                  </div>
+                 <div class="alert alert-danger print-error-msg" style="display:none">
+                    <ul></ul>
+                </div>
                  <div class="modal-body">
                      <div class="form-group">
                          <label for="">Tên danh mục </label>
@@ -17,8 +20,8 @@
                      </div>
                  </div>
                  <div class="modal-footer">
-                     <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Đóng</button>
-                     <button type="submit" class="btn btn-primary" id="submit-form-category">Cập nhật</button>
+                     <button type="button" class="btn btn-secondary" id="btn-close-edit" data-bs-dismiss="modal">Đóng</button>
+                     <button type="submit" class="btn btn-primary submit-form-category" id="submit-form-category">Cập nhật</button>
                  </div>
              </form>
          </div>

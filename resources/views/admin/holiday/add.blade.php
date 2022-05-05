@@ -10,6 +10,10 @@
                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close">
                            <i class="fas fa-times"></i>
                        </button>
+
+                   </div>
+                   <div class="alert alert-danger print-error-msg" style="display:none">
+                       <ul></ul>
                    </div>
                    <div class="modal-body">
                        <div class="row">
@@ -35,6 +39,7 @@
                                            <input type="date" id="applicable_date" required
                                                class="form-control input-holiday applicable_date"
                                                name="applicable_date">
+                                           <small id="applicabledate_error" class="form-text text-danger "></small>
                                        </div>
                                    </div>
                                    <div class="col-lg-12">
@@ -52,7 +57,7 @@
                                    <div class="col-lg-12">
                                        <div class="form-group">
                                            <label for="">Ghi chú</label>
-                                           <textarea name="note" id="note" required class="form-control input-holiday note" cols="10" rows="3"></textarea>
+                                           <textarea name="note" id="note" class="form-control input-holiday note" cols="10" rows="3"></textarea>
                                        </div>
                                    </div>
                                    <div class="col-lg-12">
@@ -70,7 +75,8 @@
                        </div>
                    </div>
                    <div class="modal-footer">
-                       <button type="button" class="btn btn-secondary" id="btn-close-add" data-bs-dismiss="modal">Đóng</button>
+                       <button type="button" class="btn btn-secondary" id="btn-close-add"
+                           data-bs-dismiss="modal">Đóng</button>
                        <button type="submit" class="btn btn-primary" id="btn-submit-holiday">Thêm mới</button>
                    </div>
                </form>

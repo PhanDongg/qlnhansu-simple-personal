@@ -35,20 +35,27 @@
                     });
             })
 
-            $('#submit-form-category').click(function() {
+            $('.submit-form-category').click(function(e) {
+                e.preventDefault();
                 var url = $('#form-update').attr('action');
-                console.log(url);
                 $.ajax({
-                    type: "PUT",
+                    type: "PATCH",
                     url: url,
                     data: $('#form-update').serialize(),
                     success: function(response) {
-                        if(response.error) {
-                           alert(response.error);
-                        }
-                        else {
+                        if ($.isEmptyObject(response.error)) {
                             location.reload(alert(response.success));
                         }
+                    },
+                    error: function(reject) {
+                        var response = $.parseJSON(reject.responseText);
+                        console.log("hello");
+                        $(".print-error-msg").find("ul").html('');
+                        $(".print-error-msg").css('display', 'block');
+                        $.each(response.errors, function(key, value) {
+                            $(".print-error-msg").find("ul").append('<li>' + value +
+                                '</li>');
+                        });
                     }
                 })
             })
@@ -66,13 +73,22 @@
                     success: function(response) {
                         var status = response.data.status;
                         //đưa dữ liệu controller gửi về điền vào input trong form edit.
-                        $('#edit-name').val( response.data.name);
-                        $('#form-update').attr('action', '{{ asset('admin/category') }}/' + response.data.id);
+                        $('#edit-name').val(response.data.name);
+                        $('#form-update').attr('action', '{{ asset('admin/category') }}/' +
+                            response.data.id);
                     },
                     error: function(error) {
 
                     }
                 })
+            })
+
+             // btn close reload
+             $('#btn-close-add').click(function() {
+                location.reload();
+            })
+            $('#btn-close-edit').click(function() {
+                location.reload();
             })
         });
     </script>
@@ -114,29 +130,31 @@
                     </thead>
                     <tbody>
                         @foreach ($category as $cate)
-                            <tr >
+                            <tr>
                                 {{-- <td style="text-align: center">{{ $cate->id }}</td> --}}
-                                <td class=""  style="text-align: center">
+                                <td class="" style="text-align: center">
                                     <em class="text-muted">{{ $cate->name }}</em>
                                 </td>
 
                                 <td style="text-align: center">
-                                    <button type="button"
-                                        class="dt-button edit-category buttons-copy btn btn-html5 btn-sm btn-primary btn-edit"
-                                        data-bs-toggle="modal" data-bs-target="#edit-category" title="Sửa"
-                                        data-url="{{route('category.show', $cate->id)}}">
-                                        <i class="fas fa-edit " style="font-size: 14px"></i>
-                                    </button>
-
-                                    <form action="{{ route('category.destroy', $cate->id) }}" method="post">
-                                        @csrf
-                                        @method("DELETE")
-                                        <button
-                                            class="dt-button buttons-copy btn btn-html5 btn-sm btn-primary submit_delete btn-delete"
-                                            title="Xóa" type="submit">
-                                            <i class="fas fa-trash-alt text-danger"></i>
+                                    <div class="display-center">
+                                        <button type="button"
+                                            class="dt-button edit-category buttons-copy btn-options btn btn-html5 btn-sm btn-primary btn-edit"
+                                            data-bs-toggle="modal" data-bs-target="#edit-category" title="Sửa"
+                                            data-url="{{ route('category.show', $cate->id) }}">
+                                            <i class="fas fa-edit " style="font-size: 14px"></i>
                                         </button>
-                                    </form>
+
+                                        <form action="{{ route('category.destroy', $cate->id) }}" method="post">
+                                            @csrf
+                                            @method("DELETE")
+                                            <button
+                                                class="dt-button buttons-copy btn-options btn btn-html5 btn-sm btn-primary submit_delete btn-delete"
+                                                title="Xóa" type="submit">
+                                                <i class="fas fa-trash-alt text-danger"></i>
+                                            </button>
+                                        </form>
+                                    </div>
                                 </td>
                             </tr>
                         @endforeach
@@ -149,7 +167,7 @@
         <!-- Button trigger modal -->
 
         {{-- edit category --}}
-       @include('admin.category.edit')
+        @include('admin.category.edit')
     </div>
     <!-- END Page Content -->
 @endsection

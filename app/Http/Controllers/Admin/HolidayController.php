@@ -3,12 +3,14 @@
 namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
+use App\Http\Requests\HolidayRequest;
 use App\Models\Category;
 use App\Models\Holiday;
 use Carbon\Carbon;
 use Exception;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
+use DateTime;
 
 class HolidayController extends Controller {
 
@@ -22,7 +24,14 @@ class HolidayController extends Controller {
         if (!$user->isAdmin() && !$user->isAccountant()) {
             return view('errors.403');
         }
-        $holidays = Holiday::filterWhereYear('applicable_date', '=', $request->year)->get();
+
+        if($request->year) {
+            $year = $request->year;
+        }
+        else {
+            $year = Carbon::now()->year;
+        }
+        $holidays =  Holiday::filterWhereYear('applicable_date', '=', $year )->get();
         $category = Category::select(['id', 'name'])->get();
         return view('admin.holiday.list', compact('holidays', 'category'));
     }
@@ -45,56 +54,76 @@ class HolidayController extends Controller {
      * @param  \Illuminate\Http\Request  $request
      * @return \Illuminate\Http\Response
      */
-    public function store(Request $request) {
+    public function store(HolidayRequest $request) {
         $user = Auth::user();
         if (!$user->isAdmin() && !$user->isAccountant()) {
             return view('errors.403');
         }
-
-        $request->validate([
-            'applicable_date' => 'date',
-            'end_date' => 'date | after_or_equal:applicable_date',
-                ], [
-            'end_date.after_or_equal' => 'Ngày kết thúc không hợp lệ',
-        ]);
-
         $applicable_date = Carbon::create($request->applicable_date);
         $end_date = Carbon::create($request->end_date);
 
-        $applicateDay = $applicable_date->dayOfWeek;
-        $endDay = $end_date->dayOfWeek;
+         // Lấy ngày cuối tháng cũ
+         $date = new DateTime($applicable_date->year.'-'.$applicable_date->month.'-1');
+         $date->modify('last day of this month');
+         $last_day_old_month = Carbon::create($date->format('Y-m-d'));
 
-        $fistDay = Holiday::getDayOfWeek($applicateDay);
-        $lastDay = Holiday::getDayOfWeek($endDay);
+         // Lấy ngày đầu tháng 1 mới
+         $newDate = new DateTime($end_date->year.'-'.$end_date->month.'-1');
+         $newDate->modify('first day of this month');
+         $first_day_new_month = Carbon::create($newDate->format('Y-m-d'));
+
+         // Lấy thứ của ngày bắt đầu và ngày kết thúc tách ra trong 2 năm
+         $fistApplica = Holiday::getDayOfWeek($applicable_date->dayOfWeek);
+         $lastApplica = Holiday::getDayOfWeek($last_day_old_month->dayOfWeek);
+         $fistEnd= Holiday::getDayOfWeek($first_day_new_month->dayOfWeek);
+         $lastEnd = Holiday::getDayOfWeek($end_date->dayOfWeek);
+
+        //  Lấy thứ của ngày bắt đầu và ngày kết thúc
+         $firstDay = Holiday::getDayOfWeek($applicable_date->dayOfWeek);
+         $lastDay = Holiday::getDayOfWeek($end_date->dayOfWeek);
 
         $check = Holiday::where('category_id', '=', $request->category_id)
-        ->orWhere([ ['applicable_date', '<=', $request->applicable_date], ['end_date', '>=', $request->applicable_date] ])
-        ->orWhere([ ['applicable_date', '<=', $request->end_date], ['end_date', '>=', $request->end_date] ])
         ->whereYear('applicable_date', '=', $request->applicable_date)->get();
 
         if(count($check)) {
-            return response()->json(['error' => 'Lịch nghỉ lễ đã tồn tại trong năm này!']);
+            return response()->json(['error' => 'Lịch nghỉ lễ đã tồn tại trong khoảng thời gian này!']);
         }
         else {
-            $applicable_date = strtotime($request->applicable_date);
-            $end_date = strtotime($request->end_date);
-            $diff = round($end_date - $applicable_date) / 86400;
-            $number_day = $diff + 1;
-            $data = $request->all();
-            $data['number_day'] = $number_day;
-            $data['status'] = isset($data['status']) ? $data['status'] : 0;
-            $data['day_of_week'] = "Nghỉ từ : $fistDay -  $lastDay";
-            try {
-                $category = Holiday::create($data);
-                if ($category) {
-                    return response()->json(['success' => 'Tạo mới thành công']);
-                } else {
-                    return response()->json(['error' => 'Tạo mới thất bại']);
+            $checkdate = Holiday::Where([ ['applicable_date', '<=', $request->applicable_date], ['end_date', '>=', $request->end_date] ])
+            ->get();
+            if(count($checkdate)) {
+                return response()->json(['error' => 'Lịch nghỉ lễ đã tồn tại trong khoảng thời gian này!']);
+            }
+            else {
+                // kiểm tra năm ngày bắt đầu và năm kết thúc
+                if($applicable_date->year != $end_date->year)
+                {
+                    $day_of_week = "Nghỉ từ : $fistApplica -  $lastApplica : $applicable_date->year đến $fistEnd - $lastEnd : $end_date->year ";
                 }
-            } catch (Exception $e) {
-                throw $e;
+                else {
+                    $day_of_week = "Nghỉ từ : $firstDay -  $lastDay";
+                }
+                $applicable_date = strtotime($request->applicable_date);
+                $end_date = strtotime($request->end_date);
+                $diff = round($end_date - $applicable_date) / 86400;
+                $number_day = $diff + 1;
+                $data = $request->all();
+                $data['number_day'] = $number_day;
+                $data['status'] = isset($data['status']) ? $data['status'] : 0;
+                $data['day_of_week'] = $day_of_week;
+                try {
+                    $category = Holiday::create($data);
+                    if ($category) {
+                        return response()->json(['success' => 'Tạo mới thành công']);
+                    } else {
+                        return response()->json(['error' => 'Tạo mới thất bại']);
+                    }
+                } catch (Exception $e) {
+                    throw $e;
+                }
             }
         }
+
     }
 
     /**
@@ -133,56 +162,78 @@ class HolidayController extends Controller {
      * @param  int  $id
      * @return \Illuminate\Http\Response
      */
-    public function update(Request $request, $id) {
+    public function update(HolidayRequest $request, $id) {
         $user = Auth::user();
         if (!$user->isAdmin() && !$user->isAccountant()) {
             return view('errors.403');
         }
 
-        $request->validate([
-            'applicable_date' => 'date',
-            'end_date' => 'date | after_or_equal:applicable_date',
-                ], [
-            'end_date.after_or_equal' => 'Ngày kết thúc không hợp lệ',
-        ]);
-
         $applicable_date = Carbon::create($request->applicable_date);
         $end_date = Carbon::create($request->end_date);
 
-        $applicateDay = $applicable_date->dayOfWeek;
-        $endDay = $end_date->dayOfWeek;
+       // Lấy ngày cuối tháng cũ
+       $date = new DateTime($applicable_date->year.'-'.$applicable_date->month.'-1');
+       $date->modify('last day of this month');
+       $last_day_old_month = Carbon::create($date->format('Y-m-d'));
 
-        $fistDay = Holiday::getDayOfWeek($applicateDay);
-        $lastDay = Holiday::getDayOfWeek($endDay);
+       // Lấy ngày đầu tháng 1 mới
+       $newDate = new DateTime($end_date->year.'-'.$end_date->month.'-1');
+       $newDate->modify('first day of this month');
+       $first_day_new_month = Carbon::create($newDate->format('Y-m-d'));
+
+       // Lấy thứ của ngày bắt đầu và ngày kết thúc tách ra trong 2 năm
+       $fistApplica = Holiday::getDayOfWeek($applicable_date->dayOfWeek);
+       $lastApplica = Holiday::getDayOfWeek($last_day_old_month->dayOfWeek);
+       $fistEnd= Holiday::getDayOfWeek($first_day_new_month->dayOfWeek);
+       $lastEnd = Holiday::getDayOfWeek($end_date->dayOfWeek);
+
+      //  Lấy thứ của ngày bắt đầu và ngày kết thúc
+       $firstDay = Holiday::getDayOfWeek($applicable_date->dayOfWeek);
+       $lastDay = Holiday::getDayOfWeek($end_date->dayOfWeek);
 
         $check = Holiday::where( [ ['id', '!=', $id],['category_id', '=', $request->category_id]])
-        ->orWhere([ ['id', '!=', $id], ['applicable_date', '<=', $request->applicable_date], ['end_date', '>=', $request->applicable_date] ])
-        ->orWhere([ ['id', '!=', $id], ['applicable_date', '<=', $request->end_date], ['end_date', '>=', $request->end_date] ])
         ->whereYear('applicable_date', '=', $request->applicable_date)
         ->get();
 
         if(count($check)){
-            return response()->json(['error' => 'Lịch nghỉ lễ đã tồn tại trong năm này!']);
+            return response()->json(['error' => 'Lịch nghỉ lễ đã tồn tại trong khoảng thời gian này!']);
         }
         else {
-            $applicable_date = strtotime($request->applicable_date);
-            $end_date = strtotime($request->end_date);
-            $diff = round($end_date - $applicable_date) / 86400;
-            $number_day = $diff + 1;
-            $data = $request->all();
-            $data['number_day'] = $number_day;
-            $data['status'] = isset($data['status']) ? $data['status'] : 0;
-            $data['day_of_week'] = "Nghỉ từ : $fistDay -  $lastDay";
-            try {
-                $category = Holiday::find($id)->update($data);
-                if ($category) {
-                    return response()->json(['success' => 'Cập nhật thành công']);
-                } else {
-                    return response()->json(['error' => 'Cập nhật thất bại']);
-                }
-            } catch (Exception $e) {
-                throw $e;
+            $checkdate = Holiday::where([ ['id', '!=', $id], ['applicable_date', '<=', $request->applicable_date], ['end_date', '>=', $request->applicable_date] ])
+            ->get();
+
+            if(count($checkdate)) {
+                return response()->json(['error' => 'Lịch nghỉ lễ đã tồn tại trong khoảng thời gian này!']);
             }
+            else {
+                // kiểm tra năm ngày bắt đầu và năm kết thúc
+                if($applicable_date->year != $end_date->year)
+                {
+                    $day_of_week = "Nghỉ từ : $fistApplica -  $lastApplica : $applicable_date->year đến $fistEnd - $lastEnd : $end_date->year ";
+                }
+                else {
+                    $day_of_week = "Nghỉ từ : $firstDay -  $lastDay";
+                }
+                $applicable_date = strtotime($request->applicable_date);
+                $end_date = strtotime($request->end_date);
+                $diff = round($end_date - $applicable_date) / 86400;
+                $number_day = $diff + 1;
+                $data = $request->all();
+                $data['number_day'] = $number_day;
+                $data['status'] = isset($data['status']) ? $data['status'] : 0;
+                $data['day_of_week'] = $day_of_week;
+                try {
+                    $category = Holiday::find($id)->update($data);
+                    if ($category) {
+                        return response()->json(['success' => 'Cập nhật thành công']);
+                    } else {
+                        return response()->json(['error' => 'Cập nhật thất bại']);
+                    }
+                } catch (Exception $e) {
+                    throw $e;
+                }
+            }
+
         }
     }
 
