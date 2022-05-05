@@ -20,18 +20,24 @@ class EmailController extends Controller
     {
         $success = [];
         $error = [];
+        $ids = [];
         foreach ($request->itemsCheck as $item) {
             try {
                 $email = Email::find($item);
-                $email->delete();
-                array_push($success, $email);
+                if ($email) {
+                    $email->delete();
+                    array_push($success, $email);
+                } else {
+                    array_push($ids, $item);
+                }
             } catch (\Exception $e) {
                 array_push($error, $email);
             }
         }
         return Response([
             'success' => $success,
-            'error' => $error
+            'error' => $error,
+            'ids' => $ids
         ]);
     }
 
@@ -86,16 +92,23 @@ class EmailController extends Controller
 
     public function edit($id) {
         $mail = Email::find($id);
-        if ($mail->customer_ids != "null" && $mail->customer_ids != null) {
+        if ($mail) {
+            if ($mail->customer_ids != "null" && $mail->customer_ids != null) {
 
-            $customer_selected = Customer::whereIn('id', json_decode($mail->customer_ids, true))->get();
-
-            $customers = Customer::wherenotIn('id', json_decode($mail->customer_ids, true))->orwherenotIn('id', json_decode($mail->customer_ids, true))->take(10)->get();
+                $customer_selected = Customer::whereIn('id', json_decode($mail->customer_ids, true))->take(10)->get();
+                $customers = [];
+            } else {
+                if ($mail->recipients != 2) {
+                    $customers = Customer::where('file', $mail->recipients)->take(10)->get();
+                } else {
+                    $customers = Customer::take(10)->get();
+                }
+                $customer_selected =  [];
+            }
+            return view('admin.mails.edit')->with(['mail' => $mail, 'customers' => $customers, 'customer_selected' =>  $customer_selected]);
         } else {
-            $customer_selected = null;
-            $customers = Customer::take(10)->get();
+            return redirect()->back()->with('notFound', '');
         }
-        return view('admin.mails.edit')->with(['mail' => $mail, 'customers' => $customers, 'customer_selected' =>  $customer_selected]);
     }
 
     public function update(Request $request, $id) {
@@ -104,22 +117,29 @@ class EmailController extends Controller
         $data['content'] = isset($data['editordata']) ? $data['editordata'] : '';
         $data['customer_ids'] = json_encode($request->customer_ids);
         unset($data['editordata']);
-        // dd($request->recipients);
-        $mail = Email::find($id)->update($data);
+        $mail = Email::find($id);
         if ($mail) {
-            return Redirect()->back()->with('success', 'Cập nhật thành công');
+            if ($mail->update($data)) {
+                return Redirect()->back()->with('success', 'Cập nhật thành công');
+            } else {
+                return Redirect()->back()->with('fail', 'Cập nhật thất bại');
+            }
         } else {
-            return Redirect()->back()->with('fail', 'Cập nhật thất bại');
+            return redirect()->back()->with('notFound', '');
         }
     }
 
     public function destroy($id) {
         //
-        $mail = Email::find($id)->delete();
+        $mail = Email::find($id);
         if ($mail) {
-            return Redirect()->back()->with('drop_success', 'Xóa thành công');
+            if ($mail->delete()) {
+                return Redirect()->back()->with('drop_success', 'Xóa thành công');
+            } else {
+                return Redirect()->back()->with('error', 'Xóa không thành công');
+            }
         } else {
-            return Redirect()->back()->with('error', 'Xóa không thành công');
+            return redirect()->back()->with('notFound', '');
         }
     }
 

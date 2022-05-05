@@ -23,19 +23,25 @@ class CustomerController extends Controller
     {
         $success = [];
         $error = [];
+        $ids = [];
 
         foreach ($request->itemsCheck as $item) {
             try {
                 $customer = Customer::find($item);
-                $customer->delete();
-                array_push($success, $customer);
+                if ($customer) {
+                    $customer->delete();
+                    array_push($success, $customer);
+                } else {
+                    array_push($ids, $item);
+                }
             } catch (\Exception $e) {
                 array_push($error, $customer);
             }
         }
         return Response([
             'success' => $success,
-            'error' => $error
+            'error' => $error,
+            'ids' => $ids
         ]);
     }
 
@@ -76,12 +82,12 @@ class CustomerController extends Controller
             $data = $request->all();
             $customer = Customer::create($data);
             if ($customer) {
-                return Redirect()->back()->with('success', 'Tạo mới thành công');
+                return Redirect()->back()->with('success', '');
             } else {
-                return Redirect()->back()->with('error', 'Tạo mới thất bại');
+                return Redirect()->back()->with('error', '');
             }
         } else {
-            return Redirect()->back()->with('exits', 'Bản ghi này đã tồn tại');
+            return Redirect()->back()->with('exits', '');
         }
     }
 
@@ -92,16 +98,16 @@ class CustomerController extends Controller
 
     public function edit($id)
     {
-        //
         $customer = Customer::find($id);
-        return view('admin.customers.edit')->with(['customer' => $customer]);
+        if ($customer) {
+            return view('admin.customers.edit')->with(['customer' => $customer]);
+        } else {
+            return redirect()->back()->with('notFound', '');
+        }
     }
 
     public function update(Request $request, $id)
     {
-        // return 1;
-
-        // dd($request->route('customer'));
 
         $request->validate(
             [
@@ -127,36 +133,37 @@ class CustomerController extends Controller
 
         $data = array();
         $data = $request->all();
-        $customer = Customer::find($id)->update($data);
-        // return 1;
-
+        $customer = Customer::find($id);
         if ($customer) {
-            return Redirect()->back()->with('success', 'Cập nhật thành công');
+            if ($customer->update($data)) {
+                return Redirect()->back()->with('success', '');
+            } else {
+                return Redirect()->back()->with('error', '');
+            }
         } else {
-            return Redirect()->back()->with('error', 'Cập nhật thất bại');
+            return Redirect()->back()->with('notFound', '');
         }
     }
 
     public function destroy($id)
     {
-        //
-        // dd($id);
         $debt = Debt::where('customer_id', $id)->get();
         $pay = DebtPay::where('customer_id', $id)->get();
-        // $mail = Email::where('customer_id', $id)->get();s
-
         if (count($debt) > 0) {
-            return Redirect()->back()->with('exist', 'Bản ghi này đang được sử dụng');
+            return Redirect()->back()->with('exist', '');
         }
         if (count($pay) > 0) {
-            return Redirect()->back()->with('exist', 'Bản ghi này đang được sử dụng');
+            return Redirect()->back()->with('exist', '');
         } else {
             $customer = Customer::find($id);
-            $customer->delete();
             if ($customer) {
-                return Redirect()->back()->with('success', 'Xóa bản ghi thành công');
+                if ($customer->delete()) {
+                    return Redirect()->back()->with('success', '');
+                } else {
+                    return Redirect()->back()->with('error', '');
+                }
             } else {
-                return Redirect()->back()->with('error', 'Xóa bản ghi thất bại');
+                return Redirect()->back()->with('notFound', '');
             }
         }
     }

@@ -34,9 +34,10 @@
                 let url = $(this).data('url')
                 let recipients = $(this).val()
                 let _token = $('input[name="_token"]').val();
+                console.log( $(this).val())
                 clearTimeout(timeout);
                 timeout = setTimeout(() => {
-                searchAjax(url, _token, recipients, 'select', '#customer_ids');
+                searchAjax(url, _token, recipients, 'select', '#customer_ids' );
                 }, 100);
             })
 
@@ -145,7 +146,6 @@
                                             <option selected value="{{ $item->id }}">{{ $item->name }}</option>
                                         @endforeach
                                     @endif
-
 
                                     @foreach ($customers as $customer)
                                         <option value="{{ $customer->id }}" >{{ $customer->name }}</option>

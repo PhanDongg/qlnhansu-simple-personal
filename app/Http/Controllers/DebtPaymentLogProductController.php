@@ -106,13 +106,13 @@ class DebtPaymentLogProductController extends Controller
                 }
                 $debtPayInfo->total_share += $total_share; //Phải cộng dồn thì mới đúng
                 $debtPayInfo->save();
-                return Redirect()->back()->with('shared', 'Đã phân bổ vào công nợ khách hàng');
+                return Redirect()->back()->with('shared', '');
                 // return (1);
             } else {
-                return Redirect()->back()->with('paid', 'Các khoản nợ đã được thanh toán');
+                return Redirect()->back()->with('paid', '');
             }
         } else {
-            return Redirect()->back()->with('shared_not', 'Số tiền đã được phân bổ hết vào công nợ');
+            return Redirect()->back()->with('shared_not', '');
         }
         //dd($debtPayInfo);
     }
@@ -124,7 +124,7 @@ class DebtPaymentLogProductController extends Controller
         if (count($data)) {
             return view('admin.payment.list')->with(['list_pays' => $data]);
         } else {
-            return Redirect(route('debt.index'))->with('not_exist', 'Bản ghi không tồn tại');
+            return Redirect(route('debt.index'))->with('not_exist', '');
         }
     }
 
@@ -141,25 +141,37 @@ class DebtPaymentLogProductController extends Controller
     {
         //
         $payment = ModelsDebtPaymentLogProduct::find($id);
-        $debt_pay_id = $payment->debt_pay_id;
-        $debt_id = $payment->debt_id;
-        // dd($debt_id);
-        $money = $payment->money;
-        $debt_pay = DebtPay::find($debt_pay_id);
-        $debt_pay->total_share = $debt_pay->total_share - $money;
-        $debt_pay->save();
-        // cập nhật lại trường total_share ở bảng debt_pay
+        if ($payment) {
 
-        $debt = Debt::find($debt_id);
-        $debt->paid = 0;
-        $debt->save();
-        // cập nhật lại trạng thái đã trả trong bảng debt
+            $debt_pay_id = $payment->debt_pay_id;
+            // tìm id bản ghi trả nợ
 
-        $drop = ModelsDebtPaymentLogProduct::find($id)->delete();
-        if ($drop) {
-            return Redirect(route('debt.index'))->with('success', 'Xóa thành công');
+            $debt_id = $payment->debt_id;
+            //  tìm bản ghi ghi nợ
+
+            $money = $payment->money;
+
+            $debt_pay = DebtPay::find($debt_pay_id);
+            // tìm bản ghi là trả nợ
+
+            $debt_pay->total_share = $debt_pay->total_share - $money;
+            // cập nhật lại trường total_share ở bảng debt_pay
+
+            $debt = Debt::find($debt_id);
+            $debt->paid = 0;
+            // cập nhật lại trạng thái đã trả trong bảng debt
+
+            $drop = ModelsDebtPaymentLogProduct::find($id)->delete();
+            if ($drop) {
+                $debt->save();
+                $debt_pay->save();
+                return Redirect(route('debt.index'))->with('success', '');
+            } else {
+                return Redirect()->back()->with('error', '');
+            }
         } else {
-            return Redirect()->back()->with('error', 'Xóa không thành công');
+            return redirect()->back()->with('notFound', '');
         }
+
     }
 }

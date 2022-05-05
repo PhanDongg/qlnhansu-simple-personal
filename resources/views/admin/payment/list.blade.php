@@ -64,18 +64,21 @@
                 </div>
             </div>
 
-            <div class="col-xs-6 col-sm-6 col-md-6 col-lg-6" style="padding: 0px 20px">
-                @if (Session::has('success'))
-                    <script>
-                        alert('Xóa bản ghi thành công');
-                    </script>
-                @endif
-                @if (Session::has('fail'))
-                    <script>
-                        alert('Xóa bản ghi thất bại');
-                    </script>
-                @endif
-            </div>
+            @if (Session::has('success'))
+                <script>
+                   dropSuccess()
+                </script>
+            @endif
+            @if (Session::has('fail'))
+                <script>
+                    dropError()
+                </script>
+            @endif
+            @if (Session::has('notFound'))
+                <script>
+                    notFound()
+                </script>
+            @endif
 
             <div class="block-content ">
                 <!-- DataTables init on table by adding .js-dataTable-full class, functionality is initialized in js/pages/tables_datatables.js -->

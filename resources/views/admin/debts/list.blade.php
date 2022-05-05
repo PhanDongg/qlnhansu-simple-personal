@@ -86,10 +86,12 @@
                                 success: function(response) {
                                 const success_id = '#response-success'
                                 const error_id = '#response-error'
+                                const ids_id = '#response-ids'
                                 const notification_id = '#response-noty'
                                 const modal_id = '#myModal'
                                 const reason = "Nguyên nhân do tồn tại dữ liệu liên quan bên nhật kí phân bổ";
-                                responseDelete(success_id, error_id , notification_id , response, modal_id , reason)
+                                const record = 'name'
+                                responseDelete(success_id, error_id , notification_id , response, modal_id , reason, record,  ids_id)
                             }
                         })
                 });
@@ -339,6 +341,11 @@
                    sendError();
                 </script>
             @endif
+            @if (Session::has('notFound'))
+                <script>
+                   notFound();
+                </script>
+            @endif
 
             <div class="block-content ">
                 <!-- DataTables init on table by adding .js-dataTable-full class, functionality is initialized in js/pages/tables_datatables.js -->
@@ -357,8 +364,8 @@
                                 <th class="text-center">#</th>
                                 <th>Tên khách hàng</th>
                                 <th>Tên mặt hàng</th>
-                                <th>Tổng số tiền nợ</th>
-                                <th>Số tiền đã trả</th>
+                                <th>Tổng số tiền nợ (VNĐ) </th>
+                                <th>Số tiền đã trả (VNĐ) </th>
                                 <th>Trạng thái trả</th>
                                 <th>Hình thức thanh toán</th>
                                 <th>Ngày mua</th>
@@ -401,10 +408,10 @@
                                     {{ $debt->product_name }}
                                 </td>
                                 <td>
-                                    {{ number_format($debt->total_price)." VNĐ" }}
+                                    {{ number_format($debt->total_price) }}
                                 </td>
                                 <td>
-                                    {{  number_format($debt->debtPaymentLogProduct->sum('money')). " VNĐ" }}
+                                    {{  number_format($debt->debtPaymentLogProduct->sum('money')) }}
                                     <input type="hidden" id="debt_payment_money{{$debt->id}}" value="{{$debt->debtPaymentLogProduct}}" />
                                 </td>
                                 <td>

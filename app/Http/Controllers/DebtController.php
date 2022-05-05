@@ -22,19 +22,25 @@ class DebtController extends Controller
     {
         $success = [];
         $error = [];
+        $ids = [];
 
         foreach ($request->itemsCheck as $item) {
             try {
                 $debt = Debt::find($item);
-                $debt->delete();
-                array_push($success, $debt->customer);
+                if ($debt) {
+                    $debt->delete();
+                    array_push($success, $debt->customer);
+                } else {
+                    array_push($ids, $item);
+                }
             } catch (\Exception $e) {
                 array_push($error, $debt->customer);
             }
         }
         return Response([
             'success' => $success,
-            'error' => $error
+            'error' => $error,
+            'ids' => $ids
         ]);
     }
 
@@ -48,7 +54,7 @@ class DebtController extends Controller
         $paid = $request->paid;
 
         $send_mail = false;
-        if ($search_name != "" && $paid == 0) {
+        if ($search_name != "" && $paid == '0') {
             $send_mail = true;
         }
 
@@ -112,7 +118,11 @@ class DebtController extends Controller
         //
         $customers = Customer::take(10)->select('id', 'name')->get();
         $debt = Debt::find($id);
-        return view('admin.debts.edit')->with(['customers' => $customers, 'debt' => $debt]);
+        if ($debt) {
+            return view('admin.debts.edit')->with(['customers' => $customers, 'debt' => $debt]);
+        } else {
+            return redirect()->back()->with('notFound', '');
+        }
     }
 
     public function update(DebtRequest $request, $id)
@@ -122,11 +132,15 @@ class DebtController extends Controller
         $data = array();
         $data = $request->all();
         $data['total_price'] = str_replace(',', "", $request->total_price);
-        $debt = Debt::find($id)->update($data);
+        $debt = Debt::find($id);
         if ($debt) {
-            return Redirect()->back()->with('success', 'Cập nhật thành công');
+            if ($debt->update($data)) {
+                return Redirect()->back()->with('success', '');
+            } else {
+                return Redirect()->back()->with('error', '');
+            }
         } else {
-            return Redirect()->back()->with('error', 'Cập nhật thất bại');
+            return redirect()->back()->with('notFound', '');
         }
     }
 
@@ -138,15 +152,19 @@ class DebtController extends Controller
                 'status' => 'exits'
             ]);
         } else {
-            $debt = Debt::find($id)->delete();
+            $debt = Debt::find($id);
             if ($debt) {
-                return response([
-                    'status' => "success"
-                ]);
+                if ($debt->delete()) {
+                    return response([
+                        'status' => "success"
+                    ]);
+                } else {
+                    return response([
+                        'status' => "error"
+                    ]);
+                }
             } else {
-                return response([
-                    'status' => "error"
-                ]);
+                return redirect()->back()->with('notFound', '');
             }
         }
     }

@@ -63,11 +63,13 @@
                             success: function(response) {
                                 const success_id = '#response-success'
                                 const error_id = '#response-error'
+                                const ids_id = '#response-ids'
                                 const notification_id = '#response-noty'
                                 const modal_id = '#myModal'
                                 const reason = "Nguyên nhân do tồn tại dữ liệu liên quan bên nhật ký nợ và trả nợ";
-                                responseDelete(success_id, error_id , notification_id , response, modal_id , reason)
-                            }
+                                const record = 'name'
+                                responseDelete(success_id, error_id , notification_id , response, modal_id , reason, record, ids_id )
+                            },
                     })
             });
 
@@ -204,23 +206,27 @@
 
             </div>
         </div>
-        <div class="col-xs-6 col-sm-6 col-md-6 col-lg-6" style="padding: 0px 20px">
-            @if (Session::has('success'))
-                <script>
-                    dropSuccess()
-                </script>
-            @endif
-            @if (Session::has('error'))
-                <script>
-                    dropError()
-                </script>
-            @endif
-            @if (Session::has('exist'))
-                <script>
-                    recordUsed()
-                </script>
-            @endif
-        </div>
+
+        @if (Session::has('success'))
+            <script>
+                dropSuccess()
+            </script>
+        @endif
+        @if (Session::has('error'))
+            <script>
+                dropError()
+            </script>
+        @endif
+        @if (Session::has('exist'))
+            <script>
+                recordUsed()
+            </script>
+        @endif
+        @if (Session::has('notFound'))
+            <script>
+                notFound()
+            </script>
+        @endif
 
         <div class="block-content ">
             <!-- DataTables init on table by adding .js-dataTable-full class, functionality is initialized in js/pages/tables_datatables.js -->
