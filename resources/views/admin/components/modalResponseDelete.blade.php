@@ -12,6 +12,7 @@
                     <div class="response__body ">
                         <div class="response__body__error" id="response-error"></div>
                         <div class="response__body__success" id="response-success"></div>
+                        <div class="response__body__error" id="response-ids"></div>
                         <div class="response__body__noty" id="response-noty"> </div>
                     </div>
             </div>

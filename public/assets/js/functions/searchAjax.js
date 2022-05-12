@@ -16,7 +16,8 @@ function searchAjax(url, token, query, selector = 'name', dataList = "#datalist"
                 const result = JSON.parse(response)
                 // convert JSON to javascript object
                 let option_list = "";
-                result.map(element => {
+
+                result.map((element, index) => {
                     if (selector == 'title') {
                         option_list += '<option value="' + element.title + '">'
                     }
@@ -26,7 +27,6 @@ function searchAjax(url, token, query, selector = 'name', dataList = "#datalist"
                     if (selector == 'select') {
                         option_list += '<option value="' + element.id + '">' + element.name + '</option>'
                     }
-                    console.log(123)
                 });
                 $(dataList).html(option_list)
             }

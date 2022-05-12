@@ -1,12 +1,14 @@
 @extends('layouts.backend')
 
 @section('css_before')
+    <link rel="stylesheet" href="//code.jquery.com/ui/1.13.1/themes/base/jquery-ui.css">
+    <link rel="stylesheet" href="/resources/demos/style.css">
 @endsection
 @section('js_after')
 
     <script src="{{'/assets/js/functions/searchAjax.js'}}"></script>
     <script src="{{ '/assets/js/functions/deleteResponse.js' }}"></script>
-
+    <script src="https://code.jquery.com/ui/1.13.1/jquery-ui.js"></script>
     <script type="text/javascript">
         $(document).ready(function() {
 
@@ -70,10 +72,13 @@
                             success: function(response) {
                                 const success_id = '#response-success'
                                 const error_id = '#response-error'
+                                const ids_id = '#response-ids'
                                 const notification_id = '#response-noty'
                                 const modal_id = '#myModal'
                                 const reason = "Nguyên nhân do tồn tại dữ liệu liên quan nhật kí phân bổ";
-                                responseDelete(success_id, error_id , notification_id , response, modal_id , reason)
+                                const record = 'name'
+
+                                responseDelete(success_id, error_id , notification_id , response, modal_id , reason, record, ids_id)
                         }
                     })
             });
@@ -112,7 +117,40 @@
                         searchAjax(url, _token, query, 'select', '#customer_ids', file);
                         // this function in /assets/js/functions/searchAjax.js
                     }, 100);
+            })
+            var dateFormat = "yy-mm-dd",
+            from = $("#from")
+                .datepicker({
+                defaultDate: "+1w",
+                changeMonth: true,
+                numberOfMonths: 1,
+                dateFormat: "yy-mm-dd"
                 })
+                .on( "change", function() {
+                to.datepicker( "option", "minDate", getDate( this ) );
+                }),
+            to = $("#to").datepicker({
+                defaultDate: "+1w",
+                changeMonth: true,
+                numberOfMonths: 1,
+                dateFormat: "yy-mm-dd"
+            })
+            .on( "change", function() {
+                from.datepicker( "option", "maxDate", getDate( this ) );
+
+            });
+
+            function getDate( element ) {
+            var date;
+            try {
+                console.log(dataFormat)
+                date = $.datepicker.parseDate( dateFormat, element.value );
+            } catch( error ) {
+                date = null;
+            }
+
+            return date;
+            }
         });
     </script>
 
@@ -169,11 +207,16 @@
                                 </div>
 
                                 <div class="col-xs-4 col-sm-4 col-md-4 col-lg-4 ">
-                                    <div class="form-group">
-                                        <label for="">Ngày thanh toán</label><br>
-                                        <input type="date" value="{{ old('search_pay_date',request()->search_pay_date) }}" class="orderby form-control" name="search_pay_date">
-                                    </div>
+                                      <div class="form-group">
+                                        <label for="from">Ngày thanh toán</label>
+                                        <div class="form-group__custom">
+                                            <input type="text" placeholder="Từ ngày" onfocus="(this.type='date')" id="from" name="from" class="orderby form-control" value="{{ old('from',request()->from) }}">
+                                                <span>~</span>
+                                            <input type="text" placeholder="Đến ngày" onfocus="(this.type='date')" id="to" name="to" class="orderby form-control" value="{{ old('to',request()->to) }}">
+                                        </div>
+                                      </div>
                                 </div>
+
 
                                 <div class="col-xs-4 col-sm-4 col-md-4 col-lg-4 ">
                                     <div class="orderby-wrapper__item">
@@ -195,90 +238,51 @@
                 </div>
             </div>
 
-            <div class="col-xs-6 col-sm-6 col-md-6 col-lg-6" style="padding: 0px 20px">
-                @if (Session::has('success'))
-                    <script>
-                        Swal.fire({
-                            position: 'center',
-                            icon: 'success',
-                            title: 'Xóa bản ghi thành công',
-                            showConfirmButton: false,
-                            timer: 1500
-                            })
-                    </script>
-                @endif
-                @if (Session::has('error'))
-                    <script>
-                        Swal.fire({
-                        icon: 'error',
-                        title: 'Oops...',
-                        text: 'Xóa bản ghi thất bại!',
-                        footer: '<a href="">Đi đến trang trợ giúp.</a>'
-                        })
-                    </script>
-                @endif
-                @if (Session::has('process_success'))
-                    <script>
-                        Swal.fire({
-                            position: 'center',
-                            icon: 'success',
-                            title: 'Duyệt thành công',
-                            showConfirmButton: false,
-                            timer: 1500
-                            })
-                    </script>
-                @endif
-                @if (Session::has('process_error'))
-                    <script>
-                        Swal.fire({
-                        icon: 'error',
-                        title: 'Oops...',
-                        text: 'Duyệt thất bại!',
-                        footer: '<a href="">Đi đến trang trợ giúp.</a>'
-                        })
-                    </script>
-                @endif
-                @if (Session::has('shared'))
-                    <script>
-                        Swal.fire({
-                            position: 'center',
-                            icon: 'success',
-                            title: 'Phân bổ thành công',
-                            showConfirmButton: false,
-                            timer: 1500
-                            })
-                    </script>
-                @endif
-                @if (Session::has('shared_not'))
-                    <script>
-                        Swal.fire({
-                        icon: 'error',
-                        title: 'Oops...',
-                        text: 'Phân bổ thất bại!',
-                        footer: '<a href="">Đi đến trang trợ giúp.</a>'
-                        })
-                    </script>
-                @endif
-                @if (Session::has('paid'))
-                    <script>
-                        Swal.fire({
-                        icon: 'info',
-                        title: 'Done!',
-                        text: 'Các khoản nợ đã được thanh toán.',
-                        footer: '<a href="#">Xem chi tiết</a>'
-                        })
-                    </script>
-                @endif
-                @if (Session::has('exist'))
-                    <script>
-                        Swal.fire({
-                        icon: 'info',
-                        title: 'Used',
-                        text: 'Bản ghi này đang được sử dụng',
-                        })
-                    </script>
-                @endif
-            </div>
+            @if (Session::has('success'))
+                <script>
+                    dropSuccess()
+                </script>
+            @endif
+            @if (Session::has('error'))
+                <script>
+                    dropError()
+                </script>
+            @endif
+            @if (Session::has('process_success'))
+                <script>
+                    acceptSuccess()
+                </script>
+            @endif
+            @if (Session::has('process_error'))
+                <script>
+                    acceptError()
+                </script>
+            @endif
+            @if (Session::has('shared'))
+                <script>
+                    distributionSuccess()
+                </script>
+            @endif
+            @if (Session::has('shared_not'))
+                <script>
+                    distributionError()
+                </script>
+            @endif
+            @if (Session::has('paid'))
+                <script>
+                    paySuccess()
+                </script>
+            @endif
+            @if (Session::has('exist'))
+                <script>
+                    recordUsed()
+                </script>
+            @endif
+            @if (Session::has('notFound'))
+                <script>
+                    notFound()
+                </script>
+            @endif
 
             <div class="block-content ">
                 <div class="table-responsive">
@@ -293,8 +297,8 @@
                                 </th>
                                 <th class="text-center">#</th>
                                 <th>Tên khách hàng</th>
-                                <th>Số tiền</th>
-                                <th>Đã phân bổ</th>
+                                <th>Số tiền (VNĐ) </th>
+                                <th>Đã phân bổ (VNĐ) </th>
                                 <th>Hình thức</th>
                                 <th>Ngày trả</th>
                                 <th>Ghi chú</th>
@@ -328,10 +332,10 @@
                                         {{ $pay->name }}
                                     </td>
                                     <td class="d-none d-sm-table-cell">
-                                      {{ number_format($pay->money) . " VND"}}
+                                      {{ number_format($pay->money) }}
                                     </td>
                                     <td class="d-none d-sm-table-cell">
-                                      {{ number_format($pay->total_share) . " VND" }}
+                                      {{ number_format($pay->total_share) }}
                                     </td>
                                     <td>
                                         {{ $pay->pay_type == 1 ? 'Trực tuyến' : 'Trực tiếp' }}

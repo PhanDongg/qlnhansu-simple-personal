@@ -22,19 +22,25 @@ class DebtController extends Controller
     {
         $success = [];
         $error = [];
+        $ids = [];
 
         foreach ($request->itemsCheck as $item) {
             try {
                 $debt = Debt::find($item);
-                $debt->delete();
-                array_push($success, $debt->customer);
+                if ($debt) {
+                    $debt->delete();
+                    array_push($success, $debt->customer);
+                } else {
+                    array_push($ids, $item);
+                }
             } catch (\Exception $e) {
                 array_push($error, $debt->customer);
             }
         }
         return Response([
             'success' => $success,
-            'error' => $error
+            'error' => $error,
+            'ids' => $ids
         ]);
     }
 
@@ -42,13 +48,13 @@ class DebtController extends Controller
     {
         $search_name = $request->search_name;
         $pay_type = $request->pay_type;
-        $start_date = $request->start_date;
-        $end_date = $request->end_date;
+        $start_date = $request->from;
+        $end_date = $request->to;
         $status = $request->status;
         $paid = $request->paid;
 
         $send_mail = false;
-        if ($search_name != "" && $paid == 0) {
+        if ($search_name != "" && $paid == '0') {
             $send_mail = true;
         }
 
@@ -59,8 +65,8 @@ class DebtController extends Controller
             ->filterWhere('pay_type', '=', $pay_type)
             ->filterWhere('status', '=', $status)
             ->filterWhere('paid', '=', $paid)
-            ->filterWhere('start_date', '=', $start_date)
-        ->filterWhere('end_date', '=', $end_date)
+            ->filterWhere('start_date', '>=', $start_date)
+            ->filterWhere('start_date', '<=', $end_date)
         ->orderBy('id', 'desc')
         ->paginate(env('LIMIT_RECORD_PAGE',20)); // Xử lý phân trang
         $customers = Customer::take(env('LIMIT_RECORD_PAGE', 10))->get();
@@ -112,7 +118,11 @@ class DebtController extends Controller
         //
         $customers = Customer::take(10)->select('id', 'name')->get();
         $debt = Debt::find($id);
-        return view('admin.debts.edit')->with(['customers' => $customers, 'debt' => $debt]);
+        if ($debt) {
+            return view('admin.debts.edit')->with(['customers' => $customers, 'debt' => $debt]);
+        } else {
+            return redirect()->back()->with('notFound', '');
+        }
     }
 
     public function update(DebtRequest $request, $id)
@@ -122,11 +132,15 @@ class DebtController extends Controller
         $data = array();
         $data = $request->all();
         $data['total_price'] = str_replace(',', "", $request->total_price);
-        $debt = Debt::find($id)->update($data);
+        $debt = Debt::find($id);
         if ($debt) {
-            return Redirect()->back()->with('success', 'Cập nhật thành công');
+            if ($debt->update($data)) {
+                return Redirect()->back()->with('success', '');
+            } else {
+                return Redirect()->back()->with('error', '');
+            }
         } else {
-            return Redirect()->back()->with('error', 'Cập nhật thất bại');
+            return redirect()->back()->with('notFound', '');
         }
     }
 
@@ -138,15 +152,19 @@ class DebtController extends Controller
                 'status' => 'exits'
             ]);
         } else {
-            $debt = Debt::find($id)->delete();
+            $debt = Debt::find($id);
             if ($debt) {
-                return response([
-                    'status' => "success"
-                ]);
+                if ($debt->delete()) {
+                    return response([
+                        'status' => "success"
+                    ]);
+                } else {
+                    return response([
+                        'status' => "error"
+                    ]);
+                }
             } else {
-                return response([
-                    'status' => "error"
-                ]);
+                return redirect()->back()->with('notFound', '');
             }
         }
     }

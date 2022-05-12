@@ -20,18 +20,24 @@ class EmailController extends Controller
     {
         $success = [];
         $error = [];
+        $ids = [];
         foreach ($request->itemsCheck as $item) {
             try {
                 $email = Email::find($item);
-                $email->delete();
-                array_push($success, $email);
+                if ($email) {
+                    $email->delete();
+                    array_push($success, $email);
+                } else {
+                    array_push($ids, $item);
+                }
             } catch (\Exception $e) {
                 array_push($error, $email);
             }
         }
         return Response([
             'success' => $success,
-            'error' => $error
+            'error' => $error,
+            'ids' => $ids
         ]);
     }
 
@@ -67,11 +73,17 @@ class EmailController extends Controller
         return view('admin.mails.add')->with(['customers' => $customers]);
     }
 
-    public function store(Request $request) {
-        $data = array();
+    public function store(Request $request)
+    {
         $data = $request->all();
         $data['content'] = isset($data['editordata']) ? $data['editordata'] : '';
         unset($data['editordata']);
+        if ($request->customer_ids) {
+            $data['customer_ids'] = json_encode($request->customer_ids);
+        }
+
+
+        // dd($request->customer_ids);
         $mail = Email::create($data);
         if ($mail) {
             return Redirect()->back()->with('success', 'Tạo mới thành công');
@@ -80,46 +92,72 @@ class EmailController extends Controller
         }
     }
 
-    public function show($id) {
-        //
+    public function show($id)
+    {
     }
 
     public function edit($id) {
         $mail = Email::find($id);
-        if ($mail->customer_ids != "null" && $mail->customer_ids != null) {
 
-            $customer_selected = Customer::whereIn('id', json_decode($mail->customer_ids, true))->get();
+        if ($mail) {
+            $customer_ids = $mail->customer_ids;
+            if ($customer_ids !== null) {
+                $customer_selected = Customer::whereIn('id', json_decode($mail->customer_ids, true))->take(10)->get();
 
-            $customers = Customer::wherenotIn('id', json_decode($mail->customer_ids, true))->orwherenotIn('id', json_decode($mail->customer_ids, true))->take(10)->get();
+                $customers = Customer::whereNotIn('id', json_decode($mail->customer_ids, true))->take(10)->select('name', 'id');
+                if ($mail->recipients != 2) {
+                    $customers = $customers->where('file', $mail->recipients);
+                }
+                $customers = $customers->get();
+
+            } else {
+                if ($mail->recipients != 2) {
+                    $customers = Customer::where('file', $mail->recipients)->select('name', 'id')->take(10)->get();
+                } else {
+                    $customers = Customer::take(10)->select('name', 'id')->get();
+                }
+                $customer_selected =  [];
+            }
+            return view('admin.mails.edit')->with(['mail' => $mail, 'customers' => $customers, 'customer_selected' =>  $customer_selected]);
         } else {
-            $customer_selected = null;
-            $customers = Customer::take(10)->get();
+            return redirect()->back()->with('notFound', '');
         }
-        return view('admin.mails.edit')->with(['mail' => $mail, 'customers' => $customers, 'customer_selected' =>  $customer_selected]);
     }
+
 
     public function update(Request $request, $id) {
         $data = array();
         $data = $request->all();
         $data['content'] = isset($data['editordata']) ? $data['editordata'] : '';
-        $data['customer_ids'] = json_encode($request->customer_ids);
-        unset($data['editordata']);
-        // dd($request->recipients);
-        $mail = Email::find($id)->update($data);
-        if ($mail) {
-            return Redirect()->back()->with('success', 'Cập nhật thành công');
+        if ($request->customer_ids) {
+            $data['customer_ids'] = json_encode($request->customer_ids);
         } else {
-            return Redirect()->back()->with('fail', 'Cập nhật thất bại');
+            $data['customer_ids'] = null;
+        }
+        unset($data['editordata']);
+        $mail = Email::find($id);
+        if ($mail) {
+            if ($mail->update($data)) {
+                return Redirect()->back()->with('success', 'Cập nhật thành công');
+            } else {
+                return Redirect()->back()->with('fail', 'Cập nhật thất bại');
+            }
+        } else {
+            return redirect()->back()->with('notFound', '');
         }
     }
 
     public function destroy($id) {
         //
-        $mail = Email::find($id)->delete();
+        $mail = Email::find($id);
         if ($mail) {
-            return Redirect()->back()->with('drop_success', 'Xóa thành công');
+            if ($mail->delete()) {
+                return Redirect()->back()->with('drop_success', 'Xóa thành công');
+            } else {
+                return Redirect()->back()->with('error', 'Xóa không thành công');
+            }
         } else {
-            return Redirect()->back()->with('error', 'Xóa không thành công');
+            return redirect()->back()->with('notFound', '');
         }
     }
 

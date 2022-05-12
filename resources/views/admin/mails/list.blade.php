@@ -68,11 +68,12 @@
                 success: function(response) {
                     const success_id = '#response-success'
                     const error_id = '#response-error'
+                    const ids_id = '#response-ids'
                     const notification_id = '#response-noty'
                     const modal_id = '#myModal'
                     const reason = "Nguyên nhân có thể do bản ghi không tồn tại hoặc do đường truyền không tốt.";
                     const record = "title"
-                    responseDelete(success_id, error_id , notification_id , response, modal_id , reason, record)
+                    responseDelete(success_id, error_id , notification_id , response, modal_id , reason, record, ids_id)
                 }
             })
         });
@@ -182,6 +183,11 @@
                 @if (Session::has('error'))
                     <script>
                         dropError()
+                    </script>
+                @endif
+                @if (Session::has('notFound'))
+                    <script>
+                        notFound()
                     </script>
                 @endif
 

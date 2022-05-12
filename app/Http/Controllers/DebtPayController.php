@@ -20,19 +20,25 @@ class DebtPayController extends Controller
     {
         $success = [];
         $error = [];
+        $ids = [];
 
         foreach ($request->itemsCheck as $item) {
             try {
                 $debt = DebtPay::find($item);
-                $debt->delete();
-                array_push($success, $debt->customer);
+                if ($debt) {
+                    $debt->delete();
+                    array_push($success, $debt->customer);
+                } else {
+                    array_push($ids, $item);
+                }
             } catch (\Exception $e) {
                 array_push($error, $debt->customer);
             }
         }
         return Response([
             'success' => $success,
-            'error' => $error
+            'error' => $error,
+            'ids' => $ids
         ]);
     }
 
@@ -40,8 +46,8 @@ class DebtPayController extends Controller
     {
         $search_name = $request->search_name;
         $pay_type = $request->search_pay_type;
-        $pay_date = $request->search_pay_date;
-
+        $pay_from = $request->from;
+        $pay_to = $request->to;
         $search_data = DB::table('customers')
             ->join(
                 'debt_pays',
@@ -55,8 +61,11 @@ class DebtPayController extends Controller
         if ($pay_type != null) {
             $search_data = $search_data->where('pay_type', $pay_type);
         }
-        if ($pay_date != null) {
-            $search_data = $search_data->where('pay_date', $pay_date);
+        if ($pay_from != null) {
+            $search_data = $search_data->where('pay_date', '>=', $pay_from);
+        }
+        if ($pay_to != null) {
+            $search_data = $search_data->where('pay_date', '<=', $pay_to);
         }
         $search_data = $search_data->orderBy('debt_pays.id', 'desc')->paginate(env('LIMIT_RECORD_PAGE', 20));
         $customers = Customer::take(env('LIMIT_RECORD_PAGE', 10))->get();
@@ -76,9 +85,9 @@ class DebtPayController extends Controller
         $data['money'] = str_replace(',', "", $request->money);
         $pay = DebtPay::create($data);
         if ($pay) {
-            return Redirect()->back()->with('success', 'Tạo mới thành công');
+            return Redirect()->back()->with('success', '');
         } else {
-            return Redirect()->back()->with('error', 'Tạo mới thất bại ');
+            return Redirect()->back()->with('error', '');
         }
     }
 
@@ -91,7 +100,11 @@ class DebtPayController extends Controller
     {
         $customers = Customer::take(10)->select('id', 'name')->get();
         $pay = DebtPay::find($id);
-        return view('admin.debt-pay.edit')->with(['pay' => $pay, 'customers' => $customers]);
+        if ($pay) {
+            return view('admin.debt-pay.edit')->with(['pay' => $pay, 'customers' => $customers]);
+        } else {
+            return redirect()->back()->with('notFound', '');
+        }
     }
 
     public function update(Request $request, $id)
@@ -99,12 +112,15 @@ class DebtPayController extends Controller
         $data = array();
         $data = $request->all();
         $data['money'] = str_replace(',', "", $request->money);
-        $pay = DebtPay::find($id)->update($data);
+        $pay = DebtPay::find($id);
         if ($pay) {
-
-            return Redirect()->back()->with('success', 'Cập nhật thành công');
+            if ($pay->update($data)) {
+                return Redirect()->back()->with('success', '');
+            } else {
+                return Redirect()->back()->with('error', '');
+            }
         } else {
-            return Redirect()->back()->with('error', 'Cập nhật thất bại');
+            return redirect()->back()->with('notFound', '');
         }
     }
 
@@ -112,18 +128,17 @@ class DebtPayController extends Controller
     {
         // dd($request->id);
         $pay = DebtPay::find($request->id);
-        $pay->status = '1';
-        $process = $pay->save();
-        if ($process) {
-
-            return Redirect()->back()->with('process_success', 'Duyệt thành công');
+        if ($pay) {
+            $pay->status = '1';
+            $process = $pay->save();
+            if ($process) {
+                return Redirect()->back()->with('process_success', '');
+            } else {
+                return Redirect()->back()->with('process_error', '');
+            }
         } else {
-            return Redirect()->back()->with('process_error', 'Duyệt thất bại');
+            return redirect()->back()->with('notFound', '');
         }
-    }
-
-    public function drop(Request $request)
-    {
     }
 
     public function destroy($id)
@@ -133,14 +148,18 @@ class DebtPayController extends Controller
         // dd($exist);
         if (count($exist) > 0) {
             // dd('ok ạ');
-            return Redirect(route('debt-pay.index'))->with('exist', 'Bản ghi hiện đang được sử dụng');
+            return Redirect(route('debt-pay.index'))->with('exist', '');
         }
 
-        $pay = DebtPay::find($id)->delete();
+        $pay = DebtPay::find($id);
         if ($pay) {
-            return Redirect()->back()->with('success', 'Xóa thành công');
+            if ($pay->delete()) {
+                return Redirect()->back()->with('success', '');
+            } else {
+                return Redirect()->back()->with('error', '');
+            }
         } else {
-            return Redirect()->back()->with('error', 'Xóa không thành công');
+            return redirect()->back()->with('notFound', '');
         }
     }
 }

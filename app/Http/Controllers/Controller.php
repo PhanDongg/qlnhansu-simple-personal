@@ -36,8 +36,10 @@ class Controller extends BaseController
             if ($query) {
                 $search_data = $search_data->where('name', 'like', "%$query%");
             }
-            if ($file != null) {
+            if ($file != null && $file != 2) {
                 $search_data = $search_data->where('file', $file);
+            } else if ($file == 2) {
+                $search_data = $search_data->all();
             }
             $search_data = $search_data->select('id', 'name')->get();
             return json_encode($search_data);
@@ -55,7 +57,6 @@ class Controller extends BaseController
         $query = $request->get('query');
 
         if ($query == 2) {
-            dd($request->query);
             $customers = ModelsCustomer::select('name', 'id')->take(10)->get();
         } else {
             $customers = ModelsCustomer::where('file', $query)->take(10)->select('name', 'id')->get();

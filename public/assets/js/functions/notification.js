@@ -120,6 +120,16 @@ function infoEmpty() {
     })
 }
 
+function notFound() {
+    Swal.fire({
+        icon: 'warning',
+        title: 'Lỗi...',
+        text: 'Bản ghi không còn tồn tại trong hệ thống.',
+        showConfirmButton: false,
+        timer: 1500
+    })
+}
+
 function lostOfTitle() {
     Swal.fire({
         icon: 'warning',
