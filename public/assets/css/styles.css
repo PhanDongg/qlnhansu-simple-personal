@@ -333,4 +333,21 @@
 .display-n {
     display: none !important;
 }
+
+.form-datepicker {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    height: 30px;
+    margin-top: 6px;
+    justify-content: space-between;
+    border: 1px solid #333;
+}
+
+.form-datepicker input {
+    border: none !important;
+    text-align: center;
+    width: 40%;
+    display: block;
+}
  /*# sourceMappingURL=styles.css.map */

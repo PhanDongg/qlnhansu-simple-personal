@@ -160,7 +160,9 @@ Route::group(['middleware' => 'employee'], function() {
     Route::get('logout-employee', [LoginController::class, 'logout'])->name('logout.employee');
     Route::get('view-salary', [StaffController::class, 'viewSalary'])->name('view.salary');
     Route::get('view-diary', [StaffController::class, 'viewDiary'])->name('view.diary');
-    // Route::get('view-diary', [StaffController::class, 'viewDiary'])->name('view.diary');
+
+    Route::get('edit-password', [StaffController::class, 'editPassword'])->name('edit.password');
+
     Route::get('view-salary-pdf/{id}', function($id) {
 
         $data = Auth::guard('employee')->user()->salary->where('id', $id);

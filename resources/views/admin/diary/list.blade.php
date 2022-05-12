@@ -1,5 +1,9 @@
 @extends('layouts.backend')
+@section('css_before')
+    <link rel="stylesheet" href="//code.jquery.com/ui/1.13.1/themes/base/jquery-ui.css">
+@endsection
 @section('js_after')
+    <script src="https://code.jquery.com/ui/1.13.1/jquery-ui.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/sweetalert/2.1.0/sweetalert.min.js"></script>
     <script type="text/javascript">
         $(document).ready(function() {
@@ -7,6 +11,18 @@
             var checkboxItem = $('input[name="options[]"]')
             var checkboxSubmit = $('.btn-check-submit');
 
+            $('form').submit(function(e) {
+                var start = $('#from').val();
+                var end = $('#to').val();
+                if(start == "" && end != "dd/mm/yy" || start != "dd/mm/yy" && end == "" ) {
+                    e.preventDefault();
+                    alert("Phải nhập đầy đủ ngày bắt đầu và kết thúc trong khoảng!")
+                }
+                if(start == "dd/mm/yy" ) {
+                    $('#from').val("");
+                    $('#to').val("");
+                }
+            })
 
             // checkbox all checked
             checkboxAll.change(function() {
@@ -85,6 +101,44 @@
             })
         });
     </script>
+    <script>
+        // khoảng ngày áp dụng
+        $(function() {
+            var dateFormat = "dd-mm-yy",
+                from = $("#from")
+                .datepicker({
+                    currentText: "Now",
+                    dateFormat: "dd-mm-yy",
+                    defaultDate: "+1w",
+                    changeMonth: true,
+                    numberOfMonths: 1
+                })
+                .on("change", function() {
+                    to.datepicker("option", "minDate", getDate(this));
+                }),
+                to = $("#to").datepicker({
+                    dateFormat: "dd-mm-yy",
+                    defaultDate: "+1w",
+                    changeMonth: true,
+                    numberOfMonths: 1
+                })
+                .on("change", function() {
+                    from.datepicker("option", "maxDate", getDate(this));
+                });
+
+            function getDate(element) {
+                var date;
+                try {
+                    date = $.datepicker.parseDate(dateFormat, element.value);
+                } catch (error) {
+                    date = null;
+                }
+
+                return date;
+            }
+        });
+        // khoảng ngày kết thúc
+    </script>
 @endsection
 
 @section('content')
@@ -119,16 +173,12 @@
                                         <?php echo Helper::renderSelectEmployee('name', $employee, app('request')->name, '', 'orderby form-search-select', 0); ?>
                                     </div>
                                     <div class="col-lg-4">
-                                        <label for="">Ngày áp dụng</label>
-                                        <input type="date" class="orderby form-search-input"
-                                            value="{{ old('applicable_date', request()->applicable_date) }}"
-                                            name="applicable_date" title="Ngày áp dụng">
-                                    </div>
-                                    <div class="col-lg-4">
-                                        <label for="">Ngày kết thúc</label>
-                                        <input type="date" class="orderby form-search-input"
-                                            value="{{ old('end_date', request()->end_date) }}" name="end_date"
-                                            title="Ngày kết thúc">
+                                        <label for="">Khoảng ngày áp dụng</label>
+                                        <div class="form-datepicker">
+                                            <input type="text" id="from" title="Khoảng ngày đầu" value="<?php if(request()->start_date) echo request()->start_date ; else echo 'dd/mm/yy'?>" name="start_date">
+                                            ~
+                                            <input type="text"  id="to" title="Khoảng ngày cuối" value="<?php if(request()->end_date) echo request()->end_date ; else echo 'dd/mm/yy' ?>" name="end_date">
+                                        </div>
                                     </div>
                                     <div class="col-lg-4 form-search-btn">
                                         <button class="btn-primary btn-search ml-2" id="submit"><i
