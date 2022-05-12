@@ -9,29 +9,29 @@ use Illuminate\Validation\Rule;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Hash;
+//use Illuminate\Support\Facades\DB;
 
-class EmployeeController extends Controller
-{
+class EmployeeController extends Controller {
+
     /**
      * Display a listing of the resource.
      *
      * @return \Illuminate\Http\Response
      */
-    public function index(Request $request)
-    {
+    public function index(Request $request) {
         //
         $user = Auth::user();
-        if(!$user->isAdmin() && !$user->isAccountant()){
+        if (!$user->isAdmin() && !$user->isAccountant()) {
             return view('errors.403');
         }
 
         $builder = Employee::filterWhere('status', '=', $request->status);
 
-        if($request->name) {
-            $builder->where('name', 'like', '%'.$request->name.'%');
+        if ($request->name) {
+            $builder->where('name', 'like', '%' . $request->name . '%');
         }
 
-        $listsStaff = $builder->orderby('name','asc')->paginate(env('LIMIT_RECORD_PAGE',20));
+        $listsStaff = $builder->orderby('name', 'asc')->paginate(env('LIMIT_RECORD_PAGE', 20));
 
 
         return view('admin.employee.list', compact('listsStaff'));
@@ -42,10 +42,9 @@ class EmployeeController extends Controller
      *
      * @return \Illuminate\Http\Response
      */
-    public function create()
-    {
+    public function create() {
         $user = Auth::user();
-        if(!$user->isAdmin() && !$user->isAccountant()){
+        if (!$user->isAdmin() && !$user->isAccountant()) {
             return view('errors.403');
         }
         return view('admin.employee.add');
@@ -57,33 +56,29 @@ class EmployeeController extends Controller
      * @param  \Illuminate\Http\Request  $request
      * @return \Illuminate\Http\Response
      */
-    public function store(EmployeeRequest $request)
-    {
+    public function store(EmployeeRequest $request) {
         $user = Auth::user();
-        if(!$user->isAdmin() && !$user->isAccountant()){
+        if (!$user->isAdmin() && !$user->isAccountant()) {
             return 1;
             return view('errors.403');
-
         }
         $request->validated();
         $check = Employee::where('username', $request->username)->get();
 
-        if(count($check)) {
-            return redirect()->back()->with('error',  "Tài khoản đăng nhập đã tồn tại!");
-        }
-        else {
+        if (count($check)) {
+            return redirect()->back()->with('error', "Tài khoản đăng nhập đã tồn tại!");
+        } else {
             try {
                 $data = array();
                 $data = request()->all();
                 $employee = new Employee();
                 $employee->fill($data);
-                $employee->password = Hash::make(request()->input('password')) ;
+                $employee->password = Hash::make(request()->input('password'));
                 $employee->save();
                 return redirect()->back()->with('success', 'Tạo mới thành công');
-            }
-            catch  (\Exception $e){
+            } catch (\Exception $e) {
                 //throw $e;
-                return redirect()->back()->with('error',  $e->getMessage());
+                return redirect()->back()->with('error', $e->getMessage());
             }
         }
     }
@@ -94,10 +89,9 @@ class EmployeeController extends Controller
      * @param  int  $id
      * @return \Illuminate\Http\Response
      */
-    public function show($id)
-    {
+    public function show($id) {
         $user = Auth::user();
-        if(!$user->isAdmin() && !$user->isAccountant()){
+        if (!$user->isAdmin() && !$user->isAccountant()) {
             return view('errors.403');
         }
     }
@@ -108,10 +102,9 @@ class EmployeeController extends Controller
      * @param  int  $id
      * @return \Illuminate\Http\Response
      */
-    public function edit($id)
-    {
+    public function edit($id) {
         $user = Auth::user();
-        if(!$user->isAdmin() && !$user->isAccountant()){
+        if (!$user->isAdmin() && !$user->isAccountant()) {
             return view('errors.403');
         }
         $employee = Employee::find($id);
@@ -125,32 +118,29 @@ class EmployeeController extends Controller
      * @param  int  $id
      * @return \Illuminate\Http\Response
      */
-    public function update(Request $request, $id)
-    {
+    public function update(Request $request, $id) {
         $user = Auth::user();
-        if(!$user->isAdmin() && !$user->isAccountant()){
+        if (!$user->isAdmin() && !$user->isAccountant()) {
             return view('errors.403');
         }
 
         $request->validate(
-            [
-                'name' => 'not_regex:/[!@#$%^&*_+,.\/<>?)]/u',
-                'phone' => 'regex:/^([0-9\s\-\+\(\)]*)$/|min:10',
-                'account_number' => 'regex:/^([0-9\s\-\+\(\)]*)$/',
-                'password_confirmation' => 'required_with:password|same:password',
-                'username' => [Rule::unique('employees')->ignore($id)],
-
-                'email' => [Rule::unique('employees')->ignore($id)],
-            ],
-            [
-                "name.not_regex" => 'Lỗi kí tự',
-                'phone.regex' => 'Chỉ được nhập chữ số',
-                'phone.min' => 'Nhập tối thiểu 10 số',
-                'account_number.regex' => 'Chỉ được nhập chữ số',
-                'same' => 'Mật khẩu không trùng khớp',
-                'username.unique' => 'Tài khoản đã tồn tại',
-                'email.unique' => 'Email đã tồn tại'
-            ]
+                [
+            'name' => 'not_regex:/[!@#$%^&*_+,.\/<>?)]/u',
+            'phone' => 'regex:/^([0-9\s\-\+\(\)]*)$/|min:10',
+            'account_number' => 'regex:/^([0-9\s\-\+\(\)]*)$/',
+            'password_confirmation' => 'required_with:password|same:password',
+            'username' => [Rule::unique('employees')->ignore($id)],
+            'email' => [Rule::unique('employees')->ignore($id)],
+                ], [
+            "name.not_regex" => 'Lỗi kí tự',
+            'phone.regex' => 'Chỉ được nhập chữ số',
+            'phone.min' => 'Nhập tối thiểu 10 số',
+            'account_number.regex' => 'Chỉ được nhập chữ số',
+            'same' => 'Mật khẩu không trùng khớp',
+            'username.unique' => 'Tài khoản đã tồn tại',
+            'email.unique' => 'Email đã tồn tại'
+                ]
         );
         $employee = Employee::findOrFail($id);
         try {
@@ -158,17 +148,15 @@ class EmployeeController extends Controller
             $data = $request->all();
             $employee->fill($data);
 
-            if($request->input('password')  != null) {
+            if ($request->input('password') != null) {
                 $employee->password = Hash::make(request()->input('password'));
             }
 
             $employee->save();
             return redirect()->back()->with('success', 'Cập nhật thành công');
-
-        }
-        catch  (\Exception $e){
+        } catch (\Exception $e) {
             //throw $e;
-            return redirect()->back()->with('error',  $e->getMessage());
+            return redirect()->back()->with('error', $e->getMessage());
         }
     }
 
@@ -178,26 +166,30 @@ class EmployeeController extends Controller
      * @param  int  $id
      * @return \Illuminate\Http\Response
      */
-    public function destroy($id)
-    {
+    public function destroy($id) {
         $user = Auth::user();
-        if(!$user->isAdmin() && !$user->isAccountant()){
+        if (!$user->isAdmin() && !$user->isAccountant()) {
             return view('errors.403');
         }
-        $id = intval($id);
-        $nhatky = Employee::find($id)->diary()->get();
-        $luongthang = Employee::find($id)->salary()->get();
-        $chamcong = Employee::find($id)->timekeep()->get();
-        if(count($nhatky)){
+        //$id = intval($id);
+        //DB::connection()->enableQueryLog();
+        /* $nhatky = Employee::find($id)->diary()->get();
+          $luongthang = Employee::find($id)->salary()->get();
+          $chamcong = Employee::find($id)->timekeep()->get(); */
+        $employ = Employee::find(intval($id));
+        $nhatky = $employ->diary()->get();
+        $luongthang = $employ->salary()->get();
+        $chamcong = $employ->timekeep()->get();
+        //echo "<pre>";
+        //print_r(DB::getQueryLog());
+        //dd($nhatky);
+        if (count($nhatky)) {
             return Redirect()->back()->with('error', 'Không thể xóa vì đang được sử dụng ở bảng nhật ký');
-        }
-        else if(count($luongthang)) {
+        } else if (count($luongthang)) {
             return Redirect()->back()->with('error', 'Không thể xóa vì đang được sử dụng ở bảng lương tháng');
-        }
-        else if(count($chamcong)) {
+        } else if (count($chamcong)) {
             return Redirect()->back()->with('error', 'Không thể xóa vì đang được sử dụng ở bảng chấm công');
-        }
-         else {
+        } else {
             Employee::find($id)->delete();
             return Redirect()->back()->with('success', 'Xóa thành công');
         }
@@ -205,7 +197,7 @@ class EmployeeController extends Controller
 
     public function deleteAll(Request $request) {
         $user = Auth::user();
-        if(!$user->isAdmin() && !$user->isAccountant()){
+        if (!$user->isAdmin() && !$user->isAccountant()) {
             return view('errors.403');
         }
         $ids = $request->options;
@@ -214,31 +206,27 @@ class EmployeeController extends Controller
         $suc = [];
         try {
             foreach ($employee as $emp) {
-                $id = intval($emp->id);
-                $nhatky = Employee::find($id)->diary()->get();
-                $luongthang = Employee::find($id)->salary()->get();
-                $chamcong = Employee::find($id)->timekeep()->get();
-                if(count($nhatky) || count($luongthang) || Count($chamcong)){
-                    array_push($er, $emp->name );
-                }
-
-                else {
+                //$id = intval($emp->id);
+                $employeeInfo = Employee::find($id);
+                $nhatky = $employeeInfo->diary()->get();
+                $luongthang = $employeeInfo->salary()->get();
+                $chamcong = $employeeInfo->timekeep()->get();
+                if (count($nhatky) || count($luongthang) || Count($chamcong)) {
+                    array_push($er, $emp->name);
+                } else {
                     $emp->delete();
-                    array_push($suc, $emp->name );
+                    array_push($suc, $emp->name);
                 }
             }
             $string = implode(",", $er);
             $string_suc = implode(",", $suc);
-            if(count($er) && count($suc)) {
+            if (count($er) && count($suc)) {
                 return response()->json("Xóa thành công: $string_suc  - Xóa không thành công: $string :[Những nhân viên này đang được sử dụng]");
-            }
-            elseif(count($er)) {
+            } elseif (count($er)) {
                 return response()->json("Xóa không thành công: $string :[Những nhân viên này đang được sử dụng]");
-            }
-            else {
+            } else {
                 return response()->json("Xóa thành công: $string_suc");
             }
-
         } catch (\Exception $e) {
             throw $e;
         }
