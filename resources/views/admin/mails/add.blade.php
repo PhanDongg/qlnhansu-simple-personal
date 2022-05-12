@@ -137,7 +137,7 @@
                             </div>
                             <div class="form-group">
                                 <label> Khách hàng cụ thể </label>
-                                <select id="customer_ids" class="form-control" name="states[]" multiple="multiple">
+                                <select id="customer_ids" class="form-control" name="customer_ids[]" multiple="multiple">
                                     @foreach ($customers as $customer)
                                         <option value="{{ $customer->id }}">{{ $customer->name }}</option>
                                     @endforeach

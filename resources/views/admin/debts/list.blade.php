@@ -1,24 +1,52 @@
 @extends('layouts.backend')
 
 @section('css_before')
+    <link rel="stylesheet" href="//code.jquery.com/ui/1.13.1/themes/base/jquery-ui.css">
 @endsection
 
 @section('js_after')
     <script src="{{'/assets/js/functions/searchAjax.js'}}"></script>
     <script src="{{ '/assets/js/functions/deleteResponse.js' }}"></script>
+    <script src="https://code.jquery.com/ui/1.13.1/jquery-ui.js"></script>
 
     <script type="text/javascript">
+        function dropAjax(id) {
+             $.ajax({
+                headers: {
+                    'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
+                },
+                type: "POST",
+                url: "{{ route('debtPaymentDropAjax') }}",
+                data: {
+                    id: id
+                },
+                success: function(response) {
+                   if(response == 0){
+                        dropError();
+                        location.reload();
+                   }
+                   if(response == 1){
+                        dropSuccess();
+                        location.reload();
+                   }
+                   if(response == 2){
+                        notFound();
+                        location.reload();
+                   }
+                }
+            })
+        }
         function onLoad(id, url) {
             const payments = JSON.parse( document.getElementById('debt_payment_money'+id).value)
             let row = ""
             let total = 0
             payments.map(element => {
                 let money = element.money.toLocaleString('it-IT', {style : 'currency', currency : 'VND'});
-                row += "<tr> <td>" + element.date_log + "</td> <td>" + money +  "</td> </tr>"
+                row += "<tr> <td>" + element.date_log + "</td> <td>" + money +  "</td> <td><button onclick='dropAjax("+element.id +")' class='btn btn-danger' title='Xóa'>Xóa </button></td> </tr> "
                 total += element.money
             });
             total = total.toLocaleString('it-IT', {style : 'currency', currency : 'VND'});
-            document.getElementById('modal_content').innerHTML = row + "<tr><td>Tổng tiền: </td> <td> "+total + "</td></tr>"
+            document.getElementById('modal_content').innerHTML = row + "<tr><td >Tổng tiền: </td>  <td colspan='2'> "+total + "</td></tr>"
             document.getElementById('modal-view-details').innerHTML = '<a class="dt-button buttons-copy btn btn-html5 btn-primary table-btn" title="Xem chi tiết" href="'+url+'">Xem chi tiết</a>'
         }
     </script>
@@ -71,7 +99,6 @@
                             itemsCheck.push($(this).val());
                         })
 
-                        console.log(itemsCheck)
                         let _token = $('input[name="_token"]').val();
                         $.ajax({
                                 headers: {
@@ -181,6 +208,40 @@
                 $('#myModal').on('hide.bs.modal', function (e) {
                     location.reload();
                 });
+
+                var dateFormat = "yy-mm-dd",
+                from = $("#from")
+                    .datepicker({
+                    defaultDate: "+1w",
+                    changeMonth: true,
+                    numberOfMonths: 1,
+                    dateFormat: "yy-mm-dd"
+                    })
+                    .on( "change", function() {
+                    to.datepicker( "option", "minDate", getDate( this ) );
+                    }),
+                to = $("#to").datepicker({
+                    defaultDate: "+1w",
+                    changeMonth: true,
+                    numberOfMonths: 1,
+                    dateFormat: "yy-mm-dd"
+                })
+                .on( "change", function() {
+                    from.datepicker( "option", "maxDate", getDate( this ) );
+
+                });
+
+                function getDate( element ) {
+                var date;
+                try {
+                    console.log(dataFormat)
+                    date = $.datepicker.parseDate( dateFormat, element.value );
+                } catch( error ) {
+                    date = null;
+                }
+
+                return date;
+                }
             });
     </script>
 
@@ -220,12 +281,15 @@
                         <table class="table table-bordered table-striped table-vcenter ">
                             <thead>
                                 <tr>
-                                <th>
-                                    Ngày trả
-                                </th>
-                                <th>
-                                    Số tiền (VNĐ)
-                                </th>
+                                    <th>
+                                        Ngày trả
+                                    </th>
+                                    <th>
+                                        Số tiền (VNĐ)
+                                    </th>
+                                    <th>
+                                        Hành động
+                                    </th>
                                 </tr>
                             </thead>
                             <tbody id="modal_content">
@@ -238,7 +302,7 @@
                     <div id="modal-view-details">
 
                     </div>
-                    <button type="button" class="btn btn-danger" data-dismiss="modal" title="Đong">Đóng</button>
+                    <button type="button" class="btn btn-danger" data-dismiss="modal" title="Đóng">Đóng</button>
                 </div>
                 </div>
             </div>
@@ -275,16 +339,13 @@
 
                                 <div class="col-xs-4 col-sm-4 col-md-4 col-lg-4 mb-2">
                                     <div class="form-group">
-                                        <label for="">Ngày mua</label><br>
-                                        <input type="date" class="orderby form-control" id="" value=" value="{{ old('end_date',request()->end_date) }}" name="start_date">
-                                    </div>
-                                </div>
-
-                                <div class="col-xs-4 col-sm-4 col-md-4 col-lg-4 mb-2">
-                                    <div class="form-group">
-                                        <label for="">Ngày kết thúc</label><br>
-                                        <input type="date" class="orderby form-control" id=""  value="{{ old('search_name',request()->end_date) }}" name="end_date">
-                                    </div>
+                                        <label for="from">Ngày mua</label>
+                                        <div class="form-group__custom">
+                                            <input type="text" placeholder="Từ ngày" onfocus="(this.type='date')" id="from" name="from" class="orderby form-control" value="{{ old('from',request()->from) }}">
+                                                <span>~</span>
+                                            <input type="text" placeholder="Đến ngày" onfocus="(this.type='date')" id="to" name="to" class="orderby form-control" value="{{ old('to',request()->to) }}">
+                                        </div>
+                                      </div>
                                 </div>
 
                                 <div class="col-xs-4 col-sm-4 col-md-4 col-lg-4 mb-2">

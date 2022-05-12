@@ -30,11 +30,12 @@
 
             $(document).on('change', '#recipients', function(e) {
                 e.preventDefault()
+                // $('#customer_ids').val([])
+                console.log($('#customer_ids').val())
                 let timeout = null;
                 let url = $(this).data('url')
                 let recipients = $(this).val()
                 let _token = $('input[name="_token"]').val();
-                console.log( $(this).val())
                 clearTimeout(timeout);
                 timeout = setTimeout(() => {
                 searchAjax(url, _token, recipients, 'select', '#customer_ids' );
@@ -141,11 +142,11 @@
                             <label> Khách hàng cụ thể </label>
                             <div class="custom-control custom-switch custom-control-lg mb-2">
                                 <select id="customer_ids" class="form-control" name="customer_ids[]" multiple="multiple">
-                                    @if($customer_selected != null)
-                                        @foreach ($customer_selected as $item)
-                                            <option selected value="{{ $item->id }}">{{ $item->name }}</option>
-                                        @endforeach
-                                    @endif
+
+                                    @foreach ($customer_selected as $item)
+                                        <option selected value="{{ $item->id }}">{{ $item->name }}</option>
+                                    @endforeach
+
 
                                     @foreach ($customers as $customer)
                                         <option value="{{ $customer->id }}" >{{ $customer->name }}</option>

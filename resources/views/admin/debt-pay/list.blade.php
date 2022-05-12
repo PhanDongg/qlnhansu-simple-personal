@@ -1,12 +1,14 @@
 @extends('layouts.backend')
 
 @section('css_before')
+    <link rel="stylesheet" href="//code.jquery.com/ui/1.13.1/themes/base/jquery-ui.css">
+    <link rel="stylesheet" href="/resources/demos/style.css">
 @endsection
 @section('js_after')
 
     <script src="{{'/assets/js/functions/searchAjax.js'}}"></script>
     <script src="{{ '/assets/js/functions/deleteResponse.js' }}"></script>
-
+    <script src="https://code.jquery.com/ui/1.13.1/jquery-ui.js"></script>
     <script type="text/javascript">
         $(document).ready(function() {
 
@@ -115,7 +117,40 @@
                         searchAjax(url, _token, query, 'select', '#customer_ids', file);
                         // this function in /assets/js/functions/searchAjax.js
                     }, 100);
+            })
+            var dateFormat = "yy-mm-dd",
+            from = $("#from")
+                .datepicker({
+                defaultDate: "+1w",
+                changeMonth: true,
+                numberOfMonths: 1,
+                dateFormat: "yy-mm-dd"
                 })
+                .on( "change", function() {
+                to.datepicker( "option", "minDate", getDate( this ) );
+                }),
+            to = $("#to").datepicker({
+                defaultDate: "+1w",
+                changeMonth: true,
+                numberOfMonths: 1,
+                dateFormat: "yy-mm-dd"
+            })
+            .on( "change", function() {
+                from.datepicker( "option", "maxDate", getDate( this ) );
+
+            });
+
+            function getDate( element ) {
+            var date;
+            try {
+                console.log(dataFormat)
+                date = $.datepicker.parseDate( dateFormat, element.value );
+            } catch( error ) {
+                date = null;
+            }
+
+            return date;
+            }
         });
     </script>
 
@@ -172,11 +207,16 @@
                                 </div>
 
                                 <div class="col-xs-4 col-sm-4 col-md-4 col-lg-4 ">
-                                    <div class="form-group">
-                                        <label for="">Ngày thanh toán</label><br>
-                                        <input type="date" value="{{ old('search_pay_date',request()->search_pay_date) }}" class="orderby form-control" name="search_pay_date">
-                                    </div>
+                                      <div class="form-group">
+                                        <label for="from">Ngày thanh toán</label>
+                                        <div class="form-group__custom">
+                                            <input type="text" placeholder="Từ ngày" onfocus="(this.type='date')" id="from" name="from" class="orderby form-control" value="{{ old('from',request()->from) }}">
+                                                <span>~</span>
+                                            <input type="text" placeholder="Đến ngày" onfocus="(this.type='date')" id="to" name="to" class="orderby form-control" value="{{ old('to',request()->to) }}">
+                                        </div>
+                                      </div>
                                 </div>
+
 
                                 <div class="col-xs-4 col-sm-4 col-md-4 col-lg-4 ">
                                     <div class="orderby-wrapper__item">

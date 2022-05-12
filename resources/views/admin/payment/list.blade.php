@@ -114,7 +114,7 @@
                                         <form action="{{ route('payment.destroy', $payment->id) }}" method="post">
                                             @csrf
                                             @method("DELETE")
-                                            <button type="submit" class="dt-button buttons-copy btn btn-html5 btn-sm btn-danger submit_delete" >
+                                            <button type="submit" title="Xóa" class="dt-button buttons-copy btn btn-html5 btn-sm btn-danger submit_delete" >
                                                 <i class="fas fa-trash"></i>
                                             </button>
                                         </form>

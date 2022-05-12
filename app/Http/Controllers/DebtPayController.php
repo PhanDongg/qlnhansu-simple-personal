@@ -46,8 +46,8 @@ class DebtPayController extends Controller
     {
         $search_name = $request->search_name;
         $pay_type = $request->search_pay_type;
-        $pay_date = $request->search_pay_date;
-
+        $pay_from = $request->from;
+        $pay_to = $request->to;
         $search_data = DB::table('customers')
             ->join(
                 'debt_pays',
@@ -61,8 +61,11 @@ class DebtPayController extends Controller
         if ($pay_type != null) {
             $search_data = $search_data->where('pay_type', $pay_type);
         }
-        if ($pay_date != null) {
-            $search_data = $search_data->where('pay_date', $pay_date);
+        if ($pay_from != null) {
+            $search_data = $search_data->where('pay_date', '>=', $pay_from);
+        }
+        if ($pay_to != null) {
+            $search_data = $search_data->where('pay_date', '<=', $pay_to);
         }
         $search_data = $search_data->orderBy('debt_pays.id', 'desc')->paginate(env('LIMIT_RECORD_PAGE', 20));
         $customers = Customer::take(env('LIMIT_RECORD_PAGE', 10))->get();

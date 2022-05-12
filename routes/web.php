@@ -55,7 +55,7 @@ Route::group(['prefix' => 'admin'], function () {
         Route::get('admin-logout',[AuthController::class, 'logout'])->name('logout.admin');
 
         // route resource
-        Route::resource('payment', DebtPaymentLogProductController::class);
+
 
         // route resource
         Route::resource('employee', EmployeeController::class);
@@ -134,6 +134,11 @@ Route::group(['prefix' => 'admin'], function () {
             Route::get('/quick-update/{id}', [DebtPayController::class, 'quickUpdate'])->name('quickUpdate');
             Route::post('/quick-search', [DebtPayController::class, 'searchAjax'])->name('debtPaySearchAjax');
             Route::post('/drop', [DebtPayController::class, 'dropAjax'])->name('debtPayDropAjax');
+        });
+
+        Route::resource('payment', DebtPaymentLogProductController::class);
+        Route::group(['prefix' => 'payment'], function (): void {
+            Route::post('/drop', [DebtPaymentLogProductController::class, 'dropAjax'])->name('debtPaymentDropAjax');
         });
 
         Route::post('send-and-save', [SendMailController::class, 'sendAndSave'])->name('sendAndSave');

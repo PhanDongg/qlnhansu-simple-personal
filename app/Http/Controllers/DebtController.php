@@ -48,8 +48,8 @@ class DebtController extends Controller
     {
         $search_name = $request->search_name;
         $pay_type = $request->pay_type;
-        $start_date = $request->start_date;
-        $end_date = $request->end_date;
+        $start_date = $request->from;
+        $end_date = $request->to;
         $status = $request->status;
         $paid = $request->paid;
 
@@ -65,8 +65,8 @@ class DebtController extends Controller
             ->filterWhere('pay_type', '=', $pay_type)
             ->filterWhere('status', '=', $status)
             ->filterWhere('paid', '=', $paid)
-            ->filterWhere('start_date', '=', $start_date)
-        ->filterWhere('end_date', '=', $end_date)
+            ->filterWhere('start_date', '>=', $start_date)
+            ->filterWhere('start_date', '<=', $end_date)
         ->orderBy('id', 'desc')
         ->paginate(env('LIMIT_RECORD_PAGE',20)); // Xử lý phân trang
         $customers = Customer::take(env('LIMIT_RECORD_PAGE', 10))->get();

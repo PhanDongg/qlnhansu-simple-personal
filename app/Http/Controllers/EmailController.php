@@ -73,11 +73,17 @@ class EmailController extends Controller
         return view('admin.mails.add')->with(['customers' => $customers]);
     }
 
-    public function store(Request $request) {
-        $data = array();
+    public function store(Request $request)
+    {
         $data = $request->all();
         $data['content'] = isset($data['editordata']) ? $data['editordata'] : '';
         unset($data['editordata']);
+        if ($request->customer_ids) {
+            $data['customer_ids'] = json_encode($request->customer_ids);
+        }
+
+
+        // dd($request->customer_ids);
         $mail = Email::create($data);
         if ($mail) {
             return Redirect()->back()->with('success', 'Tạo mới thành công');
@@ -86,22 +92,29 @@ class EmailController extends Controller
         }
     }
 
-    public function show($id) {
-        //
+    public function show($id)
+    {
     }
 
     public function edit($id) {
         $mail = Email::find($id);
-        if ($mail) {
-            if ($mail->customer_ids != "null" && $mail->customer_ids != null) {
 
+        if ($mail) {
+            $customer_ids = $mail->customer_ids;
+            if ($customer_ids !== null) {
                 $customer_selected = Customer::whereIn('id', json_decode($mail->customer_ids, true))->take(10)->get();
-                $customers = [];
+
+                $customers = Customer::whereNotIn('id', json_decode($mail->customer_ids, true))->take(10)->select('name', 'id');
+                if ($mail->recipients != 2) {
+                    $customers = $customers->where('file', $mail->recipients);
+                }
+                $customers = $customers->get();
+
             } else {
                 if ($mail->recipients != 2) {
-                    $customers = Customer::where('file', $mail->recipients)->take(10)->get();
+                    $customers = Customer::where('file', $mail->recipients)->select('name', 'id')->take(10)->get();
                 } else {
-                    $customers = Customer::take(10)->get();
+                    $customers = Customer::take(10)->select('name', 'id')->get();
                 }
                 $customer_selected =  [];
             }
@@ -111,11 +124,16 @@ class EmailController extends Controller
         }
     }
 
+
     public function update(Request $request, $id) {
         $data = array();
         $data = $request->all();
         $data['content'] = isset($data['editordata']) ? $data['editordata'] : '';
-        $data['customer_ids'] = json_encode($request->customer_ids);
+        if ($request->customer_ids) {
+            $data['customer_ids'] = json_encode($request->customer_ids);
+        } else {
+            $data['customer_ids'] = null;
+        }
         unset($data['editordata']);
         $mail = Email::find($id);
         if ($mail) {

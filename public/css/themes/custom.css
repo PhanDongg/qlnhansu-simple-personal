@@ -102,3 +102,16 @@
 .response .response__body__noty span  {
     color: orange;
 }
+.form-group__custom {
+    display: flex;
+    width: 100%;
+    justify-content: space-between;
+    border: 1px solid;
+    border-color: #d5dce1 !important;
+    border-radius: 5px;
+}
+
+.form-group__custom input {
+    border: none;
+    outline: none;
+}

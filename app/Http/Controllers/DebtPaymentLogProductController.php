@@ -9,9 +9,45 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Redirect;
 use Illuminate\Support\Facades\DB;
 
+use function PHPUnit\Framework\throwException;
+
 class DebtPaymentLogProductController extends Controller
 {
+    public function dropAjax(Request $request)
+    {
+        $id = $request->id;
+        $payment = ModelsDebtPaymentLogProduct::find($id);
+        if ($payment) {
 
+            $debt_pay_id = $payment->debt_pay_id;
+            // tìm id bản ghi trả nợ
+
+            $debt_id = $payment->debt_id;
+            //  tìm id bản ghi ghi nợ
+
+            $money = $payment->money;
+
+            $debt_pay = DebtPay::find($debt_pay_id);
+            // tìm bản ghi là trả nợ
+
+            $debt_pay->total_share = $debt_pay->total_share - $money;
+            // cập nhật lại trường total_share ở bảng debt_pay
+
+            $debt = Debt::find($debt_id);
+            $debt->paid = 0;
+            // cập nhật lại trạng thái đã trả trong bảng debt
+
+            if (ModelsDebtPaymentLogProduct::find($id)->delete()) {
+                $debt->save();
+                $debt_pay->save();
+                return 1;
+            } else {
+                return 0;
+            }
+        } else {
+            return 2;
+        }
+    }
     public function index()
     {
         //
@@ -161,8 +197,7 @@ class DebtPaymentLogProductController extends Controller
             $debt->paid = 0;
             // cập nhật lại trạng thái đã trả trong bảng debt
 
-            $drop = ModelsDebtPaymentLogProduct::find($id)->delete();
-            if ($drop) {
+            if (ModelsDebtPaymentLogProduct::find($id)->delete()) {
                 $debt->save();
                 $debt_pay->save();
                 return Redirect(route('debt.index'))->with('success', '');
