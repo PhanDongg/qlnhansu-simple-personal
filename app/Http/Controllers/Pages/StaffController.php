@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\Pages;
 
 use App\Http\Controllers\Controller;
+use App\Http\Requests\PasswordRequest;
 use App\Models\Diary;
 use App\Models\Employee;
 use App\Models\Holiday;
@@ -12,6 +13,8 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Hash;
+use Illuminate\Validation\Rules\Password;
+use Illuminate\Support\Facades\Validator;
 
 class StaffController extends Controller
 {
@@ -192,19 +195,8 @@ class StaffController extends Controller
         return response()->json(['data' => $holiday]);
     }
 
-    public function editPassword(Request $request) {
-        $request->validate(
-            [
-                'password' => 'required',
-                'confirm_password' => 'required|required_with:password|same:password',
-            ],
-            [
+    public function editPassword(PasswordRequest $request) {
 
-                'password.required' => 'Mật khẩu không được để trống',
-                'confirm_password.required' => 'Nhập lại mật khẩu không được để trống',
-                'same' => 'Mật khẩu không trùng khớp',
-            ]
-        );
         $data = Auth::guard('employee')->user();
         $employee = Employee::findOrFail($data->id);
         try {

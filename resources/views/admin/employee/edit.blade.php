@@ -117,7 +117,7 @@
                     </div>
                     <div class="mb-3 col-lg-6">
                         <label for="exampleInputEmail1" class="form-label">Mật khẩu mới</label>
-                        <input type="text" tabindex="4" name="password" tabindex="5" value="{{ old('password') }}"
+                        <input type="password" tabindex="4" name="password" tabindex="5" value="{{ old('password') }}"
                             class="form-control" aria-describedby="emailHelp">
                         <div id="emailHelp" class="form-text">
                             <span style="color: red">
@@ -136,7 +136,7 @@
                     </div>
                     <div class="mb-3 col-lg-6">
                         <label for="exampleInputEmail1" class="form-label">Nhập lại mật khẩu </label>
-                        <input type="text" tabindex="5" name="password_confirmation" tabindex="6"
+                        <input type="password" tabindex="5" name="password_confirmation" tabindex="6"
                             value="{{ old('password_confirmation') }}" class="form-control"
                             aria-describedby="emailHelp">
                         <div id="emailHelp" class="form-text">

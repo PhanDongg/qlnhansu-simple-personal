@@ -15,7 +15,9 @@ class AppServiceProvider extends ServiceProvider
      */
     public function register()
     {
-        //
+        foreach (glob(app_path() . '/core/*.php') as $filename) {
+            require_once($filename);
+        }
     }
 
     /**

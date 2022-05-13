@@ -18,7 +18,6 @@
                     e.preventDefault();
                     alert("Phải nhập đầy đủ ngày bắt đầu và kết thúc trong khoảng!")
                 }
-
             })
 
             // checkbox all checked

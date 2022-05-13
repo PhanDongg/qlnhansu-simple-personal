@@ -1,8 +1,6 @@
 <?php
 
 namespace app\core;
-use App;
-use App\Models\Holiday;
 
 class Person {
 
@@ -13,19 +11,18 @@ class Person {
     {
         //
     }
-
-    /**
-     * check for valid date
-     * @param  $date
+       /**
+     * check for valid password
+     * @param $password
      * @return bool
      */
-
-     public static function is_date($date) {
-         dd("hello");
-        $check = Holiday::where('applicable_date', '=', $date)->get();
-        if(count($check)) {
+    public static function is_characters($password)
+    {
+        $password = mb_strtolower($password);
+        $regex = "/(à|á|ạ|ả|ã|â|ầ|ấ|ậ|ẩ|ẫ|ă|ằ|ắ|ặ|ẳ|ẵ|è|é|ẹ|ẻ|ẽ|ê|ề|ế|ệ|ể|ễ|ì|í|ị|ỉ|ĩ|ò|ó|ọ|ỏ|õ|ô|ồ|ố|ộ|ổ|ỗ|ơ|ờ|ớ|ợ|ở|ỡ|ù|ú|ụ|ủ|ũ|ư|ừ|ứ|ự|ử|ữ|ỳ|ý|ỵ|ỷ|ỹ|đ|\s+)/";
+        if (preg_match($regex, $password)) {
             return true;
         }
         return false;
-     }
+    }
 }

@@ -109,7 +109,7 @@
 
                     <div class="mb-3 col-lg-6">
                         <label for="exampleInputEmail1" class="form-label">Mật khẩu </label>
-                        <input type="text" tabindex="5" name="password" tabindex="8" required
+                        <input type="password" tabindex="5" name="password" tabindex="8" required
                             value="{{ old('password') }}" class="form-control" aria-describedby="emailHelp">
                         <div id="emailHelp" class="form-text">
                             <span style="color: red">

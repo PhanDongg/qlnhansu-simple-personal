@@ -32,7 +32,6 @@
                     <div class="col-lg-12 col-md-12">
                         <div class="">
                             <form action="{{ route('view.salary') }}" class="tree-most" method="get">
-                                @csrf
                                 <div class="orderby-wrapper row">
                                     <div class="col-lg-4">
                                         <label for="">Tháng</label>

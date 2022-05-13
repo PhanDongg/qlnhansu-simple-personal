@@ -65,16 +65,23 @@ class SalaryController extends Controller {
         }
 
         $ids = $request->options;
-
+        $count = 0;
         $salary = Salary::find($ids);
         try {
             foreach ($salary as $sa) {
                 if ($sa->status == 0) {
                     $sa->status = 1;
+                    $count += 1;
                     $sa->save();
                 }
             }
-            return response()->json("Duyệt thành công lương của một nhóm nhân viên được chọn");
+            if($count != 0) {
+                return response()->json("Duyệt thành công lương của một nhóm nhân viên được chọn");
+            }
+            else {
+                return response()->json("Duyệt thành công");
+            }
+
         } catch (\Exception $e) {
             //throw $e;
             return response()->json($e);

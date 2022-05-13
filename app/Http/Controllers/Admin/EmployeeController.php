@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers\Admin;
 
+use app\core\Person;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\EmployeeRequest;
 use App\Models\Employee;
@@ -9,6 +10,8 @@ use Illuminate\Validation\Rule;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Hash;
+use Illuminate\Validation\Rules\Password;
+
 //use Illuminate\Support\Facades\DB;
 
 class EmployeeController extends Controller {
@@ -125,22 +128,39 @@ class EmployeeController extends Controller {
         }
 
         $request->validate(
-                [
-            'name' => 'not_regex:/[!@#$%^&*_+,.\/<>?)]/u',
-            'phone' => 'regex:/^([0-9\s\-\+\(\)]*)$/|min:10',
-            'account_number' => 'regex:/^([0-9\s\-\+\(\)]*)$/',
-            'password_confirmation' => 'required_with:password|same:password',
-            'username' => [Rule::unique('employees')->ignore($id)],
-            'email' => [Rule::unique('employees')->ignore($id)],
-                ], [
-            "name.not_regex" => 'Lỗi kí tự',
-            'phone.regex' => 'Chỉ được nhập chữ số',
-            'phone.min' => 'Nhập tối thiểu 10 số',
-            'account_number.regex' => 'Chỉ được nhập chữ số',
-            'same' => 'Mật khẩu không trùng khớp',
-            'username.unique' => 'Tài khoản đã tồn tại',
-            'email.unique' => 'Email đã tồn tại'
-                ]
+            [
+                'name' => 'not_regex:/[!@#$%^&*_+,.\/<>?)]/u',
+                'phone' => 'regex:/^([0-9\s\-\+\(\)]*)$/|min:10',
+                'account_number' => 'regex:/^([0-9\s\-\+\(\)]*)$/',
+                'password' => [ 'nullable','not_regex:/[!@#$%^&*_+,.\/<>?)]/u',
+                        Password::min(8)->letters()->numbers()->mixedCase(),
+                        function($attribute, $value, $fail) {
+                            if(Person::is_characters($value)) {
+                                return $fail(__(" Mật khẩu không chứa các ký tự có dấu và khoảng trắng!"));
+                            }
+                        }
+                    ],
+                'password_confirmation' => 'same:password',
+                'username' => [Rule::unique('employees')->ignore($id),'not_regex:/[!@#$%^&*_+,.\/<>?)]/u',
+                        function($attribute, $value, $fail) {
+                            if(Person::is_characters($value)) {
+                                return $fail(__(" Tài khoản không chứa các ký tự có dấu và khoảng trắng!"));
+                            }
+                        }
+                    ],
+                'email' => [Rule::unique('employees')->ignore($id)],
+            ],
+            [
+                "name.not_regex" => 'Lỗi kí tự',
+                'phone.regex' => 'Chỉ được nhập chữ số',
+                'phone.min' => 'Nhập tối thiểu 10 số',
+                'account_number.regex' => 'Chỉ được nhập chữ số',
+                'same' => 'Mật khẩu không trùng khớp',
+                'username.unique' => 'Tài khoản đã tồn tại',
+                'username.not_regex' => 'Tài khoản không chứa kí tự đặc biệt',
+                'password.not_regex' => ' Mật khẩu không chứa kí tự đặc biệt',
+                'email.unique' => 'Email đã tồn tại'
+            ]
         );
         $employee = Employee::findOrFail($id);
         try {
