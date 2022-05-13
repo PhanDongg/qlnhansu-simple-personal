@@ -341,9 +341,9 @@
                                     <div class="form-group">
                                         <label for="from">Ngày mua</label>
                                         <div class="form-group__custom">
-                                            <input type="text" placeholder="Từ ngày" onfocus="(this.type='date')" id="from" name="from" class="orderby form-control" value="{{ old('from',request()->from) }}">
+                                            <input type="text" placeholder="Từ ngày" onfocus="(this.type='date')" id="from" name="from" class="orderby form-control" value="{{ old('from', request()->from) ? date('d/m/Y', old('from', strtotime(request()->from))) : '' }}">
                                                 <span>~</span>
-                                            <input type="text" placeholder="Đến ngày" onfocus="(this.type='date')" id="to" name="to" class="orderby form-control" value="{{ old('to',request()->to) }}">
+                                            <input type="text" placeholder="Đến ngày" onfocus="(this.type='date')" id="to" name="to" class="orderby form-control" value="{{ old('to',strtotime(request()->to)) ? date('d/m/Y', old('to',strtotime(request()->to))) : '' }}">
                                         </div>
                                       </div>
                                 </div>

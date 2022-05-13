@@ -106,12 +106,14 @@
     display: flex;
     width: 100%;
     justify-content: space-between;
+    align-items: center;
     border: 1px solid;
     border-color: #d5dce1 !important;
     border-radius: 5px;
 }
 
 .form-group__custom input {
+    text-align: center;
     border: none;
     outline: none;
 }
