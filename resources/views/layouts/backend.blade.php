@@ -252,7 +252,7 @@
                                 <ul class="nav-main-submenu">
                                     <li class="nav-main-item">
                                         <a class="nav-main-link {{ $req == 'holiday.index' ? 'active' : ''}}" href="{{route('holiday.index')}}">
-                                            <span class="nav-main-link-name">Quản lý</span>
+                                            <span class="nav-main-link-name">Danh sách ngày nghỉ</span>
                                         </a>
                                     </li>
                                     <li class="nav-main-item">

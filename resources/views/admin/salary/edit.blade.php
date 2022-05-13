@@ -229,9 +229,9 @@
                     <div class="mb-3 col-lg-6">
                         <label for="exampleInputEmail1" class="form-label">Trạng thái</label>
                         <div class="custom-control custom-switch custom-control-lg mb-2">
-                            <input type="checkbox" value="1" class="custom-control-input" id="example-sw-custom-lg1"
+                            <input type="checkbox" value="1" class="custom-control-input" id="edit-status"
                                 name="status" {{ old('status', $salary->status) == 1 ? 'checked' : '' }}>
-                            <label class="custom-control-label" for="example-sw-custom-lg1"></label>
+                            <label class="custom-control-label" for="edit-status"></label>
                         </div>
                     </div>
                     <div class="mb-3 col-lg-6">

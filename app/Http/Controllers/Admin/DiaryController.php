@@ -7,6 +7,7 @@ use App\Models\Diary;
 use App\Models\Employee;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\DB;
 use Validator;
 
 class DiaryController extends Controller
@@ -24,16 +25,22 @@ class DiaryController extends Controller
         }
 
         $employee = Employee::select(['id','name'])->get();
+        DB::enableQueryLog();
+        $builder = Diary::select();
 
-        $builder = Diary::filterWhere('applicable_date', '>=', $request->applicable_date)
-        ->filterWhere('end_date', '<=', $request->end_date);
-
+        if($request->start_date and $request->end_date) {
+            $start_date = date( "Y-m-d", strtotime($request->start_date));
+            $end_date = date( "Y-m-d", strtotime($request->end_date));
+            $builder->where([ [ 'applicable_date', '>=', $start_date ], ['applicable_date', '<=', $end_date] ] );
+        }
         if($request->name) {
             $builder->whereHas('employee', function($q) use($request) {
                 $q->where('name', 'like', '%'.$request->name.'%');
             });
         }
+
         $diary = $builder->orderBy('end_date', 'desc')->paginate(env('LIMIT_RECORD_PAGE',20));
+        // dd(DB::getQueryLog());
         return view('admin.diary.list', compact('diary','employee'));
     }
 

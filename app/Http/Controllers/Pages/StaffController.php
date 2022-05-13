@@ -10,6 +10,8 @@ use App\Models\Salary;
 use Carbon\Carbon;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Hash;
 
 class StaffController extends Controller
 {
@@ -188,5 +190,35 @@ class StaffController extends Controller
     public function showHoliday($id) {
         $holiday = Holiday::findOrFail($id);
         return response()->json(['data' => $holiday]);
+    }
+
+    public function editPassword(Request $request) {
+        $request->validate(
+            [
+                'password' => 'required',
+                'confirm_password' => 'required|required_with:password|same:password',
+            ],
+            [
+
+                'password.required' => 'Mật khẩu không được để trống',
+                'confirm_password.required' => 'Nhập lại mật khẩu không được để trống',
+                'same' => 'Mật khẩu không trùng khớp',
+            ]
+        );
+        $data = Auth::guard('employee')->user();
+        $employee = Employee::findOrFail($data->id);
+        try {
+            DB::beginTransaction();
+            if ($request->input('password') != null) {
+                $employee->password = Hash::make($request->input('password'));
+            }
+            $employee->save();
+            DB::commit();
+            return response()->json( ['success' =>'Cập nhật mật khẩu thành công']);
+        }catch (\Exception $e){
+            DB::rollBack();
+            throw $e;
+        }
+
     }
 }
