@@ -348,6 +348,6 @@
     border: none !important;
     text-align: center;
     width: 40%;
-    display: block;
+    display: block !important;
 }
  /*# sourceMappingURL=styles.css.map */
