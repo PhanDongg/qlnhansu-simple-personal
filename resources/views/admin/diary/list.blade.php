@@ -14,14 +14,11 @@
             $('form').submit(function(e) {
                 var start = $('#from').val();
                 var end = $('#to').val();
-                if(start == "" && end != "dd/mm/yy" || start != "dd/mm/yy" && end == "" ) {
+                if(start == "" && end != "" || start != "" && end == "" ) {
                     e.preventDefault();
                     alert("Phải nhập đầy đủ ngày bắt đầu và kết thúc trong khoảng!")
                 }
-                if(start == "dd/mm/yy" ) {
-                    $('#from').val("");
-                    $('#to').val("");
-                }
+
             })
 
             // checkbox all checked
@@ -175,9 +172,9 @@
                                     <div class="col-lg-4">
                                         <label for="">Khoảng ngày áp dụng</label>
                                         <div class="form-datepicker">
-                                            <input type="text" id="from" title="Khoảng ngày đầu" value="<?php if(request()->start_date) echo request()->start_date ; else echo 'dd/mm/yy'?>" name="start_date">
+                                            <input type="text" id="from" title="Khoảng ngày đầu" value="<?php echo request()->start_date?>" placeholder="dd/mm/yy" name="start_date">
                                             ~
-                                            <input type="text"  id="to" title="Khoảng ngày cuối" value="<?php if(request()->end_date) echo request()->end_date ; else echo 'dd/mm/yy' ?>" name="end_date">
+                                            <input type="text"  id="to" title="Khoảng ngày cuối" value="<?php echo request()->end_date  ?>" placeholder="dd/mm/yy" name="end_date">
                                         </div>
                                     </div>
                                     <div class="col-lg-4 form-search-btn">
