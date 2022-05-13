@@ -79,7 +79,7 @@ class SalaryController extends Controller {
                 return response()->json("Duyệt thành công lương của một nhóm nhân viên được chọn");
             }
             else {
-                return response()->json("Duyệt thành công");
+                return response()->json("Lương đã được duyệt");
             }
 
         } catch (\Exception $e) {
