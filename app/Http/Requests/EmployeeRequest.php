@@ -60,6 +60,7 @@ class EmployeeRequest extends FormRequest
             //
             'name.not_regex' => 'Lỗi kí tự',
             'password.not_regex' => ' Mật khẩu không chứa kí tự đặc biệt',
+            'password.min' => ' Mật khẩu phải có ít nhất 8 ký tự.',
             'username.not_regex' => ' Tài khoản không chứa kí tự đặc biệt',
             'phone.regex' => 'Chỉ được nhập chữ số',
             'phone.min' => 'Nhập tối thiểu 10 số',

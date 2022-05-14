@@ -116,9 +116,17 @@
                         <div id="emailHelp" class="form-text"></div>
                     </div>
                     <div class="mb-3 col-lg-6">
-                        <label for="exampleInputEmail1" class="form-label">Mật khẩu mới</label>
-                        <input type="password" tabindex="4" name="password" tabindex="5" value="{{ old('password') }}"
-                            class="form-control" aria-describedby="emailHelp">
+                        <div class="p-re">
+                            <label for="exampleInputEmail1" class="form-label">Mật khẩu mới</label>
+                            <input type="password" tabindex="4" name="password" tabindex="5"
+                                value="{{ old('password') }}" class="form-control input-password" aria-describedby="emailHelp">
+                            <div class="text-note">
+                                <ul>
+                                    <li><span style="color: red">(*) </span> Mật khẩu chứa ít nhất 8 kí tự, 1 chữ hoa, 1 chữ thường và 1 chữ số. Không chứa kí đặc
+                                        biệt. </li>
+                                </ul>
+                            </div>
+                        </div>
                         <div id="emailHelp" class="form-text">
                             <span style="color: red">
                                 @error('password')

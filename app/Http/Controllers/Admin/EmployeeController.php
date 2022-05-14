@@ -159,6 +159,7 @@ class EmployeeController extends Controller {
                 'username.unique' => 'Tài khoản đã tồn tại',
                 'username.not_regex' => 'Tài khoản không chứa kí tự đặc biệt',
                 'password.not_regex' => ' Mật khẩu không chứa kí tự đặc biệt',
+                'password.min' => ' Mật khẩu phải có ít nhất 8 ký tự.',
                 'email.unique' => 'Email đã tồn tại'
             ]
         );

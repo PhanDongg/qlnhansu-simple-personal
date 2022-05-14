@@ -350,4 +350,36 @@
     width: 40%;
     display: block !important;
 }
+
+.input-password:focus ~ .text-note {
+    display: block;
+}
+
+.text-note {
+    position: absolute;
+    bottom: -100%;
+    left: 0%;
+    right: 0%;
+    background-color: #fff;
+    z-index: 1;
+    border: 1px solid #ededed;
+    border-bottom-left-radius:3px ;
+    border-bottom-right-radius: 3px;
+    box-shadow:0 1px 4px rgb(10 10 10 / 15%) ;
+    display: none;
+}
+.text-note ul{
+    padding-left: 0px;
+    list-style: none;
+    margin: 0;
+    padding: 10px;
+}
+
+.text-note ul li {
+   font-size: 14px;
+}
+
+.p-re {
+    position: relative;
+}
  /*# sourceMappingURL=styles.css.map */

@@ -1,5 +1,4 @@
 @extends('layouts.backend')
-
 @section('content')
     @include('sweetalert::alert')
     <!-- Hero -->
@@ -73,13 +72,13 @@
                         <label for="exampleInputEmail1" class="form-label">Email </label>
                         <input type="email" tabindex="3" class="form-control" name="email" required
                             value="{{ old('email') }}" aria-describedby="emailHelp">
-                            <div id="emailHelp" class="form-text">
-                                <span style="color: red">
-                                    @error('email')
-                                        {{ $message }}
-                                    @enderror
-                                </span>
-                            </div>
+                        <div id="emailHelp" class="form-text">
+                            <span style="color: red">
+                                @error('email')
+                                    {{ $message }}
+                                @enderror
+                            </span>
+                        </div>
                     </div>
                     <div class="mb-3 col-lg-6">
                         <label for="exampleInputEmail1" class="form-label">Chi nhánh</label>
@@ -108,9 +107,19 @@
 
 
                     <div class="mb-3 col-lg-6">
-                        <label for="exampleInputEmail1" class="form-label">Mật khẩu </label>
-                        <input type="password" tabindex="5" name="password" tabindex="8" required
-                            value="{{ old('password') }}" class="form-control" aria-describedby="emailHelp">
+                        <div class="p-re">
+                            <label for="exampleInputEmail1" class="form-label">Mật khẩu </label>
+                            <input type="password" tabindex="5" name="password" tabindex="8" required
+                                value="{{ old('password') }}" id="exampleInputEmail1" class="form-control input-password"
+                                aria-describedby="emailHelp">
+                            <div class="text-note">
+                                <ul>
+                                    <li><span style="color: red">(*) </span> Mật khẩu chứa ít nhất 8 kí tự, 1 chữ hoa, 1 chữ
+                                        thường và 1 chữ số. Không chứa kí tự đặc
+                                        biệt. </li>
+                                </ul>
+                            </div>
+                        </div>
                         <div id="emailHelp" class="form-text">
                             <span style="color: red">
                                 @error('password')
@@ -146,10 +155,10 @@
                         <select name="type_of_employee" tabindex="7" class="form-control" required id="">
                             <option value="">--Loại nhân viên--</option>
                             @foreach ($arrayTypeEmployee as $key => $item)
-                            <option value="{{ $key }}"
-                                @if ($key == old('type_of_employee',request()->type_of_employee)) selected="selected" @endif;>{{ $item }}
-                            </option>
-                        @endforeach;
+                                <option value="{{ $key }}"
+                                    @if ($key == old('type_of_employee', request()->type_of_employee)) selected="selected" @endif;>{{ $item }}
+                                </option>
+                            @endforeach;
                         </select>
                         <div id="emailHelp" class="form-text"></div>
                     </div>
@@ -160,7 +169,7 @@
                             <option value="">--Chọn trạng thái--</option>
                             @foreach ($arrayStatus as $key => $item)
                                 <option value="{{ $key }}"
-                                    @if ($key == old('status',request()->status)) selected="selected" @endif;>{{ $item }}
+                                    @if ($key == old('status', request()->status)) selected="selected" @endif;>{{ $item }}
                                 </option>
                             @endforeach;
                         </select>
@@ -183,10 +192,10 @@
                         <?php $arraySex = ['Nam' => 'Nam', 'Nu' => 'Nữ']; ?>
                         <select name="sex" tabindex="7" class="form-control" required id="sex">
                             @foreach ($arraySex as $key => $item)
-                            <option value="{{ $key }}"
-                                @if ($key == old('sex',request()->sex)) selected="selected" @endif;>{{ $item }}
-                            </option>
-                        @endforeach;
+                                <option value="{{ $key }}"
+                                    @if ($key == old('sex', request()->sex)) selected="selected" @endif;>{{ $item }}
+                                </option>
+                            @endforeach;
                         </select>
                     </div>
                     <div class="col-lg-12">

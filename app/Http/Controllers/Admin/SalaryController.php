@@ -88,6 +88,7 @@ class SalaryController extends Controller {
         }
     }
 
+
     //Lấy ra danh sách nhân viên chưa tính lương trong khoảng thời gian
     public function getEmployee(Request $request) {
         $user = Auth::user();
