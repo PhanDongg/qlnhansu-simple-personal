@@ -63,7 +63,7 @@ class SalaryController extends Controller {
         if (!$user->isAdmin() && !$user->isAccountant()) {
             return view('errors.403');
         }
-
+        $approval_date = Carbon::now();
         $ids = $request->options;
         $count = 0;
         $salary = Salary::find($ids);
@@ -71,6 +71,7 @@ class SalaryController extends Controller {
             foreach ($salary as $sa) {
                 if ($sa->status == 0) {
                     $sa->status = 1;
+                    $sa->approval_date = $approval_date;
                     $count += 1;
                     $sa->save();
                 }
