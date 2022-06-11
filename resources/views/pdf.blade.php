@@ -171,7 +171,7 @@
                         </td>
                         <td>
                             <p>
-                                {{ $salary->employee->type_of_employee }}
+                                {{ $salary->employee->position }}
                             </p>
                         </td>
                         <td></td>
