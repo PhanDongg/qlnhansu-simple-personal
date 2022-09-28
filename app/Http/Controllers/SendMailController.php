@@ -39,11 +39,12 @@ class SendMailController extends Controller {
                 foreach ($customers as $customer) {
                     $data['mails'] = $customer->email;
                     $data['name'] = $customer->name;
-                    Mail::send('admin.mails.send', $data, function ($message) use ($customer, $request) {
-                        $message->from(env('ADMIN_SENDER_EMAIL', 'test.fgc@gmail.com'), env('ADMIN_SENDER_NAME', 'Admin'))
-                                ->to($customer->email)
-                            ->subject($request->title);
-                    });
+//                    Mail::send('admin.mails.send', $data, function ($message) use ($customer, $request) {
+//                        $message->from(env('ADMIN_SENDER_EMAIL', 'test.fgc@gmail.com'), env('ADMIN_SENDER_NAME', 'Admin'))
+//                                ->to($customer->email)
+//                            ->subject($request->title);
+//                    });
+                    $this->dispatch(new SendEmail($data,$customer,$request->title));
                 }
             }
             return Redirect()->back()->with('success', 'Email sent successfully');
@@ -78,7 +79,7 @@ class SendMailController extends Controller {
 //                            ->to($customer->email)
 //                            ->subject('Fgct Mail');
 //                });
-                $this->dispatch(new SendEmail($data,$customer));
+                $this->dispatch(new SendEmail($data,$customer,'Fgct Mail'));
             }
             return Redirect()->back()->with('sent', 'Gửi mail thành công');
         } catch (\Exception $e) {

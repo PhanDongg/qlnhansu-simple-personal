@@ -14,18 +14,21 @@ use Illuminate\Support\Facades\Mail;
 class SendEmail implements ShouldQueue
 {
     use Dispatchable, InteractsWithQueue, Queueable, SerializesModels;
+
     protected $data;
     protected $users;
+    protected $subject;
 
     /**
      * Create a new job instance.
      *
      * @return void
      */
-    public function __construct($data,$users)
+    public function __construct($data, $users,$subject)
     {
         $this->data = $data;
         $this->users = $users;
+        $this->subject = $subject;
     }
 
     /**
@@ -35,12 +38,12 @@ class SendEmail implements ShouldQueue
      */
     public function handle()
     {
-                $customer = $this->users;
-                Mail::send('admin.mails.send', $this->data, function ($message) use ($customer) {
-                    $message->from(env('ADMIN_SENDER_EMAIL', 'test.fgc@gmail.com'), env('ADMIN_SENDER_NAME', 'Admin'))
-                            ->to($customer->email)
-                            ->subject('Fgct Mail');
-                });
+        $customer = $this->users;
+        Mail::send('admin.mails.send', $this->data, function ($message) use ($customer) {
+            $message->from(env('ADMIN_SENDER_EMAIL', 'test.fgc@gmail.com'), env('ADMIN_SENDER_NAME', 'Admin'))
+                ->to($customer->email)
+                ->subject($this->subject);
+        });
 //        foreach ($this->users as $user) {
 //            Mail::to($user->email)->send(new MailNotify($this->data));
 //        }
