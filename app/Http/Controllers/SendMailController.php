@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Jobs\SendEmail;
 use App\Mail\SendMail;
 use App\Models\Customer;
 use App\Models\Debt;
@@ -20,7 +21,6 @@ class SendMailController extends Controller {
     public function sendAndSave(Request $request)
     {
 
-        // dd($request->all());
 
         if (count($request->customer_ids ?: [])) {
             $customers = Customer::whereIn('id', $request->customer_ids)->select('id', 'email')->get();
@@ -54,7 +54,8 @@ class SendMailController extends Controller {
     }
 
     public function sendOldMail($id) {
-        // dd(1);
+//         dd(1);
+
         $email = Email::find($id);
         if ($email->customer_ids != null && $email->customer_ids != "null") {
             $customer_ids = json_decode($email->customer_ids, true);
@@ -72,11 +73,12 @@ class SendMailController extends Controller {
             foreach ($customers as $customer) {
                 $data['mails'] = $customer->email;
                 $data['name'] = $customer->name;
-                Mail::send('admin.mails.send', $data, function ($message) use ($customer) {
-                    $message->from(env('ADMIN_SENDER_EMAIL', 'test.fgc@gmail.com'), env('ADMIN_SENDER_NAME', 'Admin'))
-                            ->to($customer->email)
-                            ->subject('Fgct Mail');
-                });
+//                Mail::send('admin.mails.send', $data, function ($message) use ($customer) {
+//                    $message->from(env('ADMIN_SENDER_EMAIL', 'test.fgc@gmail.com'), env('ADMIN_SENDER_NAME', 'Admin'))
+//                            ->to($customer->email)
+//                            ->subject('Fgct Mail');
+//                });
+                $this->dispatch(new SendEmail($data,$customer));
             }
             return Redirect()->back()->with('sent', 'Gửi mail thành công');
         } catch (\Exception $e) {
