@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\Admin\DiaryWorkAtHomeController;
 use App\Http\Controllers\CustomerController;
 use App\Http\Controllers\DebtController;
 use App\Http\Controllers\SendMailController;
@@ -71,6 +72,10 @@ Route::group(['prefix' => 'admin'], function () {
         Route::get('diary-create-employee', [DiaryController::class, 'getEmployee'])->name('diary.employee');
         Route::get('diary-edit-employee', [DiaryController::class, 'getEditEmployee'])->name('diary.edit.employee');
         Route::get('delete-all-diary', [DiaryController::class, 'deleteAll'])->name('delete.diary');
+
+        Route::resource('diary-work-at-home', DiaryWorkAtHomeController::class);
+        Route::get('work-at-home-get-employee', [DiaryWorkAtHomeController::class, 'getEmployee'])->name('diary-work-at-home.employee');
+        Route::get('delete-all-work-at-home', [DiaryWorkAtHomeController::class, 'deleteAll'])->name('delete.diary-work-at-home');
 
         Route::resource('salary', SalaryController::class);
         Route::get('salary-employee', [SalaryController::class, 'getEmployee'])->name('getEmployee');

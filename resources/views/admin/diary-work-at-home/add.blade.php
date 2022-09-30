@@ -1,0 +1,162 @@
+@extends('layouts.backend')
+
+@section('css_before')
+@endsection
+
+@section('js_after')
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/cleave.js/1.4.0/cleave.min.js"></script>
+    <script type="text/javascript">
+        window.onload = function() {
+            $.ajaxSetup({
+                headers: {
+                    'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
+                }
+            });
+        }
+    </script>
+    <script type="text/javascript">
+        $(document).ready(function() {
+
+            $('#start_date').change(function() {
+                console.log('hello');
+                loadEmployees();
+            })
+            $('#end_date').change(function() {
+                console.log('hello');
+                loadEmployees();
+            });
+
+            function loadEmployees() {
+                var start_date = $('#start_date').val();
+                var end_date = $('#end_date').val();
+                $.ajax({
+                    type: "GET",
+                    url: "{{ route('diary-work-at-home.employee') }}",
+                    data: {
+                        start_date: start_date,
+                        end_date: end_date,
+                    },
+                }).done(function(data) {
+                    var html_option = '';
+                    if (!data) {
+                        html_option = '<option value="">--Chọn nhân viên--</option>';
+                    } else {
+                        html_option = '<option value="0">Toàn công ty</option>';
+                        data.forEach(function(item, index) {
+                            html_option += '<option value="' + item.id + '">' + item.name +
+                                '</option>';
+                        });
+                        $('#employee').html(html_option);
+                    }
+                })
+            };
+        });
+    </script>
+@endsection
+
+@section('content')
+    @include('sweetalert::alert')
+    <!-- Hero -->
+    <div class="bg-body-light">
+        <div class="content content-full">
+            <div class="d-flex flex-column flex-sm-row justify-content-sm-between align-items-sm-center">
+                <h1 class="flex-sm-fill h3 my-2">
+                    Thêm nhật ký làm việc ở nhà
+                </h1>
+            </div>
+            <a href="{{ url('admin/diary-work-at-home') }}" style="text-decoration: revert">
+                <i class="fas fa-caret-left"></i> Trở về
+            </a>
+        </div>
+    </div>
+    <!-- END Hero -->
+
+    <!-- Page Content -->
+    <div class="content">
+        <!-- Info -->
+
+        <!-- END Info -->
+
+        <!-- Dynamic Table Full -->
+        <div class="container">
+            <form style="width: 100%" action="{{ route('diary-work-at-home.store') }}" method="post">
+                @csrf
+                <div class="row">
+                    <div class="mb-3 col-lg-6">
+                        <label for="exampleInputEmail1" class="form-label">Ngày áp dụng</label>
+                        <input type="date" class="form-control" id="start_date" tabindex="1" name="start_date"
+                            value="{{ old('start_date') }}" aria-describedby="emailHelp">
+                        <div id="emailHelp" class="form-text">
+                            <div id="emailHelp" class="form-text">
+                                @if (is_object($errors) && $errors->has('start_date'))
+                                    <span style="color: red">
+                                        <strong>{{ $errors->first('start_date') }}</strong>
+                                    </span>
+                                @endif
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="mb-3 col-lg-6">
+                        <label for="exampleInputEmail1" class="form-label">Ngày kết thúc</label>
+                        <input type="date" class="form-control" id="end_date" tabindex="2" name="end_date" required
+                            value="{{ old('end_date ') }}" aria-describedby="emailHelp">
+                        <div id="emailHelp" class="form-text">
+                            <div id="emailHelp" class="form-text">
+                                @if (is_object($errors) && $errors->has('end_date'))
+                                    <span style="color: red">
+                                        <strong>{{ $errors->first('end_date') }}</strong>
+                                    </span>
+                                @endif
+                            </div>
+                        </div>
+                    </div>
+                    <div class="mb-3 col-lg-6">
+                        <label for="exampleInputEmail1" class="form-label">Lý do</label>
+                        <input type="text" tabindex="1" class="form-control" name="reason" required
+                               value="{{ old('reason') }}" aria-describedby="emailHelp">
+                        <div id="emailHelp" class="form-text">
+                            <span style="color: red">
+                                @error('reason')
+                                {{ $message }}
+                                @enderror
+                            </span>
+                        </div>
+                    </div>
+                    <div class="mb-3 col-lg-6">
+                        <label for="exampleInputEmail1" class="form-label">Hiệu quả</label>
+                        <input type="text" tabindex="1" class="form-control" name="performance" required
+                               value="{{ old('performance') }}" aria-describedby="emailHelp">
+                        <div id="emailHelp" class="form-text">
+                            <span style="color: red">
+                                @error('performance')
+                                {{ $message }}
+                                @enderror
+                            </span>
+                        </div>
+                    </div>
+                    <div class="mb-3 col-lg-6">
+                        <label for="exampleInputEmail1" class="form-label">Đối tượng</label>
+                        <select name="employee_id" class="form-control" tabindex="3" required
+                            value="{{ old('employee_id') }}" id="employee">
+                            <option value="">--Đối tượng--</option>
+                            <option value="0">Toàn công ty</option>
+
+                        </select>
+                        <div id="emailHelp" class="form-text"></div>
+                    </div>
+                    <div class="col-lg-12">
+                        <button type="submit" tabindex="10" class="btn btn-primary ">Submit</button>
+                    </div>
+                </div>
+            </form>
+
+        </div>
+        <!-- END Dynamic Table Full -->
+
+        <!-- Dynamic Table with Export Buttons -->
+
+        <!-- END Dynamic Table with Export Buttons -->
+    </div>
+    <!-- END Page Content -->
+@endsection
