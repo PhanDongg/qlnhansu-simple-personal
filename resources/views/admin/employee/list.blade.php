@@ -69,6 +69,13 @@
 
         })
 
+        $('#export').click(function (e){
+            console.log('test');
+            e.preventDefault();
+            let _url = "{{ url('/admin/export-employee') }}";
+            window.open(_url,'_blank');
+        })
+
         // confirm delete
         $('.submit_delete').click(function(event) {
 
@@ -124,6 +131,12 @@
                                     <div class="col-lg-4">
                                         <label for="">Trạng thái:</label>
                                         <?php echo Helper::renderStatusEmployee('status', app('request')->status, '', 'orderby form-search-select', 0); ?>
+                                    </div>
+                                    <div class="col-lg-4">
+                                        <a class="btn-primary btn-search ml-2" id="export"><i
+                                                class="fas fa-search"></i>
+                                            Xuất excel
+                                        </a>
                                     </div>
 
                                     <div class="col-lg-4 form-search-btn">

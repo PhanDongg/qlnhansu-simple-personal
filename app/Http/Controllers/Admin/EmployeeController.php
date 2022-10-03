@@ -3,6 +3,8 @@
 namespace App\Http\Controllers\Admin;
 
 use app\core\Person;
+use App\Exports\ExportEmployee;
+use app\Helper\Export\DeslFobPriceExport;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\EmployeeRequest;
 use App\Models\Employee;
@@ -11,6 +13,7 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Validation\Rules\Password;
+use Maatwebsite\Excel\Facades\Excel;
 
 //use Illuminate\Support\Facades\DB;
 
@@ -251,6 +254,16 @@ class EmployeeController extends Controller {
         } catch (\Exception $e) {
             throw $e;
         }
+    }
+
+    public function export(){
+        try {
+            return Excel::download(new ExportEmployee(), 'employee.xlsx');
+            \Session::flash('success', 'Download successfully.');
+        } catch (\Exception $exception) {
+            \Session::flash('error', $exception->getMessage());
+        }
+        return back();
     }
 
 }

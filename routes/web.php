@@ -61,6 +61,7 @@ Route::group(['prefix' => 'admin'], function () {
         // route resource
         Route::resource('employee', EmployeeController::class);
         Route::get('delete-all-employee', [EmployeeController::class, 'deleteAll'])->name('delete.employee');
+        Route::get('/export-employee', [EmployeeController::class, 'export'])->name('employee.export');
 
         Route::resource('holiday', HolidayController::class);
         Route::get('delete-all-holiday', [HolidayController::class, 'deleteAll'])->name('delete.holiday');
