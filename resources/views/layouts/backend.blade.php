@@ -306,6 +306,28 @@
                             @endif
 
                             @if($user->isAdmin() || $user->isAccountant())
+                                <li class="nav-main-item {{ ($req == 'advance-salary.index') || ($req =='advance-salary.create') ? ' open' : '' }}">
+                                    <a class="nav-main-link nav-main-link-submenu" data-toggle="submenu" aria-haspopup="true" aria-expanded="true" href="#">
+                                        <i class="nav-main-link-icon si si-bulb"></i>
+                                        <span class="nav-main-link-name">Nhật ký ứng lương</span>
+                                    </a>
+                                    <ul class="nav-main-submenu">
+                                        <li class="nav-main-item">
+                                            <a class="nav-main-link {{ $req == 'advance-salary.index' ? 'active' : ''}}" href="{{route('advance-salary.index')}}">
+                                            <span class="nav-main-link-name">
+                                                Danh sách </span>
+                                            </a>
+                                        </li>
+                                        <li class="nav-main-item">
+                                            <a class="nav-main-link {{ $req == 'advance-salary.create' ? 'active' : ''}}" href="{{route('advance-salary.create')}}">
+                                                <span class="nav-main-link-name">Thêm mới</span>
+                                            </a>
+                                        </li>
+                                    </ul>
+                                </li>
+                            @endif
+
+                            @if($user->isAdmin() || $user->isAccountant())
                                 <li class="nav-main-item {{ ($req == 'diary-work-at-home.index') || ($req =='diary-work-at-home.create') ? ' open' : '' }}">
                                     <a class="nav-main-link nav-main-link-submenu" data-toggle="submenu" aria-haspopup="true" aria-expanded="true" href="#">
                                         <i class="nav-main-link-icon si si-bulb"></i>
