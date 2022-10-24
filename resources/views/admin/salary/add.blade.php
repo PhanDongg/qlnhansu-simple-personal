@@ -38,15 +38,35 @@
                 loadEmployees();
                 changeTitleMonthYear();
                 loadNumber();
+                loadTotalAdvance();
             })
             $('#year').change(function() {
                 loadEmployees();
                 changeTitleMonthYear();
                 loadNumber();
+                loadTotalAdvance();
             });
             $('#employee_id').change(function() {
                 loadNumber();
+                loadTotalAdvance();
             });
+
+            function loadTotalAdvance(){
+                var month = $('#month').val();
+                var year = $('#year').val();
+                var employee_id = $('#employee_id').val();
+                $.ajax({
+                    type: "GET",
+                    url: "{{ route('getTotalAdvance') }}",
+                    data: {
+                        month: month,
+                        year: year,
+                        employee_id:employee_id
+                    },
+                }).done(function(data) {
+                    $('#improvised').val(data);
+                })
+            }
 
             function changeTitleMonthYear() {
                 var year = $('#year').val();

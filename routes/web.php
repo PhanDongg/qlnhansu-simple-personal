@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\Admin\AdvanceSalaryController;
 use App\Http\Controllers\Admin\DiaryWorkAtHomeController;
 use App\Http\Controllers\CustomerController;
 use App\Http\Controllers\DebtController;
@@ -73,6 +74,11 @@ Route::group(['prefix' => 'admin'], function () {
         Route::get('diary-create-employee', [DiaryController::class, 'getEmployee'])->name('diary.employee');
         Route::get('diary-edit-employee', [DiaryController::class, 'getEditEmployee'])->name('diary.edit.employee');
         Route::get('delete-all-diary', [DiaryController::class, 'deleteAll'])->name('delete.diary');
+
+        Route::resource('advance-salary', AdvanceSalaryController::class);
+        Route::get('advance-salary-create-employee', [AdvanceSalaryController::class, 'getEmployee'])->name('advance-salary.employee');
+        Route::get('delete-all-advance-salary', [AdvanceSalaryController::class, 'deleteAll'])->name('delete.advance-salary');
+        Route::get('get-total-advance', [AdvanceSalaryController::class, 'getTotalAdvance'])->name('getTotalAdvance');
 
         Route::resource('diary-work-at-home', DiaryWorkAtHomeController::class);
         Route::get('work-at-home-get-employee', [DiaryWorkAtHomeController::class, 'getEmployee'])->name('diary-work-at-home.employee');
