@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Admin;
 
 use app\core\Person;
 use App\Exports\ExportEmployee;
+use App\Exports\ExportLeaveDiary;
 use app\Helper\Export\DeslFobPriceExport;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\EmployeeRequest;
@@ -38,9 +39,9 @@ class EmployeeController extends Controller {
         }
 
         $listsStaff = $builder->orderby('name', 'asc')->paginate(env('LIMIT_RECORD_PAGE', 20));
+        $employee = Employee::select(['id', 'name'])->get();
 
-
-        return view('admin.employee.list', compact('listsStaff'));
+        return view('admin.employee.list', compact('listsStaff','employee'));
     }
 
     /**
@@ -259,6 +260,16 @@ class EmployeeController extends Controller {
     public function export(){
         try {
             return Excel::download(new ExportEmployee(), 'employee.xlsx');
+            \Session::flash('success', 'Download successfully.');
+        } catch (\Exception $exception) {
+            \Session::flash('error', $exception->getMessage());
+        }
+        return back();
+    }
+
+    public function exportLeaveDiary($year){
+        try {
+            return Excel::download(new ExportLeaveDiary($year), 'export-leave-diary.xlsx');
             \Session::flash('success', 'Download successfully.');
         } catch (\Exception $exception) {
             \Session::flash('error', $exception->getMessage());

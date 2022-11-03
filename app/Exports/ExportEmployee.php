@@ -52,7 +52,7 @@ class ExportEmployee implements FromCollection, WithHeadings
             'Ngày thử việc',
             'Ngày làm chính thức',
             'Trạng thái nhân viên',
-            'Ngày nghỉ nghỉ việc',
+            'Ngày nghỉ việc',
             'Thời gian chính thức',
         ];
     }
