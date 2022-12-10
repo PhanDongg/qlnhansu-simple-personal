@@ -2,21 +2,20 @@
 
 namespace App\Http\Controllers;
 
+use App\Http\Controllers\DB;
 use App\Jobs\SendEmail;
-use App\Mail\SendMail;
+use App\Mail\SendMailQueue;
 use App\Models\Customer;
 use App\Models\Debt;
-// use Illuminate\Mail;
-use Illuminate\Http\Request;
 use App\Models\Email;
-use Illuminate\Support\Facades\Session;
-// use Illuminate\Support\Facades\Mail;
+use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Mail;
-use Illuminate\Support\Facades\Redirect;
-use App\Http\Controllers\DB;
-use Illuminate\Support\Facades\DB as FacadesDB;
 
-class SendMailController extends Controller {
+// use Illuminate\Mail;
+// use Illuminate\Support\Facades\Mail;
+
+class SendMailController extends Controller
+{
 
     public function sendAndSave(Request $request)
     {
@@ -44,7 +43,7 @@ class SendMailController extends Controller {
 //                                ->to($customer->email)
 //                            ->subject($request->title);
 //                    });
-                    $this->dispatch(new SendEmail($data,$customer,$request->title));
+                    $this->dispatch(new SendEmail($data, $customer, $request->title));
                 }
             }
             return Redirect()->back()->with('success', 'Email sent successfully');
@@ -54,8 +53,9 @@ class SendMailController extends Controller {
         }
     }
 
-    public function sendOldMail($id) {
-//         dd(1);
+    public function sendOldMail($id)
+    {
+
 
         $email = Email::find($id);
         if ($email->customer_ids != null && $email->customer_ids != "null") {
@@ -67,22 +67,22 @@ class SendMailController extends Controller {
 
             $customers = Customer::all();
         }
-
+//         dd(1);
         try {
             $data['content'] = $email->content;
             $data['title'] = $email->title;
             foreach ($customers as $customer) {
                 $data['mails'] = $customer->email;
                 $data['name'] = $customer->name;
-//                Mail::send('admin.mails.send', $data, function ($message) use ($customer) {
-//                    $message->from(env('ADMIN_SENDER_EMAIL', 'test.fgc@gmail.com'), env('ADMIN_SENDER_NAME', 'Admin'))
-//                            ->to($customer->email)
-//                            ->subject('Fgct Mail');
-//                });
-                $this->dispatch(new SendEmail($data,$customer,'Fgct Mail'));
+
+                $mailable = new SendMailQueue($data);
+
+                Mail::to($data['mails'])->queue($mailable);
+
             }
             return Redirect()->back()->with('sent', 'Gửi mail thành công');
         } catch (\Exception $e) {
+            error_log($e->getMessage());
             // return Redirect()->back()->with('error', 'Email sent fail');
         }
     }
@@ -97,7 +97,7 @@ class SendMailController extends Controller {
             $total_debt = $debts->sum('total_price');
             $total_paid = 0;
             foreach ($debts as $debt) {
-                $total_paid +=  $debt->debtPaymentLogProduct->sum('money');
+                $total_paid += $debt->debtPaymentLogProduct->sum('money');
             }
             $data = [
                 'mail' => $customer_mail,
@@ -108,8 +108,8 @@ class SendMailController extends Controller {
             ];
             Mail::send('admin.mails.sendDebtMail', $data, function ($message) use ($data) {
                 $message->from(env('ADMIN_SENDER_EMAIL', 'test.fgc@gmail.com'), env('ADMIN_SENDER_NAME', 'Admin'))
-                ->to($data['mail'])
-                ->subject(env('ADMIN_SUBJECT_DEBT', 'Công nợ FGC'));
+                    ->to($data['mail'])
+                    ->subject(env('ADMIN_SUBJECT_DEBT', 'Công nợ FGC'));
             });
         } else {
             return Redirect()->back()->with('send_error', 'Email sent fail');
