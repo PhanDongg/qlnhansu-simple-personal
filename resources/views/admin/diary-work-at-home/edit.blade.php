@@ -16,6 +16,7 @@
     </script>
     <script type="text/javascript">
         $(document).ready(function() {
+            loadEmployees();
             $('#start_date').change(function() {
                 loadEmployees();
             })
@@ -43,6 +44,7 @@
                         html_option = '<option value="">--Chọn nhân viên--</option>';
                     } else {
                         data.forEach(function(item, index) {
+                            html_option = '<option value="">--Chọn nhân viên--</option>';
                             html_option += '<option value="' + item.id + '" '+(item.id == id ? 'selected' : '')+' >' + item.name +'</option>';
                         });
                         $('#employee').html(html_option);

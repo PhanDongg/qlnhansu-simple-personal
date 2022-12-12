@@ -16,6 +16,7 @@
     </script>
     <script type="text/javascript">
         $(document).ready(function() {
+            loadEmployees();
 
             $('#start_date').change(function() {
                 console.log('hello');
