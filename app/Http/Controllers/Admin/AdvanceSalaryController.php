@@ -79,6 +79,7 @@ class AdvanceSalaryController extends Controller
         }
         $requestData = $request->all();
         $requestData['status'] = AdvanceSalary::STATUS_WAIT_APPROVE;
+        $requestData['amount'] = floatval(str_replace(',','',$requestData['amount']));
         $advance = AdvanceSalary::create($requestData);
 
         if ($advance) {

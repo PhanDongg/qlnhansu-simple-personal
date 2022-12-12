@@ -17,6 +17,11 @@
     <script type="text/javascript">
         $(document).ready(function() {
 
+            new Cleave('#amount', {
+                numeral: true,
+                numeralThousandsGroupStyle: 'thousand'
+            });
+
             loadEmployees();
 
             function loadEmployees() {
@@ -79,7 +84,7 @@
                     </div>
                     <div class="mb-3 col-lg-6">
                         <label for="exampleInputEmail1" class="form-label">Ngày ứng</label>
-                        <input type="date" class="form-control" id="date" tabindex="1" name="date"
+                        <input type="date" class="form-control" id="date" tabindex="1" name="date" required
                             value="{{ old('date') }}" aria-describedby="emailHelp">
                         <div id="emailHelp" class="form-text">
                             <div id="emailHelp" class="form-text">
@@ -93,8 +98,8 @@
                     </div>
                     <div class="mb-3 col-lg-6">
                         <label for="exampleInputEmail1" class="form-label">Số tiền</label>
-                        <input type="number" tabindex="1" class="form-control" name="amount" required
-                               value="{{ old('amount') }}" aria-describedby="emailHelp">
+                        <input type="text" tabindex="1" class="form-control" name="amount" required
+                               value="{{ old('amount') }}" aria-describedby="emailHelp" id="amount">
                         <div id="emailHelp" class="form-text">
                             <span style="color: red">
                                 @error('amount')
