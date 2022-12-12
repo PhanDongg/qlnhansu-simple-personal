@@ -19,7 +19,6 @@
             loadEmployees();
 
             $('#start_date').change(function() {
-                console.log('hello');
                 loadEmployees();
             })
             $('#end_date').change(function() {

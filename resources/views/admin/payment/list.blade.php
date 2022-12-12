@@ -7,7 +7,6 @@
     <script type="text/javascript">
         $(document).ready(function() {
             $('#reset').click(function() {
-                console.log('hello');
                 $('#name').val("");
                 $('#trang-thai').val("");
             })

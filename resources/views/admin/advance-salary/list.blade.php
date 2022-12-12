@@ -62,7 +62,6 @@
                                 allids.push($(this).val());
                             })
 
-                            console.log(allids);
                             $.ajax({
                                 type: "GET",
                                 url: "{{ route('delete.advance-salary') }}",

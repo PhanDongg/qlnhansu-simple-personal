@@ -34,7 +34,6 @@
             loadEmployees();
 
             $('#month').change(function() {
-                console.log('hl');
                 loadEmployees();
                 changeTitleMonthYear();
                 loadNumber();

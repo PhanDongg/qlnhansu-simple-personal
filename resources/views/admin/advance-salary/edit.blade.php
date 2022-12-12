@@ -20,7 +20,6 @@
             function loadEmployees() {
 
                 var id = $('#employee').val();
-                console.log(id);
                 $.ajax({
                     type: "GET",
                     url: "{{ route('diary-work-at-home.employee') }}",

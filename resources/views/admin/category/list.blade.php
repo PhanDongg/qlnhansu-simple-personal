@@ -49,7 +49,6 @@
                     },
                     error: function(reject) {
                         var response = $.parseJSON(reject.responseText);
-                        console.log("hello");
                         $(".print-error-msg").find("ul").html('');
                         $(".print-error-msg").css('display', 'block');
                         $.each(response.errors, function(key, value) {

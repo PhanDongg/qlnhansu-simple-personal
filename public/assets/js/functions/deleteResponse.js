@@ -26,7 +26,6 @@ function responseDelete(success_id, error_id, notification_id, response = [], mo
     error_text = "<span>" + error.slice(0, error.length - 1) + ". " + reason + "</span>"
     success_text = "<span>" + success.slice(0, success.length - 1) + ".</span>"
     ids_text = "<span>" + ids.slice(1, ids.length - 1) + ".</span>"
-    console.log(ids_text)
     if (response.success.length > 0 && response.error.length > 0 && response.ids.length > 0) {
         $(notification_id).html("<span>Xóa thành công:</span>" + success_text + " <br><span>Xóa không thành công:</span>" + error_text + '<br><span>Các bản ghi không tồn tại (id):</span>' + ids_text)
     }

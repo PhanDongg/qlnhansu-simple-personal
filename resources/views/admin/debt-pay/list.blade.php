@@ -31,7 +31,6 @@
                 var isCheckedAll = checkboxItem.length === $('input[name="options[]"]:checked').length
                 // so sánh số lượng item đang được check và số lượng item (bản ghi)
                 // nếu số lượng bằng nhau thì isCheckAll = true || false
-                console.log(checkboxItem)
                 checkboxAll.prop('checked', isCheckedAll);
                 renderCheckAllSubmitBtn();
             })
@@ -57,7 +56,6 @@
                         itemsCheck.push($(this).val());
                     })
 
-                    console.log(itemsCheck)
                     let _token = $('input[name="_token"]').val();
                     $.ajax({
                             headers: {
@@ -143,7 +141,6 @@
             function getDate( element ) {
             var date;
             try {
-                console.log(dataFormat)
                 date = $.datepicker.parseDate( dateFormat, element.value );
             } catch( error ) {
                 date = null;
