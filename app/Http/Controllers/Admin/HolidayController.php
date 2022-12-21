@@ -63,7 +63,9 @@ class HolidayController extends Controller
             return view('errors.403');
         }
         $applicable_date = Carbon::create($request->applicable_date);
+        $applicableDateAddDay = Carbon::create($request->applicable_date)->addDay();
         $end_date = Carbon::create($request->end_date);
+        $endDateSubDay = Carbon::create($request->end_date)->subDay();
 
         // Lấy ngày cuối tháng cũ
         $date = new DateTime($applicable_date->year . '-' . $applicable_date->month . '-1');
@@ -85,8 +87,6 @@ class HolidayController extends Controller
         $firstDay = Holiday::getDayOfWeek($applicable_date->dayOfWeek);
         $lastDay = Holiday::getDayOfWeek($end_date->dayOfWeek);
 
-        $endDateSubDay = $end_date->subDay()->format('Y-m-d');
-        $applicableDateAddDay = $applicable_date->addDay()->format('Y-m-d');
         $checkdate = Holiday::Where([['applicable_date', '<', $applicableDateAddDay], ['end_date', '>', $endDateSubDay]])
             ->OrWhereBetween('applicable_date',[$request->applicable_date,$request->end_date])
             ->OrWhereBetween('end_date',[$request->applicable_date,$request->end_date])
