@@ -85,12 +85,13 @@ class HolidayController extends Controller
         $firstDay = Holiday::getDayOfWeek($applicable_date->dayOfWeek);
         $lastDay = Holiday::getDayOfWeek($end_date->dayOfWeek);
 
-
-        $checkdate = Holiday::Where([['applicable_date', '<=', $request->applicable_date], ['end_date', '>=', $request->end_date]])
+        $endDateSubDay = $end_date->subDay()->format('Y-m-d');
+        $applicableDateAddDay = $applicable_date->addDay()->format('Y-m-d');
+        $checkdate = Holiday::Where([['applicable_date', '<', $applicableDateAddDay], ['end_date', '>', $endDateSubDay]])
             ->OrWhereBetween('applicable_date',[$request->applicable_date,$request->end_date])
             ->OrWhereBetween('end_date',[$request->applicable_date,$request->end_date])
-            ->get();
-        if (count($checkdate)) {
+            ->exists();
+        if ($checkdate) {
             return response()->json(['error' => 'Lịch nghỉ lễ đã tồn tại trong khoảng thời gian này!']);
         } else {
             // kiểm tra năm ngày bắt đầu và năm kết thúc
