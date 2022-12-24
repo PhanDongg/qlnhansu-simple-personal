@@ -16,13 +16,13 @@
     </script>
     <script type="text/javascript">
         $(document).ready(function() {
-            loadEmployees();
-            $('#start_date').change(function() {
-                loadEmployees();
-            })
-            $('#end_date').change(function() {
-                loadEmployees();
-            });
+            // loadEmployees();
+            // $('#start_date').change(function() {
+            //     loadEmployees();
+            // })
+            // $('#end_date').change(function() {
+            //     loadEmployees();
+            // });
 
 
             function loadEmployees() {
@@ -63,7 +63,7 @@
         <div class="content content-full">
             <div class="d-flex flex-column flex-sm-row justify-content-sm-between align-items-sm-center">
                 <h1 class="flex-sm-fill h3 my-2">
-                    Cập nhật nhật làm ở nhà
+                    Cập nhật nhật ký làm ở nhà
                 </h1>
             </div>
             <a href="{{ url('admin/diary-work-at-home') }}" style="text-decoration: revert">
@@ -126,7 +126,10 @@
                     <div class="mb-3 col-lg-6">
                         <label for="" class="form-label">Nhân viên</label>
                         <select name="employee_id" tabindex="3" class="form-control" required  id="employee">
-                            <option value="{{old('employee_id',$diary->employee_id) }}" selected >{{ empty($dry->employee->name)?'Toàn công ty':$dry->employee->name }} </option>
+                            <option value="0" >Toàn Công Ty </option>
+                            @foreach($employee as $employ)
+                                <option value="{{ $employ->id  }}" {{ $employ->id==$diary->employee_id?'selected':'' }} >{{ $employ->name }} </option>
+                            @endforeach
                         </select>
                         <div id="emailHelp" class="form-text"></div>
                     </div>

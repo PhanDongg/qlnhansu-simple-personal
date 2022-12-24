@@ -111,7 +111,8 @@ class DiaryWorkAtHomeController extends Controller
             return view('errors.403');
         }
         $diary = DiaryWorkAtHome::find($id);
-        return view('admin.diary-work-at-home.edit', compact('diary'));
+        $employee =Employee::all();
+        return view('admin.diary-work-at-home.edit', compact('diary','employee'));
         //
     }
 
