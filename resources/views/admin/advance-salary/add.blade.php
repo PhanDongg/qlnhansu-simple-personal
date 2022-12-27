@@ -120,6 +120,16 @@
                             </span>
                         </div>
                     </div>
+
+                    <div class="mb-3 col-lg-6">
+                        <label for="" class="form-label">Trạng thái</label>
+                        <select name="status" tabindex="3" class="form-control" required  id="status">
+                            <option value="0" selected >Chưa phê duyệt </option>
+                            <option value="1" selected >Phê duyệt </option>
+                        </select>
+                        <div id="emailHelp" class="form-text"></div>
+                    </div>
+
                     <div class="col-lg-12">
                         <button type="submit" tabindex="10" class="btn btn-primary ">Submit</button>
                     </div>

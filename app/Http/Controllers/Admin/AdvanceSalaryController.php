@@ -78,7 +78,7 @@ class AdvanceSalaryController extends Controller
             return view('errors.403');
         }
         $requestData = $request->all();
-        $requestData['status'] = AdvanceSalary::STATUS_WAIT_APPROVE;
+//        $requestData['status'] = AdvanceSalary::STATUS_WAIT_APPROVE;
         $requestData['amount'] = floatval(str_replace(',','',$requestData['amount']));
         $advance = AdvanceSalary::create($requestData);
 
@@ -200,6 +200,7 @@ class AdvanceSalaryController extends Controller
     {
         $totalAmount = AdvanceSalary::select('amount')
             ->where('employee_id', $request->employee_id)
+            ->where('status',AdvanceSalary::STATUS_APPROVE)
             ->whereYear('date','=',$request->year)
             ->whereMonth('date','=',$request->month)
             ->sum('amount');
