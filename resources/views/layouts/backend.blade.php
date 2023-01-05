@@ -331,7 +331,7 @@
                                 <li class="nav-main-item {{ ($req == 'diary-work-at-home.index') || ($req =='diary-work-at-home.create') ? ' open' : '' }}">
                                     <a class="nav-main-link nav-main-link-submenu" data-toggle="submenu" aria-haspopup="true" aria-expanded="true" href="#">
                                         <i class="nav-main-link-icon si si-bulb"></i>
-                                        <span class="nav-main-link-name">Nhật làm ở nhà</span>
+                                        <span class="nav-main-link-name">Nhật ký làm ở nhà</span>
                                     </a>
                                     <ul class="nav-main-submenu">
                                         <li class="nav-main-item">
