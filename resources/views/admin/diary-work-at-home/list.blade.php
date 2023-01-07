@@ -219,7 +219,7 @@
                             <th>Ngày bắt đầu</th>
                             <th>Ngày kết thúc</th>
                             <th>Lý do</th>
-                            <th>Hiệu quả đạt được</th>
+                            <th>Hiệu quả đạt được (h)</th>
                             <th style="text-align: center">
                                 <div class="display-center">
                                     <a class="dt-button buttons-copy btn-options btn list-add-btn btn-html5 btn-sm btn-primary"

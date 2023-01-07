@@ -208,7 +208,7 @@
                             </th>
                             <th class="d-none d-sm-table-cell">Nhân viên</th>
                             <th>Ngày ứng lương</th>
-                            <th>Số tiền</th>
+                            <th>Số tiền (VNĐ)</th>
                             <th>Trạng thái</th>
                             <th>Ghi chú</th>
                             <th style="text-align: center">
@@ -241,7 +241,7 @@
                                     <em class="text-muted">{{ date('d/m/Y', strtotime($advance->date)) }}</em>
                                 </td>
                                 <td>
-                                    <em class="text-muted">{{ $advance->amount }} </em>
+                                    <em class="text-muted">{{ number_format($advance->amount,0,',') }} </em>
                                 </td>
                                 <td>
                                     <em class="text-muted">{{ $advance->status==0?'Chờ phê duyệt':'Đã phê duyệt' }} </em>

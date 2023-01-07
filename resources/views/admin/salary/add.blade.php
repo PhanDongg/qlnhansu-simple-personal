@@ -3,7 +3,7 @@
 @section('js_after')
     <script src="https://cdnjs.cloudflare.com/ajax/libs/cleave.js/1.4.0/cleave.min.js"></script>
     <script type="text/javascript">
-        window.onload = function() {
+        window.onload = function () {
             $.ajaxSetup({
                 headers: {
                     'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
@@ -12,7 +12,7 @@
         }
     </script>
     <script type="text/javascript">
-        $(document).ready(function() {
+        $(document).ready(function () {
             new Cleave('#project_manager_salary', {
                 numeral: true,
                 numeralThousandsGroupStyle: 'thousand'
@@ -33,24 +33,24 @@
 
             loadEmployees();
 
-            $('#month').change(function() {
+            $('#month').change(function () {
                 loadEmployees();
                 changeTitleMonthYear();
                 loadNumber();
                 loadTotalAdvance();
             })
-            $('#year').change(function() {
+            $('#year').change(function () {
                 loadEmployees();
                 changeTitleMonthYear();
                 loadNumber();
                 loadTotalAdvance();
             });
-            $('#employee_id').change(function() {
+            $('#employee_id').change(function () {
                 loadNumber();
                 loadTotalAdvance();
             });
 
-            function loadTotalAdvance(){
+            function loadTotalAdvance() {
                 var month = $('#month').val();
                 var year = $('#year').val();
                 var employee_id = $('#employee_id').val();
@@ -60,10 +60,27 @@
                     data: {
                         month: month,
                         year: year,
-                        employee_id:employee_id
+                        employee_id: employee_id
                     },
-                }).done(function(data) {
-                    $('#improvised').val(data);
+                }).done(function (data) {
+
+                    var html_data = '';
+                    var total = 0;
+                    if (!data) {
+                        html_data = '';
+                        total = 0;
+                    } else {
+                        data.forEach(function (item, index) {
+                            html_data += '<li class="d-flex justify-content-between align-items-center">' + item.note +
+                                '<span class="badge badge-primary badge-pill">'+ item.amount +'</span></li>';
+                            total += item.amount;
+                        });
+                    }
+                    $('#list-group-advance').empty();
+                    $('#list-group-advance').append(html_data);
+                    $('#improvised').val(total);
+
+
                 })
             }
 
@@ -83,6 +100,7 @@
             //Hiển thi mặc định title
             changeTitleMonthYear();
             loadNumber();
+
             function loadEmployees() {
                 var month = $('#month').val();
                 var year = $('#year').val();
@@ -93,13 +111,13 @@
                         month: month,
                         year: year,
                     },
-                }).done(function(data) {
+                }).done(function (data) {
                     var html_option = '';
                     if (!data) {
                         html_option = '<option value="">--Chọn nhân viên--</option>';
                     } else {
                         html_option = '<option value="">--Chọn nhân viên--</option>';
-                        data.forEach(function(item, index) {
+                        data.forEach(function (item, index) {
                             html_option += '<option value="' + item.id + '">' + item.name +
                                 '</option>';
                         });
@@ -120,7 +138,7 @@
                         year: year,
                         employee_id: employee_id,
                     },
-                }).done(function(data) {
+                }).done(function (data) {
                     if (data) {
                         $('#paid_leave').val(data[0]);
                         $('#unpaid_leave').val(data[1]);
@@ -139,6 +157,7 @@
     <?php
 
     use Carbon\Carbon;
+
     ?>
     @include('sweetalert::alert')
     <div class="bg-body-light">
@@ -169,7 +188,7 @@
                         <select name="month" class="form-control" required value="{{ old('month') }}" id="month">
                             @for ($i = 1; $i <= 12; $i++)
                                 <option value="{{ $i }}"
-                                    @if (Carbon::now()->month == $i) selected="selected" @endif>
+                                        @if (Carbon::now()->month == $i) selected="selected" @endif>
                                     {{ $i }}
                                 </option>
                             @endfor
@@ -179,16 +198,16 @@
                         <label for="exampleInputEmail1" class="form-label">Ngày nghỉ không lương
                             (Ngày)</label>
                         <input type="text" id="unpaid_leave" class="form-control" tabindex="9" name="unpaid_leave"
-                            required value="0" aria-describedby="emailHelp">
+                               required value="0" aria-describedby="emailHelp">
                     </div>
 
                     <div class="mb-3 col-lg-6">
                         <label for="exampleInputEmail1" class="form-label">Năm</label>
                         <select name="year" tabindex="2" class="form-control" required value="{{ old('year') }}"
-                            id="year">
+                                id="year">
                             @for ($i = -2; $i <= 2; $i++)
                                 <option value="{{ Carbon::now()->year + $i }}"
-                                    @if (Carbon::now()->year + $i == Carbon::now()->year) selected="selected" @endif>
+                                        @if (Carbon::now()->year + $i == Carbon::now()->year) selected="selected" @endif>
                                     {{ Carbon::now()->year + $i }}
                                 </option>
                             @endfor
@@ -198,7 +217,7 @@
                         <label for="exampleInputEmail1" class="form-label">Lương quản lý dự án tháng <span
                                 id="month-1"></span>(Lh) - (VNĐ)</label>
                         <input type="text" class="form-control" tabindex="6" name="project_manager_salary"
-                            id="project_manager_salary" required value="0" aria-de scribedby="emailHelp">
+                               id="project_manager_salary" required value="0" aria-de scribedby="emailHelp">
                     </div>
 
 
@@ -211,28 +230,32 @@
                     <div class="mb-3 col-lg-6">
                         <label for="exampleInputEmail1" class="form-label">Lương làm thêm giờ (Lt) - (VNĐ)</label>
                         <input type="text" tabindex="7" class="form-control" name="overtime_pay" id="overtime_pay"
-                            required value="0" aria-describedby="emailHelp">
+                               required value="0" aria-describedby="emailHelp">
                     </div>
                     <div class="mb-3 col-lg-6">
                         <label for="exampleInputEmail1" class="form-label">Tổng số ngày công trong tháng (Ngày)</label>
-                        <input type="number" id="number_days_month" tabindex="4" class="form-control" name="number_days_month" required
-                            value="" aria-describedby="emailHelp">
+                        <input type="number" id="number_days_month" tabindex="4" class="form-control"
+                               name="number_days_month" required
+                               value="" aria-describedby="emailHelp">
                     </div>
                     <div class="mb-3 col-lg-6">
-                        <label for="exampleInputEmail1" class="form-label">Thưởng kết quả làm việc của kỳ trước(Th) - (VNĐ)</label>
+                        <label for="exampleInputEmail1" class="form-label">Thưởng kết quả làm việc của kỳ trước(Th) -
+                            (VNĐ)</label>
                         <input type="text" class="form-control" tabindex="6" name="bonus_work_result"
-                            id="bonus_work_result" required value="0" aria-describedby="emailHelp">
+                               id="bonus_work_result" required value="0" aria-describedby="emailHelp">
                     </div>
                     <div class="mb-3 col-lg-6">
                         <label for="exampleInputEmail1" class="form-label">Ngày nghỉ phép có lương (Ngày)</label>
                         <input type="text" id="paid_leave" class="form-control" tabindex="5" name="paid_leave" required
-                            value="0" aria-describedby="emailHelp">
+                               value="0" aria-describedby="emailHelp">
                     </div>
 
                     <div class="mb-3 col-lg-6">
                         <label for="exampleInputEmail1" class="form-label">Đã ứng (VNĐ)</label>
                         <input type="text" class="form-control" tabindex="8" name="improvised" id="improvised" required
-                            value="0" aria-describedby="emailHelp">
+                               value="0" aria-describedby="emailHelp">
+                        <ul class="list-group " id="list-group-advance">
+                        </ul>
                     </div>
                     <div class="mb-3 col-lg-6">
                         <label for="exampleInputEmail1" class="form-label">Trạng thái</label>
@@ -244,7 +267,7 @@
                     <div class="mb-3 col-lg-6">
                         <label for="exampleInputEmail1" class="form-label">Ngày duyệt</label>
                         <input type="date" tabindex="4" class="form-control" name="approval_date"
-                            value="" aria-describedby="emailHelp">
+                               value="" aria-describedby="emailHelp">
                     </div>
                     <div class="col-lg-12">
                         <button type="submit" tabindex="10" class="btn btn-primary ">Submit</button>

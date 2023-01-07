@@ -108,7 +108,7 @@
                     </div>
 
                     <div class="mb-3 col-lg-6">
-                        <label for="" class="form-label">Hiệu quả đạt được</label>
+                        <label for="" class="form-label">Hiệu quả đạt được (h)</label>
                         <input type="text" tabindex="7" class="form-control" name="performance" required
                             value="{{ $diary->performance }}" id="performance" aria-describedby="emailHelp">
                         <div id="emailHelp" class="form-text">

@@ -198,12 +198,12 @@ class AdvanceSalaryController extends Controller
 
     public function getTotalAdvance(Request $request)
     {
-        $totalAmount = AdvanceSalary::select('amount')
-            ->where('employee_id', $request->employee_id)
+        $totalAmount = AdvanceSalary::where('employee_id', $request->employee_id)
             ->where('status',AdvanceSalary::STATUS_APPROVE)
             ->whereYear('date','=',$request->year)
             ->whereMonth('date','=',$request->month)
-            ->sum('amount');
+            ->get()->toArray();
+
         return response()->json($totalAmount);
     }
 
