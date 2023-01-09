@@ -168,7 +168,9 @@ class HolidayController extends Controller
         }
 
         $applicable_date = Carbon::create($request->applicable_date);
+        $applicableDateAddDay = Carbon::create($request->applicable_date)->addDay();
         $end_date = Carbon::create($request->end_date);
+        $endDateSubDay = Carbon::create($request->end_date)->subDay();
 
         // Lấy ngày cuối tháng cũ
         $date = new DateTime($applicable_date->year . '-' . $applicable_date->month . '-1');
@@ -194,7 +196,11 @@ class HolidayController extends Controller
             ->whereYear('applicable_date', '=', $request->applicable_date)
             ->get();
 
-        if (count($check)) {
+        $checkdate = Holiday::Where([['applicable_date', '<', $applicableDateAddDay], ['end_date', '>', $endDateSubDay]])
+            ->OrWhereBetween('applicable_date',[$request->applicable_date,$request->end_date])
+            ->OrWhereBetween('end_date',[$request->applicable_date,$request->end_date])
+            ->exists();
+        if ($checkdate) {
             return response()->json(['error' => 'Lịch nghỉ lễ đã tồn tại trong khoảng thời gian này!']);
         } else {
             $checkdate = Holiday::where([['id', '!=', $id], ['applicable_date', '<=', $request->applicable_date], ['end_date', '>=', $request->applicable_date]])
