@@ -37,13 +37,11 @@ class ExportLeaveDiary implements FromCollection, WithHeadings
             $total_days_off_year = isset($diary->number_days_leave) ? $diary->number_days_leave : 0;
 
             $oftenDay = Employee::findOrFail($employee->id)->timekeep()
-                ->filterWhereMonth('break_time', '=', $month)
                 ->filterWhereYear('break_time', '=', $this->year)
                 ->where('maternity', 'no')->orderby('id', 'desc')->get();
             $countDay = $oftenDay->sum('number_days_off');
 
             $maternity = Employee::findOrFail($employee->id)->timekeep()
-                ->filterWhereMonth('break_time', '=', $month)
                 ->filterWhereYear('break_time', '=', $this->year)
                 ->where('maternity', 'yes')->orderby('id', 'desc')->get();
             $countMaternity = $maternity->sum('number_days_off');
