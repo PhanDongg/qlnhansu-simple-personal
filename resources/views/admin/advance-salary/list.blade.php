@@ -6,29 +6,29 @@
     <script src="https://code.jquery.com/ui/1.13.1/jquery-ui.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/sweetalert/2.1.0/sweetalert.min.js"></script>
     <script type="text/javascript">
-        $(document).ready(function() {
+        $(document).ready(function () {
             var checkboxAll = $('#selectAll');
             var checkboxItem = $('input[name="options[]"]')
             var checkboxSubmit = $('.btn-check-submit');
 
-            $('form').submit(function(e) {
+            $('form').submit(function (e) {
                 var start = $('#from').val();
                 var end = $('#to').val();
-                if(start == "" && end != "" || start != "" && end == "" ) {
+                if (start == "" && end != "" || start != "" && end == "") {
                     e.preventDefault();
                     alert("Phải nhập đầy đủ ngày bắt đầu và kết thúc trong khoảng!")
                 }
             })
 
             // checkbox all checked
-            checkboxAll.change(function() {
+            checkboxAll.change(function () {
                 var isCheckedAll = $(this).prop('checked');
                 checkboxItem.prop('checked', isCheckedAll);
                 renderCheckAllSubmitBtn();
             });
 
             // checkbox item checked
-            checkboxItem.change(function() {
+            checkboxItem.change(function () {
                 var isCheckedAll = checkboxItem.length === $('input[name="options[]"]:checked').length
                 checkboxAll.prop('checked', isCheckedAll);
                 renderCheckAllSubmitBtn();
@@ -46,19 +46,19 @@
             }
 
             // checkbox all delete
-            $('#checkboxDelete').click(function(event) {
+            $('#checkboxDelete').click(function (event) {
                 event.preventDefault();
                 swal({
-                        title: `Bạn có chắc chắn muốn xóa bản ghi?`,
-                        text: "Nếu bạn xóa, nó sẽ biến mất.",
-                        icon: "warning",
-                        buttons: true,
-                        dangerMode: true,
-                    })
+                    title: `Bạn có chắc chắn muốn xóa bản ghi?`,
+                    text: "Nếu bạn xóa, nó sẽ biến mất.",
+                    icon: "warning",
+                    buttons: true,
+                    dangerMode: true,
+                })
                     .then((willDelete) => {
                         if (willDelete) {
                             var allids = [];
-                            $('input[name="options[]"]:checked').each(function() {
+                            $('input[name="options[]"]:checked').each(function () {
                                 allids.push($(this).val());
                             })
 
@@ -68,7 +68,7 @@
                                 data: {
                                     options: allids,
                                 },
-                                success: function(response) {
+                                success: function (response) {
                                     location.reload(alert(response));
                                 }
                             })
@@ -78,16 +78,16 @@
             })
 
             // confirm delete
-            $('.submit_delete').click(function(event) {
+            $('.submit_delete').click(function (event) {
                 var form = $(this).closest("form");
                 event.preventDefault();
                 swal({
-                        title: `Bạn có chắc chắn muốn xóa bản ghi?`,
-                        text: "Nếu bạn xóa, nó sẽ biến mất.",
-                        icon: "warning",
-                        buttons: true,
-                        dangerMode: true,
-                    })
+                    title: `Bạn có chắc chắn muốn xóa bản ghi?`,
+                    text: "Nếu bạn xóa, nó sẽ biến mất.",
+                    icon: "warning",
+                    buttons: true,
+                    dangerMode: true,
+                })
                     .then((willDelete) => {
                         if (willDelete) {
                             form.submit();
@@ -98,28 +98,28 @@
     </script>
     <script>
         // khoảng ngày áp dụng
-        $(function() {
+        $(function () {
             var dateFormat = "dd-mm-yy",
                 from = $("#from")
-                .datepicker({
-                    currentText: "Now",
-                    dateFormat: "dd-mm-yy",
-                    defaultDate: "+1w",
-                    changeMonth: true,
-                    numberOfMonths: 1
-                })
-                .on("change", function() {
-                    to.datepicker("option", "minDate", getDate(this));
-                }),
+                    .datepicker({
+                        currentText: "Now",
+                        dateFormat: "dd-mm-yy",
+                        defaultDate: "+1w",
+                        changeMonth: true,
+                        numberOfMonths: 1
+                    })
+                    .on("change", function () {
+                        to.datepicker("option", "minDate", getDate(this));
+                    }),
                 to = $("#to").datepicker({
                     dateFormat: "dd-mm-yy",
                     defaultDate: "+1w",
                     changeMonth: true,
                     numberOfMonths: 1
                 })
-                .on("change", function() {
-                    from.datepicker("option", "maxDate", getDate(this));
-                });
+                    .on("change", function () {
+                        from.datepicker("option", "maxDate", getDate(this));
+                    });
 
             function getDate(element) {
                 var date;
@@ -138,7 +138,9 @@
 
 @section('content')
     <?php
+
     use App\Helpers\Helper;
+
     ?>
     @include('sweetalert::alert')
     <!-- Hero -->
@@ -170,9 +172,13 @@
                                     <div class="col-lg-4">
                                         <label for="">Khoảng ngày ứng lương</label>
                                         <div class="form-datepicker">
-                                            <input type="text" id="from" title="Khoảng ngày đầu" value="<?php echo request()->start_date?>" placeholder="dd/mm/yy" name="start_date">
+                                            <input type="text" id="from" title="Khoảng ngày đầu"
+                                                   value="<?php echo request()->start_date?>" placeholder="dd/mm/yy"
+                                                   name="start_date">
                                             ~
-                                            <input type="text"  id="to" title="Khoảng ngày cuối" value="<?php echo request()->end_date  ?>" placeholder="dd/mm/yy" name="end_date">
+                                            <input type="text" id="to" title="Khoảng ngày cuối"
+                                                   value="<?php echo request()->end_date  ?>" placeholder="dd/mm/yy"
+                                                   name="end_date">
                                         </div>
                                     </div>
                                     <div class="col-lg-4 form-search-btn">
@@ -180,8 +186,9 @@
                                                 class="fas fa-search"></i>
                                             Tìm kiếm
                                         </button>
-                                        <a class="btn-secondary btn-reset ml-2" href="{{ route('advance-salary.index') }}"
-                                            id="reset">
+                                        <a class="btn-secondary btn-reset ml-2"
+                                           href="{{ route('advance-salary.index') }}"
+                                           id="reset">
                                             <i class="fas fa-sync-alt"></i>
                                             Reset
                                         </a>
@@ -199,75 +206,75 @@
                 <!-- DataTables init on table by adding .js-dataTable-full class, functionality is initialized in js/pages/tables_datatables.js -->
                 <table class="table table-bordered table-striped table-vcenter ">
                     <thead>
-                        <tr>
-                            <th style="text-align: center">
+                    <tr>
+                        <th style="text-align: center">
                                 <span class="custom-checkbox">
                                     <input type="checkbox" id="selectAll">
                                     <label for="selectAll"></label>
                                 </span>
-                            </th>
-                            <th class="d-none d-sm-table-cell">Nhân viên</th>
-                            <th>Ngày ứng lương</th>
-                            <th>Số tiền (VNĐ)</th>
-                            <th>Trạng thái</th>
-                            <th>Ghi chú</th>
-                            <th style="text-align: center">
-                                <div class="display-center">
-                                    <a class="dt-button buttons-copy btn-options btn list-add-btn btn-html5 btn-sm btn-primary"
-                                        href="{{ route('advance-salary.create') }}" title="Thêm mới">
-                                        <i class="fas fa-plus"></i>
-                                    </a>
-                                    <a class="dt-button-left btn-options buttons-copy btn btn-html5 btn-sm btn-primary disabled btn-check-submit"
-                                        id="checkboxDelete" title="Xóa bản ghi được chọn ">
-                                        <i class="fas fa-trash-alt text-danger"></i>
-                                    </a>
-                                </div>
-                            </th>
-                        </tr>
+                        </th>
+                        <th class="d-none d-sm-table-cell">Nhân viên</th>
+                        <th>Ngày ứng lương</th>
+                        <th>Số tiền (VNĐ)</th>
+                        <th>Trạng thái</th>
+                        <th>Ghi chú</th>
+                        <th style="text-align: center">
+                            <div class="display-center">
+                                <a class="dt-button buttons-copy btn-options btn list-add-btn btn-html5 btn-sm btn-primary"
+                                   href="{{ route('advance-salary.create') }}" title="Thêm mới">
+                                    <i class="fas fa-plus"></i>
+                                </a>
+                                <a class="dt-button-left btn-options buttons-copy btn btn-html5 btn-sm btn-primary disabled btn-check-submit"
+                                   id="checkboxDelete" title="Xóa bản ghi được chọn ">
+                                    <i class="fas fa-trash-alt text-danger"></i>
+                                </a>
+                            </div>
+                        </th>
+                    </tr>
                     </thead>
                     <tbody>
-                        @foreach ($advances as $advance)
-                            <tr>
-                                <td style="text-align: center">
+                    @foreach ($advances as $advance)
+                        <tr>
+                            <td style="text-align: center">
                                     <span class="custom-checkbox">
                                         <input type="checkbox" name="options[]" value="{{ $advance->id }}">
                                         <label for="checkbox1"></label>
                                     </span>
-                                </td>
-                                <td class="">
-                                    <em class="text-muted">{{ $advance->employee->name }}</em>
-                                </td>
-                                <td class="font-w600">
-                                    <em class="text-muted">{{ date('d/m/Y', strtotime($advance->date)) }}</em>
-                                </td>
-                                <td>
-                                    <em class="text-muted">{{ number_format($advance->amount,0,',') }} </em>
-                                </td>
-                                <td>
-                                    <em class="text-muted">{{ $advance->status==0?'Chờ phê duyệt':'Đã phê duyệt' }} </em>
-                                </td>
-                                <td class="">
-                                    <em class="text-muted">{{ $advance->note }}</em>
-                                </td>
-                                <td style="text-align: center">
-                                    <div class="display-center">
-                                        <a class="dt-button buttons-copy btn btn-html5 btn-options btn-sm btn-primary"
-                                            title="Sửa" href="{{ route('advance-salary.edit', $advance->id) }}">
-                                            <i class="fas fa-edit " style="font-size: 14px"></i>
-                                        </a>
-                                        <form action="{{ route('advance-salary.destroy', $advance->id) }}" method="post">
-                                            @csrf
-                                            @method("DELETE")
-                                            <button
-                                                class="dt-button buttons-copy btn btn-options btn-html5 btn-sm btn-primary submit_delete"
-                                                title="Xóa" type="submit">
-                                                <i class="fas fa-trash-alt text-danger"></i>
-                                            </button>
-                                        </form>
-                                    </div>
-                                </td>
-                            </tr>
-                        @endforeach
+                            </td>
+                            <td class="">
+                                <em class="text-muted">{{ $advance->employee->name }}</em>
+                            </td>
+                            <td class="font-w600">
+                                <em class="text-muted">{{ date('d/m/Y', strtotime($advance->date)) }}</em>
+                            </td>
+                            <td>
+                                <em class="text-muted">{{ number_format($advance->amount,0,'.',',') }} </em>
+                            </td>
+                            <td>
+                                <em class="text-muted">{{ $advance->status==0?'Chờ phê duyệt':'Đã phê duyệt' }} </em>
+                            </td>
+                            <td class="">
+                                <em class="text-muted">{{ $advance->note }}</em>
+                            </td>
+                            <td style="text-align: center">
+                                <div class="display-center">
+                                    <a class="dt-button buttons-copy btn btn-html5 btn-options btn-sm btn-primary"
+                                       title="Sửa" href="{{ route('advance-salary.edit', $advance->id) }}">
+                                        <i class="fas fa-edit " style="font-size: 14px"></i>
+                                    </a>
+                                    <form action="{{ route('advance-salary.destroy', $advance->id) }}" method="post">
+                                        @csrf
+                                        @method("DELETE")
+                                        <button
+                                            class="dt-button buttons-copy btn btn-options btn-html5 btn-sm btn-primary submit_delete"
+                                            title="Xóa" type="submit">
+                                            <i class="fas fa-trash-alt text-danger"></i>
+                                        </button>
+                                    </form>
+                                </div>
+                            </td>
+                        </tr>
+                    @endforeach
                     </tbody>
                 </table>
                 {{ $advances->links() }}

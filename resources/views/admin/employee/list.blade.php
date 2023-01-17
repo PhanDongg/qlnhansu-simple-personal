@@ -210,7 +210,7 @@
                                         <a class="btn-primary btn-export ml-2 bg-success display"
                                            id="export_leave_diary"><i
                                                 class="fas fa-search"></i>
-                                            Xuất excel nhật kỳ nghỉ phép theo năm
+                                            Xuất excel nhật ký nghỉ phép theo năm
                                         </a>
                                     </div>
 
