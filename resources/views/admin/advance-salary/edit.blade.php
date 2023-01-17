@@ -16,6 +16,10 @@
     </script>
     <script type="text/javascript">
         $(document).ready(function() {
+            new Cleave('#amount', {
+                numeral: true,
+                numeralThousandsGroupStyle: 'thousand'
+            });
             loadEmployees();
             function loadEmployees() {
 
@@ -81,7 +85,12 @@
                                value="{{ $advance->date }}" id="date" aria-describedby="emailHelp">
                     </div>
                     <div class="mb-3 col-lg-6">
-                        <label for="" class="form-label">Ghi chú</label>
+                        <label for="" class="form-label">Số tiền</label>
+                        <input type="text" tabindex="6" class="form-control" name="amount" required
+                               value="{{ $advance->amount }}" id="amount" aria-describedby="emailHelp">
+                    </div>
+                    <div class="mb-3 col-lg-6">
+                        <label for="" class="form-label">Lý do</label>
                         <input type="text" tabindex="7" class="form-control" name="note" required
                                value="{{ $advance->note }}" id="note" aria-describedby="emailHelp">
                         <div id="emailHelp" class="form-text">
@@ -94,11 +103,6 @@
 
                             </div>
                         </div>
-                    </div>
-                    <div class="mb-3 col-lg-6">
-                        <label for="" class="form-label">Số tiền</label>
-                        <input type="text" tabindex="6" class="form-control" name="amount" required
-                            value="{{ $advance->amount }}" id="amount" aria-describedby="emailHelp">
                     </div>
                     <div class="mb-3 col-lg-6">
                         <label for="" class="form-label">Trạng thái</label>

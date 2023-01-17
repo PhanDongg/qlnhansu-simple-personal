@@ -26,7 +26,7 @@ class PasswordRequest extends FormRequest
     public function rules()
     {
         return [
-            'password' => ['required','not_regex:/[!@#$%^&*_+,.\/<>?)]/u',
+            'password' => [
                 Password::min(8)->letters()->numbers()->mixedCase(),
                 function($attribute, $value, $fail) {
                     if(Person::is_characters($value)) {
@@ -42,7 +42,6 @@ class PasswordRequest extends FormRequest
     public function messages() {
         return [
             'password.required' => ' Mật khẩu không được để trống',
-            'password.not_regex' => ' Mật khẩu không chứa kí tự đặc biệt',
             'password.min' => ' Mật khẩu phải có ít nhất 8 ký tự',
             'confirm_password.required' => ' Nhập lại mật khẩu không được để trống',
             'same' => ' Mật khẩu không trùng khớp',

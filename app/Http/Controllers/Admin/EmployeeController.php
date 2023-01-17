@@ -136,7 +136,7 @@ class EmployeeController extends Controller {
                 'name' => 'not_regex:/[!@#$%^&*_+,.\/<>?)]/u',
                 'phone' => 'regex:/^([0-9\s\-\+\(\)]*)$/|min:10',
                 'account_number' => 'regex:/^([0-9\s\-\+\(\)]*)$/',
-                'password' => [ 'nullable','not_regex:/[!@#$%^&*_+,.\/<>?)]/u',
+                'password' => [ 'nullable',
                         Password::min(8)->letters()->numbers()->mixedCase(),
                         function($attribute, $value, $fail) {
                             if(Person::is_characters($value)) {
@@ -162,7 +162,6 @@ class EmployeeController extends Controller {
                 'same' => 'Mật khẩu không trùng khớp',
                 'username.unique' => 'Tài khoản đã tồn tại',
                 'username.not_regex' => 'Tài khoản không chứa kí tự đặc biệt',
-                'password.not_regex' => ' Mật khẩu không chứa kí tự đặc biệt',
                 'password.min' => ' Mật khẩu phải có ít nhất 8 ký tự.',
                 'email.unique' => 'Email đã tồn tại'
             ]
