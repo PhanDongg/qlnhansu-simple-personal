@@ -145,7 +145,7 @@ class EmployeeController extends Controller {
                         }
                     ],
                 'password_confirmation' => 'same:password',
-                'username' => [Rule::unique('employees')->ignore($id),'not_regex:/[!@#$%^&*_+,.\/<>?)]/u',
+                'username' => [Rule::unique('employees')->ignore($id),'not_regex:/[!@#$%^&*_+,\/<>?)]/u',
                         function($attribute, $value, $fail) {
                             if(Person::is_characters($value)) {
                                 return $fail(__(" Tài khoản không chứa các ký tự có dấu và khoảng trắng!"));

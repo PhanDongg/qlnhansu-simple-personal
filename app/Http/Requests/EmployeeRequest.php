@@ -31,7 +31,7 @@ class EmployeeRequest extends FormRequest
                     'name' => 'not_regex:/[!@#$%^&*_+,.\/<>?)]/u',
                     'phone' => 'regex:/^([0-9\s\-\+\(\)]*)$/|min:10',
                     'account_number' => 'regex:/^([0-9\s\-\+\(\)]*)$/',
-                    'username' => ['unique:employees','not_regex:/[!@#$%^&*_+,.\/<>?)]/u',
+                    'username' => ['unique:employees','not_regex:/[!@#$%^&*_+,\/<>?)]/u',
                         function($attribute, $value, $fail) {
                             if(Person::is_characters($value)) {
                                 return $fail(__(" Tài khoản không chứa các ký tự có dấu và khoảng trắng!"));

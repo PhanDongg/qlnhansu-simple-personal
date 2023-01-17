@@ -3,6 +3,7 @@
 namespace App\Exports;
 
 use App\Models\Employee;
+use DateTime;
 use Maatwebsite\Excel\Concerns\FromCollection;
 use Maatwebsite\Excel\Concerns\WithHeadings;
 
@@ -36,7 +37,6 @@ class ExportEmployee implements FromCollection, WithHeadings
 
         }
 
-
         return $employees;
     }
 
@@ -59,24 +59,27 @@ class ExportEmployee implements FromCollection, WithHeadings
 
     public function caculateDate($startDate, $endDate)
     {
-        $days = (((strtotime($endDate) - strtotime($startDate)) / 86400) % 30);
-        $months = (((strtotime($endDate) - strtotime($startDate)) / (86400 * 30)) % 12);
-        $year = (int)((strtotime($endDate) - strtotime($startDate)) / (86400 * 365));
+        if (!empty($startDate) && !empty($endDate)) {
+            $date1 = new DateTime($startDate);
+            $date2 = new DateTime($endDate);
+            $date = $date1->diff($date2);
+            $strDate = '';
+            if (!empty($date->y)) {
+                $strDate .= $date->y . ' Năm ';
+            }
 
-        $date = '';
-        if (!empty($year) && $year > 0) {
-            $date .= $year . ' Năm ';
+            if (!empty($date->m)) {
+                $strDate .= $date->m . ' Tháng ';
+            }
+
+            if (!empty($date->d)) {
+                $strDate .= $date->d . ' Ngày';
+            }
+
+            return $strDate;
         }
 
-        if (!empty($months) && $months > 0) {
-            $date .= $months . ' Tháng ';
-        }
-
-        if (!empty($days) && $days > 0) {
-            $date .= $days . ' Ngày';
-        }
-
-        return $date;
+//        return $date;
     }
 
 }
