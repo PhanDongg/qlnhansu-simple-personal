@@ -6,6 +6,13 @@
     <script src="https://code.jquery.com/ui/1.13.1/jquery-ui.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/sweetalert/2.1.0/sweetalert.min.js"></script>
     <script type="text/javascript">
+        $.ajaxSetup({
+            headers: {
+                'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
+            }
+        });
+    </script>
+    <script type="text/javascript">
         $(document).ready(function() {
             var checkboxAll = $('#selectAll');
             var checkboxItem = $('input[name="options[]"]')
@@ -18,6 +25,17 @@
                     e.preventDefault();
                     alert("Phải nhập đầy đủ ngày bắt đầu và kết thúc trong khoảng!")
                 }
+            })
+
+            $('#export').click(function (e) {
+                console.log('test');
+                var allids = [];
+                $('input[name="options[]"]').each(function() {
+                    allids.push($(this).val());
+                })
+                e.preventDefault();
+                let _url = "{{ url('/admin/export-work-at-home') }}" + '/' + allids;
+                window.open(_url, '_blank');
             })
 
             // checkbox all checked
@@ -193,6 +211,12 @@
                                             id="reset">
                                             <i class="fas fa-sync-alt"></i>
                                             Reset
+                                        </a>
+                                    </div>
+                                    <div class="col-lg-4 form-search-btn">
+                                        <a class="btn-primary btn-export ml-2 bg-success" id="export"><i
+                                                class="fas fa-search"></i>
+                                            Xuất excel
                                         </a>
                                     </div>
                                 </div>

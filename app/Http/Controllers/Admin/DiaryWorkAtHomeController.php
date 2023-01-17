@@ -2,12 +2,15 @@
 
 namespace App\Http\Controllers\Admin;
 
+use App\Exports\ExportDiaryWorkAtHome;
+use App\Exports\ExportEmployee;
 use App\Http\Controllers\Controller;
 use App\Models\Diary;
 use App\Models\DiaryWorkAtHome;
 use App\Models\Employee;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
+use Maatwebsite\Excel\Facades\Excel;
 
 class DiaryWorkAtHomeController extends Controller
 {
@@ -195,6 +198,15 @@ class DiaryWorkAtHomeController extends Controller
             return response()->json("Xóa thành công một nhóm bản ghi được chọn");
         } catch (\Exception $e) {
             throw $e;
+        }
+    }
+
+    public function export($ids){
+        try {
+            return Excel::download(new ExportDiaryWorkAtHome($ids), 'diary_work_at_home.xlsx');
+            \Session::flash('success', 'Download successfully.');
+        }catch (\Exception $exception){
+            \Session::flash('error', $exception->getMessage());
         }
     }
 
