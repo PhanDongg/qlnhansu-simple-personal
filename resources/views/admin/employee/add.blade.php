@@ -1,4 +1,18 @@
 @extends('layouts.backend')
+
+@section('js_after')
+    <script type="text/javascript">
+        $('#username').on('keypress', function (event) {
+            var regex = new RegExp("^[a-zA-Z0-9.]+$");
+            var key = String.fromCharCode(!event.charCode ? event.which : event.charCode);
+            if (!regex.test(key)) {
+                event.preventDefault();
+                return false;
+            }
+        });
+    </script>
+@endsection
+
 @section('content')
     @include('sweetalert::alert')
     <!-- Hero -->
@@ -89,7 +103,7 @@
                     <div class="mb-3 col-lg-6">
                         <label for="exampleInputEmail1" class="form-label">Tài khoản đăng nhập </label>
                         <input type="text" tabindex="4" name="username" tabindex="8" required
-                            value="{{ old('username') }}" class="form-control" aria-describedby="emailHelp">
+                            value="{{ old('username') }}" class="form-control" aria-describedby="emailHelp" id="username">
                         <div id="emailHelp" class="form-text">
                             <span style="color: red">
                                 @error('username')
@@ -115,8 +129,7 @@
                             <div class="text-note">
                                 <ul>
                                     <li><span style="color: red">(*) </span> Mật khẩu chứa ít nhất 8 kí tự, 1 chữ hoa, 1 chữ
-                                        thường và 1 chữ số. Không chứa kí tự đặc
-                                        biệt. </li>
+                                        thường và 1 chữ số.</li>
                                 </ul>
                             </div>
                         </div>
