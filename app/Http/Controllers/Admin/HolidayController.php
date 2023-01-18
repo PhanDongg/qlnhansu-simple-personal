@@ -32,7 +32,9 @@ class HolidayController extends Controller
         } else {
             $year = Carbon::now()->year;
         }
-        $holidays = Holiday::filterWhereYear('applicable_date', '=', $year)->get();
+        $holidays = Holiday::WhereYear('applicable_date', '=', $year)
+            ->OrWhereYear('end_date', '=', $year)
+            ->get();
         $category = Category::select(['id', 'name'])->get();
         return view('admin.holiday.list', compact('holidays', 'category'));
     }
