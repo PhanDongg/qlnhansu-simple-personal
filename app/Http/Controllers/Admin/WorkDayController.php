@@ -2,12 +2,14 @@
 
 namespace App\Http\Controllers\Admin;
 
+use App\Exports\ExportWorkDay;
 use App\Http\Controllers\Controller;
 use App\Models\WorkDay;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Carbon\Carbon;
 use DateTime;
+use Maatwebsite\Excel\Facades\Excel;
 use function GuzzleHttp\Promise\all;
 
 class WorkDayController extends Controller {
@@ -398,6 +400,10 @@ class WorkDayController extends Controller {
         } catch (\Exception $e) {
             throw $e;
         }
+    }
+
+    public function export(Request $request){
+        return Excel::download(new ExportWorkDay($request), 'work-day.xlsx');
     }
 
 }
