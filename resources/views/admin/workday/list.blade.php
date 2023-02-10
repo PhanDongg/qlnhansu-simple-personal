@@ -110,10 +110,18 @@
                 let checkValidate = true;
                 let title = '';
                 let text = '';
+
                 if (startMonth==='' || endMonth ==='' || exportYear === '' || startDay ===''){
                     checkValidate = false;
                     title = 'Bạn nhập thiếu dữ liệu.';
-                    text = 'Vui lòng điền đầy đủ thông tin.'
+                    text = 'Vui lòng điền đầy đủ thông tin.';
+                }
+                let day = new Date(startDay);
+
+                if(day.getDay()!==6){
+                    checkValidate = false;
+                    title = 'Ngày bạn chọn không phải thứ 7.';
+                    text = 'Vui lòng điền lại thông tin.';
                 }
 
                 if (checkValidate){
