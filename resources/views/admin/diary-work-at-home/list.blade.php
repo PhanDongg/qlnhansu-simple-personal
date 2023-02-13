@@ -28,7 +28,6 @@
             })
 
             $('#export').click(function (e) {
-                console.log('test');
                 var allids = [];
                 $('input[name="options[]"]').each(function() {
                     allids.push($(this).val());

@@ -117,3 +117,7 @@
     border: none;
     outline: none;
 }
+
+.col-lg-4.form-search-btn .orderby-wrapper__item{
+    padding-bottom: 10px;
+}

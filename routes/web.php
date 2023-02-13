@@ -128,12 +128,14 @@ Route::group(['prefix' => 'admin'], function () {
         Route::group(['prefix' => 'customer'], function (): void {
             Route::post('/search', [CustomerController::class, 'searchAjax'])->name('customerSearchAjax');
             Route::post('/drop', [CustomerController::class, 'dropAjax'])->name('customerDropAjax');
+            Route::get('/export/{ids}', [CustomerController::class, 'export'])->name('export.customer');
         });
 
         Route::resource('debt', DebtController::class);
         Route::group(['prefix' => 'debt'], function (): void {
             Route::post('/search', [DebtController::class, 'searchAjax'])->name('debtSearchAjax');
             Route::post('/drop', [DebtController::class, 'dropAjax'])->name('debtDropAjax');
+            Route::get('/export/{ids}', [DebtController::class, 'export'])->name('export.debt');
         });
 
         Route::resource('mail', EmailController::class);
@@ -149,6 +151,7 @@ Route::group(['prefix' => 'admin'], function () {
             Route::get('/quick-update/{id}', [DebtPayController::class, 'quickUpdate'])->name('quickUpdate');
             Route::post('/quick-search', [DebtPayController::class, 'searchAjax'])->name('debtPaySearchAjax');
             Route::post('/drop', [DebtPayController::class, 'dropAjax'])->name('debtPayDropAjax');
+            Route::get('/export/{ids}', [DebtPayController::class, 'export'])->name('export.debt-pay');
         });
 
         Route::resource('payment', DebtPaymentLogProductController::class);

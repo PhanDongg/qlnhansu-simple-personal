@@ -2,13 +2,13 @@
 
 namespace App\Http\Controllers;
 
+use App\Exports\ExportDebt;
 use App\Http\Requests\DebtRequest;
 use App\Models\Customer;
 use App\Models\Debt;
 use App\Models\DebtPaymentLogProduct;
-use Facade\FlareClient\Http\Response;
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\DB;
+use Maatwebsite\Excel\Facades\Excel;
 
 class DebtController extends Controller
 {
@@ -59,16 +59,16 @@ class DebtController extends Controller
         }
 
         $debts = Debt::with('customer')
-        ->whereHas('customer', function ($query) use ($search_name) {
-            $query->filterWhere('id', '=', $search_name);
-        }) //filter where thay cho việc check if end_date có giá trị hay ko
+            ->whereHas('customer', function ($query) use ($search_name) {
+                $query->filterWhere('id', '=', $search_name);
+            }) //filter where thay cho việc check if end_date có giá trị hay ko
             ->filterWhere('pay_type', '=', $pay_type)
             ->filterWhere('status', '=', $status)
             ->filterWhere('paid', '=', $paid)
             ->filterWhere('start_date', '>=', $start_date)
             ->filterWhere('start_date', '<=', $end_date)
-        ->orderBy('id', 'desc')
-        ->paginate(env('LIMIT_RECORD_PAGE',20)); // Xử lý phân trang
+            ->orderBy('id', 'desc')
+            ->paginate(env('LIMIT_RECORD_PAGE', 20)); // Xử lý phân trang
         $customers = Customer::take(env('LIMIT_RECORD_PAGE', 10))->get();
         return view('admin.debts.list')->with(['debts' => $debts, 'customers' => $customers, 'send_mail' => $send_mail, 'search_name' => $search_name]);
         //
@@ -84,18 +84,18 @@ class DebtController extends Controller
     {
         $request->validated();
         $exist = Debt::where('customer_id', $request->customer_id)
-        ->where('product_name', $request->product_name)
-        ->where('total_price', $request->total_price)
-        ->where('pay_type', $request->pay_type)
-        ->where('start_date', $request->start_date)
-        ->where('end_date', $request->end_date)
-        ->where('note', $request->note)
-        ->where('status', $request->status)
-        ->get();
+            ->where('product_name', $request->product_name)
+            ->where('total_price', $request->total_price)
+            ->where('pay_type', $request->pay_type)
+            ->where('start_date', $request->start_date)
+            ->where('end_date', $request->end_date)
+            ->where('note', $request->note)
+            ->where('status', $request->status)
+            ->get();
         if (count($exist) == 0) {
             $data = array();
             $data = $request->all();
-            $request->total_price =  str_replace(',', "", $request->total_price);
+            $request->total_price = str_replace(',', "", $request->total_price);
             $data['total_price'] = str_replace(',', "", $request->total_price);
             $debt = Debt::create($data);
             if ($debt) {
@@ -167,5 +167,16 @@ class DebtController extends Controller
                 return redirect()->back()->with('notFound', '');
             }
         }
+    }
+
+    public function export($ids)
+    {
+        try {
+            return Excel::download(new ExportDebt($ids), 'debt.xlsx');
+            \Session::flash('success', 'Download successfully.');
+        } catch (\Exception $exception) {
+            \Session::flash('error', $exception->getMessage());
+        }
+
     }
 }

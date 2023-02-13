@@ -110,6 +110,16 @@
                 submitDelete(form)
                 // this function in /assets/js/functions/confirmDelete.js
             });
+
+            $('#export').click(function (e) {
+                var allids = [];
+                $('input[name="options[]"]').each(function() {
+                    allids.push($(this).val());
+                })
+                e.preventDefault();
+                let _url = "{{ url('/admin/customer/export') }}" + '/' + allids;
+                window.open(_url, '_blank');
+            })
         });
     </script>
 @endsection
@@ -196,6 +206,15 @@
                                     </button>
                                     <a href="{{ route('customer.index') }}" class="button btn-reset btn-secondary mr-2" title="Trở lại" style="display: inline-block; padding: 3px 8px" id="reset">
                                         <i class="fas fa-sync-alt"></i> <span>Trở lại</span>
+                                    </a>
+                                </div>
+                            </div>
+
+                            <div class="col-lg-4 form-search-btn">
+                                <div class="orderby-wrapper__item">
+                                    <a class="btn-primary btn-export ml-2 bg-success" id="export"><i
+                                            class="fas fa-search"></i>
+                                        Xuất excel
                                     </a>
                                 </div>
                             </div>

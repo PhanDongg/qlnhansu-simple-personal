@@ -239,7 +239,18 @@
                 }
 
                 return date;
-                }
+                };
+
+                $('#export').click(function (e) {
+                    var allids = [];
+                    $('input[name="options[]"]').each(function() {
+                        allids.push($(this).val());
+                    })
+                    e.preventDefault();
+                    let _url = "{{ url('/admin/debt/export') }}" + '/' + allids;
+                    window.open(_url, '_blank');
+                })
+
             });
     </script>
 
@@ -365,6 +376,15 @@
                                         <button class="btn-primary btn-search button mr-2" id="submit" type="submit" title="Tìm kiếm"><i class="fas fa-search"></i> <span>Tìm kiếm</span></button>
                                         <a href="{{route('debt.index')}}" title="Trở lại" class=" button btn-reset btn-secondary mr-2" style="display: inline-block; padding: 3px 8px" id="reset">
                                             <i class="fas fa-sync-alt"></i> <span>Trở lại</span>
+                                        </a>
+                                    </div>
+                                </div>
+
+                                <div class="col-xs-4 col-sm-4 col-md-4 col-lg-4 mb-2">
+                                    <div class="orderby-wrapper__item" >
+                                        <a class="btn-primary btn-export ml-2 bg-success" id="export"><i
+                                                class="fas fa-search"></i>
+                                            Xuất excel
                                         </a>
                                     </div>
                                 </div>

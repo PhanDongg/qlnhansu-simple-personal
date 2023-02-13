@@ -2,11 +2,13 @@
 
 namespace App\Http\Controllers;
 
+use App\Exports\ExportDebtPay;
 use App\Models\Customer;
 use App\Models\DebtPay;
 use App\Models\DebtPaymentLogProduct;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
+use Maatwebsite\Excel\Facades\Excel;
 
 class DebtPayController extends Controller
 {
@@ -160,6 +162,15 @@ class DebtPayController extends Controller
             }
         } else {
             return redirect()->back()->with('notFound', '');
+        }
+    }
+
+    public function export($ids){
+        try {
+            return Excel::download(new ExportDebtPay($ids), 'debt-pay.xlsx');
+            \Session::flash('success', 'Download successfully.');
+        } catch (\Exception $exception) {
+            \Session::flash('error', $exception->getMessage());
         }
     }
 }

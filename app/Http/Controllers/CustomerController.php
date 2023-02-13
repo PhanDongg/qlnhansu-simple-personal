@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Exports\ExportCustomer;
 use App\Http\Requests\CustomersRequest;
 use App\Models\Customer;
 use App\Models\Debt;
@@ -10,6 +11,8 @@ use App\Models\Email;
 use Facade\FlareClient\Http\Response;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Redirect;
+use Maatwebsite\Excel\Facades\Excel;
+
 // use App\Http\Controllers\Exception;
 
 class CustomerController extends Controller
@@ -165,6 +168,15 @@ class CustomerController extends Controller
             } else {
                 return Redirect()->back()->with('notFound', '');
             }
+        }
+    }
+
+    public function export($ids){
+        try {
+            return Excel::download(new ExportCustomer($ids), 'customers.xlsx');
+            \Session::flash('success', 'Download successfully.');
+        }catch (\Exception $exception){
+            \Session::flash('error', $exception->getMessage());
         }
     }
 }
