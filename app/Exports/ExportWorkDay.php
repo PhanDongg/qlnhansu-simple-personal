@@ -34,7 +34,7 @@ class ExportWorkDay implements FromView
                     $startDay = new Carbon($this->request->startDay);
 
                     $checkWorkOnSaturday = true;
-                    if($startDay->weekOfMonth%2==0){
+                    if($startDay->weekOfMonth%2==1){
                         $checkWorkOnSaturday = false;
                     }
 
