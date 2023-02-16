@@ -56,6 +56,15 @@
             <td style="font-family: 'Times New Roman'; text-align:center; width: 170px">
                 <b>Tổng thực nhận (VNĐ)</b>
             </td>
+            <td style="font-family: 'Times New Roman'; text-align:center; width: 170px">
+                <b>Số TK</b>
+            </td>
+            <td style="font-family: 'Times New Roman'; text-align:center; width: 170px">
+                <b>Tên ngân hàng</b>
+            </td>
+            <td style="font-family: 'Times New Roman'; text-align:center; width: 170px">
+                <b>Chủ Tài khoản</b>
+            </td>
         </tr>
     </thead>
     <tbody>
@@ -84,6 +93,9 @@
                 <td style="text-align:right;">{{ number_format($data_salary->union_fund, 0, '.', ',') }}</td>
                 <td style="text-align:right;">{{ number_format($data_salary->improvised, 0, '.', ',') }}</td>
                 <td style="text-align:right;">{{ $data_salary->received_salary }}</td>
+                <td style="text-align:center;">{{ $sa->employee->account_number }}</td><!-- comment -->
+                <td style="text-align:center;">{{ $sa->employee->branch }}</td><!-- comment -->
+                <td style="text-align:center;">{{ $sa->employee->account_name }}</td><!-- comment -->
 
                 <?php
                     $total_cost += str_replace(',', '', $data_salary->received_salary);
