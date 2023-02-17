@@ -104,6 +104,7 @@ Route::group(['prefix' => 'admin'], function () {
         Route::get('get-workday', [WorkDayController::class, 'getWorkDay'])->name('get.workday');
         Route::get('delete-all-workday', [WorkDayController::class, 'deleteAll'])->name('delete.workday');
         Route::get('export-workday', [WorkDayController::class, 'export'])->name('export.workday');
+        Route::get('auto-insert', [WorkDayController::class, 'autoInsert'])->name('auto.insert.workday');
 
         Route::get('create/export/{id}', function ($id) {
             $salary = Salary::find($id);

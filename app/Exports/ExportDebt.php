@@ -46,7 +46,7 @@ class ExportDebt implements FromCollection, WithHeadings
                 'key' =>  $key+1,
                 'customer_name' =>  $debt->customer->name,
                 'product_name' =>  $debt->product_name,
-                'total_price' =>  $debt->total_price,
+                'total_price' =>  number_format($debt->total_price),
                 'money' =>  number_format($debt->debtPaymentLogProduct->sum('money')),
                 'pay_type' =>  $PaymentType,
                 'paid' =>  $debt->paid == 0 ? 'Chưa Hoàn Thành' : 'Đã Hoàn Thành',

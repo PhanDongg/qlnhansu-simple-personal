@@ -27,8 +27,8 @@
             <tr>
                 <th style="text-align:center;">Tháng: {{ $keyResult }}</th>
                 <th style="text-align:center;">Tuần: {{ $keyWeek }}</th>
-                <td style="text-align:center;">{{ $w[array_key_first($w)] }}</td>
-                <td style="text-align:center;">{{ end($w) }}</td>
+                <td style="text-align:center;">{{ $w[array_key_first($w)]->format('d/m/Y') }}</td>
+                <td style="text-align:center;">{{ end($w)->format('d/m/Y') }}</td>
             </tr>
         @endforeach
         <tr></tr>

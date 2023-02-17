@@ -143,8 +143,56 @@
                             link.href = window.URL.createObjectURL(blob);
                             link.download = `so-ngay-cong.xlsx`;
                             link.click();
-                            $('.close').click();
 
+                        }
+                    })
+                }
+                else {
+                    swal({
+                        title: title,
+                        text: text,
+                        icon: "warning",
+                        dangerMode: true,
+                    })
+                }
+
+            })
+
+            $('#auto-insert').click(function (){
+                let startMonth = $('#export-start-month').val();
+                let exportYear = $('#export-year').val();
+                let endMonth = $('#export-end-month').val();
+                let startDay = $('#start-day').val();
+                let checkValidate = true;
+                let title = '';
+                let text = '';
+
+                if (startMonth==='' || endMonth ==='' || exportYear === '' || startDay ===''){
+                    checkValidate = false;
+                    title = 'Bạn nhập thiếu dữ liệu.';
+                    text = 'Vui lòng điền đầy đủ thông tin.';
+                }
+                let day = new Date(startDay);
+
+                if(day.getDay()!==6){
+                    checkValidate = false;
+                    title = 'Ngày bạn chọn không phải thứ 7.';
+                    text = 'Vui lòng điền lại thông tin.';
+                }
+
+                if (checkValidate){
+                    $.ajax({
+                        type: "GET",
+                        url: "{{ route('auto.insert.workday') }}",
+                        data: {
+                            startMonth : startMonth,
+                            endMonth : endMonth,
+                            year : exportYear,
+                            startDay : startDay,
+                        },
+                        success: function (response) {
+                            $('.close').click();
+                            location.reload(alert(response));
                         }
                     })
                 }
@@ -241,8 +289,8 @@
                                             </a>
                                         </div>
                                         <div class="col-lg-4 form-search-btn">
-                                            <a class="btn-primary btn-export ml-2 bg-success" title="Xuất excel">
-                                                Xuất Excel
+                                            <a class="btn-primary btn-export ml-2 bg-success" title="Sinh ngày công tự động">
+                                                Sinh ngày công tự động
                                             </a>
                                         </div>
                                     </div>
@@ -435,7 +483,8 @@
                     <div class="modal-footer">
                         <button type="button" class="btn btn-secondary "
                                 data-bs-dismiss="modal">Đóng</button>
-                        <button type="button" class="btn btn-primary" id="btn-export-data">Export</button>
+                        <button type="button" class="btn btn-primary" id="btn-export-data">Xuất File Excel</button>
+                        <button type="button" class="btn btn-primary" id="auto-insert">Tạo Tự Động</button>
                     </div>
             </div>
         </div>
