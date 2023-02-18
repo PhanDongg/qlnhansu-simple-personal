@@ -45,8 +45,8 @@ class WorkDayController extends Controller
             return view('errors.403');
         }
 
-        $applicable_date = strtotime($request->applicable_date);
-        $end_date = strtotime($request->end_date);
+        $applicable_date = strtotime(str_replace('/', '-', $request->applicable_date));
+        $end_date = strtotime(str_replace('/', '-', $request->end_date));
 
         // Tính ra số ngày
         $diff = round($end_date - $applicable_date) / 86400;
@@ -91,8 +91,12 @@ class WorkDayController extends Controller
             'end_date.after_or_equal' => 'Ngày kết thúc không hợp lệ',
         ]);
         $number_day = $request->number_day;
-        $applicable_date = Carbon::create($request->applicable_date);
-        $end_date = Carbon::create($request->end_date);
+
+        $applicableRequest = date("Y-m-d", strtotime(str_replace('/', '-', $request->applicable_date)));
+        $endDateRequest = date("Y-m-d", strtotime(str_replace('/', '-', $request->end_date)));
+
+        $applicable_date = Carbon::create( $applicableRequest );
+        $end_date = Carbon::create( $endDateRequest );
         // so sanh ngay bat dau va ngay ket thuc
         if ($number_day <= 7) {
             if ($applicable_date->month != $end_date->month || $applicable_date->year != $end_date->year) {
@@ -105,9 +109,9 @@ class WorkDayController extends Controller
                 $newDate->modify('first day of this month');
                 $first_day_new_month = $newDate->format('Y-m-d');
                 // Số ngày của tháng cũ
-                $number_old_month = round(strtotime($last_day_old_month) - strtotime($request->applicable_date)) / 86400;
+                $number_old_month = round(strtotime($last_day_old_month) - strtotime($applicableRequest)) / 86400;
                 // Số ngày của tháng mới
-                $number_new_month = round(strtotime($request->end_date) - strtotime($first_day_new_month)) / 86400;
+                $number_new_month = round(strtotime($endDateRequest) - strtotime($first_day_new_month)) / 86400;
 
                 // check khi tách
                 $check = WorkDay::where([['week', '=', $request->week], ['month', '=', $applicable_date->month], ['year', '=', $applicable_date->year]])
@@ -121,7 +125,7 @@ class WorkDayController extends Controller
                             'week' => $request->week,
                             'month' => $applicable_date->month,
                             'year' => $applicable_date->year,
-                            'applicable_date' => $request->applicable_date,
+                            'applicable_date' => $applicableRequest,
                             'end_date' => $last_day_old_month,
                             'number_day' => $number_old_month + 1,
                         ],
@@ -130,7 +134,7 @@ class WorkDayController extends Controller
                             'month' => $end_date->month,
                             'year' => $end_date->year,
                             'applicable_date' => $first_day_new_month,
-                            'end_date' => $request->end_date,
+                            'end_date' => $endDateRequest,
                             'number_day' => $number_new_month + 1,
                         ],
                     ];
@@ -152,7 +156,12 @@ class WorkDayController extends Controller
                     return redirect()->back()->with('error', 'Tuần này đã được sử dụng');
                 } else {
                     try {
-                        $workday = WorkDay::create($request->all());
+
+                        $workdayArray = $request->all();
+                        $workdayArray['applicable_date'] = date("Y-m-d", strtotime(str_replace('/', '-', $request->applicable_date)));
+                        $workdayArray['end_date'] = date("Y-m-d", strtotime(str_replace('/', '-', $request->end_date)));
+
+                        $workday = WorkDay::create($workdayArray);
                         if ($workday) {
                             return redirect()->back()->with('success', 'Tạo thành công');
                         } else {
@@ -221,8 +230,12 @@ class WorkDayController extends Controller
             ['year', '=', $request->year]])->get();
 
         $number_day = $request->number_day;
-        $applicable_date = Carbon::create($request->applicable_date);
-        $end_date = Carbon::create($request->end_date);
+
+        $applicableRequest = date("Y-m-d", strtotime(str_replace('/', '-', $request->applicable_date)));
+        $endDateRequest = date("Y-m-d", strtotime(str_replace('/', '-', $request->end_date)));
+
+        $applicable_date = Carbon::create( $applicableRequest );
+        $end_date = Carbon::create( $endDateRequest );
 
         // check tồn tại tuần
         $check_week = WorkDay::where([['id', '!=', $id], ['week', '=', $request->week], ['month', '=', $request->month],
@@ -235,8 +248,8 @@ class WorkDayController extends Controller
                 ['id', '!=', $id]])->get();
 
         // Check khoảng thời gian
-        $checktime = WorkDay::where([['id', '!=', $id], ['applicable_date', '<=', $request->applicable_date], ['end_date', '>=', $request->applicable_date]])
-            ->orWhere([['id', '!=', $id], ['applicable_date', '<=', $request->end_date], ['end_date', '>=', $request->end_date]])->get();
+        $checktime = WorkDay::where([['id', '!=', $id], ['applicable_date', '<=', $applicableRequest], ['end_date', '>=', $applicableRequest]])
+            ->orWhere([['id', '!=', $id], ['applicable_date', '<=', $endDateRequest], ['end_date', '>=', $endDateRequest]])->get();
 
         // Lấy ngày cuối tháng cũ
         $date = new DateTime($applicable_date->year . '-' . $applicable_date->month . '-1');
@@ -249,10 +262,10 @@ class WorkDayController extends Controller
         $first_day_new_month = $newDate->format('Y-m-d');
 
         // Số ngày của tháng cũ
-        $number_old_month = round(strtotime($last_day_old_month) - strtotime($request->applicable_date)) / 86400;
+        $number_old_month = round(strtotime($last_day_old_month) - strtotime($applicableRequest)) / 86400;
 
         // Số ngày của tháng mới
-        $number_new_month = round(strtotime($request->end_date) - strtotime($first_day_new_month)) / 86400;
+        $number_new_month = round(strtotime($endDateRequest) - strtotime($first_day_new_month)) / 86400;
 
         // Dữ liệu khi tách
         $data = [
@@ -260,7 +273,7 @@ class WorkDayController extends Controller
                 'week' => $applicable_date->weekOfMonth,
                 'month' => $applicable_date->month,
                 'year' => $applicable_date->year,
-                'applicable_date' => $request->applicable_date,
+                'applicable_date' => $applicableRequest,
                 'end_date' => $last_day_old_month,
                 'number_day' => $number_old_month + 1,
             ],
@@ -269,10 +282,15 @@ class WorkDayController extends Controller
                 'month' => $end_date->month,
                 'year' => $end_date->year,
                 'applicable_date' => $first_day_new_month,
-                'end_date' => $request->end_date,
+                'end_date' => $endDateRequest,
                 'number_day' => $number_new_month + 1,
             ],
         ];
+
+        $workdayArray = $request->all();
+        $workdayArray['applicable_date'] = date("Y-m-d", strtotime(str_replace('/', '-', $request->applicable_date)));
+        $workdayArray['end_date'] = date("Y-m-d", strtotime(str_replace('/', '-', $request->end_date)));
+
 
         // Giá trị tuần tháng năm không thay đổi?
         if (count($workday)) {
@@ -283,7 +301,7 @@ class WorkDayController extends Controller
                     } else {
                         foreach ($data as $dt) {
                             $data = json_decode(json_encode($dt), true);
-                            $workday = WorkDay::create($dt);
+                            $workday = WorkDay::create($workdayArray);
                         }
                         if ($workday) {
                             return redirect()->back()->with('success', 'Cập nhật thành công! Dữ liệu vừa nhập vào đã được tách ra thành 2 tuần');
@@ -297,7 +315,7 @@ class WorkDayController extends Controller
                         return redirect()->back()->with('error', 'Cập nhật không thành công! Khoảng ngày đã tồn tại');
                     } else {
                         try {
-                            $workday = WorkDay::findOrFail($id)->update($request->all());
+                            $workday = WorkDay::findOrFail($id)->update($workdayArray);
                             if ($workday) {
                                 return redirect()->back()->with('success', 'Cập nhật thành công');
                             } else {

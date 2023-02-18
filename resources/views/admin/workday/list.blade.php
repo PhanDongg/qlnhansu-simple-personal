@@ -358,10 +358,10 @@
                                     <em class="text-muted">{{ $wk->year }} </em>
                                 </td>
                                 <td style="text-align: center">
-                                    <em class="text-muted">{{ $wk->applicable_date }} </em>
+                                    <em class="text-muted">{{ date('d/m/Y', strtotime($wk->applicable_date)) }} </em>
                                 </td>
                                 <td style="text-align: center">
-                                    <em class="text-muted">{{ $wk->end_date }} </em>
+                                    <em class="text-muted">{{ date('d/m/Y', strtotime($wk->end_date)) }} </em>
                                 </td>
 
                                 <td style="text-align: center">

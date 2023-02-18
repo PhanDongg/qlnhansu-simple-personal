@@ -12,6 +12,21 @@
     <script type="text/javascript">
         $(document).ready(function() {
 
+            $('#applicable_date').datepicker({
+                format: "dd/mm/yyyy",
+                autoclose: true,
+                keyboardNavigation: false,
+            });
+            $('#applicable_date').keydown(false);
+
+            $('#end_date').datepicker({
+                format: "dd/mm/yyyy",
+                autoclose: true,
+                keyboardNavigation: false,
+            });
+            $('#end_date').keydown(false);
+
+
             $('#applicable_date').change(function() {
                 loadEmployees();
             });
@@ -106,8 +121,8 @@
                             </div>
                             <div class="form-group">
                                 <label for="example-email-input">Ngày bắt đầu <span class="text-danger">*</span></label>
-                                <input type="date" class="form-control" id="applicable_date" tabindex="1"
-                                    name="applicable_date" value="{{ old('applicable_date', $workday->applicable_date) }}"
+                                <input type="text" class="form-control" id="applicable_date" tabindex="1"
+                                    name="applicable_date" value="{{ date('d/m/Y', strtotime($workday->applicable_date))  }}"
                                     aria-describedby="emailHelp">
                                 <div id="emailHelp" class="form-text">
                                     <div id="emailHelp" class="form-text">
@@ -121,8 +136,8 @@
                             </div>
                             <div class="form-group">
                                 <label for="example-email-input">Ngày kết thúc<span class="text-danger">*</span></label>
-                                <input type="date" class="form-control" id="end_date" tabindex="2" name="end_date"
-                                    required value="{{ old('end_date', $workday->end_date) }}"
+                                <input type="text" class="form-control" id="end_date" tabindex="2" name="end_date"
+                                    required value="{{ date('d/m/Y', strtotime($workday->end_date))}}"
                                     aria-describedby="emailHelp">
                                 <div id="emailHelp" class="form-text">
                                     <div id="emailHelp" class="form-text">

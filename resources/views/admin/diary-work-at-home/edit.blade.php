@@ -24,6 +24,21 @@
             //     loadEmployees();
             // });
 
+            $('#start_date').datepicker({
+                format: "dd/mm/yyyy",
+                autoclose: true,
+                keyboardNavigation: false,
+            });
+            $('#start_date').keydown(false);
+
+
+            $('#end_date').datepicker({
+                format: "dd/mm/yyyy",
+                autoclose: true
+
+            });
+            $('#end_date').keydown(false);
+
 
             function loadEmployees() {
                 var start_date = $('#start_date').val();
@@ -83,8 +98,8 @@
                 <div class="row">
                     <div class="mb-3 col-lg-6">
                         <label for="" class="form-label">Ngày áp dụng</label>
-                        <input type="date" tabindex="1" class="form-control" name="start_date" required
-                            value="{{ $diary->start_date }}" id="start_date" aria-describedby="emailHelp">
+                        <input type="text" tabindex="1" class="form-control" name="start_date" required
+                            value="{{ date('d/m/Y', strtotime($diary->start_date)) }}" id="start_date" aria-describedby="emailHelp">
                     </div>
                     <div class="mb-3 col-lg-6">
                         <label for="" class="form-label">Lý do</label>
@@ -93,8 +108,9 @@
                     </div>
                     <div class="mb-3 col-lg-6">
                         <label for="" class="form-label">Ngày kết thúc</label>
-                        <input type="date" tabindex="2" class="form-control" name="end_date" required
-                            value="{{ $diary->end_date }}" id="end_date" aria-describedby="emailHelp">
+                        <input type="text" tabindex="2" class="form-control" name="end_date" required
+                            value="{{ date('d/m/Y', strtotime($diary->end_date)) }} " id="end_date" aria-describedby="emailHelp"
+                               placeholder="dd/mm/yyyy">
                         <div id="emailHelp" class="form-text">
                             <div id="emailHelp" class="form-text">
                             @if ($errors->has('end_date'))

@@ -3,9 +3,7 @@
 namespace App\Http\Controllers\Admin;
 
 use App\Exports\ExportDiaryWorkAtHome;
-use App\Exports\ExportEmployee;
 use App\Http\Controllers\Controller;
-use App\Models\Diary;
 use App\Models\DiaryWorkAtHome;
 use App\Models\Employee;
 use Illuminate\Http\Request;
@@ -21,6 +19,7 @@ class DiaryWorkAtHomeController extends Controller
      */
 
     const ALL_COMPANY = 0;
+
     public function index(Request $request)
     {
         $user = Auth::user();
@@ -32,17 +31,17 @@ class DiaryWorkAtHomeController extends Controller
 
         $employee = Employee::select(['id', 'name'])->get();
 
-        if($request->start_date and $request->end_date) {
-            $start_date = date( "Y-m-d", strtotime($request->start_date));
-            $end_date = date( "Y-m-d", strtotime($request->end_date));
-            $builder->where([ [ 'start_date', '>=', $start_date ], ['end_date', '<=', $end_date] ] );
+        if ($request->start_date and $request->end_date) {
+            $start_date = date("Y-m-d", strtotime($request->start_date));
+            $end_date = date("Y-m-d", strtotime($request->end_date));
+            $builder->where([['start_date', '>=', $start_date], ['end_date', '<=', $end_date]]);
         }
-        if($request->name && $request->name != 'allCompany') {
-            $builder->whereHas('employee', function($q) use($request) {
-                $q->where('name', 'like', '%'.$request->name.'%');
+        if ($request->name && $request->name != 'allCompany') {
+            $builder->whereHas('employee', function ($q) use ($request) {
+                $q->where('name', 'like', '%' . $request->name . '%');
             });
-        }elseif($request->name && $request->name == 'allCompany'){
-            $builder->where('employee_id',self::ALL_COMPANY);
+        } elseif ($request->name && $request->name == 'allCompany') {
+            $builder->where('employee_id', self::ALL_COMPANY);
         }
 
         $diary = $builder->orderBy('end_date', 'desc')->paginate(env('LIMIT_RECORD_PAGE', 20));
@@ -78,7 +77,12 @@ class DiaryWorkAtHomeController extends Controller
         if (!$user->isAdmin() && !$user->isAccountant()) {
             return view('errors.403');
         }
-        $diary = DiaryWorkAtHome::create($request->all());
+
+        $diary = $request->all();
+        $diary['start_date'] = date("Y-m-d", strtotime(str_replace('/', '-', $request->get('start_date'))));
+        $diary['end_date'] = date("Y-m-d", strtotime(str_replace('/', '-', $request->get('end_date'))));
+
+        $diary = DiaryWorkAtHome::create($diary);
 
         if ($diary) {
             return redirect()->back()->with('success', 'Tạo mới thành công');
@@ -114,8 +118,8 @@ class DiaryWorkAtHomeController extends Controller
             return view('errors.403');
         }
         $diary = DiaryWorkAtHome::find($id);
-        $employee =Employee::all();
-        return view('admin.diary-work-at-home.edit', compact('diary','employee'));
+        $employee = Employee::all();
+        return view('admin.diary-work-at-home.edit', compact('diary', 'employee'));
         //
     }
 
@@ -134,7 +138,11 @@ class DiaryWorkAtHomeController extends Controller
             return view('errors.403');
         }
 
-        $diary = DiaryWorkAtHome::findOrFail($id)->update($request->all());
+        $diary = $request->all();
+        $diary['start_date'] = date("Y-m-d", strtotime(str_replace('/', '-', $request->get('start_date'))));
+        $diary['end_date'] = date("Y-m-d", strtotime(str_replace('/', '-', $request->get('end_date'))));
+
+        $diary = DiaryWorkAtHome::findOrFail($id)->update($diary);
 
         if ($diary) {
             return redirect()->back()->with('success', 'Cập nhật thành công');
@@ -201,11 +209,12 @@ class DiaryWorkAtHomeController extends Controller
         }
     }
 
-    public function export($ids){
+    public function export($ids)
+    {
         try {
             return Excel::download(new ExportDiaryWorkAtHome($ids), 'diary_work_at_home.xlsx');
             \Session::flash('success', 'Download successfully.');
-        }catch (\Exception $exception){
+        } catch (\Exception $exception) {
             \Session::flash('error', $exception->getMessage());
         }
     }

@@ -15,8 +15,25 @@
         }
     </script>
     <script type="text/javascript">
+        $('#start_date').datepicker({
+            format: "dd/mm/yyyy",
+            autoclose: true,
+            keyboardNavigation: false,
+        });
+        $('#start_date').keydown(false);
+
+
+        $('#end_date').datepicker({
+            format: "dd/mm/yyyy",
+            autoclose: true
+
+        });
+        $('#end_date').keydown(false);
+
         $(document).ready(function() {
             loadEmployees();
+
+
 
             $('#start_date').change(function() {
                 loadEmployees();
@@ -84,7 +101,7 @@
                 <div class="row">
                     <div class="mb-3 col-lg-6">
                         <label for="exampleInputEmail1" class="form-label">Ngày áp dụng</label>
-                        <input type="date" class="form-control" id="start_date" tabindex="1" name="start_date"
+                        <input type="text" class="form-control" id="start_date" tabindex="1" name="start_date"
                             value="{{ old('start_date') }}" aria-describedby="emailHelp">
                         <div id="emailHelp" class="form-text">
                             <div id="emailHelp" class="form-text">
@@ -99,8 +116,8 @@
 
                     <div class="mb-3 col-lg-6">
                         <label for="exampleInputEmail1" class="form-label">Ngày kết thúc</label>
-                        <input type="date" class="form-control" id="end_date" tabindex="2" name="end_date" required
-                            value="{{ old('end_date ') }}" aria-describedby="emailHelp">
+                        <input type="text" class="form-control" id="end_date" tabindex="2" name="end_date" required
+                            value="{{ old('end_date ') }}" aria-describedby="emailHelp" >
                         <div id="emailHelp" class="form-text">
                             <div id="emailHelp" class="form-text">
                                 @if (is_object($errors) && $errors->has('end_date'))

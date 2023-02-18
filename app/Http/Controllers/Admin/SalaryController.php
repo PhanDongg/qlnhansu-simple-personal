@@ -223,7 +223,7 @@ class SalaryController extends Controller {
         $project_manager_salary = str_replace(',', '', $request->project_manager_salary);
         $improvised = str_replace(',', '', $request->improvised);
         $bonus_work_result = str_replace(',', '', $request->bonus_work_result);
-        $approval_date = isset($request->approval_date) ? $request->approval_date : null;
+        $approval_date = isset($request->approval_date) ? date("Y-m-d", strtotime(str_replace('/', '-', $request->approval_date))) : null;
         $diaryList = Diary::getListSalaryOfTheMonthOfEmployee($employee_id, $request->month, $request->year);
         $insurance = 0;
         $union_fund = 0;
@@ -359,7 +359,7 @@ class SalaryController extends Controller {
         $project_manager_salary = str_replace(',', '', $request->project_manager_salary);
         $improvised = str_replace(',', '', $request->improvised);
         $bonus_work_result = str_replace(',', '', $request->bonus_work_result);
-        $approval_date = isset($request->approval_date) ? $request->approval_date : null;
+        $approval_date = isset($request->approval_date) ? 		date("Y-m-d", strtotime(str_replace('/', '-', $request->approval_date)))  : null;
 
         $diaryList = Diary::getListSalaryOfTheMonthOfEmployee($employee_id, $request->month, $request->year); //Employee::find($id)->diary()->orderby('id', 'DESC')->first()
         $insurance = 0;
