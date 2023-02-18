@@ -35,16 +35,19 @@
                                    <div class="col-lg-12">
                                        <div class="form-group">
                                            <label for="">Chọn ngày bắt đầu</label>
-                                           <input type="date" required id="update-applicable-date"
+                                           <input type="text" required id="update-applicable-date"
                                                class="form-control input-holiday  edit_applicable_date"
-                                               name="applicable_date">
+                                                  placeholder="dd/mm/yyyy"
+                                                  name="applicable_date">
                                        </div>
                                    </div>
                                    <div class="col-lg-12">
                                        <div class="form-group">
                                            <label for="">Chọn ngày kết thúc</label>
-                                           <input type="date" id="update-end-date" required
-                                               class="form-control input-holiday  edit_end_date" name="end_date">
+                                           <input type="text" id="update-end-date" required
+                                               class="form-control input-holiday  edit_end_date"
+                                                  placeholder="dd/mm/yyyy"
+                                                  name="end_date">
                                            <small id="update-enddate-error" class="form-text text-danger "></small>
                                        </div>
                                    </div>

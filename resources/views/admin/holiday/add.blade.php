@@ -36,8 +36,9 @@
                                    <div class="col-lg-12">
                                        <div class="form-group">
                                            <label for="">Chọn ngày bắt đầu</label>
-                                           <input type="date" id="applicable_date" required
+                                           <input type="text" id="applicable_date" required
                                                class="form-control input-holiday applicable_date"
+                                                  placeholder="dd/mm/yyyy"
                                                name="applicable_date">
                                            <small id="applicabledate_error" class="form-text text-danger "></small>
                                        </div>
@@ -45,8 +46,10 @@
                                    <div class="col-lg-12">
                                        <div class="form-group">
                                            <label for="">Chọn ngày kết thúc</label>
-                                           <input type="date" id="end_date" required
-                                               class="form-control input-holiday end_date" name="end_date">
+                                           <input type="text" id="end_date" required
+                                               class="form-control input-holiday end_date"
+                                                  placeholder="dd/mm/yyyy"
+                                                  name="end_date">
                                            <small id="enddate_error" class="form-text text-danger "></small>
                                        </div>
                                    </div>

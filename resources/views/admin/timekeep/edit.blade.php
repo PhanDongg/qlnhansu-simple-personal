@@ -1,5 +1,32 @@
 @extends('layouts.backend')
 
+@section('js_after')
+    <script type="text/javascript">
+        window.onload = function() {
+            $.ajaxSetup({
+                headers: {
+                    'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
+                }
+            });
+        }
+    </script>
+    <script type="text/javascript">
+        $(document).ready(function() {
+            $('#break_time').datepicker({
+                format: "dd/mm/yyyy",
+                autoclose: true,
+                keyboardNavigation: false,
+            });
+            $('#break_time').keydown(false);
+
+            $('#submit').click(function (){
+               let val =  $('#break_time').val();
+                $('#break_time').val(val.split("/").reverse().join("-"));
+            })
+        });
+    </script>
+@endsection
+
 @section('content')
     @include('sweetalert::alert')
     <div class="bg-body-light">
@@ -36,9 +63,9 @@
                             </div>
                             <div class="form-group">
                                 <label for="example-text-input">Thời gian nghỉ <span class="text-danger">*</span></label>
-                                <input type="date" required class="form-control @error('break_time') is-invalid @enderror"
-                                    id="example-text-input" name="break_time" placeholder="Thời gian nghỉ"
-                                    value="{{ old('break_time', $itemTk->break_time) }}">
+                                <input type="text" required class="form-control @error('break_time') is-invalid @enderror"
+                                    id="break_time" name="break_time" placeholder="Thời gian nghỉ"
+                                    value="{{ date('d/m/Y', strtotime($itemTk->break_time)) }}">
                                 @error('break_time')
                                     <span class="invalid-feedback">
                                         <strong>{{ $message }}</strong>
@@ -92,7 +119,7 @@
                     </div>
                     <div class="row itemTks-push">
                         <div class="col-lg-7 offset-lg-4">
-                            <button type="submit" class="btn btn-alt-primary">Cập nhật</button>
+                            <button id="submit" type="submit" class="btn btn-alt-primary">Cập nhật</button>
                         </div>
                     </div>
                 </form>

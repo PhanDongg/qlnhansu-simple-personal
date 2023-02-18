@@ -17,6 +17,37 @@
     </script>
     <script type="text/javascript">
         $(document).ready(function() {
+
+            $('#applicable_date').datepicker({
+                format: "dd/mm/yyyy",
+                autoclose: true,
+                keyboardNavigation: false,
+            });
+            $('#applicable_date').keydown(false);
+
+            $('#end_date').datepicker({
+                format: "dd/mm/yyyy",
+                autoclose: true,
+                keyboardNavigation: false,
+            });
+            $('#end_date').keydown(false);
+
+            $('#update-applicable-date').datepicker({
+                format: "dd/mm/yyyy",
+                autoclose: true,
+                keyboardNavigation: false,
+            });
+            $('#update-applicable-date').keydown(false);
+
+            $('#update-end-date').datepicker({
+                format: "dd/mm/yyyy",
+                autoclose: true,
+                keyboardNavigation: false,
+            });
+            $('#update-end-date').keydown(false);
+
+
+
             var checkboxAll = $('#selectAll');
             var checkboxItem = $('input[name="options[]"]')
             var checkboxSubmit = $('.btn-check-submit');
@@ -128,6 +159,12 @@
                 e.preventDefault();
                 var url = $("#form-add").attr('data-url');
 
+                let applicableDate =  $('#applicable_date').val();
+                $('#applicable_date').val(applicableDate.split("/").reverse().join("-"));
+
+                let endDate =  $('#end_date').val();
+                $('#end_date').val(endDate.split("/").reverse().join("-"));
+
                 $.ajax({
                     type: "post",
                     url: url,
@@ -191,8 +228,8 @@
                         //đưa dữ liệu controller gửi về điền vào input trong form edit.
                         $('#update-id').val(response.data.id)
                         $('.edit_category_id').val(response.data.category_id);
-                        $('.edit_applicable_date').val(response.data.applicable_date);
-                        $('.edit_end_date').val(response.data.end_date);
+                        $('.edit_applicable_date').val(response.data.applicable_date.split("-").reverse().join("/"));
+                        $('.edit_end_date').val(response.data.end_date.split("-").reverse().join("/"));
                         $('.edit_note').val(response.data.note);
                         if (status == 1) {
                             $('.edit_status').prop('checked', status);
@@ -211,6 +248,13 @@
             $('.update-form-holiday').click(function(e) {
                 e.preventDefault();
                 var url = $('#form-update').attr('action');
+
+                let updateApplicableDate =  $('#update-applicable-date').val();
+                $('#update-applicable-date').val(updateApplicableDate.split("/").reverse().join("-"));
+
+                let updateEndDate =  $('#update-end-date').val();
+                $('#update-end-date').val(updateEndDate.split("/").reverse().join("-"));
+
                 $.ajax({
                     type: "put",
                     url: url,
