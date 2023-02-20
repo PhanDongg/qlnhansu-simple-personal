@@ -5,6 +5,61 @@
 
 @section('js_after')
     <script type="text/javascript">
+
+        $('#date_of_birth').datepicker({
+            format: "dd/mm/yyyy",
+            autoclose: true,
+            keyboardNavigation: false,
+            todayHighlight: true
+        });
+        $('#date_of_birth').keydown(false);
+
+        $('#apprentice_day').datepicker({
+            format: "dd/mm/yyyy",
+            autoclose: true,
+            keyboardNavigation: false,
+            todayHighlight: true
+        });
+        $('#apprentice_day').keydown(false);
+
+        $('#probation_day').datepicker({
+            format: "dd/mm/yyyy",
+            autoclose: true,
+            keyboardNavigation: false,
+            todayHighlight: true
+        });
+        $('#probation_day').keydown(false);
+
+        $('#official_day').datepicker({
+            format: "dd/mm/yyyy",
+            autoclose: true,
+            keyboardNavigation: false,
+            todayHighlight: true
+        });
+        $('#official_day').keydown(false);
+
+        $('#quit_job_day').datepicker({
+            format: "dd/mm/yyyy",
+            autoclose: true,
+            keyboardNavigation: false,
+            todayHighlight: true
+        });
+        $('#quit_job_day').keydown(false);
+
+        $('#submit').click(function (){
+            let dateOfBirth =  $('#date_of_birth').val();
+            let apprenticeDay =  $('#apprentice_day').val();
+            let probationDay =  $('#probation_day').val();
+            let officialDay =  $('#official_day').val();
+            let quitJobDay =  $('#quit_job_day').val();
+
+            $('#date_of_birth').val(dateOfBirth.split("/").reverse().join("-"));
+            $('#apprentice_day').val(apprenticeDay.split("/").reverse().join("-"));
+            $('#probation_day').val(probationDay.split("/").reverse().join("-"));
+            $('#official_day').val(officialDay.split("/").reverse().join("-"));
+            $('#quit_job_day').val(quitJobDay.split("/").reverse().join("-"));
+        })
+
         $('#username').on('keypress', function (event) {
             var regex = new RegExp("^[a-zA-Z0-9.]+$");
             var key = String.fromCharCode(!event.charCode ? event.which : event.charCode);
@@ -120,8 +175,9 @@
                     </div>
                     <div class="mb-3 col-lg-6">
                         <label for="exampleInputEmail1" class="form-label">Ngày học việc</label>
-                        <input type="date" name="apprentice_day" tabindex="13"
-                            value="{{ old('apprentice_day', $employee->apprentice_day) }}" class="form-control"
+                        <input type="text" name="apprentice_day" tabindex="13"
+                               id="apprentice_day" placeholder="dd/mm/yyyy"
+                            value="{{ date('d/m/Y',strtotime($employee->apprentice_day)) }}" class="form-control"
                             aria-describedby="emailHelp">
                         <div id="emailHelp" class="form-text"></div>
                     </div>
@@ -146,8 +202,9 @@
                     </div>
                     <div class="mb-3 col-lg-6">
                         <label for="exampleInputEmail1" class="form-label">Ngày thử việc</label>
-                        <input type="date" name="probation_day" tabindex="14"
-                            value="{{ old('probation_day', $employee->probation_day) }}" class="form-control"
+                        <input type="text" name="probation_day" tabindex="14"
+                               placeholder="dd/mm/yyyy" id="probation_day"
+                            value="{{ date('d/m/Y',strtotime($employee->probation_day)) }}" class="form-control"
                             aria-describedby="emailHelp">
                         <div id="emailHelp" class="form-text"></div>
                     </div>
@@ -166,15 +223,17 @@
                     </div>
                     <div class="mb-3 col-lg-6">
                         <label for="exampleInputEmail1" class="form-label">Ngày làm chính thức</label>
-                        <input type="date" name="official_day" tabindex="15"
-                            value="{{ old('official_day', $employee->official_day) }}" class="form-control"
+                        <input type="text" name="official_day" tabindex="15"
+                               placeholder="dd/mm/yyyy" id="official_day"
+                            value="{{ date('d/m/Y',strtotime($employee->official_day)) }}" class="form-control"
                             aria-describedby="emailHelp">
                         <div id="emailHelp" class="form-text"></div>
                     </div>
                     <div class="mb-3 col-lg-6">
                         <label for="exampleInputEmail1" class="form-label">Ngày sinh</label>
-                        <input type="date" tabindex="7" class="form-control" name="date_of_birth" required
-                            value="{{ old('date_of_birth', $employee->date_of_birth) }}" aria-describedby="emailHelp">
+                        <input type="text" tabindex="7" class="form-control" name="date_of_birth" required
+                               id="date_of_birth" placeholder="dd/mm/yyyy"
+                            value="{{ date('d/m/Y',strtotime($employee->date_of_birth)) }}" aria-describedby="emailHelp">
                         <div id="emailHelp" class="form-text"></div>
                     </div>
                     <div class="mb-3 col-lg-6">
@@ -203,9 +262,10 @@
                     </div>
                     <div class="mb-3 col-lg-6">
                         <label for="exampleInputEmail1" class="form-label">Ngày nghỉ việc</label>
-                        <input type="date" tabindex="17" name="quit_job_day"
-                            value="{{ old('quit_job_day', $employee->quit_job_day) }}" class="form-control"
-                            id="exampleInputEmail1" aria-describedby="emailHelp">
+                        <input type="text" tabindex="17" name="quit_job_day"
+                               id="quit_job_day" placeholder="dd/mm/yyyy"
+                            value="{{ date('d/m/Y',strtotime($employee->quit_job_day)) }}" class="form-control"
+                            aria-describedby="emailHelp">
                         <div id="emailHelp" class="form-text"></div>
                     </div>
                     <div class="mb-3 col-lg-6">
@@ -227,7 +287,7 @@
                     </div>
 
                     <div class="col-lg-12">
-                        <button type="submit" tabindex="17" class="btn btn-primary ">Submit</button>
+                        <button id="submit" type="submit" tabindex="17" class="btn btn-primary ">Submit</button>
                     </div>
                 </div>
             </form>

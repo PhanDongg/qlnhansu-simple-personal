@@ -17,6 +17,7 @@
                 format: "dd/mm/yyyy",
                 autoclose: true,
                 keyboardNavigation: false,
+                todayHighlight: true
             });
             $('#break_time').keydown(false);
 

@@ -130,7 +130,9 @@ class AdvanceSalaryController extends Controller
             return view('errors.403');
         }
 
-        $diary = AdvanceSalary::findOrFail($id)->update($request->all());
+        $advanceSalaryArray = $request->all();
+        $advanceSalaryArray['amount'] = (float) str_replace(',', '', $advanceSalaryArray['amount']);
+        $diary = AdvanceSalary::findOrFail($id)->update($advanceSalaryArray);
 
         if ($diary) {
             return redirect()->back()->with('success', 'Cập nhật thành công');

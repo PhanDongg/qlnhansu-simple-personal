@@ -5,6 +5,30 @@
 <script src="{{'/assets/js/functions/searchAjax.js'}}"></script>
 <script type="text/javascript">
     $(document).ready(function () {
+
+        $('#start_date').datepicker({
+            format: "dd/mm/yyyy",
+            autoclose: true,
+            keyboardNavigation: false,
+        });
+        $('#start_date').keydown(false);
+
+        $('#end_date').datepicker({
+            format: "dd/mm/yyyy",
+            autoclose: true,
+            keyboardNavigation: false,
+        });
+        $('#end_date').keydown(false);
+
+        $('#submit').click(function (){
+            let startDate =  $('#start_date').val();
+            let endDate =  $('#end_date').val();
+
+            $('#start_date').val(startDate.split("/").reverse().join("-"));
+            $('#end_date').val(endDate.split("/").reverse().join("-"));
+
+        })
+
         var cleave = new Cleave('#total-price', {
             numeral: true,
             numeralThousandsGroupStyle: 'thousand'
@@ -109,8 +133,8 @@
 
                             <div class="form-group">
                                 <label for="example-text-input">Ngày mua<span class="text-danger">*</span></label>
-                                <input type="date" class="form-control @error('start_date') is-invalid @enderror"
-                                    id="example-text-input" name="start_date" placeholder="Skype"
+                                <input type="text" class="form-control @error('start_date') is-invalid @enderror"
+                                    id="start_date" name="start_date" placeholder="dd/mm/yyyy"
                                     value="{{ old('start_date') }}">
                                     @error('start_date')
                                     <span class="invalid-feedback">
@@ -121,8 +145,8 @@
 
                             <div class="form-group">
                                 <label for="example-text-input">Ngày kết thúc<span class="text-danger">*</span></label>
-                                <input type="date" class="form-control @error('end_date') is-invalid @enderror"
-                                    id="example-text-input" name="end_date" placeholder="Skype"
+                                <input type="text" class="form-control @error('end_date') is-invalid @enderror"
+                                    id="end_date" name="end_date" placeholder="dd/mm/yyyy"
                                     value="{{ old('end_date') }}">
                                     @error('end_date')
                                     <span class="invalid-feedback">
@@ -150,7 +174,7 @@
                     </div>
                     <div class="row items-push">
                         <div class="col-lg-7 offset-lg-4">
-                            <button type="submit" class="btn btn-alt-primary" title="Thêm mới">Thêm mới</button>
+                            <button id="submit" type="submit" class="btn btn-alt-primary" title="Thêm mới">Thêm mới</button>
                         </div>
                     </div>
                 </form>

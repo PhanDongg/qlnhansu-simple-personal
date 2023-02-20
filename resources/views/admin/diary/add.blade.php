@@ -16,6 +16,23 @@
     </script>
     <script type="text/javascript">
         $(document).ready(function() {
+
+            $('#applicable_date').datepicker({
+                format: "dd/mm/yyyy",
+                autoclose: true,
+                keyboardNavigation: false,
+                todayHighlight: true
+            });
+            $('#applicable_date').keydown(false);
+
+            $('#end_date').datepicker({
+                format: "dd/mm/yyyy",
+                autoclose: true,
+                keyboardNavigation: false,
+                todayHighlight: true
+            });
+            $('#end_date').keydown(false);
+
             new Cleave('#month_salary', {
                 numeral: true,
                 numeralThousandsGroupStyle: 'thousand'
@@ -45,6 +62,13 @@
                 console.log('hello');
                 loadEmployees();
             });
+
+            $('#submit').click(function (){
+                let applicableDate =  $('#applicable_date').val();
+                let endDate =  $('#end_date').val();
+                $('#applicable_date').val(applicableDate.split("/").reverse().join("-"));
+                $('#end_date').val(endDate.split("/").reverse().join("-"));
+            })
 
             function loadEmployees() {
                 var applicable_date = $('#applicable_date').val();
@@ -103,8 +127,8 @@
                 <div class="row">
                     <div class="mb-3 col-lg-6">
                         <label for="exampleInputEmail1" class="form-label">Ngày áp dụng</label>
-                        <input type="date" class="form-control" id="applicable_date" tabindex="1" name="applicable_date"
-                            value="{{ old('applicable_date') }}" aria-describedby="emailHelp">
+                        <input type="text" class="form-control" id="applicable_date" tabindex="1" name="applicable_date"
+                            value="{{ old('applicable_date') }}" aria-describedby="emailHelp" placeholder="dd/mm/yyyy">
                         <div id="emailHelp" class="form-text">
                             <div id="emailHelp" class="form-text">
                                 @if (is_object($errors) && $errors->has('applicable_date'))
@@ -123,8 +147,8 @@
 
                     <div class="mb-3 col-lg-6">
                         <label for="exampleInputEmail1" class="form-label">Ngày kết thúc</label>
-                        <input type="date" class="form-control" id="end_date" tabindex="2" name="end_date" required
-                            value="{{ old('end_date ') }}" aria-describedby="emailHelp">
+                        <input type="text" class="form-control" id="end_date" tabindex="2" name="end_date" required
+                            value="{{ old('end_date ') }}" aria-describedby="emailHelp" placeholder="dd/mm/yyyy">
                         <div id="emailHelp" class="form-text">
                             <div id="emailHelp" class="form-text">
                                 @if (is_object($errors) && $errors->has('end_date'))
@@ -198,7 +222,7 @@
                             value="0" aria-describedby="emailHelp">
                     </div>
                     <div class="col-lg-12">
-                        <button type="submit" tabindex="10" class="btn btn-primary ">Submit</button>
+                        <button id="submit" type="submit" tabindex="10" class="btn btn-primary ">Submit</button>
                     </div>
                 </div>
             </form>

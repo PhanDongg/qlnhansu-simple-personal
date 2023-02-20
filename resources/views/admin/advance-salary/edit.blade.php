@@ -16,6 +16,20 @@
     </script>
     <script type="text/javascript">
         $(document).ready(function() {
+
+            $('#date').datepicker({
+                format: "dd/mm/yyyy",
+                autoclose: true,
+                keyboardNavigation: false,
+            });
+            $('#date').keydown(false);
+
+
+            $('#submit').click(function (){
+                let date =  $('#date').val();
+                $('#date').val(date.split("/").reverse().join("-"));
+            });
+
             new Cleave('#amount', {
                 numeral: true,
                 numeralThousandsGroupStyle: 'thousand'
@@ -81,8 +95,9 @@
                     </div>
                     <div class="mb-3 col-lg-6">
                         <label for="" class="form-label">Ngày ứng</label>
-                        <input type="date" tabindex="1" class="form-control" name="date" required
-                               value="{{ $advance->date }}" id="date" aria-describedby="emailHelp">
+                        <input type="text" tabindex="1" class="form-control" name="date" required
+                               placeholder="dd/mm/yyyy"
+                               value="{{ date('d/m/Y', strtotime($advance->date)) }}" id="date" aria-describedby="emailHelp">
                     </div>
                     <div class="mb-3 col-lg-6">
                         <label for="" class="form-label">Số tiền</label>
@@ -113,7 +128,7 @@
                         <div id="emailHelp" class="form-text"></div>
                     </div>
                     <div class="col-lg-12">
-                        <button type="submit" tabindex="10" class="btn btn-primary ">Submit</button>
+                        <button id="submit" type="submit" tabindex="10" class="btn btn-primary ">Submit</button>
                     </div>
                 </div>
             </form>

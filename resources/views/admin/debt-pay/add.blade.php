@@ -5,6 +5,20 @@
 <script src="{{'/assets/js/functions/searchAjax.js'}}"></script>
 <script type="text/javascript">
     $(document).ready(function () {
+
+        $('#pay_date').datepicker({
+            format: "dd/mm/yyyy",
+            autoclose: true,
+            keyboardNavigation: false,
+            todayHighlight: true
+        });
+        $('#pay_date').keydown(false);
+
+        $('#submit').click(function (){
+            let val =  $('#pay_date').val();
+            $('#pay_date').val(val.split("/").reverse().join("-"));
+        })
+
         var cleave = new Cleave('#total-money', {
             numeral: true,
             numeralThousandsGroupStyle: 'thousand'
@@ -102,8 +116,9 @@
 
                             <div class="form-group">
                                 <label>Ngày thanh toán<span class="text-danger">*</span></label>
-                                <input type="date" required class="form-control @error('pay_date') is-invalid @enderror"
-                                name="pay_date" placeholder="Ngày thanh toán"
+                                <input type="text" required class="form-control @error('pay_date') is-invalid @enderror"
+                                name="pay_date" placeholder="dd/mm/yyyy"
+                                       id="pay_date"
                                     value="{{ old('') }}">
                                     @error('pay_date')
                                     <span class="invalid-feedback">
@@ -135,7 +150,7 @@
                     </div>
                     <div class="row items-push">
                         <div class="col-lg-7 offset-lg-4">
-                            <button type="submit" class="btn btn-alt-primary" title="Thêm mới">Thêm mới</button>
+                            <button id="submit" type="submit" class="btn btn-alt-primary" title="Thêm mới">Thêm mới</button>
                         </div>
                     </div>
                 </form>

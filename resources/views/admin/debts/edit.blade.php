@@ -1,26 +1,43 @@
 @extends('layouts.backend')
 
-@section('css_before')
-    <!-- Page JS Plugins CSS -->
-    <link rel="stylesheet" href="{{ asset('js/plugins/datatables/dataTables.bootstrap4.css') }}">
-    <link rel="stylesheet" href="{{ asset('js/plugins/datatables/buttons-bs4/buttons.bootstrap4.min.css') }}">
-@endsection
-
 @section('js_after')
-    <!-- Page JS Plugins -->
     <script src="{{ asset('js/plugins/datatables/jquery.dataTables.min.js') }}"></script>
-    <script src="{{ asset('js/plugins/datatables/dataTables.bootstrap4.min.js') }}"></script>
-    <script src="{{ asset('js/plugins/datatables/buttons/dataTables.buttons.min.js') }}"></script>
-    <script src="{{ asset('js/plugins/datatables/buttons/buttons.print.min.js') }}"></script>
-    <script src="{{ asset('js/plugins/datatables/buttons/buttons.html5.min.js') }}"></script>
-    <script src="{{ asset('js/plugins/datatables/buttons/buttons.flash.min.js') }}"></script>
-    <script src="{{ asset('js/plugins/datatables/buttons/buttons.colVis.min.js') }}"></script>
-
-    <!-- Page JS Code -->
-    <script src="{{ asset('js/pages/tables_datatables.js') }}"></script>
     <script src="{{'/assets/js/functions/searchAjax.js'}}"></script>
     <script type="text/javascript">
+        window.onload = function() {
+            $.ajaxSetup({
+                headers: {
+                    'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
+                }
+            });
+        }
+    </script>
+    <script type="text/javascript">
         $(document).ready(function () {
+
+            $('#start_date').datepicker({
+                format: "dd/mm/yyyy",
+                autoclose: true,
+                keyboardNavigation: false,
+            });
+            $('#start_date').keydown(false);
+
+            $('#end_date').datepicker({
+                format: "dd/mm/yyyy",
+                autoclose: true,
+                keyboardNavigation: false,
+            });
+            $('#end_date').keydown(false);
+
+            $('#submit').click(function (){
+                let startDate =  $('#start_date').val();
+                let endDate =  $('#end_date').val();
+
+                $('#start_date').val(startDate.split("/").reverse().join("-"));
+                $('#end_date').val(endDate.split("/").reverse().join("-"));
+
+            })
+
             var cleave = new Cleave('#count_money', {
                 numeral: true,
                 numeralThousandsGroupStyle: 'thousand'
@@ -144,8 +161,8 @@
 
                     <div class="mb-3 col-lg-6">
                         <label for="example-text-input">Ngày mua <span class="text-danger">*</span></label>
-                        <input type="date" class="form-control @error('start_date') is-invalid @enderror"
-                            id="example-text-input" name="start_date" placeholder="Skype" value="{{ $debt->start_date }}">
+                        <input type="text" class="form-control @error('start_date') is-invalid @enderror"
+                            id="start_date" name="start_date" placeholder="dd/mm/yyyy" value="{{ date('d/m/Y',strtotime($debt->start_date)) }}">
                         <div id="emailHelp" class="form-text">
                             <span style="color: red">
                                 @error('start_date')
@@ -157,8 +174,8 @@
 
                     <div class="mb-3 col-lg-6">
                         <label for="example-text-input">Ngày kết thúc <span class="text-danger">*</span> </label>
-                        <input type="date" class="form-control @error('end_date') is-invalid @enderror"
-                            id="example-text-input" name="end_date" placeholder="Skype" value="{{ $debt->end_date }}">
+                        <input type="text" class="form-control @error('end_date') is-invalid @enderror"
+                            id="end_date" name="end_date" placeholder="Skype" value="{{ date('d/m/Y',strtotime($debt->end_date)) }}">
                         <div id="emailHelp" class="form-text">
                             <span style="color: red">
                                 @error('end_date')
@@ -176,7 +193,7 @@
                     </div>
 
                     <div class="col-lg-12">
-                        <button type="submit" tabindex="15" class="btn btn-primary " title="Lưu lại">Lưu lại</button>
+                        <button id="submit" type="submit" tabindex="15" class="btn btn-primary " title="Lưu lại">Lưu lại</button>
                     </div>
 
                 </div>

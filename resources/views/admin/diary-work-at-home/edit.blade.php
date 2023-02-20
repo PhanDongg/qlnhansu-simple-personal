@@ -28,13 +28,15 @@
                 format: "dd/mm/yyyy",
                 autoclose: true,
                 keyboardNavigation: false,
+                todayHighlight: true
             });
             $('#start_date').keydown(false);
 
 
             $('#end_date').datepicker({
                 format: "dd/mm/yyyy",
-                autoclose: true
+                autoclose: true,
+                todayHighlight: true
 
             });
             $('#end_date').keydown(false);

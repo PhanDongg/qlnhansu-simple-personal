@@ -16,6 +16,25 @@
     </script>
     <script type="text/javascript">
         $(document).ready(function() {
+
+
+            $('#applicable_date').datepicker({
+                format: "dd/mm/yyyy",
+                autoclose: true,
+                keyboardNavigation: false,
+                todayHighlight: true
+            });
+            $('#applicable_date').keydown(false);
+
+            $('#end_date').datepicker({
+                format: "dd/mm/yyyy",
+                autoclose: true,
+                keyboardNavigation: false,
+                todayHighlight: true
+            });
+            $('#end_date').keydown(false);
+
+
             new Cleave('#month_salary', {
                 numeral: true,
                 numeralThousandsGroupStyle: 'thousand'
@@ -102,8 +121,8 @@
                 <div class="row">
                     <div class="mb-3 col-lg-6">
                         <label for="" class="form-label">Ngày áp dụng</label>
-                        <input type="date" tabindex="1" class="form-control" name="applicable_date" required
-                            value="{{ $diary->applicable_date }}" id="applicable_date" aria-describedby="emailHelp">
+                        <input type="text" tabindex="1" class="form-control" name="applicable_date" required
+                            value="{{ date('d/m/Y',strtotime($diary->applicable_date)) }}" id="applicable_date" aria-describedby="emailHelp">
                     </div>
                     <div class="mb-3 col-lg-6">
                         <label for="" class="form-label">Lương trung bình năm trước (VNĐ)</label>
@@ -112,8 +131,8 @@
                     </div>
                     <div class="mb-3 col-lg-6">
                         <label for="" class="form-label">Ngày kết thúc</label>
-                        <input type="date" tabindex="2" class="form-control" name="end_date" required
-                            value="{{ $diary->end_date }}" id="end_date" aria-describedby="emailHelp">
+                        <input type="text" tabindex="2" class="form-control" name="end_date" required
+                            value="{{ date('d/m/Y',strtotime($diary->end_date)) }}" id="end_date" aria-describedby="emailHelp">
                         <div id="emailHelp" class="form-text">
                             <div id="emailHelp" class="form-text">
                             @if ($errors->has('end_date'))
@@ -201,7 +220,7 @@
                         </div>
                     </div>
                     <div class="col-lg-12">
-                        <button type="submit" tabindex="10" class="btn btn-primary ">Submit</button>
+                        <button id="submit" type="submit" tabindex="10" class="btn btn-primary ">Submit</button>
                     </div>
                 </div>
             </form>

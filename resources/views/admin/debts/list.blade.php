@@ -504,10 +504,10 @@
                                     @if($debt->pay_type  == '3') Theo năm @endif
                                 </td>
                                 <td>
-                                    {{ $debt->start_date }}
+                                    {{ date('d/m/Y', strtotime($debt->start_date)) }}
                                 </td>
                                 <td>
-                                    {{ $debt->end_date }}
+                                    {{ date('d/m/Y', strtotime($debt->end_date)) }}
                                 </td>
                                 <td>
                                     {{ $debt->status == "0" ? "Đóng" : "Mở" }}

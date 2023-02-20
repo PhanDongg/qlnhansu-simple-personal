@@ -17,6 +17,15 @@
     <script type="text/javascript">
         $(document).ready(function() {
 
+            $('#date').datepicker({
+                format: "dd/mm/yyyy",
+                autoclose: true,
+                keyboardNavigation: false,
+                todayHighlight: true
+            });
+            $('#date').keydown(false);
+
+
             new Cleave('#amount', {
                 numeral: true,
                 numeralThousandsGroupStyle: 'thousand'
@@ -42,6 +51,11 @@
                     }
                 })
             };
+
+            $('#submit').click(function (){
+                let date =  $('#date').val();
+                $('#date').val(date.split("/").reverse().join("-"));
+            });
         });
     </script>
 @endsection
@@ -84,7 +98,8 @@
                     </div>
                     <div class="mb-3 col-lg-6">
                         <label for="exampleInputEmail1" class="form-label">Ngày ứng</label>
-                        <input type="date" class="form-control" id="date" tabindex="1" name="date" required
+                        <input type="text" class="form-control" id="date" tabindex="1" name="date" required
+                               placeholder="dd/mm/yyyy"
                             value="{{ old('date') }}" aria-describedby="emailHelp">
                         <div id="emailHelp" class="form-text">
                             <div id="emailHelp" class="form-text">
@@ -131,7 +146,7 @@
                     </div>
 
                     <div class="col-lg-12">
-                        <button type="submit" tabindex="10" class="btn btn-primary ">Submit</button>
+                        <button id="submit" type="submit" tabindex="10" class="btn btn-primary ">Submit</button>
                     </div>
                 </div>
             </form>

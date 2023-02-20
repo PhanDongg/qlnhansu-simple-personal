@@ -357,7 +357,7 @@
                                         {{ $pay->pay_type == 1 ? 'Trực tuyến' : 'Trực tiếp' }}
                                     </td>
                                     <td>
-                                        {{$pay->pay_date}}
+                                        {{ date('d/m/Y', strtotime($pay->pay_date)) }}
                                     </td>
                                     <td>
                                         {{ $pay->note }}

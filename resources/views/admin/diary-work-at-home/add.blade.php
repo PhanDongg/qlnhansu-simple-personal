@@ -19,13 +19,15 @@
             format: "dd/mm/yyyy",
             autoclose: true,
             keyboardNavigation: false,
+            todayHighlight: true
         });
         $('#start_date').keydown(false);
 
 
         $('#end_date').datepicker({
             format: "dd/mm/yyyy",
-            autoclose: true
+            autoclose: true,
+            todayHighlight: true,
 
         });
         $('#end_date').keydown(false);
@@ -101,7 +103,7 @@
                 <div class="row">
                     <div class="mb-3 col-lg-6">
                         <label for="exampleInputEmail1" class="form-label">Ngày áp dụng</label>
-                        <input type="text" class="form-control" id="start_date" tabindex="1" name="start_date"
+                        <input type="text" class="form-control" id="start_date" tabindex="1" name="start_date" placeholder="dd/mm/yyyy"
                             value="{{ old('start_date') }}" aria-describedby="emailHelp">
                         <div id="emailHelp" class="form-text">
                             <div id="emailHelp" class="form-text">
@@ -117,7 +119,7 @@
                     <div class="mb-3 col-lg-6">
                         <label for="exampleInputEmail1" class="form-label">Ngày kết thúc</label>
                         <input type="text" class="form-control" id="end_date" tabindex="2" name="end_date" required
-                            value="{{ old('end_date ') }}" aria-describedby="emailHelp" >
+                            value="{{ old('end_date ') }}" aria-describedby="emailHelp" placeholder="dd/mm/yyyy">
                         <div id="emailHelp" class="form-text">
                             <div id="emailHelp" class="form-text">
                                 @if (is_object($errors) && $errors->has('end_date'))

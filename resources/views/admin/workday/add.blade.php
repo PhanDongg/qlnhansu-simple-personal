@@ -15,6 +15,7 @@
                 format: "dd/mm/yyyy",
                 autoclose: true,
                 keyboardNavigation: false,
+                todayHighlight: true
             });
             $('#applicable_date').keydown(false);
 
@@ -22,6 +23,7 @@
                 format: "dd/mm/yyyy",
                 autoclose: true,
                 keyboardNavigation: false,
+                todayHighlight: true
             });
             $('#end_date').keydown(false);
 

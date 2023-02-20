@@ -22,6 +22,18 @@
 
     <script type="text/javascript">
         $(document).ready(function () {
+            $('#pay_date').datepicker({
+                format: "dd/mm/yyyy",
+                autoclose: true,
+                keyboardNavigation: false,
+            });
+            $('#pay_date').keydown(false);
+
+            $('#submit').click(function (){
+                let val =  $('#pay_date').val();
+                $('#pay_date').val(val.split("/").reverse().join("-"));
+            })
+
             var cleave = new Cleave('#money', {
                 numeral: true,
                 numeralThousandsGroupStyle: 'thousand'
@@ -130,8 +142,9 @@
                     <div class="mb-3 col-lg-6">
                         <label for="exampleInputEmail1" class="form-label"> Ngày thanh toán <span
                                 class="text-danger">*</span></label>
-                        <input type="date" tabindex="2" class="form-control" name="pay_date" required
-                            value="{{ $pay->pay_date }}" id="exampleInputEmail1" aria-describedby="emailHelp">
+                        <input type="text" tabindex="2" class="form-control" name="pay_date" required
+                               id="pay_date"
+                            value="{{ date('d/m/Y', strtotime($pay->pay_date)) }}" aria-describedby="emailHelp">
                     </div>
 
 
@@ -159,7 +172,7 @@
                     </div>
 
                     <div class="col-lg-12">
-                        <button type="submit" tabindex="15" class="btn btn-primary " title="Lưu lại">Lưu lại</button>
+                        <button id="submit" type="submit" tabindex="15" class="btn btn-primary " title="Lưu lại">Lưu lại</button>
                     </div>
 
                 </div>
