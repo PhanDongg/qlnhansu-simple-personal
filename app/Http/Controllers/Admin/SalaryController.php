@@ -97,7 +97,7 @@ class SalaryController extends Controller {
         }
         $getEmployee = Employee::select(['id', 'name'])->whereDoesntHave('salary', function ($q) use ($request) {
                     $q->where('month', $request->month)->where('year', $request->year)->where('employee_id', '!=', $request->employee_id);
-                })->orderBy('name', 'DESC')->get();
+                })->active()->orderBy('name', 'DESC')->get();
         if ($getEmployee) {
             return response()->json($getEmployee);
         } else {

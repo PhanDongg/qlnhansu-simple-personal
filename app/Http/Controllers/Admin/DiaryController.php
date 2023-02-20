@@ -71,7 +71,7 @@ class DiaryController extends Controller
                     ['end_date', '>=' , $request->applicable_date]])
                     ->orWhere([ ['applicable_date', '<=' , $request->end_date],
                     ['end_date', '>=' , $request->end_date] ]);
-                })->orderBy('name', 'DESC')->get();
+                })->active()->orderBy('name', 'DESC')->get();
         if ($employee) {
             return response()->json($employee);
         }else{

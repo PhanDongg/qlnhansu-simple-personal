@@ -59,7 +59,7 @@ class TimekeepController extends Controller
         $todayDate = Carbon::today();
         $todayDate =  $todayDate->toDateString();
 
-        $employee = Employee::all();
+        $employee = Employee::active()->get();
         return view('admin.timekeep.add', compact('employee','todayDate'));
     }
 
@@ -118,7 +118,7 @@ class TimekeepController extends Controller
         if(!$user->isAdmin() && !$user->isAccountant()){
             return view('errors.403');
         }
-        $employee = Employee::all();
+        $employee = Employee::active()->get();
         $itemTk = Timekeep::find($id);
         return view('admin.timekeep.edit', compact('itemTk', 'employee'));
     }

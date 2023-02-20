@@ -183,7 +183,7 @@ class DiaryWorkAtHomeController extends Controller
             return view('errors.403');
         }
 
-        $employee = Employee::select(['id', 'name'])->orderBy('name', 'DESC')->get();
+        $employee = Employee::select(['id', 'name'])->active()->orderBy('name', 'DESC')->get();
         if ($employee) {
             return response()->json($employee);
         } else {

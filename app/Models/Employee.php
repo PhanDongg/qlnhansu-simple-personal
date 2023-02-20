@@ -8,6 +8,9 @@ use Illuminate\Database\Eloquent\Model;
 
 class Employee extends Authenticatable
 {
+
+    const ACTIVE = 'Đang làm việc';
+
     use HasFactory,  BaseModel;
     public function diary() {
         return $this->hasMany( Diary::class,'employee_id','id');
@@ -48,4 +51,10 @@ class Employee extends Authenticatable
     ];
 
     protected $guarded = 'employee';
+
+    public function scopeActive($query)
+    {
+        $query->where('status', $this::ACTIVE);
+    }
+
 }
