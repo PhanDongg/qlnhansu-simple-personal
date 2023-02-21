@@ -21,6 +21,13 @@
             var checkboxItem = $('input[name="options[]"]')
             var checkboxSubmit = $('.btn-check-submit');
 
+            $('#start-day').datepicker({
+                format: "dd/mm/yyyy",
+                autoclose: true,
+                keyboardNavigation: false,
+            });
+            $('#start-day').keydown(false);
+
 
             // checkbox all checked
             checkboxAll.change(function () {
@@ -107,6 +114,7 @@
                 let exportYear = $('#export-year').val();
                 let endMonth = $('#export-end-month').val();
                 let startDay = $('#start-day').val();
+                startDay = startDay.split("/").reverse().join("-");
                 let checkValidate = true;
                 let title = '';
                 let text = '';
@@ -117,6 +125,7 @@
                     text = 'Vui lòng điền đầy đủ thông tin.';
                 }
                 let day = new Date(startDay);
+                console.log(day);
 
                 if(day.getDay()!==6){
                     checkValidate = false;
@@ -163,6 +172,7 @@
                 let exportYear = $('#export-year').val();
                 let endMonth = $('#export-end-month').val();
                 let startDay = $('#start-day').val();
+                startDay = startDay.split("/").reverse().join("-");
                 let checkValidate = true;
                 let title = '';
                 let text = '';
@@ -470,8 +480,9 @@
                                     <div class="col-lg-12">
                                         <div class="form-group">
                                             <label for="">Ngày thứ 7 đầu tiên được nghỉ</label>
-                                            <input type="date" id="start-day" required
+                                            <input type="text" id="start-day" required
                                                    class="form-control input-holiday applicable_date"
+                                                   placeholder="dd/mm/yyyy"
                                                    name="start-day">
                                             <small id="applicabledate_error" class="form-text text-danger "></small>
                                         </div>
