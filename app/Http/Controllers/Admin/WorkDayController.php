@@ -95,8 +95,8 @@ class WorkDayController extends Controller
         $applicableRequest = date("Y-m-d", strtotime(str_replace('/', '-', $request->applicable_date)));
         $endDateRequest = date("Y-m-d", strtotime(str_replace('/', '-', $request->end_date)));
 
-        $applicable_date = Carbon::create( $applicableRequest );
-        $end_date = Carbon::create( $endDateRequest );
+        $applicable_date = Carbon::create($applicableRequest);
+        $end_date = Carbon::create($endDateRequest);
         // so sanh ngay bat dau va ngay ket thuc
         if ($number_day <= 7) {
             if ($applicable_date->month != $end_date->month || $applicable_date->year != $end_date->year) {
@@ -234,8 +234,8 @@ class WorkDayController extends Controller
         $applicableRequest = date("Y-m-d", strtotime(str_replace('/', '-', $request->applicable_date)));
         $endDateRequest = date("Y-m-d", strtotime(str_replace('/', '-', $request->end_date)));
 
-        $applicable_date = Carbon::create( $applicableRequest );
-        $end_date = Carbon::create( $endDateRequest );
+        $applicable_date = Carbon::create($applicableRequest);
+        $end_date = Carbon::create($endDateRequest);
 
         // check tồn tại tuần
         $check_week = WorkDay::where([['id', '!=', $id], ['week', '=', $request->week], ['month', '=', $request->month],
@@ -425,18 +425,16 @@ class WorkDayController extends Controller
             foreach ($workDays as $keyMonth => $months) {
                 foreach ($months as $keyWeek => $week) {
 
-                    WorkDay::where(
-                        ['week'=>$keyWeek],
-                        ['month'=>$keyMonth],
-                        ['year'=>$year],
-                    )->delete();
-
+                    WorkDay::where('week' , $keyWeek)
+                        ->where('month' , $keyMonth)
+                        ->where('year' , $year)
+                        ->delete();
                     $record[] = [
                         'week' => $keyWeek,
                         'month' => $keyMonth,
                         'year' => $year,
-                        'applicable_date' =>  $week[array_key_first($week)],
-                        'end_date' =>end($week) ,
+                        'applicable_date' => $week[array_key_first($week)],
+                        'end_date' => end($week),
                         'number_day' => sizeof($week),
                         'created_at' => date("Y-m-d H:i:s"),
                         'updated_at' => date("Y-m-d H:i:s"),
@@ -449,6 +447,21 @@ class WorkDayController extends Controller
             error_log($e->getMessage());
             throw $e;
         }
+    }
+
+    public function exportByYear(Request $request){
+        $workDay = array();
+        if (!empty($request->get('year'))){
+            $workDayRecord = WorkDay::where('year',$request->get('year'))->get();
+            foreach ($workDayRecord as $record){
+                $workDay[$record->month][$record->week][] = Carbon::create($record->applicable_date );
+                $workDay[$record->month][$record->week][] = Carbon::create($record->end_date );
+            }
+        }
+        if (!empty($workDay)){
+            return Excel::download(new ExportWorkDay($workDay), 'work-day.xlsx');
+        }
+
     }
 
     public function getWorkDayByRequest(Request $request)

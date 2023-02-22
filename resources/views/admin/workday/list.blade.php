@@ -105,11 +105,11 @@
                     });
             })
 
-            $('.btn-export').click(function () {
+            $('#auto-generate').click(function () {
                 $('#show-popup').click();
             })
 
-            $('#btn-export-data').click(function (){
+            $('#btn-export-data').click(function () {
                 let startMonth = $('#export-start-month').val();
                 let exportYear = $('#export-year').val();
                 let endMonth = $('#export-end-month').val();
@@ -119,7 +119,7 @@
                 let title = '';
                 let text = '';
 
-                if (startMonth==='' || endMonth ==='' || exportYear === '' || startDay ===''){
+                if (startMonth === '' || endMonth === '' || exportYear === '' || startDay === '') {
                     checkValidate = false;
                     title = 'Bạn nhập thiếu dữ liệu.';
                     text = 'Vui lòng điền đầy đủ thông tin.';
@@ -127,21 +127,21 @@
                 let day = new Date(startDay);
                 console.log(day);
 
-                if(day.getDay()!==6){
+                if (day.getDay() !== 6) {
                     checkValidate = false;
                     title = 'Ngày bạn chọn không phải thứ 7.';
                     text = 'Vui lòng điền lại thông tin.';
                 }
 
-                if (checkValidate){
+                if (checkValidate) {
                     $.ajax({
                         type: "GET",
                         url: "{{ route('export.workday') }}",
                         data: {
-                            startMonth : startMonth,
-                            endMonth : endMonth,
-                            year : exportYear,
-                            startDay : startDay,
+                            startMonth: startMonth,
+                            endMonth: endMonth,
+                            year: exportYear,
+                            startDay: startDay,
                         },
                         xhrFields: {
                             responseType: 'blob'
@@ -155,8 +155,7 @@
 
                         }
                     })
-                }
-                else {
+                } else {
                     swal({
                         title: title,
                         text: text,
@@ -167,7 +166,7 @@
 
             })
 
-            $('#auto-insert').click(function (){
+            $('#auto-insert').click(function () {
                 let startMonth = $('#export-start-month').val();
                 let exportYear = $('#export-year').val();
                 let endMonth = $('#export-end-month').val();
@@ -177,36 +176,35 @@
                 let title = '';
                 let text = '';
 
-                if (startMonth==='' || endMonth ==='' || exportYear === '' || startDay ===''){
+                if (startMonth === '' || endMonth === '' || exportYear === '' || startDay === '') {
                     checkValidate = false;
                     title = 'Bạn nhập thiếu dữ liệu.';
                     text = 'Vui lòng điền đầy đủ thông tin.';
                 }
                 let day = new Date(startDay);
 
-                if(day.getDay()!==6){
+                if (day.getDay() !== 6) {
                     checkValidate = false;
                     title = 'Ngày bạn chọn không phải thứ 7.';
                     text = 'Vui lòng điền lại thông tin.';
                 }
 
-                if (checkValidate){
+                if (checkValidate) {
                     $.ajax({
                         type: "GET",
                         url: "{{ route('auto.insert.workday') }}",
                         data: {
-                            startMonth : startMonth,
-                            endMonth : endMonth,
-                            year : exportYear,
-                            startDay : startDay,
+                            startMonth: startMonth,
+                            endMonth: endMonth,
+                            year: exportYear,
+                            startDay: startDay,
                         },
                         success: function (response) {
                             $('.close').click();
                             location.reload(alert(response));
                         }
                     })
-                }
-                else {
+                } else {
                     swal({
                         title: title,
                         text: text,
@@ -215,7 +213,39 @@
                     })
                 }
 
-            })
+            });
+
+            $('#year').change(function () {
+                if ($(this).val() !== '') {
+                    $('#export-by-year').removeClass('display');
+                } else {
+                    $('#export-by-year').addClass('display');
+                }
+            });
+
+            $('#export-by-year').click(function () {
+                let exportYear = $('#year').val();
+                $.ajax({
+                    type: "GET",
+                    url: "{{ route('export.workday.year') }}",
+                    data: {
+                        year: exportYear,
+                    },
+                    xhrFields: {
+                        responseType: 'blob'
+                    },
+                    success: function (response) {
+                        var blob = new Blob([response]);
+                        var link = document.createElement('a');
+                        link.href = window.URL.createObjectURL(blob);
+                        link.download = `so-ngay-cong-nam-` + exportYear + `.xlsx`;
+                        link.click();
+
+                    }
+                })
+
+            });
+
         });
     </script>
 @endsection
@@ -299,8 +329,15 @@
                                             </a>
                                         </div>
                                         <div class="col-lg-4 form-search-btn">
-                                            <a class="btn-primary btn-export ml-2 bg-success" title="Sinh ngày công tự động">
+                                            <a class="btn-primary btn-export ml-2 bg-success" id="auto-generate"
+                                               title="Sinh ngày công tự động">
                                                 Sinh ngày công tự động
+                                            </a>
+                                        </div>
+                                        <div class="col-lg-4 form-search-btn">
+                                            <a class="btn-primary btn-export ml-2 bg-success display"
+                                               title="Xuất excel theo năm" id="export-by-year">
+                                                Xuất excel theo năm
                                             </a>
                                         </div>
                                     </div>
@@ -410,93 +447,97 @@
     <!-- END Page Content -->
 
 
-    <button type="button" class="btn btn-primary display" data-toggle="modal" data-target="#add-holiday" id="show-popup"></button>
+    <button type="button" class="btn btn-primary display" data-toggle="modal" data-target="#add-holiday"
+            id="show-popup"></button>
 
     <!-- Modal create category -->
     <div class="modal fade" id="add-holiday" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
 
         <div class="modal-dialog nomal">
             <div class="modal-content">
-                    <div class="modal-header">
-                        <h5 class="modal-title" id="exampleModalLabel">Thêm ngày</h5>
-                        <button type="button" class="close" data-dismiss="modal" aria-label="Close">
-                            <i class="fas fa-times"></i>
-                        </button>
+                <div class="modal-header">
+                    <h5 class="modal-title" id="exampleModalLabel">Thêm ngày</h5>
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                        <i class="fas fa-times"></i>
+                    </button>
 
-                    </div>
-                    <div class="alert alert-danger print-error-msg" style="display:none">
-                        <ul></ul>
-                    </div>
-                    <div class="modal-body">
-                        <div class="row">
-                            <div class="col-lg-6">
-                                <div class="row">
-                                    <div class="col-lg-12">
-                                        <div class="form-group">
-                                            <label for="">Từ Tháng</label>
-                                            <select required name="export-start-month" id="export-start-month" class="form-search-select">
-                                                <option value="">--Chọn tháng--</option>
-                                                @for ($i = 1; $i <= 12; $i++)
-                                                    <option value="{{ $i }}"
-                                                            @if (app('request')->month == $i) selected="selected" @endif>
-                                                        {{ $i }}
-                                                    </option>
-                                                @endfor
-                                            </select>
-                                        </div>
+                </div>
+                <div class="alert alert-danger print-error-msg" style="display:none">
+                    <ul></ul>
+                </div>
+                <div class="modal-body">
+                    <div class="row">
+                        <div class="col-lg-6">
+                            <div class="row">
+                                <div class="col-lg-12">
+                                    <div class="form-group">
+                                        <label for="">Từ Tháng</label>
+                                        <select required name="export-start-month" id="export-start-month"
+                                                class="form-search-select">
+                                            <option value="">--Chọn tháng--</option>
+                                            @for ($i = 1; $i <= 12; $i++)
+                                                <option value="{{ $i }}"
+                                                        @if (app('request')->month == $i) selected="selected" @endif>
+                                                    {{ $i }}
+                                                </option>
+                                            @endfor
+                                        </select>
                                     </div>
-                                    <div class="col-lg-12">
-                                        <div class="form-group">
-                                            <label for="">Năm</label>
-                                            <select name="export-year" id="export-year" class="form-search-select">
-                                                <option value="">--Chọn năm--</option>
-                                                @for ($i = -2; $i <= 2; $i++)
-                                                    <option value="{{ Carbon::now()->year + $i }}"
-                                                            @if (Carbon::now()->year + $i == app('request')->year) selected="selected" @endif>
-                                                        {{ Carbon::now()->year + $i }}
-                                                    </option>
-                                                @endfor
-                                            </select>
-                                        </div>
+                                </div>
+                                <div class="col-lg-12">
+                                    <div class="form-group">
+                                        <label for="">Năm</label>
+                                        <select name="export-year" id="export-year" class="form-search-select">
+                                            <option value="">--Chọn năm--</option>
+                                            @for ($i = -2; $i <= 2; $i++)
+                                                <option value="{{ Carbon::now()->year + $i }}"
+                                                        @if (Carbon::now()->year + $i == app('request')->year) selected="selected" @endif>
+                                                    {{ Carbon::now()->year + $i }}
+                                                </option>
+                                            @endfor
+                                        </select>
                                     </div>
                                 </div>
                             </div>
-                            <div class="col-lg-6">
-                                <div class="row">
-                                    <div class="col-lg-12">
-                                        <div class="form-group">
-                                            <label for="">Đến Tháng</label>
-                                            <select name="export-end-month" id="export-end-month" class="form-search-select">
-                                                <option value="">--Chọn tháng--</option>
-                                                @for ($i = 1; $i <= 12; $i++)
-                                                    <option value="{{ $i }}"
-                                                            @if (app('request')->month == $i) selected="selected" @endif>
-                                                        {{ $i }}
-                                                    </option>
-                                                @endfor
-                                            </select>
-                                        </div>
+                        </div>
+                        <div class="col-lg-6">
+                            <div class="row">
+                                <div class="col-lg-12">
+                                    <div class="form-group">
+                                        <label for="">Đến Tháng</label>
+                                        <select name="export-end-month" id="export-end-month"
+                                                class="form-search-select">
+                                            <option value="">--Chọn tháng--</option>
+                                            @for ($i = 1; $i <= 12; $i++)
+                                                <option value="{{ $i }}"
+                                                        @if (app('request')->month == $i) selected="selected" @endif>
+                                                    {{ $i }}
+                                                </option>
+                                            @endfor
+                                        </select>
                                     </div>
-                                    <div class="col-lg-12">
-                                        <div class="form-group">
-                                            <label for="">Ngày thứ 7 đầu tiên được nghỉ</label>
-                                            <input type="text" id="start-day" required
-                                                   class="form-control input-holiday applicable_date"
-                                                   placeholder="dd/mm/yyyy"
-                                                   name="start-day">
-                                            <small id="applicabledate_error" class="form-text text-danger "></small>
-                                        </div>
+                                </div>
+                                <div class="col-lg-12">
+                                    <div class="form-group">
+                                        <label for="">Ngày thứ 7 đầu tiên được nghỉ</label>
+                                        <input type="text" id="start-day" required
+                                               class="form-control input-holiday applicable_date"
+                                               placeholder="dd/mm/yyyy"
+                                               name="start-day">
+                                        <small id="applicabledate_error" class="form-text text-danger "></small>
                                     </div>
                                 </div>
                             </div>
                         </div>
                     </div>
-                    <div class="modal-footer">
-                        <button type="button" class="btn btn-secondary "
-                                data-bs-dismiss="modal">Đóng</button>
-                        <button type="button" class="btn btn-primary" id="btn-export-data">Xuất File Excel</button>
-                        <button type="button" class="btn btn-primary" id="auto-insert">Tạo Tự Động</button>
-                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary "
+                            data-bs-dismiss="modal">Đóng
+                    </button>
+                    <button type="button" class="btn btn-primary" id="btn-export-data">Xuất File Excel</button>
+                    <button type="button" class="btn btn-primary" id="auto-insert">Tạo Tự Động</button>
+                </div>
             </div>
         </div>
     </div>
