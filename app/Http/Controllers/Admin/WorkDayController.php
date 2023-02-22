@@ -471,18 +471,16 @@ class WorkDayController extends Controller
         $endMonth = $request->endMonth;
 
         $result = array();
+        $startDay = new Carbon($request->startDay);
+        $checkWorkOnSaturday = true;
+        if ($startDay->weekOfMonth % 2 == 1) {
+            $checkWorkOnSaturday = false;
+        }
         for ($month = $startMonth; $month <= $endMonth; $month++) {
             try {
 
                 if (!empty($request->startDay)) {
                     $workDay = array();
-                    $startDay = new Carbon($request->startDay);
-
-                    $checkWorkOnSaturday = true;
-                    if ($startDay->weekOfMonth % 2 == 1) {
-                        $checkWorkOnSaturday = false;
-                    }
-
                     $startDate = new Carbon('1-' . $month . '-' . $yearRequest);
                     $endDate = new Carbon('1-' . $month . '-' . $yearRequest);
                     $dayInMonth = $endDate->daysInMonth;
