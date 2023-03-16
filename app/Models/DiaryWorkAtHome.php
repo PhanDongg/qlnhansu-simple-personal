@@ -20,5 +20,6 @@ class DiaryWorkAtHome extends Model
         'end_date',
         'reason',
         'performance',
+        'time',
     ];
 }

@@ -13,15 +13,15 @@
         });
     </script>
     <script type="text/javascript">
-        $(document).ready(function() {
+        $(document).ready(function () {
             var checkboxAll = $('#selectAll');
             var checkboxItem = $('input[name="options[]"]')
             var checkboxSubmit = $('.btn-check-submit');
 
-            $('form').submit(function(e) {
+            $('form').submit(function (e) {
                 var start = $('#from').val();
                 var end = $('#to').val();
-                if(start == "" && end != "" || start != "" && end == "" ) {
+                if (start == "" && end != "" || start != "" && end == "") {
                     e.preventDefault();
                     alert("Phải nhập đầy đủ ngày bắt đầu và kết thúc trong khoảng!")
                 }
@@ -29,7 +29,7 @@
 
             $('#export').click(function (e) {
                 var allids = [];
-                $('input[name="options[]"]').each(function() {
+                $('input[name="options[]"]').each(function () {
                     allids.push($(this).val());
                 })
                 e.preventDefault();
@@ -38,20 +38,20 @@
             })
 
             // checkbox all checked
-            checkboxAll.change(function() {
+            checkboxAll.change(function () {
                 var isCheckedAll = $(this).prop('checked');
                 checkboxItem.prop('checked', isCheckedAll);
                 renderCheckAllSubmitBtn();
             });
 
             // checkbox item checked
-            checkboxItem.change(function() {
+            checkboxItem.change(function () {
                 var isCheckedAll = checkboxItem.length === $('input[name="options[]"]:checked').length
                 checkboxAll.prop('checked', isCheckedAll);
                 renderCheckAllSubmitBtn();
             })
 
-            function renderAllCompanySelection(){
+            function renderAllCompanySelection() {
                 var option_html = $('.orderby.form-search-select').html();
                 option_html += '<option value="allCompany">Toàn công ty</option>';
                 $('.orderby.form-search-select').html(option_html);
@@ -71,19 +71,19 @@
             }
 
             // checkbox all delete
-            $('#checkboxDelete').click(function(event) {
+            $('#checkboxDelete').click(function (event) {
                 event.preventDefault();
                 swal({
-                        title: `Bạn có chắc chắn muốn xóa bản ghi?`,
-                        text: "Nếu bạn xóa, nó sẽ biến mất.",
-                        icon: "warning",
-                        buttons: true,
-                        dangerMode: true,
-                    })
+                    title: `Bạn có chắc chắn muốn xóa bản ghi?`,
+                    text: "Nếu bạn xóa, nó sẽ biến mất.",
+                    icon: "warning",
+                    buttons: true,
+                    dangerMode: true,
+                })
                     .then((willDelete) => {
                         if (willDelete) {
                             var allids = [];
-                            $('input[name="options[]"]:checked').each(function() {
+                            $('input[name="options[]"]:checked').each(function () {
                                 allids.push($(this).val());
                             })
 
@@ -94,7 +94,7 @@
                                 data: {
                                     options: allids,
                                 },
-                                success: function(response) {
+                                success: function (response) {
                                     location.reload(alert(response));
                                 }
                             })
@@ -104,16 +104,16 @@
             })
 
             // confirm delete
-            $('.submit_delete').click(function(event) {
+            $('.submit_delete').click(function (event) {
                 var form = $(this).closest("form");
                 event.preventDefault();
                 swal({
-                        title: `Bạn có chắc chắn muốn xóa bản ghi?`,
-                        text: "Nếu bạn xóa, nó sẽ biến mất.",
-                        icon: "warning",
-                        buttons: true,
-                        dangerMode: true,
-                    })
+                    title: `Bạn có chắc chắn muốn xóa bản ghi?`,
+                    text: "Nếu bạn xóa, nó sẽ biến mất.",
+                    icon: "warning",
+                    buttons: true,
+                    dangerMode: true,
+                })
                     .then((willDelete) => {
                         if (willDelete) {
                             form.submit();
@@ -124,28 +124,28 @@
     </script>
     <script>
         // khoảng ngày áp dụng
-        $(function() {
+        $(function () {
             var dateFormat = "dd-mm-yy",
                 from = $("#from")
-                .datepicker({
-                    currentText: "Now",
-                    dateFormat: "dd-mm-yy",
-                    defaultDate: "+1w",
-                    changeMonth: true,
-                    numberOfMonths: 1
-                })
-                .on("change", function() {
-                    to.datepicker("option", "minDate", getDate(this));
-                }),
+                    .datepicker({
+                        currentText: "Now",
+                        dateFormat: "dd-mm-yy",
+                        defaultDate: "+1w",
+                        changeMonth: true,
+                        numberOfMonths: 1
+                    })
+                    .on("change", function () {
+                        to.datepicker("option", "minDate", getDate(this));
+                    }),
                 to = $("#to").datepicker({
                     dateFormat: "dd-mm-yy",
                     defaultDate: "+1w",
                     changeMonth: true,
                     numberOfMonths: 1
                 })
-                .on("change", function() {
-                    from.datepicker("option", "maxDate", getDate(this));
-                });
+                    .on("change", function () {
+                        from.datepicker("option", "maxDate", getDate(this));
+                    });
 
             function getDate(element) {
                 var date;
@@ -164,7 +164,9 @@
 
 @section('content')
     <?php
+
     use App\Helpers\Helper;
+
     ?>
     @include('sweetalert::alert')
     <!-- Hero -->
@@ -196,9 +198,13 @@
                                     <div class="col-lg-4">
                                         <label for="">Khoảng ngày làm việc ở nhà</label>
                                         <div class="form-datepicker">
-                                            <input type="text" id="from" title="Khoảng ngày đầu" value="<?php echo request()->start_date?>" placeholder="dd/mm/yy" name="start_date">
+                                            <input type="text" id="from" title="Khoảng ngày đầu"
+                                                   value="<?php echo request()->start_date?>" placeholder="dd/mm/yy"
+                                                   name="start_date">
                                             ~
-                                            <input type="text"  id="to" title="Khoảng ngày cuối" value="<?php echo request()->end_date  ?>" placeholder="dd/mm/yy" name="end_date">
+                                            <input type="text" id="to" title="Khoảng ngày cuối"
+                                                   value="<?php echo request()->end_date  ?>" placeholder="dd/mm/yy"
+                                                   name="end_date">
                                         </div>
                                     </div>
                                     <div class="col-lg-4 form-search-btn">
@@ -206,8 +212,9 @@
                                                 class="fas fa-search"></i>
                                             Tìm kiếm
                                         </button>
-                                        <a class="btn-secondary btn-reset ml-2" href="{{ route('diary-work-at-home.index') }}"
-                                            id="reset">
+                                        <a class="btn-secondary btn-reset ml-2"
+                                           href="{{ route('diary-work-at-home.index') }}"
+                                           id="reset">
                                             <i class="fas fa-sync-alt"></i>
                                             Reset
                                         </a>
@@ -231,75 +238,122 @@
                 <!-- DataTables init on table by adding .js-dataTable-full class, functionality is initialized in js/pages/tables_datatables.js -->
                 <table class="table table-bordered table-striped table-vcenter ">
                     <thead>
-                        <tr>
-                            <th style="text-align: center">
+                    <tr>
+                        <th style="text-align: center">
                                 <span class="custom-checkbox">
                                     <input type="checkbox" id="selectAll">
                                     <label for="selectAll"></label>
                                 </span>
-                            </th>
-                            <th class="d-none d-sm-table-cell">Nhân viên</th>
-                            <th>Ngày bắt đầu</th>
-                            <th>Ngày kết thúc</th>
-                            <th>Lý do</th>
-                            <th>Hiệu quả đạt được (h)</th>
-                            <th style="text-align: center">
-                                <div class="display-center">
-                                    <a class="dt-button buttons-copy btn-options btn list-add-btn btn-html5 btn-sm btn-primary"
-                                        href="{{ route('diary-work-at-home.create') }}" title="Thêm mới">
-                                        <i class="fas fa-plus"></i>
-                                    </a>
-                                    <a class="dt-button-left btn-options buttons-copy btn btn-html5 btn-sm btn-primary disabled btn-check-submit"
-                                        id="checkboxDelete" title="Xóa bản ghi được chọn ">
-                                        <i class="fas fa-trash-alt text-danger"></i>
-                                    </a>
-                                </div>
-                            </th>
-                        </tr>
+                        </th>
+                        <th class="d-none d-sm-table-cell">Nhân viên</th>
+                        <th>Ngày bắt đầu</th>
+                        <th>Ngày kết thúc</th>
+                        <th>Số Ngày</th>
+                        <th>Thời gian</th>
+                        <th>Lý do</th>
+                        <th>Hiệu quả đạt được (h)</th>
+                        <th>Hiệu Suất</th>
+                        <th style="text-align: center">
+                            <div class="display-center">
+                                <a class="dt-button buttons-copy btn-options btn list-add-btn btn-html5 btn-sm btn-primary"
+                                   href="{{ route('diary-work-at-home.create') }}" title="Thêm mới">
+                                    <i class="fas fa-plus"></i>
+                                </a>
+                                <a class="dt-button-left btn-options buttons-copy btn btn-html5 btn-sm btn-primary disabled btn-check-submit"
+                                   id="checkboxDelete" title="Xóa bản ghi được chọn ">
+                                    <i class="fas fa-trash-alt text-danger"></i>
+                                </a>
+                            </div>
+                        </th>
+                    </tr>
                     </thead>
                     <tbody>
-                        @foreach ($diary as $dry)
-                            <tr>
-                                <td style="text-align: center">
+                    @foreach ($diary as $dry)
+                            <?php
+                            $seconds_diff = strtotime($dry->end_date) - strtotime($dry->start_date);
+                            $days_diff = $seconds_diff > 0 ? round($seconds_diff / (60 * 60 * 24)) + 1 : 0;
+
+                            $titleTime = '';
+                            $timeWorkAtHome = 7.5;
+                            switch ($dry->time) {
+                                case 0:
+                                    $titleTime = 'Cả ngày';
+                                    break;
+                                case 1:
+                                    $timeWorkAtHome = 4;
+                                    $titleTime = 'Buổi sáng';
+                                    break;
+                                case 2:
+                                    $timeWorkAtHome = 3.5;
+                                    $titleTime = 'Buổi chiều';
+                                    break;
+                            }
+
+                            $performancePercent = $days_diff > 0 ? round((floatval($dry->performance) / ($timeWorkAtHome * $days_diff)) * 100,2) : 0;
+
+                            if ($performancePercent < 50) {
+                                $color = 'red';
+                            } elseif ($performancePercent >= 50 && $performancePercent < 55) {
+                                $color = 'yellow';
+                            } elseif ($performancePercent >= 55 && $performancePercent < 65) {
+                                $color = 'green';
+                            } elseif ($performancePercent >= 65 && $performancePercent < 80) {
+                                $color = 'purple';
+                            } else {
+                                $color = 'rgb(255, 0, 255)';
+                            }
+
+                            ?>
+                        <tr style="background-color: {{ $color }}">
+                            <td style="text-align: center">
                                     <span class="custom-checkbox">
                                         <input type="checkbox" name="options[]" value="{{ $dry->id }}">
                                         <label for="checkbox1"></label>
                                     </span>
-                                </td>
-                                <td class="">
-                                    <em class="text-muted">{{ empty($dry->employee->name)?'Toàn công ty':$dry->employee->name }}</em>
-                                </td>
-                                <td class="font-w600">
-                                    <em class="text-muted">{{ date('d/m/Y', strtotime($dry->start_date)) }}</em>
-                                </td>
-                                <td class="font-w600">
-                                    <em class="text-muted">{{ date('d/m/Y', strtotime($dry->end_date)) }}</em>
-                                </td>
-                                <td>
-                                    <em class="text-muted">{{ $dry->reason }} </em>
-                                </td>
-                                <td>
-                                    <em class="text-muted">{{ $dry->performance }} </em>
-                                </td>
-                                <td style="text-align: center">
-                                    <div class="display-center">
-                                        <a class="dt-button buttons-copy btn btn-html5 btn-options btn-sm btn-primary"
-                                            title="Sửa" href="{{ route('diary-work-at-home.edit', $dry->id) }}">
-                                            <i class="fas fa-edit " style="font-size: 14px"></i>
-                                        </a>
-                                        <form action="{{ route('diary-work-at-home.destroy', $dry->id) }}" method="post">
-                                            @csrf
-                                            @method("DELETE")
-                                            <button
-                                                class="dt-button buttons-copy btn btn-options btn-html5 btn-sm btn-primary submit_delete"
-                                                title="Xóa" type="submit">
-                                                <i class="fas fa-trash-alt text-danger"></i>
-                                            </button>
-                                        </form>
-                                    </div>
-                                </td>
-                            </tr>
-                        @endforeach
+                            </td>
+                            <td class="">
+                                <em class="text-muted">{{ empty($dry->employee->name)?'Toàn công ty':$dry->employee->name }}</em>
+                            </td>
+                            <td class="font-w600">
+                                <em class="text-muted">{{ date('d/m/Y', strtotime($dry->start_date)) }}</em>
+                            </td>
+                            <td class="font-w600">
+                                <em class="text-muted">{{ date('d/m/Y', strtotime($dry->end_date)) }}</em>
+                            </td>
+                            <td>
+                                <em class="text-muted">{{ $days_diff }} </em>
+                            </td>
+                            <td>
+                                <em class="text-muted">{{ $titleTime }} </em>
+                            </td>
+                            <td>
+                                <em class="text-muted">{{ $dry->reason }} </em>
+                            </td>
+                            <td>
+                                <em class="text-muted">{{ $dry->performance }} </em>
+                            </td>
+                            <td>
+                                <em class="text-muted">{{ $performancePercent . '%' }} </em>
+                            </td>
+                            <td style="text-align: center">
+                                <div class="display-center">
+                                    <a class="dt-button buttons-copy btn btn-html5 btn-options btn-sm btn-primary"
+                                       title="Sửa" href="{{ route('diary-work-at-home.edit', $dry->id) }}">
+                                        <i class="fas fa-edit " style="font-size: 14px"></i>
+                                    </a>
+                                    <form action="{{ route('diary-work-at-home.destroy', $dry->id) }}" method="post">
+                                        @csrf
+                                        @method("DELETE")
+                                        <button
+                                            class="dt-button buttons-copy btn btn-options btn-html5 btn-sm btn-primary submit_delete"
+                                            title="Xóa" type="submit">
+                                            <i class="fas fa-trash-alt text-danger"></i>
+                                        </button>
+                                    </form>
+                                </div>
+                            </td>
+                        </tr>
+                    @endforeach
                     </tbody>
                 </table>
                 {{ $diary->links() }}

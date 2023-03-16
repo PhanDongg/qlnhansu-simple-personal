@@ -131,6 +131,16 @@
                         </div>
                     </div>
                     <div class="mb-3 col-lg-6">
+                        <label for="exampleInputEmail1" class="form-label">Thời gian làm ở nhà</label>
+                        <select name="time" class="form-control" tabindex="3" required
+                                id="time">
+                            <?php $timeOptions = [0=>'Cả ngày',1=>'Buổi sáng', 2=>'Buổi chiều'] ?>
+                            @foreach($timeOptions as $key => $option)
+                                <option value="{{ $key  }}" >{{ $option }} </option>
+                            @endforeach
+                        </select>
+                    </div>
+                    <div class="mb-3 col-lg-6">
                         <label for="exampleInputEmail1" class="form-label">Lý do</label>
                         <input type="text" tabindex="1" class="form-control" name="reason" required
                                value="{{ old('reason') }}" aria-describedby="emailHelp">
@@ -144,7 +154,7 @@
                     </div>
                     <div class="mb-3 col-lg-6">
                         <label for="exampleInputEmail1" class="form-label">Hiệu quả đạt được (h)</label>
-                        <input type="text" tabindex="1" class="form-control" name="performance" required
+                        <input type="number" step="0.1" tabindex="1" class="form-control" name="performance" required
                                value="{{ old('performance') }}" aria-describedby="emailHelp">
                         <div id="emailHelp" class="form-text">
                             <span style="color: red">
