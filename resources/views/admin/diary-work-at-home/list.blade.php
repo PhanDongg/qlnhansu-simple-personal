@@ -293,11 +293,11 @@
 
                             if ($performancePercent < 50) {
                                 $color = 'red';
-                            } elseif ($performancePercent >= 50 && $performancePercent < 55) {
+                            } elseif ($performancePercent < 55) {
                                 $color = 'yellow';
-                            } elseif ($performancePercent >= 55 && $performancePercent < 65) {
+                            } elseif ($performancePercent < 65) {
                                 $color = 'green';
-                            } elseif ($performancePercent >= 65 && $performancePercent < 80) {
+                            } elseif ($performancePercent < 80) {
                                 $color = 'purple';
                             } else {
                                 $color = 'rgb(255, 0, 255)';
