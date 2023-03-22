@@ -177,7 +177,7 @@
                         </div>
                     </div>
 
-                    <div class="mb-3 col-lg-6" id="number_employee">
+                    <div class="mb-3 col-lg-6 {{ $diary->employee_id!==0?'display':'' }}" id="number_employee">
                         <label for="number_employee" class="form-label">Số Người</label>
                         <input id="number_employee_input" type="number" tabindex="1" class="form-control" name="number_employee" required
                                value="{{ $diary->number_employee }}" aria-describedby="emailHelp">
