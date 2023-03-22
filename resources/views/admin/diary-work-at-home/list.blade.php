@@ -270,8 +270,13 @@
                     <tbody>
                     @foreach ($diary as $dry)
                             <?php
-                            $seconds_diff = strtotime($dry->end_date) - strtotime($dry->start_date);
-                            $days_diff = $seconds_diff > 0 ? round($seconds_diff / (60 * 60 * 24)) + 1 : 0;
+                            $timeEndDate = strtotime($dry->end_date);
+                            $timeStartDate = strtotime($dry->start_date);
+                            $seconds_diff = -1;
+                            if($timeEndDate>=$timeStartDate){
+                                $seconds_diff  = $timeEndDate - $timeStartDate;
+                            }
+                            $days_diff = $seconds_diff > -1 ? round($seconds_diff / (60 * 60 * 24)) + 1 : 0;
 
                             $titleTime = '';
                             $timeWorkAtHome = 7.5;
@@ -281,15 +286,17 @@
                                     break;
                                 case 1:
                                     $timeWorkAtHome = 4;
+                                    $days_diff /= 2;
                                     $titleTime = 'Buổi sáng';
                                     break;
                                 case 2:
                                     $timeWorkAtHome = 3.5;
+                                    $days_diff /= 2;
                                     $titleTime = 'Buổi chiều';
                                     break;
                             }
-
-                            $performancePercent = $days_diff > 0 ? round((floatval($dry->performance) / ($timeWorkAtHome * $days_diff)) * 100,2) : 0;
+                            $numberEmployee = !empty($dry->number_employee)?$dry->number_employee:1;
+                            $performancePercent = $days_diff > 0 ? round((floatval($dry->performance) / ($timeWorkAtHome * $numberEmployee * $days_diff)) * 100,2) : 0;
 
                             if ($performancePercent < 50) {
                                 $color = 'red';
@@ -304,7 +311,7 @@
                             }
 
                             ?>
-                        <tr style="background-color: {{ $color }}">
+                        <tr class="color-black" style="background-color: {{ $color }}" >
                             <td style="text-align: center">
                                     <span class="custom-checkbox">
                                         <input type="checkbox" name="options[]" value="{{ $dry->id }}">
@@ -312,28 +319,28 @@
                                     </span>
                             </td>
                             <td class="">
-                                <em class="text-muted">{{ empty($dry->employee->name)?'Toàn công ty':$dry->employee->name }}</em>
+                                <em class="">{{ empty($dry->employee->name)?'Toàn công ty':$dry->employee->name }}</em>
                             </td>
                             <td class="font-w600">
-                                <em class="text-muted">{{ date('d/m/Y', strtotime($dry->start_date)) }}</em>
+                                <em class="">{{ date('d/m/Y', strtotime($dry->start_date)) }}</em>
                             </td>
                             <td class="font-w600">
-                                <em class="text-muted">{{ date('d/m/Y', strtotime($dry->end_date)) }}</em>
+                                <em class="">{{ date('d/m/Y', strtotime($dry->end_date)) }}</em>
                             </td>
                             <td>
-                                <em class="text-muted">{{ $days_diff }} </em>
+                                <em class="">{{ $days_diff }} </em>
                             </td>
                             <td>
-                                <em class="text-muted">{{ $titleTime }} </em>
+                                <em class="">{{ $titleTime }} </em>
                             </td>
                             <td>
-                                <em class="text-muted">{{ $dry->reason }} </em>
+                                <em class="">{{ $dry->reason }} </em>
                             </td>
                             <td>
-                                <em class="text-muted">{{ $dry->performance }} </em>
+                                <em class="">{{ $dry->performance }} </em>
                             </td>
                             <td>
-                                <em class="text-muted">{{ $performancePercent . '%' }} </em>
+                                <em class="">{{ $performancePercent . '%' }} </em>
                             </td>
                             <td style="text-align: center">
                                 <div class="display-center">

@@ -21,5 +21,6 @@ class DiaryWorkAtHome extends Model
         'reason',
         'performance',
         'time',
+        'number_employee',
     ];
 }

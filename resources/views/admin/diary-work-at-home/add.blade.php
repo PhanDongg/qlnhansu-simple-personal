@@ -69,6 +69,18 @@
                     }
                 })
             };
+
+            $('#employee').change(function (){
+                let numberEmployee = $('#number_employee');
+                let numberEmployeeInput = $('#number_employee_input');
+                //check toàn công ty;
+                if($(this).val()==0){
+                    numberEmployee.removeClass('display');
+                }else {
+                    numberEmployee.addClass('display');
+                    numberEmployeeInput.val(1);
+                }
+            })
         });
     </script>
 @endsection
@@ -153,6 +165,16 @@
                         </div>
                     </div>
                     <div class="mb-3 col-lg-6">
+                        <label for="exampleInputEmail1" class="form-label">Đối tượng</label>
+                        <select name="employee_id" class="form-control" tabindex="3" required
+                                value="{{ old('employee_id') }}" id="employee">
+                            <option value="">--Đối tượng--</option>
+                            <option value="0">Toàn công ty</option>
+
+                        </select>
+                        <div id="emailHelp" class="form-text"></div>
+                    </div>
+                    <div class="mb-3 col-lg-6">
                         <label for="exampleInputEmail1" class="form-label">Hiệu quả đạt được (h)</label>
                         <input type="number" step="0.1" tabindex="1" class="form-control" name="performance" required
                                value="{{ old('performance') }}" aria-describedby="emailHelp">
@@ -164,15 +186,17 @@
                             </span>
                         </div>
                     </div>
-                    <div class="mb-3 col-lg-6">
-                        <label for="exampleInputEmail1" class="form-label">Đối tượng</label>
-                        <select name="employee_id" class="form-control" tabindex="3" required
-                            value="{{ old('employee_id') }}" id="employee">
-                            <option value="">--Đối tượng--</option>
-                            <option value="0">Toàn công ty</option>
-
-                        </select>
-                        <div id="emailHelp" class="form-text"></div>
+                    <div class="mb-3 col-lg-6" id="number_employee">
+                        <label for="number_employee" class="form-label">Số Người</label>
+                        <input id="number_employee_input" type="number" tabindex="1" class="form-control" name="number_employee" required
+                               value="1" aria-describedby="emailHelp">
+                        <div id="emailHelp" class="form-text">
+                            <span style="color: red">
+                                @error('reason')
+                                {{ $message }}
+                                @enderror
+                            </span>
+                        </div>
                     </div>
                     <div class="col-lg-12">
                         <button type="submit" tabindex="10" class="btn btn-primary ">Submit</button>

@@ -69,6 +69,18 @@
                 })
             };
 
+
+            $('#employee').change(function (){
+                let numberEmployee = $('#number_employee');
+                let numberEmployeeInput = $('#number_employee_input');
+                //check toàn công ty;
+                if($(this).val()==0){
+                    numberEmployee.removeClass('display');
+                }else {
+                    numberEmployee.addClass('display');
+                    numberEmployeeInput.val(1);
+                }
+            })
         });
     </script>
 @endsection
@@ -138,6 +150,16 @@
                             value="{{ $diary->reason }}" id="reason" aria-describedby="emailHelp">
                     </div>
 
+                    <div class="mb-3 col-lg-6">
+                        <label for="" class="form-label">Đối tượng</label>
+                        <select name="employee_id" tabindex="3" class="form-control" required  id="employee">
+                            <option value="0" >Toàn Công Ty </option>
+                            @foreach($employee as $employ)
+                                <option value="{{ $employ->id  }}" {{ $employ->id==$diary->employee_id?'selected':'' }} >{{ $employ->name }} </option>
+                            @endforeach
+                        </select>
+                        <div id="emailHelp" class="form-text"></div>
+                    </div>
 
                     <div class="mb-3 col-lg-6">
                         <label for="" class="form-label">Hiệu quả đạt được (h)</label>
@@ -155,15 +177,17 @@
                         </div>
                     </div>
 
-                    <div class="mb-3 col-lg-6">
-                        <label for="" class="form-label">Đối tượng</label>
-                        <select name="employee_id" tabindex="3" class="form-control" required  id="employee">
-                            <option value="0" >Toàn Công Ty </option>
-                            @foreach($employee as $employ)
-                                <option value="{{ $employ->id  }}" {{ $employ->id==$diary->employee_id?'selected':'' }} >{{ $employ->name }} </option>
-                            @endforeach
-                        </select>
-                        <div id="emailHelp" class="form-text"></div>
+                    <div class="mb-3 col-lg-6" id="number_employee">
+                        <label for="number_employee" class="form-label">Số Người</label>
+                        <input id="number_employee_input" type="number" tabindex="1" class="form-control" name="number_employee" required
+                               value="{{ $diary->number_employee }}" aria-describedby="emailHelp">
+                        <div id="emailHelp" class="form-text">
+                            <span style="color: red">
+                                @error('reason')
+                                {{ $message }}
+                                @enderror
+                            </span>
+                        </div>
                     </div>
 
                     <div class="col-lg-12">
