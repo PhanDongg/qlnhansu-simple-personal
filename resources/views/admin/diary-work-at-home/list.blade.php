@@ -299,15 +299,15 @@
                             $performancePercent = $days_diff > 0 ? round((floatval($dry->performance) / ($timeWorkAtHome * $numberEmployee * $days_diff)) * 100,2) : 0;
 
                             if ($performancePercent < 50) {
-                                $color = 'red';
-                            } elseif ($performancePercent < 55) {
                                 $color = 'yellow';
+                            } elseif ($performancePercent < 55) {
+                                $color = 'burlywood';
                             } elseif ($performancePercent < 65) {
-                                $color = 'green';
+                                $color = 'orange';
                             } elseif ($performancePercent < 80) {
-                                $color = 'purple';
+                                $color = 'greenyellow';
                             } else {
-                                $color = 'rgb(255, 0, 255)';
+                                $color = 'lawngreen';
                             }
 
                             ?>
