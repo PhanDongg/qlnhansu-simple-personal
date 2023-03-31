@@ -180,7 +180,7 @@
                     <div class="mb-3 col-lg-6 {{ $diary->employee_id!==0?'display':'' }}" id="number_employee">
                         <label for="number_employee" class="form-label">Số Người</label>
                         <input id="number_employee_input" type="number" tabindex="1" class="form-control" name="number_employee" required
-                               value="{{ $diary->number_employee }}" aria-describedby="emailHelp">
+                               value="{{ !empty($diary->number_employee)?$diary->number_employee:1 }}" aria-describedby="emailHelp">
                         <div id="emailHelp" class="form-text">
                             <span style="color: red">
                                 @error('reason')
