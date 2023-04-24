@@ -90,6 +90,13 @@
                 })
             };
 
+            $('#submit').click(function (){
+                let val =  $('#end_date').val();
+                $('#end_date').val(val.split("/").reverse().join("-"));
+                let valApplicableDate =  $('#applicable_date').val();
+                $('#applicable_date').val(valApplicableDate.split("/").reverse().join("-"));
+            })
+
         });
     </script>
 @endsection
@@ -132,7 +139,7 @@
                     <div class="mb-3 col-lg-6">
                         <label for="" class="form-label">Ngày kết thúc</label>
                         <input type="text" tabindex="2" class="form-control" name="end_date" required
-                            value="{{ date('d/m/Y',strtotime($diary->end_date)) }}" id="end_date" aria-describedby="emailHelp">
+                            value="{{ date('d/m/Y', strtotime($diary->end_date)) }}" id="end_date" aria-describedby="emailHelp">
                         <div id="emailHelp" class="form-text">
                             <div id="emailHelp" class="form-text">
                             @if ($errors->has('end_date'))
