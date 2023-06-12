@@ -260,6 +260,12 @@
                     </div>
 
                     <div class="mb-3 col-lg-6">
+                        <label for="exampleInputEmail1" class="form-label">Ghi chú làm thêm giờ</label>
+                        <input type="text" class="form-control" tabindex="6" name="note_bonus_work_result"
+                               id="note_bonus_work_result" value="" aria-describedby="emailHelp">
+                    </div>
+
+                    <div class="mb-3 col-lg-6">
                         <label for="exampleInputEmail1" class="form-label">Đã ứng (VNĐ)</label>
                         <input type="text" class="form-control" tabindex="8" name="improvised" id="improvised" required
                                value="0" aria-describedby="emailHelp">

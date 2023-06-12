@@ -363,6 +363,7 @@
                                             ?>
                                         </td>
                                         <td style="border: 1px solid #666666;">
+                                            <?php echo $dataSalary->note_bonus_work_result ?>
                                         </td>
                                     </tr>
                                     {{ $i++ }}

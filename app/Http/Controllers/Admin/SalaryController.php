@@ -223,6 +223,7 @@ class SalaryController extends Controller {
         $project_manager_salary = str_replace(',', '', $request->project_manager_salary);
         $improvised = str_replace(',', '', $request->improvised);
         $bonus_work_result = str_replace(',', '', $request->bonus_work_result);
+        $note_bonus_work_result = str_replace(',', '', $request->note_bonus_work_result);
         $approval_date = isset($request->approval_date) ? date("Y-m-d", strtotime(str_replace('/', '-', $request->approval_date))) : null;
         $diaryList = Diary::getListSalaryOfTheMonthOfEmployee($employee_id, $request->month, $request->year);
         $insurance = 0;
@@ -278,10 +279,10 @@ class SalaryController extends Controller {
                 'work_day' => $work_day,
                 'paid_leave' => $paid_leave,
                 'unpaid_leave' => $unpaid_leave,
-                'overtime_pay' => $overtime_pay,
                 'project_manager_salary' => $project_manager_salary,
                 'improvised' => $improvised,
                 'bonus_work_result' => $bonus_work_result,
+                'note_bonus_work_result' => $note_bonus_work_result,
                 'month_salary' => $month_salary,
                 'total_salary' => $total_salary,
                 'total_subsidy' => $total_subsidy,
@@ -359,6 +360,7 @@ class SalaryController extends Controller {
         $project_manager_salary = str_replace(',', '', $request->project_manager_salary);
         $improvised = str_replace(',', '', $request->improvised);
         $bonus_work_result = str_replace(',', '', $request->bonus_work_result);
+        $note_bonus_work_result = $request->note_bonus_work_result;
         $approval_date = isset($request->approval_date) ? 		date("Y-m-d", strtotime(str_replace('/', '-', $request->approval_date)))  : null;
 
         $diaryList = Diary::getListSalaryOfTheMonthOfEmployee($employee_id, $request->month, $request->year); //Employee::find($id)->diary()->orderby('id', 'DESC')->first()
@@ -419,6 +421,7 @@ class SalaryController extends Controller {
                 'project_manager_salary' => $project_manager_salary,
                 'improvised' => $improvised,
                 'bonus_work_result' => $bonus_work_result,
+                'note_bonus_work_result' => $note_bonus_work_result,
                 'month_salary' => $month_salary,
                 'total_salary' => $total_salary,
                 'total_subsidy' => $total_subsidy,
