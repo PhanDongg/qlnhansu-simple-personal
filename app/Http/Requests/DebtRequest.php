@@ -28,7 +28,6 @@ class DebtRequest extends FormRequest
             'product_name' => 'bail|required|regex:/^[^!@#\$%\^\&*\)\(+=._-]{2,}$/|max: 255',
             'total_price' => 'required',
             'start_date' => 'required',
-            'end_date' => 'required',
         ];
     }
     public function messages()
@@ -39,7 +38,6 @@ class DebtRequest extends FormRequest
             'product_name.regex' => 'Tên chỉ chấp nhận các kí tự là chữ, chữ số và khoảng trắng',
             'product_name.max' => 'Tên không được vượt quá 255 kí tự',
             'start_date.required' => 'Không được để trống trường này',
-            'end_date.required' => 'Không được để trống trường này',
         ];
     }
 }

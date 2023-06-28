@@ -33,6 +33,13 @@
             numeral: true,
             numeralThousandsGroupStyle: 'thousand'
         });
+
+        var cleaveRecurringPayments = new Cleave('#recurring_payments', {
+            numeral: true,
+            numeralThousandsGroupStyle: 'thousand'
+        });
+
+
         $('#select_customer').select2();
         $(document).on('keyup', '.select2-search__field', function(){
             let timeout = null;
@@ -46,6 +53,16 @@
                 // this function in /assets/js/functions/searchAjax.js
             }, 100);
         });
+
+        $('.pay_type').change(function (){
+            if($(this).val() > 0){
+                $('.recurring_payments-form').removeClass('d-none');
+                $('.recurring_payment_date-form').removeClass('d-none');
+            }else {
+                $('.recurring_payments-form').addClass('d-none');
+                $('.recurring_payment_date-form').addClass('d-none');
+            }
+        })
     });
 </script>
 
@@ -128,7 +145,21 @@
 
                             <div class="form-group">
                                 <label for="example-email-input">Hình thức thanh toán<span class="text-danger">*</span></label>
-                                <?php echo \App\Helpers\Helper::renderSelectPackage('pay_type',0,'required','form-control',5);?>
+                                <?php echo \App\Helpers\Helper::renderSelectPackage('pay_type',0,'required','form-control pay_type',5);?>
+                            </div>
+
+                            <div class="form-group recurring_payments-form d-none">
+                                <label for="recurring_payments">Tiền thanh toán định kỳ</label>
+                                <input type="text" class="form-control @error('recurring_payments') is-invalid @enderror"
+                                       id="recurring_payments" name="recurring_payments" value="0" placeholder="Tiền thanh toán định kỳ">
+
+                            </div>
+
+                            <div class="form-group recurring_payment_date-form d-none">
+                                <label for="recurring_payment_date">Ngày thanh toán</label>
+                                <input type="text" class="form-control @error('recurring_payment_date') is-invalid @enderror"
+                                       id="recurring_payment_date" name="recurring_payment_date" placeholder="Ngày thanh toán">
+
                             </div>
 
                             <div class="form-group">
@@ -144,7 +175,7 @@
                             </div>
 
                             <div class="form-group">
-                                <label for="example-text-input">Ngày kết thúc<span class="text-danger">*</span></label>
+                                <label for="example-text-input">Ngày kết thúc</label>
                                 <input type="text" class="form-control @error('end_date') is-invalid @enderror"
                                     id="end_date" name="end_date" placeholder="dd/mm/yyyy"
                                     value="{{ old('end_date') }}">

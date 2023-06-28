@@ -447,6 +447,8 @@
                                 <th>Số tiền đã trả (VNĐ) </th>
                                 <th>Trạng thái trả</th>
                                 <th>Hình thức thanh toán</th>
+                                <th>Tiền thanh toán định kì</th>
+                                <th>Ngày thanh toán</th>
                                 <th>Ngày mua</th>
                                 <th>Ngày kết thúc</th>
                                 <th>Trạng thái</th>
@@ -504,10 +506,16 @@
                                     @if($debt->pay_type  == '3') Theo năm @endif
                                 </td>
                                 <td>
+                                    {{ $debt->recurring_payments }}
+                                </td>
+                                <td>
+                                    {{ $debt->recurring_payment_date }}
+                                </td>
+                                <td>
                                     {{ date('d/m/Y', strtotime($debt->start_date)) }}
                                 </td>
                                 <td>
-                                    {{ date('d/m/Y', strtotime($debt->end_date)) }}
+                                    {{ !empty($debt->end_date)?date('d/m/Y', strtotime($debt->end_date)):'' }}
                                 </td>
                                 <td>
                                     {{ $debt->status == "0" ? "Đóng" : "Mở" }}

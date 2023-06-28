@@ -56,6 +56,18 @@
                 // this function in /assets/js/functions/searchAjax.js
             }, 100);
             });
+
+            $('.pay_type').change(function (){
+                if($(this).val() > 0){
+                    $('.recurring_payments-form').removeClass('d-none');
+                    $('.recurring_payment_date-form').removeClass('d-none');
+                }else {
+                    $('.recurring_payments-form').addClass('d-none');
+                    $('.recurring_payment_date-form').addClass('d-none');
+                    $('#recurring_payments').val('');
+                    $('#recurring_payment_date').val('');
+                }
+            })
         });
     </script>
 @endsection
@@ -143,12 +155,24 @@
 
                     <div class="mb-3 col-lg-6">
                         <label for="example-email-input">Hình thức thanh toán <span class="text-danger">*</span></label>
-                        <select name="pay_type" tabindex="5" class="form-control">
+                        <select name="pay_type" tabindex="5" class="form-control pay_type">
                             <option @if ($debt->pay_type == 0) selected @endif value="0">Trọn gói</option>
                             <option @if ($debt->pay_type == 1) selected @endif value="1">Theo tháng</option>
                             <option @if ($debt->pay_type == 2) selected @endif value="2">Theo quý</option>
                             <option @if ($debt->pay_type == 3) selected @endif value="3">Theo năm</option>
                         </select>
+                    </div>
+
+                    <div class="mb-3 col-lg-6 recurring_payments-form @if ($debt->pay_type < 1) d-none @endif">
+                        <label for="recurring_payments">Tiền thanh toán định kỳ</label>
+                        <input type="text" class="form-control @error('recurring_payments') is-invalid @enderror"
+                               id="recurring_payments" name="recurring_payments" value="{{ $debt->recurring_payments }}" placeholder="Tiền thanh toán định kỳ" >
+                    </div>
+
+                    <div class="mb-3 col-lg-6 recurring_payment_date-form @if ($debt->pay_type < 1) d-none @endif">
+                        <label for="recurring_payment_date">Ngày thanh toán</label>
+                        <input type="text" class="form-control @error('recurring_payment_date') is-invalid @enderror"
+                               id="recurring_payment_date" name="recurring_payment_date" placeholder="Ngày thanh toán" value="{{ $debt->recurring_payment_date }}">
                     </div>
 
                     <div class="mb-3 col-lg-6">
@@ -175,7 +199,7 @@
                     <div class="mb-3 col-lg-6">
                         <label for="example-text-input">Ngày kết thúc <span class="text-danger">*</span> </label>
                         <input type="text" class="form-control @error('end_date') is-invalid @enderror"
-                            id="end_date" name="end_date" placeholder="Skype" value="{{ date('d/m/Y',strtotime($debt->end_date)) }}">
+                            id="end_date" name="end_date" placeholder="" value="{{ !empty($debt->end_date)?date('d/m/Y',strtotime($debt->end_date)):'' }}">
                         <div id="emailHelp" class="form-text">
                             <span style="color: red">
                                 @error('end_date')

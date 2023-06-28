@@ -426,7 +426,6 @@ class SalaryController extends Controller {
                 'total_salary' => $total_salary,
                 'total_subsidy' => $total_subsidy,
                 'leave_salary' => $leave_salary,
-                'overtime_pay' => $overtime_pay,
                 //'holiday_salary' => $holiday_salary,
                 'note_l1' => $note_l1,
                 'insurance' => $insurance,
