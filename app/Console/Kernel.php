@@ -27,7 +27,10 @@ class Kernel extends ConsoleKernel
                 if ($debt->pay_type > 0
                     && $debt->status ==1
                     && !empty($debt->end_date)
-                    && $currentDate->lessThan($endDate->addDay())
+                    && !empty($debt->recurring_payments)
+                    && !empty($debt->recurring_payment_date)
+                    && $currentDate->lessThan($endDate->addDay()
+                    )
                 ){
                     $startDate = Carbon::parse($debt->start_date);
                     $count = $currentDate->diffInMonths($startDate);
