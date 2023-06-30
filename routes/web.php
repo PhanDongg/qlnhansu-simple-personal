@@ -1,32 +1,32 @@
 <?php
 
 use App\Http\Controllers\Admin\AdvanceSalaryController;
-use App\Http\Controllers\Admin\DiaryWorkAtHomeController;
-use App\Http\Controllers\CustomerController;
-use App\Http\Controllers\DebtController;
-use App\Http\Controllers\SendMailController;
-use App\Http\Controllers\Admin\Auth\AuthController ;
+use App\Http\Controllers\Admin\Auth\AuthController;
 use App\Http\Controllers\Admin\CategoryController;
-use App\Http\Controllers\Admin\DiaryController ;
+use App\Http\Controllers\Admin\DiaryController;
+use App\Http\Controllers\Admin\DiaryWorkAtHomeController;
 use App\Http\Controllers\Admin\EmployeeController;
 use App\Http\Controllers\Admin\HolidayController;
 use App\Http\Controllers\Admin\SalaryController;
 use App\Http\Controllers\Admin\TimekeepController;
-use App\Http\Controllers\Pages\LoginController;
-use App\Http\Controllers\Pages\StaffController;
-use App\Models\Debt;
-use Illuminate\Support\Facades\Route;
-use App\Http\Controllers\PDFController;
 use App\Http\Controllers\Admin\UserController;
 use App\Http\Controllers\Admin\WorkDayController;
+use App\Http\Controllers\CustomerController;
+use App\Http\Controllers\DebtController;
 use App\Http\Controllers\DebtPayController;
 use App\Http\Controllers\DebtPaymentLogProduct;
 use App\Http\Controllers\DebtPaymentLogProductController;
 use App\Http\Controllers\EmailController;
+use App\Http\Controllers\Pages\LoginController;
+use App\Http\Controllers\Pages\StaffController;
+use App\Http\Controllers\PDFController;
+use App\Http\Controllers\SendMailController;
+use App\Models\Debt;
 use App\Models\Salary;
 use Carbon\Carbon;
 use Dompdf\Dompdf;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Route;
 
 /*
 |--------------------------------------------------------------------------
@@ -41,21 +41,21 @@ use Illuminate\Support\Facades\Auth;
 //For admin
 
 
-Route::get('/admin', function() {
-    if(!Auth::check()){
+Route::get('/admin', function () {
+    if (!Auth::check()) {
         return redirect()->route('login-admin');
     }
     return redirect()->intended('/admin/employee');
 });
 
 Route::group(['prefix' => 'admin'], function () {
-    Route::get('/login',[AuthController::class, 'getLogin'])->name('login-admin');
-        // Đăng nhập hệ thống quản trị
-        Route::post('/login', [AuthController::class, 'postLogin']);
+    Route::get('/login', [AuthController::class, 'getLogin'])->name('login-admin');
+    // Đăng nhập hệ thống quản trị
+    Route::post('/login', [AuthController::class, 'postLogin']);
 
     Route::group(['middleware' => 'auth'], function () {
         // Đăng xuất quản trị
-        Route::get('admin-logout',[AuthController::class, 'logout'])->name('logout.admin');
+        Route::get('admin-logout', [AuthController::class, 'logout'])->name('logout.admin');
 
         // route resource
 
@@ -167,21 +167,21 @@ Route::group(['prefix' => 'admin'], function () {
         Route::post('send-debt-mail', [SendMailController::class, 'sendDebtMail'])->name('sendDebtMail');
         // BACH END
 
-});
+    });
 });
 // For front-end
-Route::get('/', function() {
-    if(!Auth::guard('employee')->check()){
+Route::get('/', function () {
+    if (!Auth::guard('employee')->check()) {
         return redirect()->route('nv.login');
     }
     return redirect()->route('view.salary');
 });
 
 // Đăng nhập hệ thống nhân viên
-Route::get('/login-employee',[LoginController::class, 'getLogin'])->name('nv.login');
-Route::post('/login-employee',[LoginController::class, 'postLogin']);
+Route::get('/login-employee', [LoginController::class, 'getLogin'])->name('nv.login');
+Route::post('/login-employee', [LoginController::class, 'postLogin']);
 
-Route::group(['middleware' => 'employee'], function() {
+Route::group(['middleware' => 'employee'], function () {
     // Đăng xuất hệ thống nhân viên
     Route::get('logout-employee', [LoginController::class, 'logout'])->name('logout.employee');
     Route::get('view-salary', [StaffController::class, 'viewSalary'])->name('view.salary');
@@ -189,24 +189,24 @@ Route::group(['middleware' => 'employee'], function() {
 
     Route::get('edit-password', [StaffController::class, 'editPassword'])->name('edit.password');
 
-    Route::get('view-salary-pdf/{id}', function($id) {
+    Route::get('view-salary-pdf/{id}', function ($id) {
 
         $data = Auth::guard('employee')->user()->salary->where('id', $id);
-        if( count($data)) {
+        if (count($data)) {
             $salary = Salary::find($id);
-           $dataSalary = json_decode($salary->data_salary);
+            $dataSalary = json_decode($salary->data_salary);
 
-           // instantiate and use the dompdf class
-           $month = $salary->month;
-           $dompdf = new Dompdf();
-           // dd($month);
-           $dompdf->loadHtml(view('pdf', ['salary' => $salary, 'dataSalary' => $dataSalary]));
-           // (Optional) Setup the paper size and orientation
-           $dompdf->setPaper('A4', 'portrait');
-           // Render the HTML as PDF
-           $dompdf->render();
-           // Output the generated PDF to Browser
-           $dompdf->stream('Thongbaoluongthang'.$month, ['Attachment' => false]);
+            // instantiate and use the dompdf class
+            $month = $salary->month;
+            $dompdf = new Dompdf();
+            // dd($month);
+            $dompdf->loadHtml(view('pdf', ['salary' => $salary, 'dataSalary' => $dataSalary]));
+            // (Optional) Setup the paper size and orientation
+            $dompdf->setPaper('A4', 'portrait');
+            // Render the HTML as PDF
+            $dompdf->render();
+            // Output the generated PDF to Browser
+            $dompdf->stream('Thongbaoluongthang' . $month, ['Attachment' => false]);
         } else {
             return view('system.403');
         }
@@ -224,39 +224,35 @@ Route::get('mail-debt', function () {
     return view('admin/mails/sendDebtMail');
 });
 
-/*
+
 Route::get('test', function () {
-    $debtList = Debt::all();
+
     $currentDate = Carbon::now();
+    $currentDateDay = $currentDate->format('d');
+    echo $currentDateDay . "<br/>";
+    $debtList = Debt::where([
+        ['recurring_payment_date', $currentDateDay],
+        ['status', 1],
+        ['pay_type', '>', 0]
+    ])->get();
 
-    foreach ($debtList as $debt){
-        $endDate = Carbon::parse($debt->end_date);
-        if ($debt->pay_type > 0
-            && $debt->status ==1
-            && !empty($debt->end_date)
-            && $currentDate->lessThan($endDate->addDay())
-        ){
-            $startDate = Carbon::parse($debt->start_date);
-            $count = $currentDate->diffInMonths($startDate);
-            $currentDateDay = $currentDate->format('d');
-            if($debt->recurring_payment_date <= $currentDateDay){
-                $count += 1;
-            }
-            switch ($debt->pay_type){
-                case 2:
-                    $count = floor($count/3);
-                    break;
-                case 3:
-                    $count = $count/12;
-                    break;
-            }
-
-            $count = max($count, 1);
-            $debt->total_price = $debt->recurring_payments * $count;
-            $debt->save();
+    foreach ($debtList as $debt) {
+        $startDate = Carbon::parse($debt->start_date);
+        $count = $currentDate->diffInMonths($startDate) + 1;
+        switch ($debt->pay_type) {
+            case 2:
+                $count = floor($count / 3);
+                break;
+            case 3:
+                $count = $count / 12;
+                break;
         }
+        $count = max($count, 1);
+        $debt->total_price = $debt->recurring_payments * $count;
+        $debt->save();
     }
+
 
     return 'done';
 });
-*/
+

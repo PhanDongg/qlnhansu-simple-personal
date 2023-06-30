@@ -41,6 +41,11 @@
             var cleave = new Cleave('#count_money', {
                 numeral: true,
                 numeralThousandsGroupStyle: 'thousand'
+            })
+
+            var cleaveRecurringPayments = new Cleave('#recurring_payments', {
+                numeral: true,
+                numeralThousandsGroupStyle: 'thousand'
             });
 
             $('#select_name').select2();
@@ -197,7 +202,7 @@
                     </div>
 
                     <div class="mb-3 col-lg-6">
-                        <label for="example-text-input">Ngày kết thúc <span class="text-danger">*</span> </label>
+                        <label for="example-text-input">Ngày kết thúc </label>
                         <input type="text" class="form-control @error('end_date') is-invalid @enderror"
                             id="end_date" name="end_date" placeholder="" value="{{ !empty($debt->end_date)?date('d/m/Y',strtotime($debt->end_date)):'' }}">
                         <div id="emailHelp" class="form-text">

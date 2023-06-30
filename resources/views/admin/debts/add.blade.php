@@ -11,6 +11,13 @@
             autoclose: true,
             keyboardNavigation: false,
         });
+
+        $('#recurring_payment_date').datepicker({
+            format: "dd/mm/yyyy",
+            autoclose: true,
+            keyboardNavigation: false,
+        });
+
         $('#start_date').keydown(false);
 
         $('#end_date').datepicker({
@@ -23,9 +30,11 @@
         $('#submit').click(function (){
             let startDate =  $('#start_date').val();
             let endDate =  $('#end_date').val();
+            let recurringPaymentDate =  $('#recurring_payment_date').val();
 
             $('#start_date').val(startDate.split("/").reverse().join("-"));
             $('#end_date').val(endDate.split("/").reverse().join("-"));
+            $('#recurring_payment_date').val(recurringPaymentDate.split("/")[0]);
 
         })
 
@@ -158,7 +167,7 @@
                             <div class="form-group recurring_payment_date-form d-none">
                                 <label for="recurring_payment_date">Ngày thanh toán</label>
                                 <input type="text" class="form-control @error('recurring_payment_date') is-invalid @enderror"
-                                       id="recurring_payment_date" name="recurring_payment_date" placeholder="Ngày thanh toán">
+                                       id="recurring_payment_date" name="recurring_payment_date" placeholder="dd/mm/yyyy">
 
                             </div>
 

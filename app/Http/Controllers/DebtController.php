@@ -97,7 +97,7 @@ class DebtController extends Controller
             $data = $request->all();
             $request->total_price = str_replace(',', "", $request->total_price);
             $data['total_price'] = str_replace(',', "", $request->total_price);
-            $data['recurring_payments'] = str_replace(',', "", $request->recurring_payments);
+            $data['recurring_payments'] = $request->total_price;
             $debt = Debt::create($data);
             if ($debt) {
                 return Redirect()->back()->with('success', 'Tạo mới thành công');
@@ -133,6 +133,7 @@ class DebtController extends Controller
         $data = array();
         $data = $request->all();
         $data['total_price'] = str_replace(',', "", $request->total_price);
+        $data['recurring_payments'] = str_replace(',', "", $request->recurring_payments);
         $debt = Debt::find($id);
         if ($debt) {
             if ($debt->update($data)) {
