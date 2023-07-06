@@ -6,6 +6,7 @@ use App\Models\Employee;
 use DateTime;
 use Maatwebsite\Excel\Concerns\FromCollection;
 use Maatwebsite\Excel\Concerns\WithHeadings;
+use Carbon\Carbon;
 
 class ExportEmployee implements FromCollection, WithHeadings
 {
@@ -34,7 +35,12 @@ class ExportEmployee implements FromCollection, WithHeadings
             }
             $workingTime = $this->caculateDate($startDate, $endDate);
             $employee->workingTime = $workingTime;
+            $employee->date_of_birth = Carbon::createFromFormat('Y-m-d', $employee->date_of_birth)->format('d/m/Y');
 
+            $employee->apprentice_day = $this->formatDate($employee->apprentice_day);
+            $employee->probation_day = $this->formatDate($employee->probation_day);
+            $employee->official_day = $this->formatDate($employee->official_day);
+            $employee->quit_job_day = $this->formatDate($employee->quit_job_day);
         }
 
         return $employees;
@@ -80,6 +86,11 @@ class ExportEmployee implements FromCollection, WithHeadings
         }
 
 //        return $date;
+    }
+
+    function formatDate($date){
+        $dateNeedFormat = !empty($date) ? Carbon::createFromFormat('Y-m-d', $date) : null;
+        return $dateNeedFormat ? $dateNeedFormat->format('d/m/Y') : null;
     }
 
 }
