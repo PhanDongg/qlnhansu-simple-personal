@@ -271,6 +271,11 @@
                             @endforeach;
                         </select>
                     </div>
+                    <div class="mb-3 col-lg-6">
+                        <label for="exampleInputEmail1" class="form-label">Email Click Up</label>
+                        <input type="text" class="form-control" value="{{ old('email_click_up') }}" tabindex="9" name="email_click_up" required aria-describedby="emailHelp">
+                        <div id="emailHelp" class="form-text"></div>
+                    </div>
                     <div class="col-lg-12">
                         <button id="submit" type="submit" tabindex="16" class="btn btn-primary ">Submit</button>
                     </div>

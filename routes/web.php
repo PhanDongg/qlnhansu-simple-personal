@@ -86,6 +86,7 @@ Route::group(['prefix' => 'admin'], function () {
         Route::get('work-at-home-get-employee', [DiaryWorkAtHomeController::class, 'getEmployee'])->name('diary-work-at-home.employee');
         Route::get('delete-all-work-at-home', [DiaryWorkAtHomeController::class, 'deleteAll'])->name('delete.diary-work-at-home');
         Route::get('export-work-at-home/{ids}', [DiaryWorkAtHomeController::class, 'export'])->name('export.diary-work-at-home');
+        Route::get('sync-clickup', [DiaryWorkAtHomeController::class, 'syncClickup'])->name('diary-work-at-home.sync-clickup');
 
         Route::resource('salary', SalaryController::class);
         Route::get('salary-employee', [SalaryController::class, 'getEmployee'])->name('getEmployee');

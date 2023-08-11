@@ -6,8 +6,11 @@ use App\Exports\ExportDiaryWorkAtHome;
 use App\Http\Controllers\Controller;
 use App\Models\DiaryWorkAtHome;
 use App\Models\Employee;
+use Carbon\Carbon;
+use DateTimeZone;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Http;
 use Maatwebsite\Excel\Facades\Excel;
 
 class DiaryWorkAtHomeController extends Controller
@@ -219,4 +222,100 @@ class DiaryWorkAtHomeController extends Controller
         }
     }
 
+    public function syncClickup(Request $request)
+    {
+
+        $employeeId = $request->get('employee_id');
+        $startDate = $request->get('start_date');
+        $endDate = $request->get('end_date');
+
+        $allCompany = 0;
+        if (empty($startDate) || empty($endDate)) {
+            return response()->json(['error' => 'Bạn cần nhập ngày bắt đầu và ngày kết thúc'], 404);
+        }
+
+        $employeeEmail = array();
+        if ($employeeId == $allCompany) {
+            $listEmployee = Employee::active()->get();
+            if (empty($listEmployee)) {
+                return response()->json(['error' => 'Không tìm thấy nhân viên trong công ty'], 404);
+            }
+
+            foreach ($listEmployee as $employee) {
+                if (!empty($employee->email_click_up)) {
+                    $employeeEmail[] = $employee->email_click_up;
+                }
+            }
+        } else {
+            $employee = Employee::find($employeeId);
+            $employeeEmail[] = $employee->email_click_up;
+            if (empty($employeeEmail)) {
+                return response()->json(['error' => 'Nhân viên không tồn tại email click up'], 404);
+            }
+        }
+
+        $teamInfo = $this->getClickUpUserId($employeeEmail);
+
+        $startDateTimestamp = Carbon::createFromFormat('d/m/Y', $startDate, new DateTimeZone('Asia/Ho_Chi_Minh'))->startOfDay()->timestamp * 1000;
+        $endDateTimestamp = Carbon::createFromFormat('d/m/Y', $endDate, new DateTimeZone('Asia/Ho_Chi_Minh'))->startOfDay()->timestamp * 1000;
+
+        $getTimeOnClickup = $this->exportTime($teamInfo, $startDateTimestamp, $endDateTimestamp);
+
+        return response()->json([
+            'time' => $getTimeOnClickup,
+            'list_employee' => implode(',', $employeeEmail)
+        ]);
+    }
+
+    public function getClickUpUserId($employeeEmail)
+    {
+        $response = Http::withHeaders([
+            'Authorization' => '316339_c09efaba135d45b354a898448dd042622b0df61fc383a69c054de2a867a84d52',
+            'Content-Type' => 'application/json'
+        ])->get('https://api.clickup.com/api/v2/team');
+
+        $dataResponse = $response->object()->teams;
+        $members = $dataResponse[0]->members;
+
+        $responseTeamId = $dataResponse[0]->id;
+
+        $teamInfo = array();
+        $teamInfo['team_id'] = $responseTeamId;
+
+        foreach ($members as $member) {
+
+            if (in_array($member->user->email, $employeeEmail)) {
+                $teamInfo['user_id'][] = $member->user->id;
+            }
+        }
+
+        return $teamInfo;
+    }
+
+    public function exportTime($teamInfo, $startDateTimestamp, $endDateTimestamp)
+    {
+
+        $teamId = $teamInfo['team_id'];
+        $query = array(
+            "start_date" => $startDateTimestamp,
+            "end_date" => $endDateTimestamp,
+            "assignee" => implode(',', $teamInfo['user_id'])
+        );
+
+        $response = Http::withHeaders([
+            'Authorization' => '316339_c09efaba135d45b354a898448dd042622b0df61fc383a69c054de2a867a84d52',
+            'Content-Type' => 'application/json'
+        ])->get('https://api.clickup.com/api/v2/team/' . $teamId . '/time_entries?' . http_build_query($query));
+
+        $dataResponse = $response->object()->data;
+        $countTimestamp = 0;
+        foreach ($dataResponse as $data) {
+            if (!empty($data->start) && !empty($data->end)) {
+                $countTimestamp += ($data->end - $data->start);
+            }
+        }
+
+        return round($countTimestamp / 3600000, 2);
+
+    }
 }

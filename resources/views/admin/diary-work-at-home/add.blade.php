@@ -1,9 +1,25 @@
 @extends('layouts.backend')
 
 @section('css_before')
+    <style>
+        .buttonload {
+            background-color: #04AA6D;
+            border: none;
+            color: white;
+            padding: 1px 24px;
+            font-size: 16px;
+        }
+
+        /* Add a right margin to each icon */
+        .fa {
+            margin-left: -12px;
+            margin-right: 8px;
+        }
+    </style>
 @endsection
 
 @section('js_after')
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
     <script src="https://cdnjs.cloudflare.com/ajax/libs/cleave.js/1.4.0/cleave.min.js"></script>
     <script type="text/javascript">
         window.onload = function() {
@@ -34,7 +50,6 @@
 
         $(document).ready(function() {
             loadEmployees();
-
 
 
             $('#start_date').change(function() {
@@ -80,6 +95,44 @@
                     numberEmployee.addClass('display');
                     numberEmployeeInput.val(1);
                 }
+            })
+
+
+            $('#sync-from-clickup').click(function (){
+                $('.buttonload').removeClass('d-none');
+                let employeeId = $('#employee').val();
+                let startDate = $('#start_date').val();
+                let endDate = $('#end_date').val();
+
+                $.ajax({
+                    type: "GET",
+                    url: "{{ route('diary-work-at-home.sync-clickup') }}",
+                    data: {
+                        employee_id : employeeId,
+                        start_date : startDate,
+                        end_date : endDate
+                    },
+                }).done(function (data){
+                    if (data!==''){
+                        console.log(data);
+                        $('#performance').val(data.time);
+                        $('.buttonload').addClass('d-none');
+                        swal.fire(
+                            'Đồng bộ thành công với những nhân viên ' + data.list_employee,
+                            '',
+                            'success'
+                        );
+
+                    }
+                }).fail(function (data){
+                    $('#performance').val(data);
+                    $('.buttonload').addClass('d-none');
+                    swal.fire(
+                        data.responseJSON.error,
+                        '',
+                        'error'
+                    );
+                })
             })
         });
     </script>
@@ -177,13 +230,20 @@
                     <div class="mb-3 col-lg-6">
                         <label for="exampleInputEmail1" class="form-label">Hiệu quả đạt được (h)</label>
                         <input type="number" step="0.1" tabindex="1" class="form-control" name="performance" required
-                               value="{{ old('performance') }}" aria-describedby="emailHelp">
+                               value="{{ old('performance') }}" aria-describedby="emailHelp" id="performance">
                         <div id="emailHelp" class="form-text">
                             <span style="color: red">
                                 @error('performance')
                                 {{ $message }}
                                 @enderror
                             </span>
+                        </div>
+
+                        <div class="sync-from-clickup-wrapper">
+                            <a id="sync-from-clickup" href="javascript:void(0);">Đồng bộ từ Clickup</a>
+                            <button class="buttonload d-none">
+                                <i class="fa fa-refresh fa-spin"></i>Loading
+                            </button>
                         </div>
                     </div>
                     <div class="mb-3 col-lg-6" id="number_employee">

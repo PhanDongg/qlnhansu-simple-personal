@@ -125,3 +125,7 @@
 .color-black{
     color: black;
 }
+
+.sync-from-clickup-wrapper{
+    position: absolute;
+}
