@@ -153,6 +153,7 @@
                             </span>
                         </div>
                     </div>
+
                     <div class="mb-3 col-lg-6">
                         <label for="exampleInputEmail1" class="form-label">Chi nhánh</label>
                         <input type="text" name="branch" tabindex="12" required
@@ -160,6 +161,14 @@
                             aria-describedby="emailHelp">
                         <div id="emailHelp" class="form-text"></div>
                     </div>
+
+                    <div class="mb-3 col-lg-6">
+                        <label for="exampleInputEmail1" class="form-label">Email Click Up</label>
+                        <input type="text" class="form-control" tabindex="9" name="email_click_up" required
+                               value="{{ old('email_click_up', $employee->email_click_up) }}" aria-describedby="emailHelp">
+                        <div id="emailHelp" class="form-text"></div>
+                    </div>
+
                     <div class="mb-3 col-lg-6">
                         <label for="exampleInputEmail1" class="form-label">Tài khoản đăng nhập</label>
                         <input type="text" name="username" tabindex="4" required id="username"
@@ -284,13 +293,6 @@
                                 </option>
                             @endforeach;
                         </select>
-                    </div>
-
-                    <div class="mb-3 col-lg-6">
-                        <label for="exampleInputEmail1" class="form-label">Email Click Up</label>
-                        <input type="text" class="form-control" tabindex="9" name="email_click_up" required
-                               value="{{ old('email_click_up', $employee->email_click_up) }}" aria-describedby="emailHelp">
-                        <div id="emailHelp" class="form-text"></div>
                     </div>
 
                     <div class="col-lg-12">
