@@ -6,6 +6,7 @@ use App\Exports\ExportDiaryWorkAtHome;
 use App\Http\Controllers\Controller;
 use App\Models\DiaryWorkAtHome;
 use App\Models\Employee;
+use App\Models\Settings;
 use Carbon\Carbon;
 use DateTimeZone;
 use Illuminate\Http\Request;
@@ -254,12 +255,19 @@ class DiaryWorkAtHomeController extends Controller
             }
         }
 
-        $teamInfo = $this->getClickUpUserId($employeeEmail);
+        $code = '316339_c09efaba135d45b354a898448dd042622b0df61fc383a69c054de2a867a84d52';
+        $codeFromDB = Settings::where('key','CODE_CLICK_UP')->active()->first()->value;
+
+        if(!empty($codeFromDB)){
+            $code = $codeFromDB;
+        }
+
+        $teamInfo = $this->getClickUpUserId($employeeEmail,$code);
 
         $startDateTimestamp = Carbon::createFromFormat('d/m/Y', $startDate, new DateTimeZone('Asia/Ho_Chi_Minh'))->startOfDay()->timestamp * 1000;
         $endDateTimestamp = Carbon::createFromFormat('d/m/Y', $endDate, new DateTimeZone('Asia/Ho_Chi_Minh'))->startOfDay()->timestamp * 1000;
 
-        $getTimeOnClickup = $this->exportTime($teamInfo, $startDateTimestamp, $endDateTimestamp);
+        $getTimeOnClickup = $this->exportTime($teamInfo, $startDateTimestamp, $endDateTimestamp,$code);
 
         return response()->json([
             'time' => $getTimeOnClickup,
@@ -267,10 +275,11 @@ class DiaryWorkAtHomeController extends Controller
         ]);
     }
 
-    public function getClickUpUserId($employeeEmail)
+    public function getClickUpUserId($employeeEmail,$code)
     {
+
         $response = Http::withHeaders([
-            'Authorization' => '316339_c09efaba135d45b354a898448dd042622b0df61fc383a69c054de2a867a84d52',
+            'Authorization' => $code,
             'Content-Type' => 'application/json'
         ])->get('https://api.clickup.com/api/v2/team');
 
@@ -292,7 +301,7 @@ class DiaryWorkAtHomeController extends Controller
         return $teamInfo;
     }
 
-    public function exportTime($teamInfo, $startDateTimestamp, $endDateTimestamp)
+    public function exportTime($teamInfo, $startDateTimestamp, $endDateTimestamp,$code)
     {
 
         $teamId = $teamInfo['team_id'];
@@ -303,7 +312,7 @@ class DiaryWorkAtHomeController extends Controller
         );
 
         $response = Http::withHeaders([
-            'Authorization' => '316339_c09efaba135d45b354a898448dd042622b0df61fc383a69c054de2a867a84d52',
+            'Authorization' => $code,
             'Content-Type' => 'application/json'
         ])->get('https://api.clickup.com/api/v2/team/' . $teamId . '/time_entries?' . http_build_query($query));
 

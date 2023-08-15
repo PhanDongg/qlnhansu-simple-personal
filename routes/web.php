@@ -8,6 +8,7 @@ use App\Http\Controllers\Admin\DiaryWorkAtHomeController;
 use App\Http\Controllers\Admin\EmployeeController;
 use App\Http\Controllers\Admin\HolidayController;
 use App\Http\Controllers\Admin\SalaryController;
+use App\Http\Controllers\Admin\SettingsController;
 use App\Http\Controllers\Admin\TimekeepController;
 use App\Http\Controllers\Admin\UserController;
 use App\Http\Controllers\Admin\WorkDayController;
@@ -21,9 +22,7 @@ use App\Http\Controllers\Pages\LoginController;
 use App\Http\Controllers\Pages\StaffController;
 use App\Http\Controllers\PDFController;
 use App\Http\Controllers\SendMailController;
-use App\Models\Debt;
 use App\Models\Salary;
-use Carbon\Carbon;
 use Dompdf\Dompdf;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Route;
@@ -168,6 +167,14 @@ Route::group(['prefix' => 'admin'], function () {
         Route::post('send-debt-mail', [SendMailController::class, 'sendDebtMail'])->name('sendDebtMail');
         // BACH END
 
+        Route::group(['prefix' => 'settings'], function (): void {
+            Route::get('/index', [SettingsController::class, 'index'])->name('setting.index');
+            Route::get('/create', [SettingsController::class, 'create'])->name('setting.create');
+            Route::post('/store', [SettingsController::class, 'store'])->name('setting.store');
+            Route::get('/edit/{id}', [SettingsController::class, 'edit'])->name('setting.edit');
+            Route::post('/update/{id}', [SettingsController::class, 'update'])->name('setting.update');
+            Route::delete('/destroy/{id}', [SettingsController::class, 'destroy'])->name('setting.destroy');
+        });
     });
 });
 // For front-end
@@ -225,35 +232,4 @@ Route::get('mail-debt', function () {
     return view('admin/mails/sendDebtMail');
 });
 
-
-Route::get('test', function () {
-
-    $currentDate = Carbon::now();
-    $currentDateDay = $currentDate->format('d');
-    echo $currentDateDay . "<br/>";
-    $debtList = Debt::where([
-        ['recurring_payment_date', $currentDateDay],
-        ['status', 1],
-        ['pay_type', '>', 0]
-    ])->get();
-
-    foreach ($debtList as $debt) {
-        $startDate = Carbon::parse($debt->start_date);
-        $count = $currentDate->diffInMonths($startDate) + 1;
-        switch ($debt->pay_type) {
-            case 2:
-                $count = floor($count / 3);
-                break;
-            case 3:
-                $count = $count / 12;
-                break;
-        }
-        $count = max($count, 1);
-        $debt->total_price = $debt->recurring_payments * $count;
-        $debt->save();
-    }
-
-
-    return 'done';
-});
 

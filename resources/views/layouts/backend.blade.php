@@ -460,7 +460,14 @@
                             </li>
                             @endif
                             <!-- BACH END -->
-
+                            @if($user->isAdmin() )
+                                <li class="nav-main-item">
+                                    <a class="nav-main-link" href="{{route('setting.index')}}">
+                                        <i class="nav-main-link-icon fas fa-pen"></i>
+                                        <span class="nav-main-link-name">Cài đặt hệ thống</span>
+                                    </a>
+                                </li>
+                            @endif
                         </ul>
                     </div>
                     <!-- END Side Navigation -->
