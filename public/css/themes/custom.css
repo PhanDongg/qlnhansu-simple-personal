@@ -129,3 +129,28 @@
 .sync-from-clickup-wrapper{
     position: absolute;
 }
+
+.qlns.modal-dialog.modal-lg{
+    max-width: 1200px;
+}
+
+.review-table-custom th{
+    text-align: center;
+    padding: 10px;
+    border: 1px solid black;
+}
+
+.review-table-custom td{
+    padding: 10px;
+    border: 1px solid black;
+}
+
+.review-table-custom .edit-input{
+    border: none;
+    text-align: right;
+    background-color: #EDF0F2;
+}
+
+.ck-editor__main p{
+    margin-bottom: 0px;
+}

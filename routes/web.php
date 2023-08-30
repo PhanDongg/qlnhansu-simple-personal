@@ -7,6 +7,7 @@ use App\Http\Controllers\Admin\DiaryController;
 use App\Http\Controllers\Admin\DiaryWorkAtHomeController;
 use App\Http\Controllers\Admin\EmployeeController;
 use App\Http\Controllers\Admin\HolidayController;
+use App\Http\Controllers\Admin\ManageReviewController;
 use App\Http\Controllers\Admin\SalaryController;
 use App\Http\Controllers\Admin\SettingsController;
 use App\Http\Controllers\Admin\TimekeepController;
@@ -175,6 +176,16 @@ Route::group(['prefix' => 'admin'], function () {
             Route::post('/update/{id}', [SettingsController::class, 'update'])->name('setting.update');
             Route::delete('/destroy/{id}', [SettingsController::class, 'destroy'])->name('setting.destroy');
         });
+
+        Route::prefix('manage-review')->group(function () {
+            Route::get('/index', [ManageReviewController::class, 'index'])->name('manage-review.index');
+            Route::get('/create', [ManageReviewController::class, 'create'])->name('manage-review.create');
+            Route::post('/store', [ManageReviewController::class, 'store'])->name('manage-review.store');
+            Route::get('/edit/{id}', [ManageReviewController::class, 'edit'])->name('manage-review.edit');
+            Route::post('/update/{id}', [ManageReviewController::class, 'update'])->name('manage-review.update');
+            Route::delete('/destroy/{id}', [ManageReviewController::class, 'destroy'])->name('manage-review.destroy');
+        });
+
     });
 });
 // For front-end

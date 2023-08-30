@@ -459,7 +459,31 @@
                                 </ul>
                             </li>
                             @endif
+
                             <!-- BACH END -->
+
+                            @if($user->isAdmin() )
+                                <li class="nav-main-item {{  ($req  == 'manage-review.index') || ($req == 'manage-review.create') ? ' open' : '' }}">
+                                    <a class="nav-main-link nav-main-link-submenu" data-toggle="submenu" aria-haspopup="true" aria-expanded="true" href="#">
+                                        <i class="nav-main-link-icon fas fa-chart-line"></i>
+                                        <span class="nav-main-link-name">Quản lý review lương</span>
+                                    </a>
+                                    <ul class="nav-main-submenu">
+                                        <li class="nav-main-item">
+                                            <a class="nav-main-link {{$req == 'manage-review.index' ? 'active' : ''}}" href="{{route('manage-review.index')}}">
+                                            <span class="nav-main-link-name">
+                                                Danh sách review lương </span>
+                                            </a>
+                                        </li>
+                                        <li class="nav-main-item">
+                                            <a class="nav-main-link {{$req == 'manage-review.create' ? 'active' : ''}}" href="{{route('manage-review.create')}}">
+                                                <span class="nav-main-link-name">Thêm mới</span>
+                                            </a>
+                                        </li>
+                                    </ul>
+                                </li>
+                            @endif
+
                             @if($user->isAdmin() )
                                 <li class="nav-main-item">
                                     <a class="nav-main-link" href="{{route('setting.index')}}">

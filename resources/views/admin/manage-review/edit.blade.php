@@ -1,0 +1,242 @@
+@extends('layouts.backend')
+
+@section('css_before')
+@endsection
+
+@section('js_after')
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/cleave.js/1.4.0/cleave.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/sweetalert/2.1.0/sweetalert.min.js"></script>
+    <script type="text/javascript">
+        window.onload = function() {
+            $.ajaxSetup({
+                headers: {
+                    'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
+                }
+            });
+        }
+    </script>
+    <script type="text/javascript">
+        $(document).ready(function() {
+
+            $('#start_date').datepicker({
+                format: "dd/mm/yyyy",
+                autoclose: true,
+                keyboardNavigation: false,
+                todayHighlight: true
+            });
+            $('#start_date').keydown(false);
+
+            $('#end_date').datepicker({
+                format: "dd/mm/yyyy",
+                autoclose: true,
+                keyboardNavigation: false,
+                todayHighlight: true
+            });
+            $('#end_date').keydown(false);
+
+            $('#apply_from_date').datepicker({
+                format: "dd/mm/yyyy",
+                autoclose: true,
+                keyboardNavigation: false,
+                todayHighlight: true
+            });
+            $('#apply_from_date').keydown(false);
+
+            new Cleave('#salary', {
+                numeral: true,
+                numeralThousandsGroupStyle: 'thousand'
+            });
+
+            new Cleave('#reward', {
+                numeral: true,
+                numeralThousandsGroupStyle: 'thousand'
+            });
+
+        });
+    </script>
+@endsection
+
+@section('content')
+    @include('sweetalert::alert')
+    <!-- Hero -->
+    <div class="bg-body-light">
+        <div class="content content-full">
+            <div class="d-flex flex-column flex-sm-row justify-content-sm-between align-items-sm-center">
+                <h1 class="flex-sm-fill h3 my-2">
+                    Thêm nhật review lương nhân viên
+                </h1>
+            </div>
+            <a href="{{ url('/admin/manage-review/index') }}" style="text-decoration: revert">
+                <i class="fas fa-caret-left"></i> Trở về
+            </a>
+        </div>
+    </div>
+    <!-- END Hero -->
+
+    <!-- Page Content -->
+    <div class="content">
+        <!-- Info -->
+
+        <!-- END Info -->
+
+        <!-- Dynamic Table Full -->
+        <div class="container">
+            <form style="width: 100%" action="{{ route('manage-review.update', $manageReview->id ) }}" method="post">
+                @csrf
+                <div class="row">
+                    <div class="mb-3 col-lg-6">
+                        <label for="exampleInputEmail1" class="form-label">Đối tượng</label>
+                        <select name="employee_id" class="form-control" tabindex="3" required
+                                value="{{ $manageReview->employee_id }}" id="employee">
+                            @foreach($employee as $employ)
+                                <option value="{{ $employ->id  }}" {{ $employ->id==$manageReview->employee_id?'selected':'' }} >{{ $employ->name }} </option>
+                            @endforeach
+                        </select>
+                        <div id="emailHelp" class="form-text"></div>
+                    </div>
+
+                    <div class="w-100"></div>
+
+                    <div class="mb-3 col-lg-6">
+                        <label for="exampleInputEmail1" class="form-label">Ngày bắt đầu đánh giá</label>
+                        <input type="text" class="form-control" id="start_date" tabindex="1" name="start_date" required
+                               placeholder="dd/mm/yyyy"
+                               value="{{ date('d/m/Y', strtotime($manageReview->start_date)) }}" aria-describedby="emailHelp">
+                    </div>
+                    <div class="mb-3 col-lg-6">
+                        <label for="exampleInputEmail1" class="form-label">Ngày kết thúc đánh giá</label>
+                        <input type="text" class="form-control" id="end_date" tabindex="1" name="end_date" required
+                               placeholder="dd/mm/yyyy"
+                               value="{{ date('d/m/Y', strtotime($manageReview->end_date)) }}" aria-describedby="emailHelp">
+                    </div>
+                    <div class="mb-3 col-lg-6">
+                        <label for="exampleInputEmail1" class="form-label">Mức lương sau đánh giá</label>
+                        <input type="text" tabindex="1" class="form-control" name="salary" required
+                               value="{{ $manageReview->salary }}" aria-describedby="emailHelp" id="salary">
+                    </div>
+                    <div class="mb-3 col-lg-12">
+                        <table class="review-table-custom">
+                            <thead>
+                            <tr>
+                                <th rowspan="2">Tháng làm việc</th>
+                                <th rowspan="2">Chỉ tiêu cần đạt trong kỳ</th>
+                                <th colspan="2">
+                                    Dự án Outsourcing
+                                </th>
+                                <th colspan="2">
+                                    Dự án trong nước
+                                </th>
+                                <th rowspan="2">Tổng thời gian được duyệt và điều chỉnh (R=O2+L2)*1.1</th>
+                            </tr>
+                            <tr>
+                                <th>Thời gian ghi nhận thực tế</th>
+                                <th>Thời gian điều chỉnh</th>
+                                <th>Thời gian ghi nhận thực tế</th>
+                                <th>Thời gian điều chỉnh</th>
+                            </tr>
+                            </thead>
+                            <tbody>
+                                    <?php
+                                    $scoreInformationList = json_decode($manageReview->score_information,true);
+                                    $totalItems = count($scoreInformationList);
+                                    $htmlText = '';
+                                    foreach ($scoreInformationList as $index => $scoreInformation) {
+                                        if ($index === $totalItems - 1) {
+                                            $htmlText .= '<tr><td class="text-center"> <strong>Trung Bình</strong></td>' .
+//                                                            '<td class="text-right"> <strong>' . $scoreInformation['total_targets'] . '</strong></td>' .
+//                                                            '<td class="text-right"> <strong>' . $scoreInformation['total_real_time_outsource'] . '</strong></td>' .
+//                                                            '<td class="text-right"> <strong>' . $scoreInformation['total_real_time_edit_outsource'] . '</strong></td>' .
+//                                                            '<td class="text-right"> <strong>' . $scoreInformation['total_real_time_local'] . '</strong></td>' .
+//                                                            '<td class="text-right"> <strong>' . $scoreInformation['total_real_time_edit_local'] . '</strong></td>' .
+//                                                            '<td class="text-right"> <strong>' . $scoreInformation['total_score_information'] . '</strong></td>' .
+                                                            '<td class="text-right"> <strong><input class="edit-input" type="text" name="total-targets" value="' . $scoreInformation['total_targets'] . '"></strong></td>' .
+                                                            '<td class="text-right"> <strong><input class="edit-input" type="text" name="total-real-time-outsource" value="' . $scoreInformation['total_real_time_outsource'] . '"></strong></td>' .
+                                                            '<td class="text-right"> <strong><input class="edit-input" type="text" name="total-real-time-edit-outsource" value="' . $scoreInformation['total_real_time_edit_outsource'] . '"></strong></td>' .
+                                                            '<td class="text-right"> <strong><input class="edit-input" type="text" name="total-real-time-local" value="' . $scoreInformation['total_real_time_local'] . '"></strong></td>' .
+                                                            '<td class="text-right"> <strong><input class="edit-input" type="text" name="total-real-time-edit-local" value="' . $scoreInformation['total_real_time_edit_local'] . '"></strong></td>' .
+                                                            '<td class="text-right"> <strong><input class="edit-input" type="text" name="total-score-information" value="' . $scoreInformation['total_score_information'] . '"></strong></td>' .
+                                                        '</tr>';
+                                        }else{
+                                            $htmlText .= '<tr>' .
+                                            '<td class="text-center d-flex"> Tháng <input class="edit-input" type="text" name="month[]" value="' . $scoreInformation['month'] . '"></td>' .
+                                            '<td class="text-right"> <input class="edit-input" type="text" name="score-targets[]" value="' . $scoreInformation['score_targets'] . '"></td>' .
+                                            '<td class="text-right"> <input class="edit-input" type="text" name="real-time-outsource[]" value="' . $scoreInformation['real_time_outsource'] . '"></td>' .
+                                            '<td class="text-right"> <input class="edit-input" type="text" name="real-time-edit-outsource[]" value="' . $scoreInformation['real_time_edit_outsource'] . '"></td>' .
+                                            '<td class="text-right"> <input class="edit-input" type="text" name="real-time-local[]" value="' . $scoreInformation['real_time_local'] . '"></td>' .
+                                            '<td class="text-right"> <input class="edit-input" type="text" name="real-time-edit-local[]" value="' . $scoreInformation['real_time_edit_local'] . '"></td>' .
+                                            '<td class="text-right"> <input class="edit-input" type="text" name="total-time[]" value="' . $scoreInformation['total_time'] . '"></td>' .
+                                            '</tr>';
+                                        }
+                                    }
+                                    echo $htmlText;
+                                    ?>
+                            </tbody>
+                        </table>
+                    </div>
+
+
+                    <div class="mb-3 col-lg-6">
+                        <label for="exampleInputEmail1" class="form-label">Mục tiêu (điểm)</label>
+                        <input type="text" tabindex="1" class="form-control" name="targets" required
+                               value="{{ $manageReview->targets }}" aria-describedby="emailHelp" id="targets">
+                    </div>
+                    <div class="mb-3 col-lg-6">
+                        <label for="exampleInputEmail1" class="form-label">Ngày áp dụng mức lương mới</label>
+                        <input type="text" class="form-control" id="apply_from_date" tabindex="1" name="apply_from_date" required
+                               placeholder="dd/mm/yyyy"
+                               value="{{ date('d/m/Y', strtotime($manageReview->apply_from_date)) }}" aria-describedby="emailHelp">
+                    </div>
+                    <div class="mb-3 col-lg-6">
+                        <label for="exampleInputEmail1" class="form-label">Thưởng kết quả</label>
+                        <input type="text" tabindex="1" class="form-control" name="reward" required
+                               value="{{ $manageReview->reward }}" aria-describedby="emailHelp" id="reward">
+                    </div>
+
+                    <div class="col-lg-12">
+                        <button id="submit" type="submit" tabindex="10" class="btn btn-primary ">Submit</button>
+                    </div>
+                </div>
+            </form>
+
+        </div>
+
+    </div>
+    <!-- END Page Content -->
+
+    <button type="button" class="btn btn-primary d-none" id="show-modal" data-toggle="modal" data-target="#exampleModal" data-whatever="@mdo">Open modal for @mdo</button>
+
+    <div class="modal fade bd-example-modal-lg" id="exampleModal" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel" aria-hidden="true">
+        <div class="qlns modal-dialog modal-lg" role="document">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="exampleModalLabel">Thông tin đánh giá</h5>
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                </div>
+                <div class="modal-body">
+                    <table class="table table-bordered" id="table-score-information">
+                        <thead>
+                        <tr>
+                            <th class="">Tháng làm việc</th>
+                            <th class="">Chỉ tiêu cần đạt(H)</th>
+                            <th class="">Thời gian ghi nhận thực tế (Outsoursing) (H)</th>
+                            <th class="">Thời gian Thời gian được duyệt và điều chỉnh (Outsoursing) (H)</th>
+                            <th class="">Thời gian ghi nhận thực tế (Dự án trong nước) (H)</th>
+                            <th class="">Thời gian ghi nhận thực tế (Dự án trong nước) (H)</th>
+                        </tr>
+                        </thead>
+                        <tbody>
+                        </tbody>
+                    </table>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary close-button" data-dismiss="modal">Đóng</button>
+                    <button type="button" class="btn btn-primary" id="update-score-information">Cập nhật</button>
+                </div>
+            </div>
+        </div>
+    </div>
+@endsection
+
+

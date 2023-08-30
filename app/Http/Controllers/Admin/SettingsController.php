@@ -16,6 +16,10 @@ class SettingsController extends Controller
      */
     public function index()
     {
+        $user = Auth::user();
+        if (!$user->isAdmin() && !$user->isAccountant()) {
+            return view('errors.403');
+        }
         $settings = Settings::active()->get();
         return view('admin.setting.list',compact('settings'));
     }
@@ -49,7 +53,7 @@ class SettingsController extends Controller
         if ($setting) {
             return redirect()->back()->with('success', 'Tạo mới thành công');
         } else {
-            return redirect()->back()->with('error', 'Tạo mới xin phép không thành công');
+            return redirect()->back()->with('error', 'Tạo mới cài đặt không thành công');
         }
     }
 
@@ -96,9 +100,9 @@ class SettingsController extends Controller
 
         $setting = $request->all();
 
-        $diary = Settings::findOrFail($id)->update($setting);
+        $setting = Settings::findOrFail($id)->update($setting);
 
-        if ($diary) {
+        if ($setting) {
             return redirect()->back()->with('success', 'Cập nhật thành công');
         } else {
             return redirect()->back()->with('error', 'Cập nhật không thành công');
