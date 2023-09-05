@@ -259,7 +259,7 @@ class ManageReviewController extends Controller
         $title = 'title';
         try {
             Mail::send('sendMailReview',$data,function($message)  use($data, $pdf,$noti,$title) {
-                $message->from('anhtuancntt3@gmail.com', 'Fgct Mail')->to('anhtuancntt301@gmail.com')
+                $message->from('anhtuancntt3@gmail.com', 'Fgct Mail')->to($data['manageReview']->employee->email)
                     ->subject($title)
                     ->attachData($pdf->output(), "$noti");
             });
