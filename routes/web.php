@@ -123,6 +123,7 @@ Route::group(['prefix' => 'admin'], function () {
             // Output the generated PDF to Browser
             $dompdf->stream('Thongbaoluongthang' . $month, ['Attachment' => false]);
         });
+
         Route::get('create', [PDFController::class, 'index']);
         Route::get('/get-sendMail/{id}', [PDFController::class, 'sendMail'])->name('sendmail');
         Route::get('/get-sendMailAll', [PDFController::class, 'sendMailAll'])->name('sendmailall');
@@ -184,6 +185,8 @@ Route::group(['prefix' => 'admin'], function () {
             Route::get('/edit/{id}', [ManageReviewController::class, 'edit'])->name('manage-review.edit');
             Route::post('/update/{id}', [ManageReviewController::class, 'update'])->name('manage-review.update');
             Route::delete('/destroy/{id}', [ManageReviewController::class, 'destroy'])->name('manage-review.destroy');
+            Route::get('/export/{id}', [ManageReviewController::class, 'export'])->name('manage-review.export');
+            Route::get('/send-mail/{id}', [ManageReviewController::class, 'reviewSendMail'])->name('manage-review.send.mail');
         });
 
     });

@@ -287,6 +287,14 @@
                                             <i class="fas fa-trash-alt text-danger"></i>
                                         </button>
                                     </form>
+                                    <a href="{{ route('manage-review.send.mail', $manageReview->id) }}" style="" title="Gửi mail"
+                                       class="dt-button btn-link-mail buttons-copy btn btn-html5 btn-options  btn-sendmail-link btn-sm btn-primary">
+                                        <i class="fas fa-envelope" style="font-size: 16px"></i>
+                                    </a>
+                                    <a href="{{ URL::to('admin/manage-review/export', $manageReview->id) }}" title="Xem nhanh"
+                                       class="dt-button buttons-copy btn-link-pdf btn btn-html5 btn-options btn-sm btn-primary">
+                                        <i class="fas fa-eye"></i>
+                                    </a>
                                 </div>
                             </td>
                         </tr>

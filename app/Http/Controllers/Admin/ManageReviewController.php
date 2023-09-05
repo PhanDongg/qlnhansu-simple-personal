@@ -5,8 +5,11 @@ namespace App\Http\Controllers\Admin;
 use App\Http\Controllers\Controller;
 use App\Models\Employee;
 use App\Models\ManageReview;
+use Dompdf\Dompdf;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
+use Barryvdh\DomPDF\Facade\Pdf;
+use Illuminate\Support\Facades\Mail;
 
 class ManageReviewController extends Controller
 {
@@ -192,6 +195,7 @@ class ManageReviewController extends Controller
         $manageReviewRequest['targets'] = $request->get('targets');
         $manageReviewRequest['apply_from_date'] = $request->get('apply_from_date');
         $manageReviewRequest['reward'] = $request->get('reward');
+        $manageReviewRequest['evaluate'] = $request->get('evaluate');
 
         $manageReviewUpdated = ManageReview::findOrFail($id)->update($manageReviewRequest);
 
@@ -223,4 +227,48 @@ class ManageReviewController extends Controller
             return redirect()->back()->with('error', $e->getMessage());
         }
     }
+
+    public function export($id){
+
+        $manageReview = ManageReview::find($id);
+
+        $dompdf = new Dompdf();
+        // dd($month);
+        $dompdf->loadHtml(view('review-pdf', ['manageReview' => $manageReview]));
+        // (Optional) Setup the paper size and orientation
+        $dompdf->setPaper('A4', 'portrait');
+        // Render the HTML as PDF
+        $dompdf->render();
+        // Output the generated PDF to Browser
+        $dompdf->stream('ThongBaoReview', ['Attachment' => false]);
+
+    }
+
+    public function reviewSendMail($id){
+        $user = Auth::user();
+        if(!$user->isAdmin() && !$user->isAccountant()){
+            return view('errors.403');
+        }
+
+        $manageReview = ManageReview::find($id);
+        $data['manageReview'] = $manageReview;
+//        $data['employee'] = $manageReview->employee;
+//        dd($data);
+        $pdf = PDF::loadView('review-pdf', $data)->setOptions(['defaultFont' => 'sans-serif']);
+        $noti = 'noti.pdf';
+        $title = 'title';
+        try {
+            Mail::send('sendMailReview',$data,function($message)  use($data, $pdf,$noti,$title) {
+                $message->from('anhtuancntt3@gmail.com', 'Fgct Mail')->to('anhtuancntt301@gmail.com')
+                    ->subject($title)
+                    ->attachData($pdf->output(), "$noti");
+            });
+            return redirect()->back()->with('success', 'Gửi mail thành công');
+        }
+        catch (\Exception $e){
+            throw $e;
+        }
+    }
+
+
 }

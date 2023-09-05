@@ -135,6 +135,9 @@
                 $('#start_date').val(startDate.split("/").reverse().join("-"));
                 $('#end_date').val(endDate.split("/").reverse().join("-"));
                 $('#apply_from_date').val(applyFromDate.split("/").reverse().join("-"));
+
+                $('#evaluate').val($('.ck-content').html());
+
             });
 
             $('#update-score-information').click(function (){
@@ -322,6 +325,7 @@
                     <div class="mb-3 col-lg-12">
                         <label for="exampleInputEmail1" class="form-label">Đánh giá của ban quản trị</label>
                         <div id="editor"></div>
+                        <input type="hidden" name="evaluate" value="" id="evaluate">
                     </div>
 
                     <div class="mb-3 col-lg-6">

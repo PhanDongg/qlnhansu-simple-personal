@@ -6,6 +6,7 @@
 @section('js_after')
     <script src="https://cdnjs.cloudflare.com/ajax/libs/cleave.js/1.4.0/cleave.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/sweetalert/2.1.0/sweetalert.min.js"></script>
+    <script src="https://cdn.ckeditor.com/ckeditor5/39.0.1/classic/ckeditor.js"></script>
     <script type="text/javascript">
         window.onload = function() {
             $.ajaxSetup({
@@ -17,6 +18,15 @@
     </script>
     <script type="text/javascript">
         $(document).ready(function() {
+            ClassicEditor
+                .create( document.querySelector( '#editor' ) )
+                .then( editor => {
+                    console.log( editor );
+                } )
+                .catch( error => {
+                    console.error( error );
+                } );
+
 
             $('#start_date').datepicker({
                 format: "dd/mm/yyyy",
@@ -50,6 +60,18 @@
             new Cleave('#reward', {
                 numeral: true,
                 numeralThousandsGroupStyle: 'thousand'
+            });
+
+            $('#submit').click(function (){
+                let startDate =  $('#start_date').val();
+                let endDate =  $('#end_date').val();
+                let applyFromDate =  $('#apply_from_date').val();
+                $('#start_date').val(startDate.split("/").reverse().join("-"));
+                $('#end_date').val(endDate.split("/").reverse().join("-"));
+                $('#apply_from_date').val(applyFromDate.split("/").reverse().join("-"));
+
+                $('#evaluate').val($('.ck-content').html());
+
             });
 
         });
@@ -174,6 +196,13 @@
                         </table>
                     </div>
 
+                    <div class="mb-3 col-lg-12">
+                        <label for="exampleInputEmail1" class="form-label">Đánh giá của ban quản trị</label>
+                        <div id="editor">
+                            {!! $manageReview->evaluate !!}
+                        </div>
+                        <input type="hidden" name="evaluate" value="" id="evaluate">
+                    </div>
 
                     <div class="mb-3 col-lg-6">
                         <label for="exampleInputEmail1" class="form-label">Mục tiêu (điểm)</label>
