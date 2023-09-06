@@ -178,131 +178,92 @@
                     <div class="content-side">
                         <ul class="nav-main">
                             <!-- EMPLOYEE START -->
+
                             @if($user->isAdmin() || $user->isAccountant())
-                            <li class="nav-main-item {{ ($req == 'salary.index') || ($req == 'salary.create') ? ' open' : '' }}">
-                                <a class="nav-main-link nav-main-link-submenu" data-toggle="submenu" aria-haspopup="true" aria-expanded="true" href="#">
-                                    <i class="nav-main-link-icon  fas fa-calculator"></i>
-                                    <span class="nav-main-link-name">Lương tháng</span>
-                                </a>
-                                <ul class="nav-main-submenu">
-                                    <li class="nav-main-item">
-                                        <a class="nav-main-link {{ $req == 'salary.index' ? 'active' : ''}}" href="{{route('salary.index')}}">
-                                            <span class="nav-main-link-name">
-                                                Danh sách </span>
-                                        </a>
-                                    </li>
-                                    <li class="nav-main-item">
-                                        <a class="nav-main-link {{$req == 'salary.create' ? 'active' : ''}}" href="{{route('salary.create')}}">
-                                            <span class="nav-main-link-name">Thêm mới</span>
-                                        </a>
-                                    </li>
-                                </ul>
-                            </li>
-                            @endif
-                            <!-- EMPLOYEE START -->
-                            @if($user->isAdmin() || $user->isAccountant())
-                            <li class="nav-main-item {{ ($req == 'timekeep.index') || ( $req == 'timekeep.create') ? ' open' : '' }}">
-                                <a class="nav-main-link nav-main-link-submenu" data-toggle="submenu" aria-haspopup="true" aria-expanded="true" href="#">
-                                    <i class="nav-main-link-icon fas fa-pen"></i>
-                                    <span class="nav-main-link-name">Danh sách nghỉ</span>
-                                </a>
-                                <ul class="nav-main-submenu">
-                                    <li class="nav-main-item">
-                                        <a class="nav-main-link {{ $req == 'timekeep.index' ? 'active' : ''}}" href="{{route('timekeep.index')}}">
-                                            <span class="nav-main-link-name">
-                                                Danh sách </span>
-                                        </a>
-                                    </li>
-                                    <li class="nav-main-item">
-                                        <a class="nav-main-link {{ $req == 'timekeep.create' ? 'active' : ''}}" href="{{route('timekeep.create')}}">
-                                            <span class="nav-main-link-name">Thêm mới</span>
-                                        </a>
-                                    </li>
-                                </ul>
-                            </li>
+                                <li class="nav-main-item {{  ($req == 'employee.index') || ($req == 'employee.create') ? ' open' : '' }}">
+                                    <a class="nav-main-link nav-main-link-submenu" data-toggle="submenu" aria-haspopup="true" aria-expanded="true" href="#">
+                                        <i class="nav-main-link-icon fas fa-user-friends"></i>
+                                        <span class="nav-main-link-name">Quản lý nhân viên</span>
+                                    </a>
+                                    <ul class="nav-main-submenu">
+                                        <li class="nav-main-item">
+                                            <a class="nav-main-link {{ $req == 'employee.index' ? 'active' : ''}}" href="{{route('employee.index')}}">
+                                                <span class="nav-main-link-name">Danh sách nhân</span>
+                                            </a>
+                                        </li>
+                                        <li class="nav-main-item">
+                                            <a class="nav-main-link {{ $req == 'employee.create' ? 'active' : ''}}" href="{{route('employee.create')}}">
+                                                <span class="nav-main-link-name">Thêm nhân viên</span>
+                                            </a>
+                                        </li>
+                                    </ul>
+                                </li>
                             @endif
 
                             @if($user->isAdmin() || $user->isAccountant())
-                            <li class="nav-main-item  {{($req == 'workday.index') || ($req == 'workday.create') ? ' open' : '' }}">
-                                <a class="nav-main-link nav-main-link-submenu" data-toggle="submenu" aria-haspopup="true" aria-expanded="true" href="#">
-                                    <i class="nav-main-link-icon fas fa-calendar-alt"></i>
-                                    <span class="nav-main-link-name">Ngày công trong tháng</span>
-                                </a>
-                                <ul class="nav-main-submenu">
-                                    <li class="nav-main-item">
-                                        <a class="nav-main-link {{ $req == 'workday.index' ? 'active' : ''}}" href="{{route('workday.index')}}">
+                                <li class="nav-main-item {{ ($req == 'salary.index') || ($req == 'salary.create') ? ' open' : '' }}">
+                                    <a class="nav-main-link nav-main-link-submenu" data-toggle="submenu" aria-haspopup="true" aria-expanded="true" href="#">
+                                        <i class="nav-main-link-icon  fas fa-calculator"></i>
+                                        <span class="nav-main-link-name">Lương tháng</span>
+                                    </a>
+                                    <ul class="nav-main-submenu">
+                                        <li class="nav-main-item">
+                                            <a class="nav-main-link {{ $req == 'salary.index' ? 'active' : ''}}" href="{{route('salary.index')}}">
                                             <span class="nav-main-link-name">
                                                 Danh sách </span>
-                                        </a>
-                                    </li>
-                                    <li class="nav-main-item">
-                                        <a class="nav-main-link {{ $req == 'workday.create' ? 'active' : ''}}" href="{{route('workday.create')}}">
-                                            <span class="nav-main-link-name">Thêm mới</span>
-                                        </a>
-                                    </li>
-                                </ul>
-                            </li>
+                                            </a>
+                                        </li>
+                                        <li class="nav-main-item">
+                                            <a class="nav-main-link {{$req == 'salary.create' ? 'active' : ''}}" href="{{route('salary.create')}}">
+                                                <span class="nav-main-link-name">Thêm mới</span>
+                                            </a>
+                                        </li>
+                                    </ul>
+                                </li>
                             @endif
-                            @if($user->isAdmin() || $user->isAccountant())
-                            <li class="nav-main-item {{  ($req == 'holiday.index') || ($req == 'category.index') ? ' open' : '' }}">
-                                <a class="nav-main-link nav-main-link-submenu" data-toggle="submenu" aria-haspopup="true" aria-expanded="true" href="#">
-                                    <i class="nav-main-link-icon fas fa-holly-berry"></i>
-                                    <span class="nav-main-link-name">Quản lý nghỉ lễ</span>
-                                </a>
-                                <ul class="nav-main-submenu">
-                                    <li class="nav-main-item">
-                                        <a class="nav-main-link {{ $req == 'holiday.index' ? 'active' : ''}}" href="{{route('holiday.index')}}">
-                                            <span class="nav-main-link-name">Danh sách ngày nghỉ</span>
-                                        </a>
-                                    </li>
-                                    <li class="nav-main-item">
-                                        <a class="nav-main-link {{ $req == 'category.index' ? 'active' : ''}}" href="{{route('category.index')}}">
-                                            <span class="nav-main-link-name">Danh mục</span>
-                                        </a>
-                                    </li>
-                                </ul>
-                            </li>
+
+                            @if($user->isAdmin() )
+                                <li class="nav-main-item {{  ($req  == 'manage-review.index') || ($req == 'manage-review.create') ? ' open' : '' }}">
+                                    <a class="nav-main-link nav-main-link-submenu" data-toggle="submenu" aria-haspopup="true" aria-expanded="true" href="#">
+                                        <i class="nav-main-link-icon fas fa-chart-line"></i>
+                                        <span class="nav-main-link-name">Quản lý review lương</span>
+                                    </a>
+                                    <ul class="nav-main-submenu">
+                                        <li class="nav-main-item">
+                                            <a class="nav-main-link {{$req == 'manage-review.index' ? 'active' : ''}}" href="{{route('manage-review.index')}}">
+                                            <span class="nav-main-link-name">
+                                                Danh sách review lương </span>
+                                            </a>
+                                        </li>
+                                        <li class="nav-main-item">
+                                            <a class="nav-main-link {{$req == 'manage-review.create' ? 'active' : ''}}" href="{{route('manage-review.create')}}">
+                                                <span class="nav-main-link-name">Thêm mới</span>
+                                            </a>
+                                        </li>
+                                    </ul>
+                                </li>
                             @endif
+
                             @if($user->isAdmin() || $user->isAccountant())
-                            <li class="nav-main-item {{  ($req == 'employee.index') || ($req == 'employee.create') ? ' open' : '' }}">
-                                <a class="nav-main-link nav-main-link-submenu" data-toggle="submenu" aria-haspopup="true" aria-expanded="true" href="#">
-                                    <i class="nav-main-link-icon fas fa-user-friends"></i>
-                                    <span class="nav-main-link-name">Quản lý nhân viên</span>
-                                </a>
-                                <ul class="nav-main-submenu">
-                                    <li class="nav-main-item">
-                                        <a class="nav-main-link {{ $req == 'employee.index' ? 'active' : ''}}" href="{{route('employee.index')}}">
-                                            <span class="nav-main-link-name">Danh sách nhân</span>
-                                        </a>
-                                    </li>
-                                    <li class="nav-main-item">
-                                        <a class="nav-main-link {{ $req == 'employee.create' ? 'active' : ''}}" href="{{route('employee.create')}}">
-                                            <span class="nav-main-link-name">Thêm nhân viên</span>
-                                        </a>
-                                    </li>
-                                </ul>
-                            </li>
-                            @endif
-                            @if($user->isAdmin() || $user->isAccountant())
-                            <li class="nav-main-item {{ ($req == 'diary.index') || ($req =='diary.create') ? ' open' : '' }}">
-                                <a class="nav-main-link nav-main-link-submenu" data-toggle="submenu" aria-haspopup="true" aria-expanded="true" href="#">
-                                    <i class="nav-main-link-icon si si-bulb"></i>
-                                    <span class="nav-main-link-name">Nhật ký lương</span>
-                                </a>
-                                <ul class="nav-main-submenu">
-                                    <li class="nav-main-item">
-                                        <a class="nav-main-link {{ $req == 'diary.index' ? 'active' : ''}}" href="{{route('diary.index')}}">
+                                <li class="nav-main-item {{ ($req == 'diary.index') || ($req =='diary.create') ? ' open' : '' }}">
+                                    <a class="nav-main-link nav-main-link-submenu" data-toggle="submenu" aria-haspopup="true" aria-expanded="true" href="#">
+                                        <i class="nav-main-link-icon si si-bulb"></i>
+                                        <span class="nav-main-link-name">Nhật ký lương</span>
+                                    </a>
+                                    <ul class="nav-main-submenu">
+                                        <li class="nav-main-item">
+                                            <a class="nav-main-link {{ $req == 'diary.index' ? 'active' : ''}}" href="{{route('diary.index')}}">
                                             <span class="nav-main-link-name">
                                                 Danh sách nhật ký lương</span>
-                                        </a>
-                                    </li>
-                                    <li class="nav-main-item">
-                                        <a class="nav-main-link {{ $req == 'diary.create' ? 'active' : ''}}" href="{{route('diary.create')}}">
-                                            <span class="nav-main-link-name">Thêm nhật ký lương</span>
-                                        </a>
-                                    </li>
-                                </ul>
-                            </li>
+                                            </a>
+                                        </li>
+                                        <li class="nav-main-item">
+                                            <a class="nav-main-link {{ $req == 'diary.create' ? 'active' : ''}}" href="{{route('diary.create')}}">
+                                                <span class="nav-main-link-name">Thêm nhật ký lương</span>
+                                            </a>
+                                        </li>
+                                    </ul>
+                                </li>
                             @endif
 
                             @if($user->isAdmin() || $user->isAccountant())
@@ -349,22 +310,66 @@
                                 </li>
                             @endif
 
-                            @if($user->isAdmin() )
-                            <li class="nav-main-item {{  ($req == 'user.index') || ($req == 'user.create') ? ' open' : '' }}">
+                            <!-- EMPLOYEE START -->
+                            @if($user->isAdmin() || $user->isAccountant())
+                            <li class="nav-main-item {{ ($req == 'timekeep.index') || ( $req == 'timekeep.create') ? ' open' : '' }}">
                                 <a class="nav-main-link nav-main-link-submenu" data-toggle="submenu" aria-haspopup="true" aria-expanded="true" href="#">
-                                    <i class="nav-main-link-icon fas fa-user"></i>
-                                    <span class="nav-main-link-name">Người dùng</span>
+                                    <i class="nav-main-link-icon fas fa-pen"></i>
+                                    <span class="nav-main-link-name">Danh sách nghỉ</span>
                                 </a>
                                 <ul class="nav-main-submenu">
                                     <li class="nav-main-item">
-                                        <a class="nav-main-link {{ $req == 'user.index' ? 'active' : ''}}" href="{{route('user.index')}}">
+                                        <a class="nav-main-link {{ $req == 'timekeep.index' ? 'active' : ''}}" href="{{route('timekeep.index')}}">
                                             <span class="nav-main-link-name">
                                                 Danh sách </span>
                                         </a>
                                     </li>
                                     <li class="nav-main-item">
-                                        <a class="nav-main-link {{ $req == 'user.create' ? 'active' : ''}}" href="{{route('user.create')}}">
+                                        <a class="nav-main-link {{ $req == 'timekeep.create' ? 'active' : ''}}" href="{{route('timekeep.create')}}">
                                             <span class="nav-main-link-name">Thêm mới</span>
+                                        </a>
+                                    </li>
+                                </ul>
+                            </li>
+                            @endif
+
+                            @if($user->isAdmin() || $user->isAccountant())
+                            <li class="nav-main-item  {{($req == 'workday.index') || ($req == 'workday.create') ? ' open' : '' }}">
+                                <a class="nav-main-link nav-main-link-submenu" data-toggle="submenu" aria-haspopup="true" aria-expanded="true" href="#">
+                                    <i class="nav-main-link-icon fas fa-calendar-alt"></i>
+                                    <span class="nav-main-link-name">Ngày công trong tháng</span>
+                                </a>
+                                <ul class="nav-main-submenu">
+                                    <li class="nav-main-item">
+                                        <a class="nav-main-link {{ $req == 'workday.index' ? 'active' : ''}}" href="{{route('workday.index')}}">
+                                            <span class="nav-main-link-name">
+                                                Danh sách </span>
+                                        </a>
+                                    </li>
+                                    <li class="nav-main-item">
+                                        <a class="nav-main-link {{ $req == 'workday.create' ? 'active' : ''}}" href="{{route('workday.create')}}">
+                                            <span class="nav-main-link-name">Thêm mới</span>
+                                        </a>
+                                    </li>
+                                </ul>
+                            </li>
+                            @endif
+
+                            @if($user->isAdmin() || $user->isAccountant())
+                            <li class="nav-main-item {{  ($req == 'holiday.index') || ($req == 'category.index') ? ' open' : '' }}">
+                                <a class="nav-main-link nav-main-link-submenu" data-toggle="submenu" aria-haspopup="true" aria-expanded="true" href="#">
+                                    <i class="nav-main-link-icon fas fa-holly-berry"></i>
+                                    <span class="nav-main-link-name">Quản lý nghỉ lễ</span>
+                                </a>
+                                <ul class="nav-main-submenu">
+                                    <li class="nav-main-item">
+                                        <a class="nav-main-link {{ $req == 'holiday.index' ? 'active' : ''}}" href="{{route('holiday.index')}}">
+                                            <span class="nav-main-link-name">Danh sách ngày nghỉ</span>
+                                        </a>
+                                    </li>
+                                    <li class="nav-main-item">
+                                        <a class="nav-main-link {{ $req == 'category.index' ? 'active' : ''}}" href="{{route('category.index')}}">
+                                            <span class="nav-main-link-name">Danh mục</span>
                                         </a>
                                     </li>
                                 </ul>
@@ -417,28 +422,6 @@
                             @endif
 
                             @if($user->isAdmin() )
-                            <li class="nav-main-item {{  ($req == 'mail.index') || ($req == 'mail.create') ? ' open' : '' }}">
-                                <a class="nav-main-link nav-main-link-submenu" data-toggle="submenu" aria-haspopup="true" aria-expanded="true" href="#">
-                                    <i class="nav-main-link-icon fas fa-envelope"></i>
-                                    <span class="nav-main-link-name">E-mail</span>
-                                </a>
-                                <ul class="nav-main-submenu">
-                                    <li class="nav-main-item">
-                                        <a class="nav-main-link {{$req == 'mail.index' ? 'active' : ''}}" href="{{route('mail.index')}}">
-                                            <span class="nav-main-link-name">
-                                                Danh sách e-mail </span>
-                                        </a>
-                                    </li>
-                                    <li class="nav-main-item">
-                                        <a class="nav-main-link {{$req == 'mail.create' ? 'active' : ''}}" href="{{route('mail.create')}}">
-                                            <span class="nav-main-link-name">Thêm mới</span>
-                                        </a>
-                                    </li>
-                                </ul>
-                            </li>
-                            @endif
-
-                            @if($user->isAdmin() )
                             <li class="nav-main-item {{  ($req  == 'debt-pay.index') || ($req == 'debt-pay.create') ? ' open' : '' }}">
                                 <a class="nav-main-link nav-main-link-submenu" data-toggle="submenu" aria-haspopup="true" aria-expanded="true" href="#">
                                     <i class="nav-main-link-icon fab fa-paypal"></i>
@@ -460,23 +443,43 @@
                             </li>
                             @endif
 
-                            <!-- BACH END -->
-
                             @if($user->isAdmin() )
-                                <li class="nav-main-item {{  ($req  == 'manage-review.index') || ($req == 'manage-review.create') ? ' open' : '' }}">
+                                <li class="nav-main-item {{  ($req == 'mail.index') || ($req == 'mail.create') ? ' open' : '' }}">
                                     <a class="nav-main-link nav-main-link-submenu" data-toggle="submenu" aria-haspopup="true" aria-expanded="true" href="#">
-                                        <i class="nav-main-link-icon fas fa-chart-line"></i>
-                                        <span class="nav-main-link-name">Quản lý review lương</span>
+                                        <i class="nav-main-link-icon fas fa-envelope"></i>
+                                        <span class="nav-main-link-name">Email-Marketing</span>
                                     </a>
                                     <ul class="nav-main-submenu">
                                         <li class="nav-main-item">
-                                            <a class="nav-main-link {{$req == 'manage-review.index' ? 'active' : ''}}" href="{{route('manage-review.index')}}">
+                                            <a class="nav-main-link {{$req == 'mail.index' ? 'active' : ''}}" href="{{route('mail.index')}}">
                                             <span class="nav-main-link-name">
-                                                Danh sách review lương </span>
+                                                Danh sách e-mail </span>
                                             </a>
                                         </li>
                                         <li class="nav-main-item">
-                                            <a class="nav-main-link {{$req == 'manage-review.create' ? 'active' : ''}}" href="{{route('manage-review.create')}}">
+                                            <a class="nav-main-link {{$req == 'mail.create' ? 'active' : ''}}" href="{{route('mail.create')}}">
+                                                <span class="nav-main-link-name">Thêm mới</span>
+                                            </a>
+                                        </li>
+                                    </ul>
+                                </li>
+                            @endif
+
+                            @if($user->isAdmin() )
+                                <li class="nav-main-item {{  ($req == 'user.index') || ($req == 'user.create') ? ' open' : '' }}">
+                                    <a class="nav-main-link nav-main-link-submenu" data-toggle="submenu" aria-haspopup="true" aria-expanded="true" href="#">
+                                        <i class="nav-main-link-icon fas fa-user"></i>
+                                        <span class="nav-main-link-name">Người dùng</span>
+                                    </a>
+                                    <ul class="nav-main-submenu">
+                                        <li class="nav-main-item">
+                                            <a class="nav-main-link {{ $req == 'user.index' ? 'active' : ''}}" href="{{route('user.index')}}">
+                                            <span class="nav-main-link-name">
+                                                Danh sách </span>
+                                            </a>
+                                        </li>
+                                        <li class="nav-main-item">
+                                            <a class="nav-main-link {{ $req == 'user.create' ? 'active' : ''}}" href="{{route('user.create')}}">
                                                 <span class="nav-main-link-name">Thêm mới</span>
                                             </a>
                                         </li>
