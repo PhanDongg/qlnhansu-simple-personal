@@ -104,12 +104,40 @@
                             </span>
                         </div>
                     </div>
+
                     <div class="mb-3 col-lg-6">
-                        <label for="exampleInputEmail1" class="form-label">Tên chủ tài khoản</label>
-                        <input type="text" name="account_name" tabindex="9" required value="{{ old('account_name') }}"
-                            class="form-control" aria-describedby="emailHelp">
+                        <label for="exampleInputEmail1" class="form-label">Ngày sinh</label>
+                        <input type="text" tabindex="6" class="form-control" name="date_of_birth" required id="date_of_birth"
+                               placeholder="dd/mm/yyyy"
+                               value="{{ old('date_of_birth') }}" aria-describedby="emailHelp">
                         <div id="emailHelp" class="form-text"></div>
                     </div>
+
+                    <div class="mb-3 col-lg-6">
+                        <label for="exampleInputEmail1" class="form-label">Giới tính</label>
+                            <?php $arraySex = ['Nam' => 'Nam', 'Nu' => 'Nữ']; ?>
+                        <select name="sex" tabindex="7" class="form-control" required id="sex">
+                            @foreach ($arraySex as $key => $item)
+                                <option value="{{ $key }}"
+                                        @if ($key == old('sex', request()->sex)) selected="selected" @endif;>{{ $item }}
+                                </option>
+                            @endforeach;
+                        </select>
+                    </div>
+
+                    <div class="mb-3 col-lg-6">
+                        <label for="exampleInputEmail1" class="form-label">Email </label>
+                        <input type="email" tabindex="3" class="form-control" name="email" required
+                               value="{{ old('email') }}" aria-describedby="emailHelp">
+                        <div id="emailHelp" class="form-text">
+                            <span style="color: red">
+                                @error('email')
+                                {{ $message }}
+                                @enderror
+                            </span>
+                        </div>
+                    </div>
+
 
                     <div class="mb-3 col-lg-6">
                         <label for="exampleInputEmail1" class="form-label">Số điện thoại</label>
@@ -123,6 +151,16 @@
                             </span>
                         </div>
                     </div>
+
+                    <div class="w-100"></div>
+
+                    <div class="mb-3 col-lg-6">
+                        <label for="exampleInputEmail1" class="form-label">Tên chủ tài khoản</label>
+                        <input type="text" name="account_name" tabindex="9" required value="{{ old('account_name') }}"
+                               class="form-control" aria-describedby="emailHelp">
+                        <div id="emailHelp" class="form-text"></div>
+                    </div>
+
                     <div class="mb-3 col-lg-6">
                         <label for="exampleInputEmail1" class="form-label">Số tài khoản </label>
                         <input type="text" name="account_number" tabindex="10" required
@@ -136,20 +174,6 @@
                         </div>
                     </div>
 
-
-                    <div class="mb-3 col-lg-6">
-                        <label for="exampleInputEmail1" class="form-label">Email </label>
-                        <input type="email" tabindex="3" class="form-control" name="email" required
-                            value="{{ old('email') }}" aria-describedby="emailHelp">
-                        <div id="emailHelp" class="form-text">
-                            <span style="color: red">
-                                @error('email')
-                                    {{ $message }}
-                                @enderror
-                            </span>
-                        </div>
-                    </div>
-
                     <div class="mb-3 col-lg-6">
                         <label for="exampleInputEmail1" class="form-label">Chi nhánh</label>
                         <input type="text" name="branch" tabindex="11" required value="{{ old('branch') }}"
@@ -157,12 +181,7 @@
                         <div id="emailHelp" class="form-text"></div>
                     </div>
 
-                    <div class="mb-3 col-lg-6">
-                        <label for="exampleInputEmail1" class="form-label">Email Click Up</label>
-                        <input type="text" class="form-control" value="{{ old('email_click_up') }}" tabindex="9" name="email_click_up" required aria-describedby="emailHelp">
-                        <div id="emailHelp" class="form-text"></div>
-                    </div>
-
+                    <div class="w-100"></div>
 
                     <div class="mb-3 col-lg-6">
                         <label for="exampleInputEmail1" class="form-label">Tài khoản đăng nhập </label>
@@ -176,21 +195,13 @@
                             </span>
                         </div>
                     </div>
-                    <div class="mb-3 col-lg-6">
-                        <label for="exampleInputEmail1" class="form-label">Ngày học việc</label>
-                        <input type="text" name="apprentice_day" tabindex="12" value="{{ old('apprentice_day') }}"
-                               id="apprentice_day" placeholder="dd/mm/yyyy"
-                            class="form-control" aria-describedby="emailHelp">
-                        <div id="emailHelp" class="form-text"></div>
-                    </div>
-
 
                     <div class="mb-3 col-lg-6">
                         <div class="p-re">
                             <label for="exampleInputEmail1" class="form-label">Mật khẩu </label>
                             <input type="password" tabindex="5" name="password" tabindex="8" required
-                                value="{{ old('password') }}" id="exampleInputEmail1" class="form-control input-password"
-                                aria-describedby="emailHelp">
+                                   value="{{ old('password') }}" id="exampleInputEmail1" class="form-control input-password"
+                                   aria-describedby="emailHelp">
                             <div class="text-note">
                                 <ul>
                                     <li><span style="color: red">(*) </span> Mật khẩu chứa ít nhất 8 kí tự, 1 chữ hoa, 1 chữ
@@ -201,11 +212,42 @@
                         <div id="emailHelp" class="form-text">
                             <span style="color: red">
                                 @error('password')
-                                    {{ $message }}
+                                {{ $message }}
                                 @enderror
                             </span>
                         </div>
                     </div>
+
+                    <div class="mb-3 col-lg-6">
+                        <label for="exampleInputEmail1" class="form-label">Email Click Up</label>
+                        <input type="text" class="form-control" value="{{ old('email_click_up') }}" tabindex="9" name="email_click_up" required aria-describedby="emailHelp">
+                        <div id="emailHelp" class="form-text"></div>
+                    </div>
+
+                    <div class="w-100"></div>
+
+                    <div class="mb-3 col-lg-6">
+                        <label for="exampleInputEmail1" class="form-label">Loại nhân viên</label>
+                            <?php $arrayTypeEmployee = ['Học việc' => 'Học việc', 'Thử việc' => 'Thử việc', 'Chính thức' => 'Chính thức']; ?>
+                        <select name="type_of_employee" tabindex="7" class="form-control" required id="">
+                            <option value="">--Loại nhân viên--</option>
+                            @foreach ($arrayTypeEmployee as $key => $item)
+                                <option value="{{ $key }}"
+                                        @if ($key == old('type_of_employee', request()->type_of_employee)) selected="selected" @endif;>{{ $item }}
+                                </option>
+                            @endforeach;
+                        </select>
+                        <div id="emailHelp" class="form-text"></div>
+                    </div>
+
+                    <div class="mb-3 col-lg-6">
+                        <label for="exampleInputEmail1" class="form-label">Ngày học việc</label>
+                        <input type="text" name="apprentice_day" tabindex="12" value="{{ old('apprentice_day') }}"
+                               id="apprentice_day" placeholder="dd/mm/yyyy"
+                            class="form-control" aria-describedby="emailHelp">
+                        <div id="emailHelp" class="form-text"></div>
+                    </div>
+
                     <div class="mb-3 col-lg-6">
                         <label for="exampleInputEmail1" class="form-label">Ngày thử việc</label>
                         <input type="text" name="probation_day" tabindex="13" value="{{ old('probation_day') }}"
@@ -214,14 +256,6 @@
                         <div id="emailHelp" class="form-text"></div>
                     </div>
 
-
-                    <div class="mb-3 col-lg-6">
-                        <label for="exampleInputEmail1" class="form-label">Ngày sinh</label>
-                        <input type="text" tabindex="6" class="form-control" name="date_of_birth" required id="date_of_birth"
-                               placeholder="dd/mm/yyyy"
-                            value="{{ old('date_of_birth') }}" aria-describedby="emailHelp">
-                        <div id="emailHelp" class="form-text"></div>
-                    </div>
                     <div class="mb-3 col-lg-6">
                         <label for="exampleInputEmail1" class="form-label">Ngày làm chính thức</label>
                         <input type="text" name="official_day" tabindex="14" value="{{ old('official_day') }}"
@@ -231,66 +265,46 @@
                     </div>
 
                     <div class="mb-3 col-lg-6">
-                        <label for="exampleInputEmail1" class="form-label">Loại nhân viên</label>
-                        <?php $arrayTypeEmployee = ['Học việc' => 'Học việc', 'Thử việc' => 'Thử việc', 'Chính thức' => 'Chính thức']; ?>
-                        <select name="type_of_employee" tabindex="7" class="form-control" required id="">
-                            <option value="">--Loại nhân viên--</option>
-                            @foreach ($arrayTypeEmployee as $key => $item)
-                                <option value="{{ $key }}"
-                                    @if ($key == old('type_of_employee', request()->type_of_employee)) selected="selected" @endif;>{{ $item }}
-                                </option>
-                            @endforeach;
-                        </select>
+                        <label for="exampleInputEmail1" class="form-label">Bộ phận công tác </label>
+                        <input type="text" class="form-control" tabindex="8" name="working_department" required
+                               value="{{ old('working_department') }}" aria-describedby="emailHelp">
                         <div id="emailHelp" class="form-text"></div>
                     </div>
-                    <div class="mb-3 col-lg-6">
-                        <label for="exampleInputEmail1" class="form-label">Trạng thái nhân viên</label>
-                        <?php $arrayStatus = ['Đang làm việc' => 'Đang làm việc', 'Đã nghỉ việc' => 'Đã nghỉ việc']; ?>
-                        <select name="status" required class="form-control" tabindex="15" id="">
-                            <option value="">--Chọn trạng thái--</option>
-                            @foreach ($arrayStatus as $key => $item)
-                                <option value="{{ $key }}"
-                                    @if ($key == old('status', request()->status)) selected="selected" @endif;>{{ $item }}
-                                </option>
-                            @endforeach;
-                        </select>
-                        <div id="emailHelp" class="form-text"></div>
-                    </div>
+
                     <div class="mb-3 col-lg-6">
                         <label for="exampleInputEmail1" class="form-label">Chức vụ</label>
                         <input type="text" class="form-control" tabindex="8" name="position" required
                             value="{{ old('position') }}" aria-describedby="emailHelp">
                         <div id="emailHelp" class="form-text"></div>
                     </div>
-                    <div class="mb-3 col-lg-6">
-                        <label for="exampleInputEmail1" class="form-label">Bộ phận công tác </label>
-                        <input type="text" class="form-control" tabindex="8" name="working_department" required
-                               value="{{ old('working_department') }}" aria-describedby="emailHelp">
-                        <div id="emailHelp" class="form-text"></div>
-                    </div>
+
                     <div class="mb-3 col-lg-6">
                         <label for="exampleInputEmail1" class="form-label">Vị trí công việc </label>
                         <input type="text" class="form-control" tabindex="8" name="job_position" required
                                value="{{ old('job_position') }}" aria-describedby="emailHelp">
                         <div id="emailHelp" class="form-text"></div>
                     </div>
+
+                    <div class="mb-3 col-lg-6">
+                        <label for="exampleInputEmail1" class="form-label">Trạng thái nhân viên</label>
+                            <?php $arrayStatus = ['Đang làm việc' => 'Đang làm việc', 'Đã nghỉ việc' => 'Đã nghỉ việc']; ?>
+                        <select name="status" required class="form-control" tabindex="15" id="">
+                            <option value="">--Chọn trạng thái--</option>
+                            @foreach ($arrayStatus as $key => $item)
+                                <option value="{{ $key }}"
+                                        @if ($key == old('status', request()->status)) selected="selected" @endif;>{{ $item }}
+                                </option>
+                            @endforeach;
+                        </select>
+                        <div id="emailHelp" class="form-text"></div>
+                    </div>
+
                     <div class="mb-3 col-lg-6">
                         <label for="exampleInputEmail1" class="form-label">Ngày nghỉ việc</label>
                         <input type="text" tabindex="16" name="quit_job_day" value="{{ old('quit_job_day') }}"
                                id="quit_job_day" placeholder="dd/mm/yyyy"
                             class="form-control" aria-describedby="emailHelp">
                         <div id="emailHelp" class="form-text"></div>
-                    </div>
-                    <div class="mb-3 col-lg-6">
-                        <label for="exampleInputEmail1" class="form-label">Giới tính</label>
-                        <?php $arraySex = ['Nam' => 'Nam', 'Nu' => 'Nữ']; ?>
-                        <select name="sex" tabindex="7" class="form-control" required id="sex">
-                            @foreach ($arraySex as $key => $item)
-                                <option value="{{ $key }}"
-                                    @if ($key == old('sex', request()->sex)) selected="selected" @endif;>{{ $item }}
-                                </option>
-                            @endforeach;
-                        </select>
                     </div>
                     <div class="col-lg-12">
                         <button id="submit" type="submit" tabindex="16" class="btn btn-primary ">Submit</button>
