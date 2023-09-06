@@ -42,6 +42,8 @@ class Employee extends Authenticatable
         'status',
         'quit_job_day',
         'email_click_up',
+        'working_department',
+        'job_position',
     ];
 
 

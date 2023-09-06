@@ -67,6 +67,10 @@
                 line-height: 10px;
             }
 
+            .score-month{
+                white-space: nowrap;
+            }
+
         </style>
     </head>
 
@@ -161,7 +165,7 @@
                     <tr>
                         <td colspan="5">
                             <strong>Bộ phận công tác: </strong>
-                            <span>{{ $manageReview->employee->position }}</span>
+                            <span>{{ $manageReview->employee->working_department }}</span>
                         </td>
 
                     </tr>
@@ -212,7 +216,7 @@
                                             '</tr>';
                                     }else{
                                         $htmlText .= '<tr>' .
-                                            '<td class="text-center d-flex"> Tháng ' . $scoreInformation['month'] . '</td>' .
+                                            '<td class="text-center score-month"> Tháng ' . $scoreInformation['month'] . '</td>' .
                                             '<td class="text-right">' . $scoreInformation['score_targets'] . '</td>' .
                                             '<td class="text-right">' . $scoreInformation['real_time_outsource'] . '</td>' .
                                             '<td class="text-right">' . $scoreInformation['real_time_edit_outsource'] . '</td>' .
@@ -250,7 +254,7 @@
                     </tr>
                     <br>
                     <tr>
-                        <td colspan="5"><strong>- Vị trí công việc</strong>: nhân viên lập trình</td>
+                        <td colspan="5"><strong>- Vị trí công việc</strong>: {{ $manageReview->employee->job_position }}</td>
                     </tr>
                     <br>
                     <tr>
@@ -290,8 +294,8 @@
                     <br>
                     <tfoot class="footer">
                         <tr>
-                            <td colspan="3"></td>
-                            <td colspan="" style="text-align: center;">
+                            <td colspan="2"></td>
+                            <td colspan="3" style="text-align: center;">
                                 <p>
                                     Vinh, ngày
                                     {{ $date->day }}
@@ -309,8 +313,8 @@
 
                         </tr>
                         <tr>
-                            <td colspan="3"></td>
-                            <td colspan="2" style="text-align: center;">
+                            <td colspan="2"></td>
+                            <td colspan="3" style="text-align: center;">
                                 <p>
                                     Nguyễn Khánh Huy
                                 </p>

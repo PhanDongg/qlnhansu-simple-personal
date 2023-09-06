@@ -283,6 +283,20 @@
                             value="{{ old('position', $employee->position) }}" aria-describedby="emailHelp">
                         <div id="emailHelp" class="form-text"></div>
                     </div>
+
+                    <div class="mb-3 col-lg-6">
+                        <label for="exampleInputEmail1" class="form-label">Bộ phận công tác </label>
+                        <input type="text" class="form-control" tabindex="8" name="working_department" required
+                               value="{{ old('working_department',$employee->working_department) }}" aria-describedby="emailHelp">
+                        <div id="emailHelp" class="form-text"></div>
+                    </div>
+                    <div class="mb-3 col-lg-6">
+                        <label for="exampleInputEmail1" class="form-label">Vị trí công việc </label>
+                        <input type="text" class="form-control" tabindex="8" name="job_position" required
+                               value="{{ old( 'job_position',$employee->job_position) }}" aria-describedby="emailHelp">
+                        <div id="emailHelp" class="form-text"></div>
+                    </div>
+
                     <div class="mb-3 col-lg-6">
                         <label for="exampleInputEmail1" class="form-label">Giới tính</label>
                         <?php $arraySex = ['Nam' => 'Nam', 'Nu' => 'Nữ']; ?>
