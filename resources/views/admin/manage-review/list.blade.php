@@ -64,7 +64,7 @@
 
                             $.ajax({
                                 type: "GET",
-                                url: "{{ route('delete.advance-salary') }}",
+                                url: "{{ route('manage-review.delete') }}",
                                 data: {
                                     options: allids,
                                 },
@@ -93,6 +93,38 @@
                             form.submit();
                         }
                     });
+            })
+
+            // checkbox all email
+            $('#checkboxAllEmail').click(function() {
+                event.preventDefault();
+                swal({
+                    title: `Bạn có chắc chắn muốn gửi mail tới những bản ghi được chọn?`,
+                    icon: "warning",
+                    buttons: true,
+                    dangerMode: true,
+                }) .then((willSendMails) => {
+                    if (willSendMails) {
+                        var allids = [];
+                        $('input[name="options[]"]:checked').each(function () {
+                            allids.push($(this).val());
+                        })
+
+                        $('.show-wait-button').removeClass('d-none');
+
+                        $.ajax({
+                            type: "GET",
+                            url: "{{ route('manage-review.send-mails') }}",
+                            data: {
+                                options: allids,
+                            },
+                            success: function (response) {
+                                $('.show-wait-button').addClass('d-none');
+                                location.reload(alert(response));
+                            }
+                        })
+                    }
+                });
             })
         });
     </script>
@@ -150,6 +182,10 @@
                 <h1 class="flex-sm-fill h3 my-2">
                     Danh sách review lương nhân viên
                 </h1>
+                <button class="btn btn-primary show-wait-button d-none">
+                    <span class="spinner-border spinner-border-sm"></span>
+                    Vui lòng chờ hệ thống gửi mail
+                </button>
             </div>
         </div>
     </div>
@@ -163,14 +199,14 @@
                 <div class="row">
                     <div class="col-lg-12 col-md-12">
                         <div class="form-search">
-                            <form action="{{ route('advance-salary.index') }}" class="tree-most" method="get">
+                            <form action="{{ route('manage-review.index') }}" class="tree-most" method="get">
                                 <div class="orderby-wrapper row">
                                     <div class="col-lg-4">
                                         <label for="">Nhân viên</label>
                                         <?php echo Helper::renderSelectEmployee('name', $employee, app('request')->name, '', 'orderby form-search-select', 0); ?>
                                     </div>
                                     <div class="col-lg-4">
-                                        <label for="">Khoảng ngày ứng lương</label>
+                                        <label for="">Khoảng ngày review</label>
                                         <div class="form-datepicker">
                                             <input type="text" id="from" title="Khoảng ngày đầu"
                                                    value="<?php echo request()->start_date?>" placeholder="dd/mm/yy"
@@ -229,6 +265,10 @@
                                 <a class="dt-button-left btn-options buttons-copy btn btn-html5 btn-sm btn-primary disabled btn-check-submit"
                                    id="checkboxDelete" title="Xóa bản ghi được chọn ">
                                     <i class="fas fa-trash-alt text-danger"></i>
+                                </a>
+                                <a class="dt-button-left buttons-copy btn-options btn btn-html5 btn-sm btn-primary disabled btn-check-submit"
+                                   id="checkboxAllEmail" title="Gửi mail bản ghi được chọn">
+                                    <i class="fas fa-envelope"></i>
                                 </a>
                             </div>
                         </th>
@@ -301,7 +341,7 @@
                     @endforeach
                     </tbody>
                 </table>
-                {{--                {{ $manageReview->links() }}--}}
+{{--                {{ $manageReview->links() }}--}}
             </div>
         </div>
         <!-- END Dynamic Table Full -->

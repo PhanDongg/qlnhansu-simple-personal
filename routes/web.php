@@ -187,6 +187,8 @@ Route::group(['prefix' => 'admin'], function () {
             Route::delete('/destroy/{id}', [ManageReviewController::class, 'destroy'])->name('manage-review.destroy');
             Route::get('/export/{id}', [ManageReviewController::class, 'export'])->name('manage-review.export');
             Route::get('/send-mail/{id}', [ManageReviewController::class, 'reviewSendMail'])->name('manage-review.send.mail');
+            Route::get('/delete-all', [ManageReviewController::class, 'deleteAll'])->name('manage-review.delete');
+            Route::get('/send-all-mails', [ManageReviewController::class, 'sendMails'])->name('manage-review.send-mails');
         });
 
     });

@@ -18,15 +18,30 @@ class ManageReviewController extends Controller
      *
      * @return \Illuminate\Http\Response
      */
-    public function index()
+    public function index(Request $request)
     {
         $user = Auth::user();
         if (!$user->isAdmin() && !$user->isAccountant()) {
             return view('errors.403');
         }
 
+        $builder = ManageReview::select();
+
         $employee = Employee::select(['id', 'name'])->get();
-        $manageReviews = ManageReview::all();
+        if ($request->name) {
+            $builder->whereHas('employee', function ($q) use ($request) {
+                $q->where('name', 'like', '%' . $request->name . '%');
+            });
+        }
+
+        if ($request->start_date and $request->end_date) {
+            $start_date = date("Y-m-d", strtotime($request->start_date));
+            $end_date = date("Y-m-d", strtotime($request->end_date));
+            $builder->where([['start_date', '>=', $start_date], ['start_date', '<=', $end_date]]);
+        }
+
+        $manageReviews = $builder->orderBy('created_at', 'desc')->paginate(env('LIMIT_RECORD_PAGE', 20));
+//        $manageReviews = ManageReview::all();
         return view('admin.manage-review.list',compact('manageReviews','employee'));
     }
 
@@ -271,5 +286,50 @@ class ManageReviewController extends Controller
         }
     }
 
+    public function deleteAll(Request $request)
+    {
+        $user = Auth::user();
+        if (!$user->isAdmin() && !$user->isAccountant()) {
+            return view('errors.403');
+        }
+        $ids = $request->options;
+        $manageReviews = ManageReview::find($ids);
+        try {
+            foreach ($manageReviews as $manageReview) {
+                $manageReview->delete();
+            }
+            return response()->json("Xóa thành công một nhóm bản ghi được chọn");
+        } catch (\Exception $e) {
+            throw $e;
+        }
+    }
+
+    public function sendMails(Request $request){
+        $user = Auth::user();
+        if(!$user->isAdmin() && !$user->isAccountant()){
+            return view('errors.403');
+        }
+        $ids = $request->options;
+
+        foreach ($ids as $id){
+            $manageReview = ManageReview::find($id);
+            $data['manageReview'] = $manageReview;
+            $pdf = PDF::loadView('review-pdf', $data)->setOptions(['defaultFont' => 'sans-serif']);
+            $noti = 'noti.pdf';
+            $title = 'title';
+            try {
+                Mail::send('sendMailReview',$data,function($message)  use($data, $pdf,$noti,$title) {
+                    $message->from('anhtuancntt3@gmail.com', 'Fgct Mail')->to($data['manageReview']->employee->email)
+                        ->subject($title)
+                        ->attachData($pdf->output(), "$noti");
+                });
+            }
+            catch (\Exception $e){
+                throw $e;
+            }
+        }
+        return response()->json("Gửi mail thành công");
+
+    }
 
 }

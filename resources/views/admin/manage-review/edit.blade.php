@@ -85,7 +85,7 @@
         <div class="content content-full">
             <div class="d-flex flex-column flex-sm-row justify-content-sm-between align-items-sm-center">
                 <h1 class="flex-sm-fill h3 my-2">
-                    Thêm nhật review lương nhân viên
+                    Cập nhật review lương nhân viên
                 </h1>
             </div>
             <a href="{{ url('/admin/manage-review/index') }}" style="text-decoration: revert">
@@ -102,7 +102,7 @@
         <!-- END Info -->
 
         <!-- Dynamic Table Full -->
-        <div class="container">
+        <div class="container" >
             <form style="width: 100%" action="{{ route('manage-review.update', $manageReview->id ) }}" method="post">
                 @csrf
                 <div class="row">
