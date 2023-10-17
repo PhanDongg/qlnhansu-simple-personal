@@ -68,6 +68,13 @@
                 return false;
             }
         });
+
+        $("#quit_job_day").keydown(function(event) {
+            if (event.which == 8) {
+                $(this).val("");
+            }
+        });
+
     </script>
 @endsection
 
