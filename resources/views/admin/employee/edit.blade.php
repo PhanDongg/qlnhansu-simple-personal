@@ -6,45 +6,23 @@
 @section('js_after')
     <script type="text/javascript">
 
-        $('#date_of_birth').datepicker({
-            format: "dd/mm/yyyy",
-            autoclose: true,
-            keyboardNavigation: false,
-            todayHighlight: true
-        });
-        $('#date_of_birth').keydown(false);
+        function configureDatePicker(selector) {
+            $(selector).datepicker({
+                dateFormat: "dd/mm/yy",
+                autoclose: true,
+                keyboardNavigation: false,
+                todayHighlight: true,
+                changeMonth: true,
+                changeYear: true
+            });
+            $(selector).keydown(false);
+        }
 
-        $('#apprentice_day').datepicker({
-            format: "dd/mm/yyyy",
-            autoclose: true,
-            keyboardNavigation: false,
-            todayHighlight: true
-        });
-        $('#apprentice_day').keydown(false);
-
-        $('#probation_day').datepicker({
-            format: "dd/mm/yyyy",
-            autoclose: true,
-            keyboardNavigation: false,
-            todayHighlight: true
-        });
-        $('#probation_day').keydown(false);
-
-        $('#official_day').datepicker({
-            format: "dd/mm/yyyy",
-            autoclose: true,
-            keyboardNavigation: false,
-            todayHighlight: true
-        });
-        $('#official_day').keydown(false);
-
-        $('#quit_job_day').datepicker({
-            format: "dd/mm/yyyy",
-            autoclose: true,
-            keyboardNavigation: false,
-            todayHighlight: true
-        });
-        $('#quit_job_day').keydown(false);
+        configureDatePicker('#date_of_birth');
+        configureDatePicker('#apprentice_day');
+        configureDatePicker('#probation_day');
+        configureDatePicker('#official_day');
+        configureDatePicker('#quit_job_day');
 
         $('#submit').click(function (){
             let dateOfBirth =  $('#date_of_birth').val();
@@ -130,8 +108,8 @@
                     </div>
 
                     <div class="mb-3 col-lg-6">
-                        <label for="exampleInputEmail1" class="form-label">Ngày sinh</label>
-                        <input type="text" tabindex="3" class="form-control" name="date_of_birth" required
+                        <label for="exampleInputEmail1" class="form-label">Ngày sinh test</label>
+                        <input autocomplete="off" type="text" tabindex="3" class="form-control" name="date_of_birth" required
                                id="date_of_birth" placeholder="dd/mm/yyyy"
                                value="{{ date('d/m/Y',strtotime($employee->date_of_birth)) }}" aria-describedby="emailHelp">
                         <div id="emailHelp" class="form-text"></div>
@@ -269,7 +247,7 @@
 
                     <div class="mb-3 col-lg-6">
                         <label for="exampleInputEmail1" class="form-label">Ngày học việc</label>
-                        <input type="text" name="apprentice_day" tabindex="14"
+                        <input autocomplete="off" type="text" name="apprentice_day" tabindex="14"
                                id="apprentice_day" placeholder="dd/mm/yyyy"
                             value="{{ date('d/m/Y',strtotime($employee->apprentice_day)) }}" class="form-control"
                             aria-describedby="emailHelp">
@@ -278,7 +256,7 @@
 
                     <div class="mb-3 col-lg-6">
                         <label for="exampleInputEmail1" class="form-label">Ngày thử việc</label>
-                        <input type="text" name="probation_day" tabindex="15"
+                        <input autocomplete="off" type="text" name="probation_day" tabindex="15"
                                placeholder="dd/mm/yyyy" id="probation_day"
                             value="{{ date('d/m/Y',strtotime($employee->probation_day)) }}" class="form-control"
                             aria-describedby="emailHelp">
@@ -287,7 +265,7 @@
 
                     <div class="mb-3 col-lg-6">
                         <label for="exampleInputEmail1" class="form-label">Ngày làm chính thức</label>
-                        <input type="text" name="official_day" tabindex="16"
+                        <input autocomplete="off" type="text" name="official_day" tabindex="16"
                                placeholder="dd/mm/yyyy" id="official_day"
                             value="{{ date('d/m/Y',strtotime($employee->official_day)) }}" class="form-control"
                             aria-describedby="emailHelp">
@@ -330,7 +308,7 @@
 
                     <div class="mb-3 col-lg-6">
                         <label for="exampleInputEmail1" class="form-label">Ngày nghỉ việc</label>
-                        <input type="text" tabindex="21" name="quit_job_day"
+                        <input autocomplete="off" type="text" tabindex="21" name="quit_job_day"
                                id="quit_job_day" placeholder="dd/mm/yyyy"
                                value="{{ date('d/m/Y',strtotime($employee->quit_job_day)) }}" class="form-control"
                                aria-describedby="emailHelp">

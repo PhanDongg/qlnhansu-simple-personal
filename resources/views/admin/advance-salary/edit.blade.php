@@ -18,9 +18,12 @@
         $(document).ready(function() {
 
             $('#date').datepicker({
-                format: "dd/mm/yyyy",
+                dateFormat: "dd/mm/yy",
                 autoclose: true,
                 keyboardNavigation: false,
+                todayHighlight: true,
+                changeMonth: true,
+                changeYear: true
             });
             $('#date').keydown(false);
 
@@ -95,7 +98,7 @@
                     </div>
                     <div class="mb-3 col-lg-6">
                         <label for="" class="form-label">Ngày ứng</label>
-                        <input type="text" tabindex="1" class="form-control" name="date" required
+                        <input autocomplete="off" type="text" tabindex="1" class="form-control" name="date" required
                                placeholder="dd/mm/yyyy"
                                value="{{ date('d/m/Y', strtotime($advance->date)) }}" id="date" aria-describedby="emailHelp">
                     </div>

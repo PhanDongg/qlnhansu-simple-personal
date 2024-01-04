@@ -23,9 +23,12 @@
     <script type="text/javascript">
         $(document).ready(function () {
             $('#pay_date').datepicker({
-                format: "dd/mm/yyyy",
+                dateFormat: "dd/mm/yy",
                 autoclose: true,
                 keyboardNavigation: false,
+                todayHighlight: true,
+                changeMonth: true,
+                changeYear: true
             });
             $('#pay_date').keydown(false);
 
@@ -142,7 +145,7 @@
                     <div class="mb-3 col-lg-6">
                         <label for="exampleInputEmail1" class="form-label"> Ngày thanh toán <span
                                 class="text-danger">*</span></label>
-                        <input type="text" tabindex="2" class="form-control" name="pay_date" required
+                        <input autocomplete="off" type="text" tabindex="2" class="form-control" name="pay_date" required
                                id="pay_date"
                             value="{{ date('d/m/Y', strtotime($pay->pay_date)) }}" aria-describedby="emailHelp">
                     </div>

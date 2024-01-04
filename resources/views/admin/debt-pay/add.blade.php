@@ -7,10 +7,12 @@
     $(document).ready(function () {
 
         $('#pay_date').datepicker({
-            format: "dd/mm/yyyy",
+            dateFormat: "dd/mm/yy",
             autoclose: true,
             keyboardNavigation: false,
-            todayHighlight: true
+            todayHighlight: true,
+            changeMonth: true,
+            changeYear: true
         });
         $('#pay_date').keydown(false);
 
@@ -116,7 +118,7 @@
 
                             <div class="form-group">
                                 <label>Ngày thanh toán<span class="text-danger">*</span></label>
-                                <input type="text" required class="form-control @error('pay_date') is-invalid @enderror"
+                                <input autocomplete="off" type="text" required class="form-control @error('pay_date') is-invalid @enderror"
                                 name="pay_date" placeholder="dd/mm/yyyy"
                                        id="pay_date"
                                     value="{{ old('') }}">

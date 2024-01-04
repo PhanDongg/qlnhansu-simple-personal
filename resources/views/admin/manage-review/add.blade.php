@@ -27,29 +27,21 @@
             } );
 
         $(document).ready(function() {
-            $('#start_date').datepicker({
-                format: "dd/mm/yyyy",
-                autoclose: true,
-                keyboardNavigation: false,
-                todayHighlight: true
-            });
-            $('#start_date').keydown(false);
+            function configureDatePicker(selector) {
+                $(selector).datepicker({
+                    dateFormat: "dd/mm/yy",
+                    autoclose: true,
+                    keyboardNavigation: false,
+                    todayHighlight: true,
+                    changeMonth: true,
+                    changeYear: true
+                });
+                $(selector).keydown(false);
+            }
 
-            $('#end_date').datepicker({
-                format: "dd/mm/yyyy",
-                autoclose: true,
-                keyboardNavigation: false,
-                todayHighlight: true
-            });
-            $('#end_date').keydown(false);
-
-            $('#apply_from_date').datepicker({
-                format: "dd/mm/yyyy",
-                autoclose: true,
-                keyboardNavigation: false,
-                todayHighlight: true
-            });
-            $('#apply_from_date').keydown(false);
+            configureDatePicker('#start_date');
+            configureDatePicker('#end_date');
+            configureDatePicker('#apply_from_date');
 
             new Cleave('#salary', {
                 numeral: true,
@@ -255,7 +247,7 @@
 
                     <div class="mb-3 col-lg-6">
                         <label for="exampleInputEmail1" class="form-label">Ngày bắt đầu đánh giá</label>
-                        <input type="text" class="form-control" id="start_date" tabindex="1" name="start_date" required
+                        <input autocomplete="off" type="text" class="form-control" id="start_date" tabindex="1" name="start_date" required
                                placeholder="dd/mm/yyyy"
                             value="{{ old('start_date') }}" aria-describedby="emailHelp">
                         <div id="emailHelp" class="form-text">
@@ -270,7 +262,7 @@
                     </div>
                     <div class="mb-3 col-lg-6">
                         <label for="exampleInputEmail1" class="form-label">Ngày kết thúc đánh giá</label>
-                        <input type="text" class="form-control" id="end_date" tabindex="1" name="end_date" required
+                        <input autocomplete="off" type="text" class="form-control" id="end_date" tabindex="1" name="end_date" required
                                placeholder="dd/mm/yyyy"
                                value="{{ old('end_date') }}" aria-describedby="emailHelp">
                         <div id="emailHelp" class="form-text">
@@ -342,7 +334,7 @@
                     </div>
                     <div class="mb-3 col-lg-6">
                         <label for="exampleInputEmail1" class="form-label">Ngày áp dụng mức lương mới</label>
-                        <input type="text" class="form-control" id="apply_from_date" tabindex="1" name="apply_from_date" required
+                        <input autocomplete="off" type="text" class="form-control" id="apply_from_date" tabindex="1" name="apply_from_date" required
                                placeholder="dd/mm/yyyy"
                                value="{{ old('apply_from_date') }}" aria-describedby="emailHelp">
                         <div id="emailHelp" class="form-text">

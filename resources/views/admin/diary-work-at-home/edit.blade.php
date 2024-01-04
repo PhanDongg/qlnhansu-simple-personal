@@ -32,28 +32,25 @@
     </script>
     <script type="text/javascript">
         $(document).ready(function() {
-            // loadEmployees();
-            // $('#start_date').change(function() {
-            //     loadEmployees();
-            // })
-            // $('#end_date').change(function() {
-            //     loadEmployees();
-            // });
 
             $('#start_date').datepicker({
-                format: "dd/mm/yyyy",
+                dateFormat: "dd/mm/yy",
                 autoclose: true,
                 keyboardNavigation: false,
-                todayHighlight: true
+                todayHighlight: true,
+                changeMonth: true,
+                changeYear: true
             });
             $('#start_date').keydown(false);
 
 
             $('#end_date').datepicker({
-                format: "dd/mm/yyyy",
+                dateFormat: "dd/mm/yy",
                 autoclose: true,
-                todayHighlight: true
-
+                keyboardNavigation: false,
+                todayHighlight: true,
+                changeMonth: true,
+                changeYear: true
             });
             $('#end_date').keydown(false);
 
@@ -165,13 +162,13 @@
                 <div class="row">
                     <div class="mb-3 col-lg-6">
                         <label for="" class="form-label">Ngày áp dụng</label>
-                        <input type="text" tabindex="1" class="form-control" name="start_date" required
+                        <input autocomplete="off" type="text" tabindex="1" class="form-control" name="start_date" required
                             value="{{ date('d/m/Y', strtotime($diary->start_date)) }}" id="start_date" aria-describedby="emailHelp">
                     </div>
 
                     <div class="mb-3 col-lg-6">
                         <label for="" class="form-label">Ngày kết thúc</label>
-                        <input type="text" tabindex="2" class="form-control" name="end_date" required
+                        <input autocomplete="off" type="text" tabindex="2" class="form-control" name="end_date" required
                                value="{{ date('d/m/Y', strtotime($diary->end_date)) }} " id="end_date" aria-describedby="emailHelp"
                                placeholder="dd/mm/yyyy">
                         <div id="emailHelp" class="form-text">

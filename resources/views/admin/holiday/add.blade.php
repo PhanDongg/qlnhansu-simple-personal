@@ -36,7 +36,7 @@
                                    <div class="col-lg-12">
                                        <div class="form-group">
                                            <label for="">Chọn ngày bắt đầu</label>
-                                           <input type="text" id="applicable_date" required
+                                           <input autocomplete="off" type="text" id="applicable_date" required
                                                class="form-control input-holiday applicable_date"
                                                   placeholder="dd/mm/yyyy"
                                                name="applicable_date">
@@ -46,7 +46,7 @@
                                    <div class="col-lg-12">
                                        <div class="form-group">
                                            <label for="">Chọn ngày kết thúc</label>
-                                           <input type="text" id="end_date" required
+                                           <input autocomplete="off" type="text" id="end_date" required
                                                class="form-control input-holiday end_date"
                                                   placeholder="dd/mm/yyyy"
                                                   name="end_date">

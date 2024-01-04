@@ -15,10 +15,12 @@
         $(document).ready(function () {
 
             $('#approval_date').datepicker({
-                format: "dd/mm/yyyy",
+                dateFormat: "dd/mm/yy",
                 autoclose: true,
                 keyboardNavigation: false,
-                todayHighlight: true
+                todayHighlight: true,
+                changeMonth: true,
+                changeYear: true
             });
             $('#approval_date').keydown(false);
 
@@ -281,7 +283,7 @@
                     </div>
                     <div class="mb-3 col-lg-6">
                         <label for="exampleInputEmail1" class="form-label">Ngày duyệt</label>
-                        <input type="text" tabindex="4" class="form-control" name="approval_date" id="approval_date"
+                        <input autocomplete="off" type="text" tabindex="4" class="form-control" name="approval_date" id="approval_date"
                                placeholder="dd/mm/yyyy"
                                value="" aria-describedby="emailHelp">
                     </div>

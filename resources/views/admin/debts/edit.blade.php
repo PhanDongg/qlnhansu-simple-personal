@@ -15,19 +15,20 @@
     <script type="text/javascript">
         $(document).ready(function () {
 
-            $('#start_date').datepicker({
-                format: "dd/mm/yyyy",
-                autoclose: true,
-                keyboardNavigation: false,
-            });
-            $('#start_date').keydown(false);
+            function configureDatePicker(selector) {
+                $(selector).datepicker({
+                    dateFormat: "dd/mm/yy",
+                    autoclose: true,
+                    keyboardNavigation: false,
+                    todayHighlight: true,
+                    changeMonth: true,
+                    changeYear: true
+                });
+                $(selector).keydown(false);
+            }
 
-            $('#end_date').datepicker({
-                format: "dd/mm/yyyy",
-                autoclose: true,
-                keyboardNavigation: false,
-            });
-            $('#end_date').keydown(false);
+            configureDatePicker('#start_date');
+            configureDatePicker('#end_date');
 
             $('#submit').click(function (){
                 let startDate =  $('#start_date').val();
@@ -190,7 +191,7 @@
 
                     <div class="mb-3 col-lg-6">
                         <label for="example-text-input">Ngày mua <span class="text-danger">*</span></label>
-                        <input type="text" class="form-control @error('start_date') is-invalid @enderror"
+                        <input autocomplete="off" type="text" class="form-control @error('start_date') is-invalid @enderror"
                             id="start_date" name="start_date" placeholder="dd/mm/yyyy" value="{{ date('d/m/Y',strtotime($debt->start_date)) }}">
                         <div id="emailHelp" class="form-text">
                             <span style="color: red">
@@ -203,7 +204,7 @@
 
                     <div class="mb-3 col-lg-6">
                         <label for="example-text-input">Ngày kết thúc </label>
-                        <input type="text" class="form-control @error('end_date') is-invalid @enderror"
+                        <input autocomplete="off" type="text" class="form-control @error('end_date') is-invalid @enderror"
                             id="end_date" name="end_date" placeholder="" value="{{ !empty($debt->end_date)?date('d/m/Y',strtotime($debt->end_date)):'' }}">
                         <div id="emailHelp" class="form-text">
                             <span style="color: red">

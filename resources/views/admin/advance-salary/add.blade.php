@@ -18,10 +18,12 @@
         $(document).ready(function() {
 
             $('#date').datepicker({
-                format: "dd/mm/yyyy",
+                dateFormat: "dd/mm/yy",
                 autoclose: true,
                 keyboardNavigation: false,
-                todayHighlight: true
+                todayHighlight: true,
+                changeMonth: true,
+                changeYear: true
             });
             $('#date').keydown(false);
 

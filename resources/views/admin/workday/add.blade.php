@@ -12,18 +12,22 @@
     <script type="text/javascript">
         $(document).ready(function() {
             $('#applicable_date').datepicker({
-                format: "dd/mm/yyyy",
+                dateFormat: "dd/mm/yy",
                 autoclose: true,
                 keyboardNavigation: false,
-                todayHighlight: true
+                todayHighlight: true,
+                changeMonth: true,
+                changeYear: true
             });
             $('#applicable_date').keydown(false);
 
             $('#end_date').datepicker({
-                format: "dd/mm/yyyy",
+                dateFormat: "dd/mm/yy",
                 autoclose: true,
                 keyboardNavigation: false,
-                todayHighlight: true
+                todayHighlight: true,
+                changeMonth: true,
+                changeYear: true
             });
             $('#end_date').keydown(false);
 
@@ -123,7 +127,7 @@
                                 <label for="example-email-input">Ngày bắt đầu <span class="text-danger">*</span></label>
                                 <input type="text" class="form-control" id="applicable_date" tabindex="1"
                                        placeholder="dd/mm/yyyy"
-                                    name="applicable_date" value="{{ old('applicable_date') }}"
+                                    name="applicable_date" value="{{ old('applicable_date') }}" autocomplete="off"
                                     aria-describedby="emailHelp">
                                 <div id="emailHelp" class="form-text">
                                     <div id="emailHelp" class="form-text">
@@ -137,7 +141,7 @@
                             </div>
                             <div class="form-group">
                                 <label for="example-email-input">Ngày kết thúc<span class="text-danger">*</span></label>
-                                <input type="text" class="form-control" id="end_date" tabindex="2" name="end_date"
+                                <input autocomplete="off" type="text" class="form-control" id="end_date" tabindex="2" name="end_date"
                                        placeholder="dd/mm/yyyy"
                                     required value="{{ old('end_date ') }}" aria-describedby="emailHelp">
                                 <div id="emailHelp" class="form-text">

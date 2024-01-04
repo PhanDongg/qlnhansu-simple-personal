@@ -18,18 +18,22 @@
         $(document).ready(function() {
 
             $('#applicable_date').datepicker({
-                format: "dd/mm/yyyy",
+                dateFormat: "dd/mm/yy",
                 autoclose: true,
                 keyboardNavigation: false,
-                todayHighlight: true
+                todayHighlight: true,
+                changeMonth: true,
+                changeYear: true
             });
             $('#applicable_date').keydown(false);
 
             $('#end_date').datepicker({
-                format: "dd/mm/yyyy",
+                dateFormat: "dd/mm/yy",
                 autoclose: true,
                 keyboardNavigation: false,
-                todayHighlight: true
+                todayHighlight: true,
+                changeMonth: true,
+                changeYear: true
             });
             $('#end_date').keydown(false);
 

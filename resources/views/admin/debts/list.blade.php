@@ -214,7 +214,8 @@
                     defaultDate: "+1w",
                     changeMonth: true,
                     numberOfMonths: 1,
-                    dateFormat: "yy-mm-dd"
+                    dateFormat: "yy-mm-dd",
+                    changeYear: true
                     })
                     .on( "change", function() {
                     to.datepicker( "option", "minDate", getDate( this ) );
@@ -223,7 +224,8 @@
                     defaultDate: "+1w",
                     changeMonth: true,
                     numberOfMonths: 1,
-                    dateFormat: "yy-mm-dd"
+                    dateFormat: "yy-mm-dd",
+                    changeYear: true
                 })
                 .on( "change", function() {
                     from.datepicker( "option", "maxDate", getDate( this ) );

@@ -3,45 +3,23 @@
 @section('js_after')
     <script type="text/javascript">
 
-        $('#date_of_birth').datepicker({
-            format: "dd/mm/yyyy",
-            autoclose: true,
-            keyboardNavigation: false,
-            todayHighlight: true
-        });
-        $('#date_of_birth').keydown(false);
+        function configureDatePicker(selector) {
+            $(selector).datepicker({
+                dateFormat: "dd/mm/yy",
+                autoclose: true,
+                keyboardNavigation: false,
+                todayHighlight: true,
+                changeMonth: true,
+                changeYear: true
+            });
+            $(selector).keydown(false);
+        }
 
-        $('#apprentice_day').datepicker({
-            format: "dd/mm/yyyy",
-            autoclose: true,
-            keyboardNavigation: false,
-            todayHighlight: true
-        });
-        $('#apprentice_day').keydown(false);
-
-        $('#probation_day').datepicker({
-            format: "dd/mm/yyyy",
-            autoclose: true,
-            keyboardNavigation: false,
-            todayHighlight: true
-        });
-        $('#probation_day').keydown(false);
-
-        $('#official_day').datepicker({
-            format: "dd/mm/yyyy",
-            autoclose: true,
-            keyboardNavigation: false,
-            todayHighlight: true
-        });
-        $('#official_day').keydown(false);
-
-        $('#quit_job_day').datepicker({
-            format: "dd/mm/yyyy",
-            autoclose: true,
-            keyboardNavigation: false,
-            todayHighlight: true
-        });
-        $('#quit_job_day').keydown(false);
+        configureDatePicker('#date_of_birth');
+        configureDatePicker('#apprentice_day');
+        configureDatePicker('#probation_day');
+        configureDatePicker('#official_day');
+        configureDatePicker('#quit_job_day');
 
         $('#submit').click(function (){
             let dateOfBirth =  $('#date_of_birth').val();

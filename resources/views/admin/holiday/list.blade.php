@@ -18,35 +18,22 @@
     <script type="text/javascript">
         $(document).ready(function() {
 
-            $('#applicable_date').datepicker({
-                format: "dd/mm/yyyy",
-                autoclose: true,
-                keyboardNavigation: false,
-            });
-            $('#applicable_date').keydown(false);
+            function configureDatePicker(selector) {
+                $(selector).datepicker({
+                    dateFormat: "dd/mm/yy",
+                    autoclose: true,
+                    keyboardNavigation: false,
+                    todayHighlight: true,
+                    changeMonth: true,
+                    changeYear: true
+                });
+                $(selector).keydown(false);
+            }
 
-            $('#end_date').datepicker({
-                format: "dd/mm/yyyy",
-                autoclose: true,
-                keyboardNavigation: false,
-            });
-            $('#end_date').keydown(false);
-
-            $('#update-applicable-date').datepicker({
-                format: "dd/mm/yyyy",
-                autoclose: true,
-                keyboardNavigation: false,
-            });
-            $('#update-applicable-date').keydown(false);
-
-            $('#update-end-date').datepicker({
-                format: "dd/mm/yyyy",
-                autoclose: true,
-                keyboardNavigation: false,
-            });
-            $('#update-end-date').keydown(false);
-
-
+            configureDatePicker('#applicable_date');
+            configureDatePicker('#end_date');
+            configureDatePicker('#update-applicable-date');
+            configureDatePicker('#update-end-date');
 
             var checkboxAll = $('#selectAll');
             var checkboxItem = $('input[name="options[]"]')

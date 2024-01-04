@@ -6,26 +6,21 @@
 <script type="text/javascript">
     $(document).ready(function () {
 
-        $('#start_date').datepicker({
-            format: "dd/mm/yyyy",
-            autoclose: true,
-            keyboardNavigation: false,
-        });
+        function configureDatePicker(selector) {
+            $(selector).datepicker({
+                dateFormat: "dd/mm/yy",
+                autoclose: true,
+                keyboardNavigation: false,
+                todayHighlight: true,
+                changeMonth: true,
+                changeYear: true
+            });
+            $(selector).keydown(false);
+        }
 
-        $('#recurring_payment_date').datepicker({
-            format: "dd/mm/yyyy",
-            autoclose: true,
-            keyboardNavigation: false,
-        });
-
-        $('#start_date').keydown(false);
-
-        $('#end_date').datepicker({
-            format: "dd/mm/yyyy",
-            autoclose: true,
-            keyboardNavigation: false,
-        });
-        $('#end_date').keydown(false);
+        configureDatePicker('#start_date');
+        configureDatePicker('#recurring_payment_date');
+        configureDatePicker('#end_date');
 
         $('#submit').click(function (){
             let startDate =  $('#start_date').val();
@@ -166,14 +161,14 @@
 
                             <div class="form-group recurring_payment_date-form d-none">
                                 <label for="recurring_payment_date">Ngày thanh toán</label>
-                                <input type="text" class="form-control @error('recurring_payment_date') is-invalid @enderror"
+                                <input autocomplete="off" type="text" class="form-control @error('recurring_payment_date') is-invalid @enderror"
                                        id="recurring_payment_date" name="recurring_payment_date" placeholder="dd/mm/yyyy">
 
                             </div>
 
                             <div class="form-group">
                                 <label for="example-text-input">Ngày mua<span class="text-danger">*</span></label>
-                                <input type="text" class="form-control @error('start_date') is-invalid @enderror"
+                                <input autocomplete="off" type="text" class="form-control @error('start_date') is-invalid @enderror"
                                     id="start_date" name="start_date" placeholder="dd/mm/yyyy"
                                     value="{{ old('start_date') }}">
                                     @error('start_date')
@@ -185,7 +180,7 @@
 
                             <div class="form-group">
                                 <label for="example-text-input">Ngày kết thúc</label>
-                                <input type="text" class="form-control @error('end_date') is-invalid @enderror"
+                                <input autocomplete="off" type="text" class="form-control @error('end_date') is-invalid @enderror"
                                     id="end_date" name="end_date" placeholder="dd/mm/yyyy"
                                     value="{{ old('end_date') }}">
                                     @error('end_date')

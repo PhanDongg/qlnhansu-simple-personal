@@ -13,9 +13,12 @@
     <script type="text/javascript">
         $(document).ready(function() {
             $('#break_time').datepicker({
-                format: "dd/mm/yyyy",
+                dateFormat: "dd/mm/yy",
                 autoclose: true,
                 keyboardNavigation: false,
+                todayHighlight: true,
+                changeMonth: true,
+                changeYear: true
             });
             $('#break_time').keydown(false);
 

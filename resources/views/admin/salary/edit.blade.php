@@ -14,9 +14,12 @@
     <script type="text/javascript">
 
         $('#approval_date').datepicker({
-            format: "dd/mm/yyyy",
+            dateFormat: "dd/mm/yy",
             autoclose: true,
             keyboardNavigation: false,
+            todayHighlight: true,
+            changeMonth: true,
+            changeYear: true
         });
         $('#approval_date').keydown(false);
 
@@ -251,7 +254,7 @@
                     </div>
                     <div class="mb-3 col-lg-6">
                         <label for="exampleInputEmail1" class="form-label">Ngày duyệt</label>
-                        <input type="text" tabindex="4" class="form-control" name="approval_date" id="approval_date"
+                        <input autocomplete="off" type="text" tabindex="4" class="form-control" name="approval_date" id="approval_date"
                             value="{{ date('d/m/Y', strtotime($salary->approval_date)) }}" aria-describedby="emailHelp"  placeholder="dd/mm/yyyy">
                     </div>
                     <input type="hidden" id="input_employee_id" name="input_employee_id"

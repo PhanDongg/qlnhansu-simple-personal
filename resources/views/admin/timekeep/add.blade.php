@@ -14,10 +14,12 @@
     <script type="text/javascript">
         $(document).ready(function() {
             $('#break_time').datepicker({
-                format: "dd/mm/yyyy",
+                dateFormat: "dd/mm/yy",
                 autoclose: true,
                 keyboardNavigation: false,
-                todayHighlight: true
+                todayHighlight: true,
+                changeMonth: true,
+                changeYear: true
             });
             $('#break_time').keydown(false);
 
@@ -66,7 +68,7 @@
                             </div>
                             <div class="form-group">
                                 <label for="example-text-input">Thời gian nghỉ <span class="text-danger">*</span></label>
-                                <input type="text" required class="form-control @error('break_time') is-invalid @enderror"
+                                <input autocomplete="off" type="text" required class="form-control @error('break_time') is-invalid @enderror"
                                     id="break_time" name="break_time" placeholder="Thời gian nghỉ"
                                     value="{{ date('d/m/Y', strtotime($todayDate)) }}">
                                 @error('break_time')

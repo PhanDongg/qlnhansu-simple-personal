@@ -19,18 +19,22 @@
 
 
             $('#applicable_date').datepicker({
-                format: "dd/mm/yyyy",
+                dateFormat: "dd/mm/yy",
                 autoclose: true,
                 keyboardNavigation: false,
-                todayHighlight: true
+                todayHighlight: true,
+                changeMonth: true,
+                changeYear: true
             });
             $('#applicable_date').keydown(false);
 
             $('#end_date').datepicker({
-                format: "dd/mm/yyyy",
+                dateFormat: "dd/mm/yy",
                 autoclose: true,
                 keyboardNavigation: false,
-                todayHighlight: true
+                todayHighlight: true,
+                changeMonth: true,
+                changeYear: true
             });
             $('#end_date').keydown(false);
 
@@ -128,7 +132,7 @@
                 <div class="row">
                     <div class="mb-3 col-lg-6">
                         <label for="" class="form-label">Ngày áp dụng</label>
-                        <input type="text" tabindex="1" class="form-control" name="applicable_date" required
+                        <input autocomplete="off" type="text" tabindex="1" class="form-control" name="applicable_date" required
                             value="{{ date('d/m/Y',strtotime($diary->applicable_date)) }}" id="applicable_date" aria-describedby="emailHelp">
                     </div>
                     <div class="mb-3 col-lg-6">
@@ -138,7 +142,7 @@
                     </div>
                     <div class="mb-3 col-lg-6">
                         <label for="" class="form-label">Ngày kết thúc</label>
-                        <input type="text" tabindex="2" class="form-control" name="end_date" required
+                        <input autocomplete="off" type="text" tabindex="2" class="form-control" name="end_date" required
                             value="{{ date('d/m/Y', strtotime($diary->end_date)) }}" id="end_date" aria-describedby="emailHelp">
                         <div id="emailHelp" class="form-text">
                             <div id="emailHelp" class="form-text">
