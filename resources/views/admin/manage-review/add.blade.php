@@ -156,25 +156,17 @@
 
                     let total = Number((Number($('.real-time-edit-outsource-month-' + i).val()) + Number($('.real-time-edit-local-month-' + i).val()))*1.1);
 
-                    html += '<tr>' +
-                        '<input type="hidden" name="month[]" value="' + i + '">' +
-                        '<td>Tháng ' + i + '</td>' +
-                        '<input type="hidden" name="score-targets[]" value="' + $('.targets-month-' + i).val() + '">' +
-                        '<td class="text-right">'+ $('.targets-month-' + i).val() +'</td>' +
-                        '<input type="hidden" name="real-time-outsource[]" value="' + $('.real-time-outsource-month-' + i).val() + '">' +
-                        '<td class="text-right">' + $('.real-time-outsource-month-' + i).val() + '</td>' +
-                        '<input type="hidden" name="real-time-edit-outsource[]" value="' + $('.real-time-edit-outsource-month-' + i).val() + '">' +
-                        '<td class="text-right">' + $('.real-time-edit-outsource-month-' + i).val() + '</td>' +
-                        '<input type="hidden" name="real-time-local[]" value="' + $('.real-time-local-month-' + i).val() + '">' +
-                        '<td class="text-right">' + $('.real-time-local-month-' + i).val() + '</td>' +
-                        '<input type="hidden" name="real-time-edit-local[]" value="' + $('.real-time-edit-local-month-' + i).val() + '">' +
-                        '<td class="text-right">' + $('.real-time-edit-local-month-' + i).val() + '</td>' +
-                        '<input type="hidden" name="total-time[]" value="' + total.toFixed(2) + '">' +
-                        '<td class="text-right">' + total.toFixed(2) + '</td>' +
+                    html += '<tr class="field-wrapper">' +
+                        '<td class="text-center d-flex">Tháng ' + '<input class="edit-input" type="number" name="month[]" value="' + i + '"></td>' +
+                        '<td class="text-right"><input class="edit-input" type="number" data-type="update-column" data-total="total-targets" name="score-targets[]" value="' + $('.targets-month-' + i).val() + '"></td>' +
+                        '<td class="text-right"><input class="edit-input" type="number" data-type="update-column" data-total="total-real-time-outsource" name="real-time-outsource[]" value="' + $('.real-time-outsource-month-' + i).val() + '"></td>' +
+                        '<td class="text-right"><input class="edit-input" type="number" data-type="need-update" data-total="total-real-time-edit-outsource" name="real-time-edit-outsource[]" value="' + $('.real-time-edit-outsource-month-' + i).val() + '"></td>' +
+                        '<td class="text-right"><input class="edit-input" type="number" data-type="update-column" data-total="total-real-time-local" name="real-time-local[]" value="' + $('.real-time-local-month-' + i).val() + '"></td>' +
+                        '<td class="text-right"><input class="edit-input" type="number" data-total="total-real-time-edit-local" data-type="need-update" name="real-time-edit-local[]" value="' + $('.real-time-edit-local-month-' + i).val() + '"></td>' +
+                        '<td class="text-right"><input readonly class="edit-input total-time" type="number" data-type="total-time" name="total-time[]" value="' + total.toFixed(2) + '"></td>' +
                         '</tr>';
 
                     totalTargets += Number($('.targets-month-' + i).val());
-                    console.log(totalTargets);
                     totalRealTimeOutsource += Number($('.real-time-outsource-month-' + i).val());
                     totalRealTimeEditOutsource += Number($('.real-time-edit-outsource-month-' + i).val());
                     totalRealTimeLocal += Number($('.real-time-local-month-' + i).val());
@@ -183,25 +175,61 @@
                     count +=1 ;
                 }
 
-                html += '<tr>' +
+                html += '<tr class="average-wrapper">' +
                     '<td><strong>Trung bình</strong></td>' +
-                    '<td class="text-right"><strong>'+ (totalTargets/count).toFixed(2) +'</strong></td>' +
-                    '<input type="hidden" name="total-targets" value="' + (totalTargets/count).toFixed(2) + '">' +
-                    '<td class="text-right"><strong>' + (totalRealTimeOutsource/count).toFixed(2) +'</strong></td>' +
-                    '<input type="hidden" name="total-real-time-outsource" value="' + (totalRealTimeOutsource/count).toFixed(2) +'">' +
-                    '<td class="text-right"><strong>' + (totalRealTimeEditOutsource/count).toFixed(2) +'</strong></td>' +
-                    '<input type="hidden" name="total-real-time-edit-outsource" value="' + (totalRealTimeEditOutsource/count).toFixed(2) +'">' +
-                    '<td class="text-right"><strong>' + (totalRealTimeLocal/count).toFixed(2) +'</strong></td>' +
-                    '<input type="hidden" name="total-real-time-local" value="' + (totalRealTimeLocal/count).toFixed(2) +'">' +
-                    '<td class="text-right"><strong>' + (totalRealTimeEditLocal/count).toFixed(2) +'</strong></td>' +
-                    '<input type="hidden" name="total-real-time-edit-local" value="' + (totalRealTimeEditLocal/count).toFixed(2) +'">' +
-                    '<td class="text-right"><strong>' + (totalScoreInformation/count).toFixed(2) +'</strong></td>' +
-                    '<input type="hidden" name="total-score-information" value="' + (totalScoreInformation/count).toFixed(2) +'">' +
+                    '<td class="text-right"><strong><input class="edit-input total-targets" type="number" name="total-targets" value="' + (totalTargets/count).toFixed(2) + '"></strong></td>' +
+                    '<td class="text-right"><strong><input class="edit-input total-real-time-outsource" type="number" name="total-real-time-outsource" value="' + (totalRealTimeOutsource/count).toFixed(2) +'"></strong></td>' +
+                    '<td class="text-right"><strong><input class="edit-input total-real-time-edit-outsource" type="number" name="total-real-time-edit-outsource" value="' + (totalRealTimeEditOutsource/count).toFixed(2) +'"></strong></td>' +
+                    '<td class="text-right"><strong><input readonly class="edit-input total-real-time-local" type="number" name="total-real-time-local" value="' + (totalRealTimeLocal/count).toFixed(2) +'"></strong></td>' +
+                    '<td class="text-right"><strong><input readonly class="edit-input total-real-time-edit-local" type="number" name="total-real-time-edit-local" value="' + (totalRealTimeEditLocal/count).toFixed(2) +'"></strong></td>' +
+                    '<td class="text-right"><strong><input readonly class="edit-input total-score-information" type="number" name="total-score-information" value="' + (totalScoreInformation/count).toFixed(2) +'"></strong></td>' +
                     '</tr>'
 
                 $('.review-table-custom').find('tbody').append(html);
                 $('.close-button').click();
             });
+
+            $('.review-table-custom').on('change', 'input[data-type="need-update"].edit-input', function() {
+                calculateTotal(this);
+                calculateAverage(this);
+            })
+
+            $('.review-table-custom').on('change', 'input[data-type="update-column"].edit-input', function() {
+                updateColumn(this);
+            });
+
+            function calculateTotal(element){
+                let parentWrapper = $(element).closest('.field-wrapper');
+                let listInputUpdate = parentWrapper.find('input[data-type="need-update"]');
+                let sumTime = 0;
+                $.each(listInputUpdate,function (index,inputElement) {
+                    sumTime += Number($(inputElement).val());
+                })
+
+                parentWrapper.find('input[data-type="total-time"]').val((sumTime*1.1).toFixed(2));
+            }
+
+            function calculateAverage(element){
+                updateColumn(element);
+
+                let listTotalTime = $('.total-time');
+                let sumTotalTime = 0;
+                $.each(listTotalTime,function (index,inputElement){
+                    sumTotalTime += Number($(inputElement).val());
+                });
+
+                $('.total-score-information').val((sumTotalTime/(listTotalTime.length)).toFixed(2));
+            }
+
+            function updateColumn(element){
+                let listInputUpdate = $('input[data-total="' + $(element).attr('data-total') + '"]');
+                let sumTime = 0;
+                $.each(listInputUpdate,function (index,inputElement){
+                    sumTime += Number($(inputElement).val());
+                });
+
+                $('.' + $(element).attr('data-total')).val((sumTime/(listInputUpdate.length)).toFixed(2));
+            }
         });
     </script>
 @endsection

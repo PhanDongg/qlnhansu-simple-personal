@@ -361,6 +361,9 @@ $date = Carbon::create($approval_date);
                                             ?>
                                         </td>
                                         <td style="border: 1px solid #666666;">
+                                                <?php
+                                                echo $note_bonus_work_result;
+                                                ?>
                                         </td>
                                     </tr>
                                     {{ $i++ }}

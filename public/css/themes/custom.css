@@ -152,6 +152,25 @@
     width: 100%;
 }
 
+.review-table-custom .edit-input:focus-visible{
+    border: none;
+}
+
+.review-table-custom input[readonly].edit-input {
+    pointer-events: none;
+    cursor: not-allowed;
+}
+
+input[type="number"]::-webkit-inner-spin-button,
+input[type="number"]::-webkit-outer-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+}
+
+input[type="number"] {
+    -moz-appearance: textfield;
+}
+
 .ck-editor__main p{
     margin-bottom: 0px;
 }

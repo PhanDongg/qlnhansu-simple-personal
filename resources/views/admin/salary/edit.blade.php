@@ -234,7 +234,7 @@
                     <div class="mb-3 col-lg-6">
                         <label for="exampleInputEmail1" class="form-label">Ghi chú làm thêm giờ</label>
                         <input type="text" class="form-control" tabindex="6" name="note_bonus_work_result"
-                               id="note_bonus_work_result" required
+                               id="note_bonus_work_result"
                                value="{{ isset($dataSalary->note_bonus_work_result) ? $dataSalary->note_bonus_work_result : "" }}"
                                aria-describedby="emailHelp">
                     </div>

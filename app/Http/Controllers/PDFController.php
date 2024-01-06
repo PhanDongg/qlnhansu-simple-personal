@@ -52,6 +52,7 @@ class PDFController extends Controller
         $data["project_manager_salary"] = $data_salary->project_manager_salary ;
         $data["improvised"] = $data_salary->improvised ;
         $data['bonus_work_result'] = $data_salary->bonus_work_result;
+        $data['note_bonus_work_result'] = $data_salary->note_bonus_work_result;
         $data["month_salary"] = $data_salary->month_salary;
         $data["total_salary"] = $data_salary->total_salary ;
         $data["total_subsidy"] = $data_salary->total_subsidy ;

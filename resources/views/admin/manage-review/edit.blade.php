@@ -65,6 +65,46 @@
 
             });
 
+            $('input[data-type="need-update"].edit-input').on('change',function (){
+                calculateTotal(this);
+                calculateAverage(this);
+            })
+
+            $('input[data-type="update-column"].edit-input').on('change',function (){
+                updateColumn(this);
+            });
+
+            function calculateTotal(element){
+                let parentWrapper = $(element).closest('.field-wrapper');
+                let listInputUpdate = parentWrapper.find('input[data-type="need-update"]');
+                let sumTime = 0;
+                $.each(listInputUpdate,function (index,inputElement) {
+                    sumTime += Number($(inputElement).val());
+                })
+
+                parentWrapper.find('input[data-type="total-time"]').val((sumTime*1.1).toFixed(2));
+            }
+
+            function calculateAverage(element){
+                updateColumn(element);
+                let listTotalTime = $('.total-time');
+                let sumTotalTime = 0;
+                $.each(listTotalTime,function (index,inputElement){
+                    sumTotalTime += Number($(inputElement).val());
+                });
+
+                $('.total-score-information').val((sumTotalTime/(listTotalTime.length)).toFixed(2));
+            }
+
+            function updateColumn(element){
+                let listInputUpdate = $('input[data-total="' + $(element).attr('data-total') + '"]');
+                let sumTime = 0;
+                $.each(listInputUpdate,function (index,inputElement){
+                    sumTime += Number($(inputElement).val());
+                });
+
+                $('.' + $(element).attr('data-total')).val((sumTime/(listInputUpdate.length)).toFixed(2));
+            }
         });
     </script>
 @endsection
@@ -155,29 +195,24 @@
                                     $htmlText = '';
                                     foreach ($scoreInformationList as $index => $scoreInformation) {
                                         if ($index === $totalItems - 1) {
-                                            $htmlText .= '<tr><td class="text-center"> <strong>Trung Bình</strong></td>' .
-//                                                            '<td class="text-right"> <strong>' . $scoreInformation['total_targets'] . '</strong></td>' .
-//                                                            '<td class="text-right"> <strong>' . $scoreInformation['total_real_time_outsource'] . '</strong></td>' .
-//                                                            '<td class="text-right"> <strong>' . $scoreInformation['total_real_time_edit_outsource'] . '</strong></td>' .
-//                                                            '<td class="text-right"> <strong>' . $scoreInformation['total_real_time_local'] . '</strong></td>' .
-//                                                            '<td class="text-right"> <strong>' . $scoreInformation['total_real_time_edit_local'] . '</strong></td>' .
-//                                                            '<td class="text-right"> <strong>' . $scoreInformation['total_score_information'] . '</strong></td>' .
-                                                            '<td class="text-right"> <strong><input class="edit-input" type="text" name="total-targets" value="' . $scoreInformation['total_targets'] . '"></strong></td>' .
-                                                            '<td class="text-right"> <strong><input class="edit-input" type="text" name="total-real-time-outsource" value="' . $scoreInformation['total_real_time_outsource'] . '"></strong></td>' .
-                                                            '<td class="text-right"> <strong><input class="edit-input" type="text" name="total-real-time-edit-outsource" value="' . $scoreInformation['total_real_time_edit_outsource'] . '"></strong></td>' .
-                                                            '<td class="text-right"> <strong><input class="edit-input" type="text" name="total-real-time-local" value="' . $scoreInformation['total_real_time_local'] . '"></strong></td>' .
-                                                            '<td class="text-right"> <strong><input class="edit-input" type="text" name="total-real-time-edit-local" value="' . $scoreInformation['total_real_time_edit_local'] . '"></strong></td>' .
-                                                            '<td class="text-right"> <strong><input class="edit-input" type="text" name="total-score-information" value="' . $scoreInformation['total_score_information'] . '"></strong></td>' .
+                                            $htmlText .= '<tr class="average-wrapper">
+                                            <td class="text-center"> <strong>Trung Bình</strong></td>' .
+                                                            '<td class="text-right"> <strong><input readonly class="edit-input total-targets" type="number" name="total-targets" value="' . $scoreInformation['total_targets'] . '"></strong></td>' .
+                                                            '<td class="text-right"> <strong><input readonly class="edit-input total-real-time-outsource" type="number" name="total-real-time-outsource" value="' . $scoreInformation['total_real_time_outsource'] . '"></strong></td>' .
+                                                            '<td class="text-right"> <strong><input readonly class="edit-input total-real-time-edit-outsource" type="number" name="total-real-time-edit-outsource" value="' . $scoreInformation['total_real_time_edit_outsource'] . '"></strong></td>' .
+                                                            '<td class="text-right"> <strong><input readonly class="edit-input total-real-time-local" type="number" name="total-real-time-local" value="' . $scoreInformation['total_real_time_local'] . '"></strong></td>' .
+                                                            '<td class="text-right"> <strong><input readonly class="edit-input total-real-time-edit-local" type="number" name="total-real-time-edit-local" value="' . $scoreInformation['total_real_time_edit_local'] . '"></strong></td>' .
+                                                            '<td class="text-right"> <strong><input readonly class="edit-input total-score-information" type="number" name="total-score-information" value="' . $scoreInformation['total_score_information'] . '"></strong></td>' .
                                                         '</tr>';
                                         }else{
-                                            $htmlText .= '<tr>' .
-                                            '<td class="text-center d-flex"> Tháng <input class="edit-input" type="text" name="month[]" value="' . $scoreInformation['month'] . '"></td>' .
-                                            '<td class="text-right"> <input class="edit-input" type="text" name="score-targets[]" value="' . $scoreInformation['score_targets'] . '"></td>' .
-                                            '<td class="text-right"> <input class="edit-input" type="text" name="real-time-outsource[]" value="' . $scoreInformation['real_time_outsource'] . '"></td>' .
-                                            '<td class="text-right"> <input class="edit-input" type="text" name="real-time-edit-outsource[]" value="' . $scoreInformation['real_time_edit_outsource'] . '"></td>' .
-                                            '<td class="text-right"> <input class="edit-input" type="text" name="real-time-local[]" value="' . $scoreInformation['real_time_local'] . '"></td>' .
-                                            '<td class="text-right"> <input class="edit-input" type="text" name="real-time-edit-local[]" value="' . $scoreInformation['real_time_edit_local'] . '"></td>' .
-                                            '<td class="text-right"> <input class="edit-input" type="text" name="total-time[]" value="' . $scoreInformation['total_time'] . '"></td>' .
+                                            $htmlText .= '<tr class="field-wrapper">' .
+                                            '<td class="text-center d-flex"> Tháng <input class="edit-input" type="number" data-type="month" name="month[]" value="' . $scoreInformation['month'] . '"></td>' .
+                                            '<td class="text-right"> <input class="edit-input score-targets" type="number" data-type="update-column" data-total="total-targets" name="score-targets[]" value="' . $scoreInformation['score_targets'] . '"></td>' .
+                                            '<td class="text-right"> <input class="edit-input real-time-outsource" type="number" data-type="update-column" data-total="total-real-time-outsource" name="real-time-outsource[]" value="' . $scoreInformation['real_time_outsource'] . '"></td>' .
+                                            '<td class="text-right"> <input class="edit-input real-time-edit-outsource" type="number" data-type="need-update" data-total="total-real-time-edit-outsource" name="real-time-edit-outsource[]" value="' . $scoreInformation['real_time_edit_outsource'] . '"></td>' .
+                                            '<td class="text-right"> <input class="edit-input real-time-local" type="number" data-type="update-column" data-total="total-real-time-local" name="real-time-local[]" value="' . $scoreInformation['real_time_local'] . '"></td>' .
+                                            '<td class="text-right"> <input class="edit-input real-time-edit-local" type="number" data-type="need-update" data-total="total-real-time-edit-local" name="real-time-edit-local[]" value="' . $scoreInformation['real_time_edit_local'] . '"></td>' .
+                                            '<td class="text-right"> <input readonly class="edit-input total-time" type="number" data-type="total-time" data-total="total-score-information" name="total-time[]" value="' . $scoreInformation['total_time'] . '"></td>' .
                                             '</tr>';
                                         }
                                     }
