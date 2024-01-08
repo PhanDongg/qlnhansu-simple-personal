@@ -162,11 +162,8 @@
                                placeholder="dd/mm/yyyy"
                                value="{{ date('d/m/Y', strtotime($manageReview->end_date)) }}" aria-describedby="emailHelp">
                     </div>
-                    <div class="mb-3 col-lg-6">
-                        <label for="exampleInputEmail1" class="form-label">Mức lương sau đánh giá</label>
-                        <input type="text" tabindex="1" class="form-control" name="salary" required
-                               value="{{ $manageReview->salary }}" aria-describedby="emailHelp" id="salary">
-                    </div>
+
+
                     <div class="mb-3 col-lg-12">
                         <table class="review-table-custom">
                             <thead>
@@ -235,6 +232,13 @@
                         <input type="text" tabindex="1" class="form-control" name="targets" required
                                value="{{ $manageReview->targets }}" aria-describedby="emailHelp" id="targets">
                     </div>
+
+                    <div class="mb-3 col-lg-6">
+                        <label for="exampleInputEmail1" class="form-label">Mức lương sau đánh giá</label>
+                        <input type="text" tabindex="1" class="form-control" name="salary" required
+                               value="{{ $manageReview->salary }}" aria-describedby="emailHelp" id="salary">
+                    </div>
+
                     <div class="mb-3 col-lg-6">
                         <label for="exampleInputEmail1" class="form-label">Ngày áp dụng mức lương mới</label>
                         <input autocomplete="off" type="text" class="form-control" id="apply_from_date" tabindex="1" name="apply_from_date" required
