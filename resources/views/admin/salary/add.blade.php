@@ -248,6 +248,16 @@
                         <input type="number" id="number_days_month" tabindex="4" class="form-control"
                                name="number_days_month" required
                                value="" aria-describedby="emailHelp">
+
+                        <div id="emailHelp" class="form-text">
+                            <div id="emailHelp" class="form-text">
+                                @if (is_object($errors) && $errors->has('number_days_month'))
+                                    <span style="color: red">
+                                        <strong>{{ $errors->first('number_days_month') }}</strong>
+                                    </span>
+                                @endif
+                            </div>
+                        </div>
                     </div>
                     <div class="mb-3 col-lg-6">
                         <label for="exampleInputEmail1" class="form-label">Thưởng kết quả làm việc của kỳ trước(Th) -

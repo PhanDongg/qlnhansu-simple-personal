@@ -22,9 +22,12 @@
             var checkboxSubmit = $('.btn-check-submit');
 
             $('#start-day').datepicker({
-                format: "dd/mm/yyyy",
+                dateFormat: "dd/mm/yy",
                 autoclose: true,
                 keyboardNavigation: false,
+                todayHighlight: true,
+                changeMonth: true,
+                changeYear: true
             });
             $('#start-day').keydown(false);
 
@@ -124,6 +127,7 @@
                     title = 'Bạn nhập thiếu dữ liệu.';
                     text = 'Vui lòng điền đầy đủ thông tin.';
                 }
+                console.log(startDay);
                 let day = new Date(startDay);
                 console.log(day);
 

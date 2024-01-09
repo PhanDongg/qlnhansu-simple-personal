@@ -13,6 +13,8 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Maatwebsite\Excel\Facades\Excel;
 use App\Exports\ExportSalary;
+use Validator;
+
 class SalaryController extends Controller {
 
     /**
@@ -215,6 +217,8 @@ class SalaryController extends Controller {
             return view('errors.403');
         }
         $employee_id = $request->employee_id;
+
+        $this->validator($request->all())->validate();
 
         $work_day = $request->number_days_month;
         $paid_leave = $request->paid_leave;
@@ -507,6 +511,17 @@ class SalaryController extends Controller {
     // export excel
     public function export(Request $request) {
         return Excel::download(new ExportSalary($request), 'salary.xlsx');
+    }
+
+    protected function validator(array $data)
+    {
+        $message = array(
+            'number_days_month.min' => 'Tổng số ngày công phải lớn hơn 0',
+        );
+
+        return Validator::make($data, [
+            'number_days_month' => 'required|integer|min:1'
+        ],$message);
     }
 
 }
