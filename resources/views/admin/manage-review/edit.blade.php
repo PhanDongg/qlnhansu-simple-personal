@@ -44,14 +44,11 @@
             configureDatePicker('#apply_from_date');
             configureDatePicker('#end_date_for_salary_diary');
 
-            new Cleave('#salary', {
-                numeral: true,
-                numeralThousandsGroupStyle: 'thousand'
-            });
-
-            new Cleave('#reward', {
-                numeral: true,
-                numeralThousandsGroupStyle: 'thousand'
+            ['#salary', '#reward', '#management_allowance', '#average_annual_salary'].forEach(function(id) {
+                new Cleave(id, {
+                    numeral: true,
+                    numeralThousandsGroupStyle: 'thousand'
+                });
             });
 
             $('#submit').click(function (){
@@ -111,6 +108,11 @@
                 var createSalaryDiaryLink = $('#create_salary_diary').attr('data-href');
                 $('#create_salary_diary').attr('href',createSalaryDiaryLink + '&end_date=' + $(this).val());
             });
+
+            $('#create_salary_diary').click(function (){
+                $('#submit').click();
+            });
+
         });
     </script>
 @endsection
@@ -234,13 +236,13 @@
                     </div>
 
                     <div class="mb-3 col-lg-6">
-                        <label for="exampleInputEmail1" class="form-label">Mục tiêu (điểm)</label>
+                        <label for="exampleInputEmail1" class="form-label">Mục tiêu (TB giờ/tháng)</label>
                         <input type="text" tabindex="1" class="form-control" name="targets" required
                                value="{{ $manageReview->targets }}" aria-describedby="emailHelp" id="targets">
                     </div>
 
                     <div class="mb-3 col-lg-6">
-                        <label for="exampleInputEmail1" class="form-label">Mức lương sau đánh giá</label>
+                        <label for="exampleInputEmail1" class="form-label">Mức lương sau đánh giá (VNĐ)</label>
                         <input type="text" tabindex="1" class="form-control" name="salary" required
                                value="{{ $manageReview->salary }}" aria-describedby="emailHelp" id="salary">
                     </div>
@@ -259,13 +261,13 @@
                     </div>
 
                     <div class="mb-3 col-lg-6">
-                        <label for="management_allowance" class="form-label">Trợ cấp quản lý</label>
+                        <label for="management_allowance" class="form-label">Trợ cấp quản lý (VNĐ)</label>
                         <input type="text"  class="form-control" name="management_allowance" required
                                value="{{ $manageReview->management_allowance }}" id="management_allowance">
                     </div>
 
                     <div class="mb-3 col-lg-6">
-                        <label for="average_annual_salary" class="form-label">Lương trung bình năm</label>
+                        <label for="average_annual_salary" class="form-label">Lương trung bình năm (VNĐ)</label>
                         <input type="text"  class="form-control" name="average_annual_salary" required
                                value="{{ $manageReview->average_annual_salary }}" id="average_annual_salary">
                     </div>

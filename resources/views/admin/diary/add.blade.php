@@ -156,7 +156,7 @@
                     <div class="mb-3 col-lg-6">
                         <label for="exampleInputEmail1" class="form-label">Quỹ công đoàn (VNĐ)</label>
                         <input type="text" class="form-control" tabindex="8" id="union_fund" name="union_fund" required
-                            value="50000" aria-describedby="emailHelp">
+                            value="{{ !empty($diary)?$diary['union_fund']:'' }}" aria-describedby="emailHelp">
                         <div id="emailHelp" class="form-text">
                             <div id="emailHelp" class="form-text">
                                 @if (is_object($errors) && $errors->has('union_fund'))

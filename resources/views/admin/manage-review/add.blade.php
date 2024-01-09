@@ -43,14 +43,11 @@
             configureDatePicker('#end_date');
             configureDatePicker('#apply_from_date');
 
-            new Cleave('#salary', {
-                numeral: true,
-                numeralThousandsGroupStyle: 'thousand'
-            });
-
-            new Cleave('#reward', {
-                numeral: true,
-                numeralThousandsGroupStyle: 'thousand'
+            ['#salary', '#reward', '#management_allowance', '#average_annual_salary'].forEach(function(id) {
+                new Cleave(id, {
+                    numeral: true,
+                    numeralThousandsGroupStyle: 'thousand'
+                });
             });
 
             loadEmployees();
@@ -338,7 +335,7 @@
                     </div>
 
                     <div class="mb-3 col-lg-6">
-                        <label for="exampleInputEmail1" class="form-label">Mục tiêu (điểm)</label>
+                        <label for="exampleInputEmail1" class="form-label">Mục tiêu (TB giờ/tháng)</label>
                         <input type="text" tabindex="1" class="form-control" name="targets" required
                                value="{{ old('targets') }}" aria-describedby="emailHelp" id="targets">
                         <div id="emailHelp" class="form-text">
@@ -393,12 +390,12 @@
                     </div>
 
                     <div class="mb-3 col-lg-6">
-                        <label for="management_allowance" class="form-label">Trợ cấp quản lý</label>
+                        <label for="management_allowance" class="form-label">Trợ cấp quản lý (VNĐ)</label>
                         <input type="text"  class="form-control" name="management_allowance" required value="" id="management_allowance">
                     </div>
 
                     <div class="mb-3 col-lg-6">
-                        <label for="average_annual_salary" class="form-label">Lương trung bình năm</label>
+                        <label for="average_annual_salary" class="form-label">Lương trung bình năm (VNĐ)</label>
                         <input type="text"  class="form-control" name="average_annual_salary" required value="" id="average_annual_salary">
                     </div>
 

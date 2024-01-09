@@ -6,6 +6,7 @@ use App\Http\Controllers\Controller;
 use App\Models\Diary;
 use App\Models\Employee;
 use App\Models\ManageReview;
+use App\Models\Settings;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
@@ -68,8 +69,23 @@ class DiaryController extends Controller
             $diary['employee_id'] = $manageReview->employee_id;
             $diary['month_salary'] = $manageReview->salary;
             $diary['end_date'] = $request->end_date??'';
+
+            $oldDiary = Diary::where('employee_id', $manageReview->employee_id)
+                ->latest('applicable_date')
+                ->first();
+
+            if (!empty($oldDiary)){
+                $insurance = $oldDiary->insurance;
+                $union_fund = $oldDiary->union_fund;
+            }else{
+                $insurance = Settings::where('key','INSURANCE_DEFAULT')->active()->first()->value;
+                $union_fund = Settings::where('key','UNION_FOUND_DEFAULT')->active()->first()->value;
+            }
+
+
             str_replace(',','',$manageReview->salary);
-            $diary['insurance'] = round((double) str_replace(',', '', $manageReview->salary)*0.05,2);
+            $diary['insurance'] = $insurance;
+            $diary['union_fund'] = $union_fund;
         }
 
         return view('admin.diary.add',compact('diary'));
