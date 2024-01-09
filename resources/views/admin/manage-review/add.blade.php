@@ -378,6 +378,7 @@
                             </div>
                         </div>
                     </div>
+
                     <div class="mb-3 col-lg-6">
                         <label for="exampleInputEmail1" class="form-label">Thưởng kết quả</label>
                         <input type="text" tabindex="1" class="form-control" name="reward" required
@@ -389,6 +390,21 @@
                                 @enderror
                             </span>
                         </div>
+                    </div>
+
+                    <div class="mb-3 col-lg-6">
+                        <label for="management_allowance" class="form-label">Trợ cấp quản lý</label>
+                        <input type="text"  class="form-control" name="management_allowance" required value="" id="management_allowance">
+                    </div>
+
+                    <div class="mb-3 col-lg-6">
+                        <label for="average_annual_salary" class="form-label">Lương trung bình năm</label>
+                        <input type="text"  class="form-control" name="average_annual_salary" required value="" id="average_annual_salary">
+                    </div>
+
+                    <div class="mb-3 col-lg-6">
+                        <label for="total_annual_leave" class="form-label">Số ngày nghỉ phép trong năm</label>
+                        <input type="text"  class="form-control" name="total_annual_leave" required value="" id="total_annual_leave">
                     </div>
 
                     <div class="col-lg-12">

@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Admin;
 use App\Http\Controllers\Controller;
 use App\Models\Diary;
 use App\Models\Employee;
+use App\Models\ManageReview;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
@@ -49,14 +50,29 @@ class DiaryController extends Controller
      *
      * @return \Illuminate\Http\Response
      */
-    public function create()
+    public function create(Request $request)
     {
         $user = Auth::user();
         if(!$user->isAdmin() && !$user->isAccountant()){
             return view('errors.403');
         }
 
-        return view('admin.diary.add');
+        $diary = [];
+
+        if (!empty($request->review_id)){
+            $manageReview = ManageReview::find($request->review_id);
+            $diary['applicable_date'] = $manageReview->apply_from_date;
+            $diary['management_allowance'] = $manageReview->management_allowance;
+            $diary['average_annual_salary'] = $manageReview->average_annual_salary;
+            $diary['total_annual_leave'] = $manageReview->total_annual_leave;
+            $diary['employee_id'] = $manageReview->employee_id;
+            $diary['month_salary'] = $manageReview->salary;
+            $diary['end_date'] = $request->end_date??'';
+            str_replace(',','',$manageReview->salary);
+            $diary['insurance'] = round((double) str_replace(',', '', $manageReview->salary)*0.05,2);
+        }
+
+        return view('admin.diary.add',compact('diary'));
     }
 
     // Lấy nhân viên

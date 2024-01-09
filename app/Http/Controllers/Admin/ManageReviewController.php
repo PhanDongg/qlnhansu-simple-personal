@@ -211,6 +211,9 @@ class ManageReviewController extends Controller
         $manageReviewRequest['apply_from_date'] = $request->get('apply_from_date');
         $manageReviewRequest['reward'] = $request->get('reward');
         $manageReviewRequest['evaluate'] = $request->get('evaluate');
+        $manageReviewRequest['average_annual_salary'] = $request->get('average_annual_salary');
+        $manageReviewRequest['management_allowance'] = $request->get('management_allowance');
+        $manageReviewRequest['total_annual_leave'] = $request->get('total_annual_leave');
         $manageReviewRequest['employee_id'] = $request->get('employee_id');
 
         $manageReviewUpdated = ManageReview::findOrFail($id)->update($manageReviewRequest);

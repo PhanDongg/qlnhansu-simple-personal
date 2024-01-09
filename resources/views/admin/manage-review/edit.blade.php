@@ -42,6 +42,7 @@
             configureDatePicker('#start_date');
             configureDatePicker('#end_date');
             configureDatePicker('#apply_from_date');
+            configureDatePicker('#end_date_for_salary_diary');
 
             new Cleave('#salary', {
                 numeral: true,
@@ -105,6 +106,11 @@
 
                 $('.' + $(element).attr('data-total')).val((sumTime/(listInputUpdate.length)).toFixed(2));
             }
+
+            $('#end_date_for_salary_diary').change(function (){
+                var createSalaryDiaryLink = $('#create_salary_diary').attr('data-href');
+                $('#create_salary_diary').attr('href',createSalaryDiaryLink + '&end_date=' + $(this).val());
+            });
         });
     </script>
 @endsection
@@ -245,10 +251,45 @@
                                placeholder="dd/mm/yyyy"
                                value="{{ date('d/m/Y', strtotime($manageReview->apply_from_date)) }}" aria-describedby="emailHelp">
                     </div>
+
                     <div class="mb-3 col-lg-6">
                         <label for="exampleInputEmail1" class="form-label">Thưởng kết quả</label>
                         <input type="text" tabindex="1" class="form-control" name="reward" required
                                value="{{ $manageReview->reward }}" aria-describedby="emailHelp" id="reward">
+                    </div>
+
+                    <div class="mb-3 col-lg-6">
+                        <label for="management_allowance" class="form-label">Trợ cấp quản lý</label>
+                        <input type="text"  class="form-control" name="management_allowance" required
+                               value="{{ $manageReview->management_allowance }}" id="management_allowance">
+                    </div>
+
+                    <div class="mb-3 col-lg-6">
+                        <label for="average_annual_salary" class="form-label">Lương trung bình năm</label>
+                        <input type="text"  class="form-control" name="average_annual_salary" required
+                               value="{{ $manageReview->average_annual_salary }}" id="average_annual_salary">
+                    </div>
+
+                    <div class="mb-3 col-lg-6">
+                        <label for="total_annual_leave" class="form-label">Số ngày nghỉ phép trong năm</label>
+                        <input type="text"  class="form-control" name="total_annual_leave" required
+                               value="{{ $manageReview->total_annual_leave }}" id="total_annual_leave">
+                    </div>
+
+                    <div class="w-50">
+                    </div>
+
+                    <div class="mb-3 col-lg-6">
+                        <a target="_blank" href="/admin/diary/create?review_id={{$manageReview->id}}" data-href="/admin/diary/create?review_id={{$manageReview->id}}" id="create_salary_diary" type="" tabindex="10" class="btn btn-primary ">Tạo nhật ký lương </a>
+                    </div>
+
+                    <div class="mb-3 col-lg-3">
+                        <label for="exampleInputEmail1" class="form-label">Ngày kết thúc</label>
+                    </div>
+
+                    <div class="mb-3 col-lg-3">
+                        <input  type="text" tabindex="1" class="form-control" name=""
+                               value="" aria-describedby="emailHelp" id="end_date_for_salary_diary" placeholder="dd/mm/yyyy" >
                     </div>
 
                     <div class="col-lg-12">

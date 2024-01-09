@@ -24,6 +24,9 @@ class ManageReview extends Model
         'apply_from_date',
         'reward',
         'evaluate',
+        'average_annual_salary',
+        'management_allowance',
+        'total_annual_leave',
         'created_at',
         'updated_at',
     ];
