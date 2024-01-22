@@ -356,6 +356,28 @@
                             @endif
 
                             @if($user->isAdmin() || $user->isAccountant())
+                                <li class="nav-main-item  {{($req == 'employee-performance-weekly.index') || ($req == 'workday.create') ? ' open' : '' }}">
+                                    <a class="nav-main-link nav-main-link-submenu" data-toggle="submenu" aria-haspopup="true" aria-expanded="true" href="#">
+                                        <i class="nav-main-link-icon fas fa-calendar-alt"></i>
+                                        <span class="nav-main-link-name">Hiệu quả theo tuần</span>
+                                    </a>
+                                    <ul class="nav-main-submenu">
+                                        <li class="nav-main-item">
+                                            <a class="nav-main-link {{ $req == 'employee-performance-weekly.index' ? 'active' : ''}}" href="{{route('employee-performance-weekly.index')}}">
+                                            <span class="nav-main-link-name">
+                                                Danh sách </span>
+                                            </a>
+                                        </li>
+                                        <li class="nav-main-item">
+                                            <a class="nav-main-link {{ $req == 'workday.create' ? 'active' : ''}}" href="{{route('workday.create')}}">
+                                                <span class="nav-main-link-name">Thêm mới</span>
+                                            </a>
+                                        </li>
+                                    </ul>
+                                </li>
+                            @endif
+
+                            @if($user->isAdmin() || $user->isAccountant())
                             <li class="nav-main-item {{  ($req == 'holiday.index') || ($req == 'category.index') ? ' open' : '' }}">
                                 <a class="nav-main-link nav-main-link-submenu" data-toggle="submenu" aria-haspopup="true" aria-expanded="true" href="#">
                                     <i class="nav-main-link-icon fas fa-holly-berry"></i>

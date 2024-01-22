@@ -6,6 +6,7 @@ use App\Http\Controllers\Admin\CategoryController;
 use App\Http\Controllers\Admin\DiaryController;
 use App\Http\Controllers\Admin\DiaryWorkAtHomeController;
 use App\Http\Controllers\Admin\EmployeeController;
+use App\Http\Controllers\Admin\EmployeePerformanceWeeklyController;
 use App\Http\Controllers\Admin\HolidayController;
 use App\Http\Controllers\Admin\ManageReviewController;
 use App\Http\Controllers\Admin\SalaryController;
@@ -177,6 +178,15 @@ Route::group(['prefix' => 'admin'], function () {
             Route::post('/update/{id}', [SettingsController::class, 'update'])->name('setting.update');
             Route::delete('/destroy/{id}', [SettingsController::class, 'destroy'])->name('setting.destroy');
         });
+
+        Route::group(['prefix' => 'employee-performance-weekly'], function (): void {
+            Route::get('/index', [EmployeePerformanceWeeklyController::class, 'index'])->name('employee-performance-weekly.index');
+            Route::post('/import', [EmployeePerformanceWeeklyController::class, 'import'])->name('employee-performance-weekly.import');
+            Route::delete('/destroy/{id}', [EmployeePerformanceWeeklyController::class, 'destroy'])->name('employee-performance-weekly.destroy');
+            Route::get('/edit/{id}', [EmployeePerformanceWeeklyController::class, 'edit'])->name('employee-performance-weekly.edit');
+            Route::put('/update/{id}', [EmployeePerformanceWeeklyController::class, 'update'])->name('employee-performance-weekly.update');
+        });
+
 
         Route::prefix('manage-review')->group(function () {
             Route::get('/index', [ManageReviewController::class, 'index'])->name('manage-review.index');
