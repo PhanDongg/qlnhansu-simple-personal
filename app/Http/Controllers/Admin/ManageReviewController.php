@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Admin;
 use App\Http\Controllers\Controller;
 use App\Models\Employee;
 use App\Models\ManageReview;
+use Carbon\Carbon;
 use Dompdf\Dompdf;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
@@ -74,6 +75,8 @@ class ManageReviewController extends Controller
         }
         $manageReviewRequest = $request->all();
 
+
+        $manageReviewRequest['is_project_manager'] = $request->get('is_project_manager') == 'on'?1:0;
         $realTimeOutsource = $request->get('real-time-outsource');
         $realTimeEditOutsource = $request->get('real-time-edit-outsource');
         $realTimeLocal = $request->get('real-time-local');
@@ -165,6 +168,7 @@ class ManageReviewController extends Controller
             return view('errors.403');
         }
 
+        $manageReviewRequest['is_project_manager'] = $request->get('is_project_manager') == 'on'?1:0;
         $realTimeOutsource = $request->get('real-time-outsource');
         $realTimeEditOutsource = $request->get('real-time-edit-outsource');
         $realTimeLocal = $request->get('real-time-local');
@@ -270,12 +274,14 @@ class ManageReviewController extends Controller
         }
 
         $manageReview = ManageReview::find($id);
+        $startDade = Carbon::parse($manageReview->start_date);
+        $endDate = Carbon::parse($manageReview->end_date);
+        $quarter = $startDade->month == 1 ? 1 : 2;
         $data['manageReview'] = $manageReview;
-//        $data['employee'] = $manageReview->employee;
-//        dd($data);
+
         $pdf = PDF::loadView('review-pdf', $data)->setOptions(['defaultFont' => 'sans-serif']);
-        $noti = 'noti.pdf';
-        $title = 'title';
+        $noti = "Review[quý {$quarter}].pdf";
+        $title = "FGC Techlution - Review kết quả làm việc theo quý [{$startDade->format('d/m/Y')}] - [{$endDate->format('d/m/Y')}]";
         try {
             Mail::send('sendMailReview',$data,function($message)  use($data, $pdf,$noti,$title) {
                 $message->from('anhtuancntt3@gmail.com', 'Fgct Mail')->to($data['manageReview']->employee->email)
@@ -316,10 +322,15 @@ class ManageReviewController extends Controller
 
         foreach ($ids as $id){
             $manageReview = ManageReview::find($id);
+            $startDade = Carbon::parse($manageReview->start_date);
+            $endDate = Carbon::parse($manageReview->end_date);
+            $quarter = $startDade->month == 1 ? 1 : 2;
             $data['manageReview'] = $manageReview;
+
             $pdf = PDF::loadView('review-pdf', $data)->setOptions(['defaultFont' => 'sans-serif']);
-            $noti = 'noti.pdf';
-            $title = 'title';
+            $noti = "Review[quý {$quarter}].pdf";
+            $title = "FGC Techlution - Review kết quả làm việc theo quý [{$startDade->format('d/m/Y')}] - [{$endDate->format('d/m/Y')}]";
+
             try {
                 Mail::send('sendMailReview',$data,function($message)  use($data, $pdf,$noti,$title) {
                     $message->from('anhtuancntt3@gmail.com', 'Fgct Mail')->to($data['manageReview']->employee->email)

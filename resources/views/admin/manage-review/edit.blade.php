@@ -118,6 +118,11 @@
 @endsection
 
 @section('content')
+    <style>
+        .custom-control-lg.custom-switch{
+            top: 8px;
+        }
+    </style>
     @include('sweetalert::alert')
     <!-- Hero -->
     <div class="bg-body-light">
@@ -278,7 +283,13 @@
                                value="{{ $manageReview->total_annual_leave }}" id="total_annual_leave">
                     </div>
 
-                    <div class="w-50">
+
+                    <div class="mb-3 col-lg-6">
+                        <label for="exampleInputEmail1" class="form-label">Tham gia quản lý dự án</label>
+                        <div class="custom-control custom-switch custom-control-lg mb-2">
+                            <input type="checkbox" id="is_project_manager" class="custom-control-input" name="is_project_manager" {{ $manageReview->is_project_manager == 1 ? 'checked' : '' }}>
+                            <label class="custom-control-label" for="is_project_manager"></label>
+                        </div>
                     </div>
 
                     <div class="mb-3 col-lg-6">

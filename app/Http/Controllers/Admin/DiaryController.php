@@ -62,12 +62,13 @@ class DiaryController extends Controller
 
         if (!empty($request->review_id)){
             $manageReview = ManageReview::find($request->review_id);
+
             $diary['applicable_date'] = $manageReview->apply_from_date;
             $diary['management_allowance'] = $manageReview->management_allowance;
             $diary['average_annual_salary'] = $manageReview->average_annual_salary;
             $diary['total_annual_leave'] = $manageReview->total_annual_leave;
             $diary['employee_id'] = $manageReview->employee_id;
-            $diary['month_salary'] = $manageReview->salary;
+            $diary['month_salary'] = (int)str_replace(',','',$manageReview->salary) + (int)str_replace(',','',$manageReview->management_allowance);
             $diary['end_date'] = $request->end_date??'';
 
             $oldDiary = Diary::where('employee_id', $manageReview->employee_id)

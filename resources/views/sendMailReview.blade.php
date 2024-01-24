@@ -7,9 +7,10 @@
     <title>Thông báo review lương</title>
 </head>
 <body>
-    <p>Hi, {{ $manageReview->employee->name }}</p>
+    <p>FGC Techlution gửi tới {{ $manageReview->employee->sex == 'Nu' ? 'chị':'anh' }} kết quả làm việc kỳ vừa qua</p>
     <p>
-        Kết quả đánh giá review qúy
+        Cảm ơn {{ $manageReview->employee->sex == 'Nu' ? 'chị':'anh' }} đã nỗ lực trong thời gian qua. Và hy vọng {{ $manageReview->employee->sex == 'Nu' ? 'chị':'anh' }} sẽ đạt được kết quả tốt hơn trong thời gian tới
     </p>
+    <p>Trân Trọng!</p>
 </body>
 </html>

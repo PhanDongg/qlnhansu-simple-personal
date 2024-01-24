@@ -5,7 +5,7 @@
         <meta charset="UTF-8">
         <meta http-equiv="X-UA-Compatible" content="IE=edge">
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
-        <title>Thông báo lương</title>
+        <title>Thông báo kết quả review</title>
         <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/normalize/8.0.1/normalize.min.css">
         <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet">
         <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
@@ -64,7 +64,7 @@
             }
 
             br{
-                line-height: 10px;
+                line-height: 10px!important;
             }
 
             .score-month{
@@ -84,7 +84,7 @@
         ?>
         <div class="app">
             <div class="container">
-                <table style="width: 100%;" class="m-t-80 " cellpadding="-0">
+                <table style="width: 100%;" class="" cellpadding="-0">
                     <tr>
                         <td rowspan="2" colspan="2">
                             <div class="  header-logo">
@@ -262,9 +262,17 @@
                     </tr>
                     <br>
                     <tr>
-                        <td colspan="5"><strong>- Chỉ tiêu công vệc</strong>: Điểm cần đạt trong 1 tháng: {{ $manageReview->targets }} điểm</td>
+                        <td colspan="5"><strong>- Chỉ tiêu công vệc:</strong> </td>
                     </tr>
                     <br>
+                    <tr>
+                        <td colspan="5">+ Điểm cần đạt trong 1 tháng: {{ $manageReview->targets }} điểm</td>
+                    </tr>
+                    <br>
+                    <?php if ($manageReview->is_project_manager === 1) {
+                                    echo '<tr> <td colspan="5">+ Tham gia các hoạt động quản lý</td> </tr> <br>';
+                    }
+                    ?>
                     <tr>
                         <td colspan="5"><strong>- Thời gian áp dụng</strong>: từ {{ date('d/m/Y', strtotime($manageReview->apply_from_date)) }} tới khi có quyết định thay đổi mức lương mới.</td>
                     </tr>

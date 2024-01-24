@@ -27,6 +27,7 @@ class ManageReview extends Model
         'average_annual_salary',
         'management_allowance',
         'total_annual_leave',
+        'is_project_manager',
         'created_at',
         'updated_at',
     ];
