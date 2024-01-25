@@ -38,7 +38,8 @@ class EmployeeController extends Controller {
             $builder->where('name', 'like', '%' . $request->name . '%');
         }
 
-        $listsStaff = $builder->orderby('name', 'asc')->paginate(env('LIMIT_RECORD_PAGE', 20));
+        $listsStaff = $builder->orderby('name', 'asc')->paginate(env('LIMIT_RECORD_PAGE', 10));
+
         $employee = Employee::select(['id', 'name'])->get();
 
         return view('admin.employee.list', compact('listsStaff','employee'));

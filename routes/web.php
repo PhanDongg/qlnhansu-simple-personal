@@ -185,6 +185,7 @@ Route::group(['prefix' => 'admin'], function () {
             Route::delete('/destroy/{id}', [EmployeePerformanceWeeklyController::class, 'destroy'])->name('employee-performance-weekly.destroy');
             Route::get('/edit/{id}', [EmployeePerformanceWeeklyController::class, 'edit'])->name('employee-performance-weekly.edit');
             Route::put('/update/{id}', [EmployeePerformanceWeeklyController::class, 'update'])->name('employee-performance-weekly.update');
+            Route::get('/delete-all', [EmployeePerformanceWeeklyController::class, 'deleteAll'])->name('employee-performance-weekly.delete');
         });
 
 

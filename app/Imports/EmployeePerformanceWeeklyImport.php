@@ -38,7 +38,11 @@ class EmployeePerformanceWeeklyImport implements ToCollection
         $header = array_shift($listData);
         array_pop($listData);
         $keyOfUserName = array_search('Username', $header);
+        $keyOfUserName = !empty($keyOfUserName)?$keyOfUserName:array_search('User', $header);
 
+        if(empty($keyOfUserName)){
+            throw new \Exception('Key of User is empty.');
+        }
         $checkFile = false;
         if($this->reportCreator == 'reporttime'){
             $keyOfUserTime = array_search('User Time', $header);

@@ -8,6 +8,35 @@
     <script src="https://cdnjs.cloudflare.com/ajax/libs/sweetalert/2.1.0/sweetalert.min.js"></script>
     <script type="text/javascript">
         $(document).ready(function () {
+            var checkboxAll = $('#selectAll');
+            var checkboxItem = $('input[name="options[]"]');
+            var checkboxSubmit = $('.btn-check-submit');
+
+            // checkbox all checked
+            checkboxAll.change(function () {
+                var isCheckedAll = $(this).prop('checked');
+                checkboxItem.prop('checked', isCheckedAll);
+                renderCheckAllSubmitBtn();
+            });
+
+            // checkbox item checked
+            checkboxItem.change(function () {
+                var isCheckedAll = checkboxItem.length === $('input[name="options[]"]:checked').length
+                checkboxAll.prop('checked', isCheckedAll);
+                renderCheckAllSubmitBtn();
+            });
+
+            // render check all submit changed
+            function renderCheckAllSubmitBtn() {
+                var checkedCount = $('input[name="options[]"]:checked').length;
+
+                if (checkedCount > 0) {
+                    checkboxSubmit.removeClass('disabled');
+                } else {
+                    checkboxSubmit.addClass('disabled');
+                }
+            }
+
             // confirm delete
             $('.submit_delete').click(function (event) {
                 var form = $(this).closest("form");
@@ -61,7 +90,7 @@
                 <div class="row">
                     <div class="col-lg-12 col-md-12">
                         <div class="form-search">
-                            <form action="{{ route('employee-performance-weekly.import') }}" class="tree-most" method="post" enctype="multipart/form-data">
+                            <form id="form" action="{{ route('employee-performance-weekly.import') }}" class="tree-most" method="post" enctype="multipart/form-data">
                                 @csrf
                                 <div class="orderby-wrapper row">
                                     <div class="col-lg-4 custom-file">
@@ -89,8 +118,7 @@
                                         <select name="year" class="form-search-select" id="year">
                                             <option value="">--Chọn năm--</option>
                                             @for ($i = -2; $i <= 2; $i++)
-                                                <option value="{{ Carbon::now()->year + $i }}"
-                                                        @if (Carbon::now()->year + $i == app('request')->year) selected="selected" @endif>
+                                                <option value="{{ Carbon::now()->year + $i }}">
                                                     {{ Carbon::now()->year + $i }}
                                                 </option>
                                             @endfor
@@ -101,8 +129,7 @@
                                         <select name="month" class="form-search-select" id="month">
                                             <option value="">--Chọn tháng--</option>
                                             @for ($i = 1; $i <= 12; $i++)
-                                                <option value="{{ $i }}"
-                                                        @if (app('request')->month == $i) selected="selected" @endif>
+                                                <option value="{{ $i }}">
                                                     {{ $i }}
                                                 </option>
                                             @endfor
@@ -114,15 +141,14 @@
                                         <select name="week" class="form-search-select" id="week">
                                             <option value="">--Chọn tháng--</option>
                                             @for ($i = 1; $i <= 5; $i++)
-                                                <option value="{{ $i }}"
-                                                        @if (app('request')->month == $i) selected="selected" @endif>
+                                                <option value="{{ $i }}">
                                                     {{ $i }}
                                                 </option>
                                             @endfor
                                         </select>
                                     </div>
 
-                                    <div class="col-lg-4 form-search-btn">
+                                    <div class="col-lg-4 form-submit-btn mt-1">
                                         <button class="btn-primary btn-search ml-2" id="submit"><i
                                                 class="fas fa-search"></i>
                                             Submit
@@ -132,8 +158,67 @@
                             </form>
                         </div>
                     </div>
-                    <div class="col-lg-6 col-md-6 list-add">
+                    <div class="col-lg-12 col-md-12 mt-2">
+                        <div class="form-search">
+                            <form id="form" action="{{ route('employee-performance-weekly.index') }}" class="tree-most" method="GET" enctype="multipart/form-data">
+                                <div class="orderby-wrapper row">
+                                    <div class="col-lg-3">
+                                        <label for="report-creator">Nhân Viên</label>
+                                        <select name="name" class="form-search-select" id="name">
+                                            <option value="">--Name--</option>
+                                            @foreach($namesArray as $name)
+                                                <option value="{{ $name }}" @if($name==app('request')->name) selected="selected" @endif>{{ $name }}</option>
+                                            @endforeach
+                                        </select>
+                                    </div>
+                                    <div class="col-lg-3">
+                                        <label for="">Năm</label>
+                                        <select name="year" class="form-search-select" id="year">
+                                            <option value="">--Chọn năm--</option>
+                                            @for ($i = -2; $i <= 2; $i++)
+                                                <option value="{{ Carbon::now()->year + $i }}"
+                                                        @if (Carbon::now()->year + $i == app('request')->year) selected="selected" @endif>
+                                                    {{ Carbon::now()->year + $i }}
+                                                </option>
+                                            @endfor
+                                        </select>
+                                    </div>
+                                    <div class="col-lg-3">
+                                        <label for="month">Tháng</label>
+                                        <select name="month" class="form-search-select" id="month">
+                                            <option value="">--Chọn tháng--</option>
+                                            @for ($i = 1; $i <= 12; $i++)
+                                                <option value="{{ $i }}"
+                                                        @if (app('request')->month == $i) selected="selected" @endif
+                                                        >
+                                                    {{ $i }}
+                                                </option>
+                                            @endfor
+                                        </select>
+                                    </div>
 
+                                    <div class="col-lg-3">
+                                        <label for="week">Tuần</label>
+                                        <select name="week" class="form-search-select" id="week">
+                                            <option value="">--Chọn tháng--</option>
+                                            @for ($i = 1; $i <= 5; $i++)
+                                                <option value="{{ $i }}"
+                                                        @if (app('request')->week == $i) selected="selected" @endif>
+                                                    {{ $i }}
+                                                </option>
+                                            @endfor
+                                        </select>
+                                    </div>
+
+                                    <div class="col-lg-4 mt-1">
+                                        <button class="btn-primary btn-search" id="submit"><i
+                                                class="fas fa-search"></i>
+                                            Tìm kiếm
+                                        </button>
+                                    </div>
+                                </div>
+                            </form>
+                        </div>
                     </div>
                 </div>
             </div>
@@ -265,6 +350,7 @@
                     @endforeach
                     </tbody>
                 </table>
+                {{ $employeePerformanceWeeklyList->links() }}
             </div>
         </div>
         <!-- END Dynamic Table Full -->

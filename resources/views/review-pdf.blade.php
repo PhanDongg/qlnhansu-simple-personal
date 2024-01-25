@@ -173,7 +173,7 @@
                     <tr>
                         <td colspan="5">
                             <strong>Thời gian thực hiện đánh giá: </strong>
-                            <span>{{ date('d/m/Y', strtotime($manageReview->start_date)) }}-{{ date('d/m/Y', strtotime($manageReview->end_date)) }}</span>
+                            <span>{{ date('d/m/Y', strtotime($manageReview->start_date)) }} - {{ date('d/m/Y', strtotime($manageReview->end_date)) }}</span>
                         </td>
                     </tr>
                     <br>
@@ -258,9 +258,14 @@
                     </tr>
                     <br>
                     <tr>
-                        <td colspan="5"><strong>- Mức lương</strong>: {{ str_replace(',','.',$manageReview->salary) }} VND/Tháng</td>
+                        <td colspan="5"><strong>- Lương theo chỉ tiêu</strong>: {{ str_replace(',','.',$manageReview->salary) }} VND/Tháng</td>
                     </tr>
                     <br>
+                    <?php if ($manageReview->is_project_manager === 1) {
+                        echo '<tr><td colspan="5"><strong>- Lương hỗ trợ quản lý</strong>: '. $manageReview->management_allowance .'VND/Tháng</td></tr><br>'.
+                            '<tr><td colspan="5">- Được hưởng phụ cấp các dự án trực tiếp</td></tr><br>';
+                    }
+                    ?>
                     <tr>
                         <td colspan="5"><strong>- Chỉ tiêu công vệc:</strong> </td>
                     </tr>

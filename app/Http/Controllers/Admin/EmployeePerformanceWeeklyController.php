@@ -12,10 +12,35 @@ use Maatwebsite\Excel\Facades\Excel;
 class EmployeePerformanceWeeklyController extends Controller
 {
 
-    public function index()
+    public function index(Request $request)
     {
-        $employeePerformanceWeeklyList = EmployeePerformanceWeekly::all();
-        return view('admin.employee-performance-weekly.list',compact('employeePerformanceWeeklyList'));
+        $builder = EmployeePerformanceWeekly::select();
+
+        if($request->name) {
+            $builder->where('name', 'like', '%'.$request->name.'%');
+        }
+
+        if($request->year) {
+            $builder->whereHas('employee', function($q) use($request) {
+                $q->where('year',$request->year);
+            });
+        }
+
+        if($request->month) {
+            $builder->whereHas('employee', function($q) use($request) {
+                $q->where('month',$request->month);
+            });
+        }
+
+        if($request->week) {
+            $builder->whereHas('employee', function($q) use($request) {
+                $q->where('week',$request->week);
+            });
+        }
+
+        $employeePerformanceWeeklyList =  $builder->paginate(env('LIMIT_RECORD_PAGE',10));
+        $namesArray = array_unique($employeePerformanceWeeklyList->pluck('name')->toArray());
+        return view('admin.employee-performance-weekly.list',compact('employeePerformanceWeeklyList','namesArray'));
     }
 
     public function import(Request $request)
@@ -77,6 +102,24 @@ class EmployeePerformanceWeeklyController extends Controller
         } catch (\Exception $e) {
             //throw $e;
             return redirect()->back()->with('error', $e->getMessage());
+        }
+    }
+
+    public function deleteAll(Request $request)
+    {
+        $user = Auth::user();
+        if (!$user->isAdmin() && !$user->isAccountant()) {
+            return view('errors.403');
+        }
+        $ids = $request->options;
+        $employeePerformanceWeekly = EmployeePerformanceWeekly::find($ids);
+        try {
+            foreach ($employeePerformanceWeekly as $record) {
+                $record->delete();
+            }
+            return response()->json("Xóa thành công một nhóm bản ghi được chọn");
+        } catch (\Exception $e) {
+            throw $e;
         }
     }
 }
