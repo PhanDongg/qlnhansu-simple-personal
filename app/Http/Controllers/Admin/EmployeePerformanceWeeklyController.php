@@ -21,21 +21,15 @@ class EmployeePerformanceWeeklyController extends Controller
         }
 
         if($request->year) {
-            $builder->whereHas('employee', function($q) use($request) {
-                $q->where('year',$request->year);
-            });
+            $builder->where('year', 'like', '%'.$request->year.'%');
         }
 
         if($request->month) {
-            $builder->whereHas('employee', function($q) use($request) {
-                $q->where('month',$request->month);
-            });
+            $builder->where('month', 'like', '%'.$request->month.'%');
         }
 
         if($request->week) {
-            $builder->whereHas('employee', function($q) use($request) {
-                $q->where('week',$request->week);
-            });
+            $builder->where('week', 'like', '%'.$request->week.'%');
         }
 
         $employeePerformanceWeeklyList =  $builder->paginate(env('LIMIT_RECORD_PAGE',10));
