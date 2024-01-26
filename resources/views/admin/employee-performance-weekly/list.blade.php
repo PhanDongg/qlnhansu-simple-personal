@@ -92,6 +92,11 @@
 @endsection
 
 @section('content')
+    <style>
+        .custom-checkbox label:before{
+            margin-right: 0px;
+        }
+    </style>
     <?php
 
     use App\Helpers\Helper;
@@ -249,10 +254,16 @@
                     <thead>
                     <tr>
                         <th class="vertical-align" rowspan="3" style="text-align: center; align-items: center;">
-                                <span class="custom-checkbox">
-                                    <input type="checkbox" id="selectAll">
-                                    <label for="selectAll"></label>
-                                </span>
+
+                            <span class="custom-checkbox mb-1" >
+                                <input type="checkbox" id="selectAll">
+                                <label for="selectAll"></label>
+                            </span>
+
+                            <a class="dt-button-left btn-options buttons-copy btn btn-html5 btn-sm btn-primary disabled btn-check-submit"
+                               id="checkboxDelete" title="Xóa bản ghi được chọn ">
+                                <i class="fas fa-trash-alt text-danger"></i>
+                            </a>
                         </th>
                         <th class="vertical-align" rowspan="3">Họ tên</th>
                         <th colspan="4">Tuần 1</th>
@@ -264,14 +275,7 @@
                         <th class="vertical-align" rowspan="3">Năm</th>
                         <th class="vertical-align" rowspan="3" style="width: 100px; text-align: center">
                             <div class="display-center">
-                                <a class="dt-button buttons-copy btn btn-options btn-html5 btn-sm btn-primary"
-                                   href="{{ route('timekeep.create') }}" title="Thêm mới">
-                                    <i class="fas fa-plus"></i>
-                                </a>
-                                <a class="dt-button-left btn-options buttons-copy btn btn-html5 btn-sm btn-primary disabled btn-check-submit"
-                                   id="checkboxDelete" title="Xóa bản ghi được chọn ">
-                                    <i class="fas fa-trash-alt text-danger"></i>
-                                </a>
+                                <span>Lựa chọn</span>
                             </div>
                         </th>
                     </tr>
