@@ -28,10 +28,6 @@ class EmployeePerformanceWeeklyController extends Controller
             $builder->where('month', 'like', '%'.$request->month.'%');
         }
 
-        if($request->week) {
-            $builder->where('week', 'like', '%'.$request->week.'%');
-        }
-
         $employeePerformanceWeeklyList =  $builder->paginate(env('LIMIT_RECORD_PAGE',10));
         $namesArray = array_unique($employeePerformanceWeeklyList->pluck('name')->toArray());
         return view('admin.employee-performance-weekly.list',compact('employeePerformanceWeeklyList','namesArray'));

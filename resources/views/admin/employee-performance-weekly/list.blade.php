@@ -54,6 +54,39 @@
                         }
                     });
             })
+
+            // checkbox all delete
+            $('#checkboxDelete').click(function(event) {
+                event.preventDefault();
+                swal({
+                    title: `Bạn có chắc chắn muốn xóa bản ghi?`,
+                    text: "Nếu bạn xóa, nó sẽ biến mất.",
+                    icon: "warning",
+                    buttons: true,
+                    dangerMode: true,
+                })
+                    .then((willDelete) => {
+                        if (willDelete) {
+                            var allids = [];
+                            $('input[name="options[]"]:checked').each(function() {
+                                allids.push($(this).val());
+                            })
+
+                            $.ajax({
+                                type: "GET",
+                                url: "{{ route('employee-performance-weekly.delete') }}",
+                                data: {
+                                    options: allids,
+                                },
+                                success: function(response) {
+                                    location.reload(alert(response));
+                                }
+                            })
+                        }
+                    });
+
+            })
+
         });
     </script>
 @endsection
@@ -162,7 +195,7 @@
                         <div class="form-search">
                             <form id="form" action="{{ route('employee-performance-weekly.index') }}" class="tree-most" method="GET" enctype="multipart/form-data">
                                 <div class="orderby-wrapper row">
-                                    <div class="col-lg-3">
+                                    <div class="col-lg-4">
                                         <label for="report-creator">Nhân Viên</label>
                                         <select name="name" class="form-search-select" id="name">
                                             <option value="">--Name--</option>
@@ -171,7 +204,7 @@
                                             @endforeach
                                         </select>
                                     </div>
-                                    <div class="col-lg-3">
+                                    <div class="col-lg-4">
                                         <label for="">Năm</label>
                                         <select name="year" class="form-search-select" id="year">
                                             <option value="">--Chọn năm--</option>
@@ -183,7 +216,7 @@
                                             @endfor
                                         </select>
                                     </div>
-                                    <div class="col-lg-3">
+                                    <div class="col-lg-4">
                                         <label for="month">Tháng</label>
                                         <select name="month" class="form-search-select" id="month">
                                             <option value="">--Chọn tháng--</option>
@@ -191,19 +224,6 @@
                                                 <option value="{{ $i }}"
                                                         @if (app('request')->month == $i) selected="selected" @endif
                                                         >
-                                                    {{ $i }}
-                                                </option>
-                                            @endfor
-                                        </select>
-                                    </div>
-
-                                    <div class="col-lg-3">
-                                        <label for="week">Tuần</label>
-                                        <select name="week" class="form-search-select" id="week">
-                                            <option value="">--Chọn tháng--</option>
-                                            @for ($i = 1; $i <= 5; $i++)
-                                                <option value="{{ $i }}"
-                                                        @if (app('request')->week == $i) selected="selected" @endif>
                                                     {{ $i }}
                                                 </option>
                                             @endfor
