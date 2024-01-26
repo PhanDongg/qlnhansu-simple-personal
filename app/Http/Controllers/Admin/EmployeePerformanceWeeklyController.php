@@ -29,7 +29,7 @@ class EmployeePerformanceWeeklyController extends Controller
         }
 
         $employeePerformanceWeeklyList =  $builder->paginate(env('LIMIT_RECORD_PAGE',10));
-        $namesArray = array_unique($employeePerformanceWeeklyList->pluck('name')->toArray());
+        $namesArray = array_unique(EmployeePerformanceWeekly::all()->pluck('name')->toArray());
         return view('admin.employee-performance-weekly.list',compact('employeePerformanceWeeklyList','namesArray'));
     }
 
