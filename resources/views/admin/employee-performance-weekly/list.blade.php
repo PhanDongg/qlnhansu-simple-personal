@@ -240,6 +240,10 @@
                                                 class="fas fa-search"></i>
                                             Tìm kiếm
                                         </button>
+                                        <a class="btn-secondary btn-reset ml-2" href="{{ route('employee-performance-weekly.index') }}" id="reset">
+                                            <i class="fas fa-sync-alt"></i>
+                                            Reset
+                                        </a>
                                     </div>
                                 </div>
                             </form>
