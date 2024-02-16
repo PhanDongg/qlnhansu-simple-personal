@@ -441,7 +441,7 @@
                         @endforeach
                         </tbody>
                     </table>
-                    {{ $workday->links() }}
+                    {{ $workday->appends(request()->query())->links() }}
                 </div>
             </form>
         </div>

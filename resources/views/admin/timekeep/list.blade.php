@@ -256,7 +256,7 @@
                         @endforeach
                     </tbody>
                 </table>
-                {{ $timekeeps->links() }}
+                {{ $timekeeps->appends(request()->query())->links() }}
             </div>
         </div>
         <!-- END Dynamic Table Full -->

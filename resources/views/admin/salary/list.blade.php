@@ -421,7 +421,7 @@
                             @endforeach
                         </tbody>
                     </table>
-                    {{ $salary->links() }}
+                    {{ $salary->appends(request()->query())->links() }}
                 </div>
             </div>
         </div>

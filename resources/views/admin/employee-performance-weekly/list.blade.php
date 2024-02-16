@@ -177,7 +177,7 @@
                                     <div class="col-lg-4">
                                         <label for="week">Tuần</label>
                                         <select name="week" class="form-search-select" id="week">
-                                            <option value="">--Chọn tháng--</option>
+                                            <option value="">--Chọn tuần--</option>
                                             @for ($i = 1; $i <= 5; $i++)
                                                 <option value="{{ $i }}">
                                                     {{ $i }}
@@ -378,7 +378,7 @@
                     @endforeach
                     </tbody>
                 </table>
-                {{ $employeePerformanceWeeklyList->links() }}
+                {{ $employeePerformanceWeeklyList->appends(request()->query())->links() }}
             </div>
         </div>
         <!-- END Dynamic Table Full -->

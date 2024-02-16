@@ -363,7 +363,7 @@
                     @endforeach
                     </tbody>
                 </table>
-                {{ $diary->links() }}
+                {{ $diary->appends(request()->query())->links() }}
             </div>
         </div>
         <!-- END Dynamic Table Full -->

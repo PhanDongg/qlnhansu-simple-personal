@@ -312,7 +312,7 @@
                     @endforeach
                     </tbody>
                 </table>
-                {{ $listsStaff->links() }}
+                {{ $listsStaff->appends(request()->query())->links() }}
             </div>
         </div>
         <!-- END Dynamic Table Full -->

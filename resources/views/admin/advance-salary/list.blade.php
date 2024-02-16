@@ -277,7 +277,7 @@
                     @endforeach
                     </tbody>
                 </table>
-                {{ $advances->links() }}
+                {{ $advances->appends(request()->query())->links() }}
             </div>
         </div>
         <!-- END Dynamic Table Full -->
