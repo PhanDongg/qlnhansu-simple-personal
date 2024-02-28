@@ -2,12 +2,15 @@
 
 namespace App\Http\Controllers\Admin;
 
+use App\Exports\ExportSalary;
+use App\Exports\ExportTimekeep;
 use App\Http\Controllers\Controller;
 use App\Models\Employee;
 use App\Models\Timekeep;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Carbon\Carbon;
+use Maatwebsite\Excel\Facades\Excel;
 use RealRashid\SweetAlert\Facades\Alert;
 
 class TimekeepController extends Controller
@@ -37,7 +40,7 @@ class TimekeepController extends Controller
                 $q->where('name', 'like', '%' . $request->name . '%');
             });
         }
-       $timekeeps = $builder->orderby('id', 'desc')->paginate(env('LIMIT_RECORD_PAGE',20));
+        $timekeeps = $builder->orderby('id', 'desc')->paginate(env('LIMIT_RECORD_PAGE',20));
 
         $count = $builder->sum('number_days_off');
 
@@ -185,4 +188,16 @@ class TimekeepController extends Controller
             throw $e;
         }
     }
+
+    public function export(Request $request){
+        $user = Auth::user();
+
+        if (!$user->isAdmin() && !$user->isAccountant()) {
+            return view('errors.403');
+        }
+
+        return Excel::download(new ExportTimekeep($request), 'time_keep.xlsx');
+
+    }
+
 }

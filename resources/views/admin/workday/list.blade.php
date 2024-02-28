@@ -127,9 +127,7 @@
                     title = 'Bạn nhập thiếu dữ liệu.';
                     text = 'Vui lòng điền đầy đủ thông tin.';
                 }
-                console.log(startDay);
                 let day = new Date(startDay);
-                console.log(day);
 
                 if (day.getDay() !== 6) {
                     checkValidate = false;

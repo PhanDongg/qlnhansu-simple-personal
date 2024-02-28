@@ -55,7 +55,6 @@
                                 allids.push($(this).val());
                             })
 
-                            console.log(allids);
                             $.ajax({
                                 type: "GET",
                                 url: "{{ route('delete.timekeep') }}",
@@ -89,6 +88,23 @@
                         }
                     });
             })
+
+            $('#export').click(function (event){
+                var form = $(this).closest("form");
+                var url = '{{ route("timekeep.export") }}';
+                form.attr('action', url);
+                form.attr('method', 'POST');
+                form.submit();
+            });
+
+            $('#submit').click(function (event){
+                var form = $(this).closest("form");
+                var url = '{{ route("timekeep.index") }}';
+                form.attr('action', url);
+                form.attr('method', 'GET');
+                form.submit();
+            });
+
         });
     </script>
 @endsection
@@ -124,6 +140,7 @@
                     <div class="col-lg-12 col-md-12">
                         <div class="form-search">
                             <form action="{{ route('timekeep.index') }}" class="tree-most" method="get">
+                                @csrf
                                 <div class="orderby-wrapper row">
                                     <div class="col-lg-4">
                                         <label for="">Nhân viên</label>
@@ -153,16 +170,20 @@
                                             @endfor
                                         </select>
                                     </div>
-                                    <div class="col-lg-4 form-search-btn">
-                                        <button class="btn-primary btn-search ml-2" id="submit"><i
+                                    <div class="col-lg-8 form-search-btn">
+                                        <button class="btn-primary btn-search col-lg-3" id="submit"><i
                                                 class="fas fa-search"></i>
                                             Tìm kiếm
                                         </button>
-                                        <a class="btn-secondary btn-reset ml-2" href="{{ route('timekeep.index') }}"
+                                        <a class="btn-secondary btn-reset col-lg-3" href="{{ route('timekeep.index') }}"
                                             id="reset">
                                             <i class="fas fa-sync-alt"></i>
                                             Reset
                                         </a>
+                                        <button class="btn-primary bg-success btn-reset col-lg-3" id="export">
+                                            <i class="fas si si-printer"></i>
+                                            Xuất file excel
+                                        </button>
                                     </div>
                                 </div>
                             </form>

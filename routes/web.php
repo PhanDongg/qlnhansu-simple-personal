@@ -102,6 +102,7 @@ Route::group(['prefix' => 'admin'], function () {
 
         Route::resource('timekeep', TimekeepController::class);
         Route::get('delete-all-timekeep', [TimekeepController::class, 'deleteAll'])->name('delete.timekeep');
+        Route::post('export', [TimekeepController::class, 'export'])->name('timekeep.export');
 
         Route::resource('workday', WorkDayController::class);
         Route::get('get-workday', [WorkDayController::class, 'getWorkDay'])->name('get.workday');
