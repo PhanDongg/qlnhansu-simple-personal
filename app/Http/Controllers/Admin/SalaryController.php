@@ -233,7 +233,7 @@ class SalaryController extends Controller {
         $insurance = 0;
         $union_fund = 0;
         $salary_last_year = 0;
-        // dd($diaryList);
+//         dd($diaryList);
         if (count($diaryList) > 0) {
             //Tối xử lý thêm ở đây
             $total_salary_l1 = [];

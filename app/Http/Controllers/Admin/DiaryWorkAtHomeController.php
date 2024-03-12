@@ -265,8 +265,9 @@ class DiaryWorkAtHomeController extends Controller
         $teamInfo = $this->getClickUpUserId($employeeEmail,$code);
 
         $startDateTimestamp = Carbon::createFromFormat('d/m/Y', $startDate, new DateTimeZone('Asia/Ho_Chi_Minh'))->startOfDay()->timestamp * 1000;
-        $endDateTimestamp = Carbon::createFromFormat('d/m/Y', $endDate, new DateTimeZone('Asia/Ho_Chi_Minh'))->startOfDay()->timestamp * 1000;
-
+        $endDateTimestamp = Carbon::createFromFormat('d/m/Y', $endDate, new DateTimeZone('Asia/Ho_Chi_Minh'))
+                ->addDays(1)->startOfDay()->timestamp * 1000;
+        error_log($endDateTimestamp);
         $getTimeOnClickup = $this->exportTime($teamInfo, $startDateTimestamp, $endDateTimestamp,$code);
 
         return response()->json([

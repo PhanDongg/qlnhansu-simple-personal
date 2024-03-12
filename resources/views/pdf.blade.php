@@ -346,7 +346,8 @@
                                             echo number_format($dataSalary->overtime_pay, 0, '.', ',');
                                             ?>
                                         </td>
-                                        <td style="font-weight: 700;border: 1px solid #666666;">
+                                        <td style="border: 1px solid #666666;">
+                                                <?php echo $dataSalary->note_bonus_work_result ?>
                                         </td>
                                     </tr>
                                     {{ $i++ }}
@@ -363,7 +364,6 @@
                                             ?>
                                         </td>
                                         <td style="border: 1px solid #666666;">
-                                            <?php echo $dataSalary->note_bonus_work_result ?>
                                         </td>
                                     </tr>
                                     {{ $i++ }}
