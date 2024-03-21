@@ -296,8 +296,7 @@
                                     break;
                             }
                             $numberEmployee = !empty($dry->number_employee)?$dry->number_employee:1;
-                            $performancePercent = $days_diff > 0 ? round((floatval($dry->performance) / ($timeWorkAtHome * $numberEmployee * $days_diff)) * 100,2) : 0;
-
+                            $performancePercent = $days_diff > 0 ? round((floatval($dry->performance) / ($timeWorkAtHome * $numberEmployee)) * 100,2) : 0;
                             if ($performancePercent < 50) {
                                 $color = 'yellow';
                             } elseif ($performancePercent < 55) {
