@@ -234,7 +234,8 @@
                     </div>
                 </div>
             </div>
-            <div class="block-content block-content-full">
+            <?php $totalHoliday = 0; ?>
+            <div class="block-content block-content-full position-relative" >
                 <!-- DataTables init on table by adding .js-dataTable-full class, functionality is initialized in js/pages/tables_datatables.js -->
                 <table class="table table-bordered table-striped table-vcenter ">
                     <thead>
@@ -295,6 +296,7 @@
                                     $titleTime = 'Buổi chiều';
                                     break;
                             }
+                            $totalHoliday += $days_diff;
                             $numberEmployee = !empty($dry->number_employee)?$dry->number_employee:1;
                             $performancePercent = $days_diff > 0 ? round((floatval($dry->performance) / ($timeWorkAtHome * $numberEmployee)) * 100,2) : 0;
                             if ($performancePercent < 50) {
@@ -362,11 +364,16 @@
                     @endforeach
                     </tbody>
                 </table>
+                <?php if (request()->name):?>
+                    <h3 style="position: absolute;top: 0;left: 20px;color: blue; font-size: 15px !important;"> Tổng số ngày làm ở nhà: (<?php echo $totalHoliday?>)</h3>
+                <?php endif; ?>
                 {{ $diary->appends(request()->query())->links() }}
             </div>
+
         </div>
         <!-- END Dynamic Table Full -->
 
     </div>
     <!-- END Page Content -->
+
 @endsection
