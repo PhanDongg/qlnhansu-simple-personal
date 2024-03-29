@@ -364,7 +364,7 @@
                     @endforeach
                     </tbody>
                 </table>
-                <?php if (request()->name):?>
+                <?php if (request()->name || request()->start_date || request()->start_date):?>
                     <h3 style="position: absolute;top: 0;left: 20px;color: blue; font-size: 15px !important;"> Tổng số ngày làm ở nhà: (<?php echo $totalHoliday?>)</h3>
                 <?php endif; ?>
                 {{ $diary->appends(request()->query())->links() }}
