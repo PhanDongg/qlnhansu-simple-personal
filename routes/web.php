@@ -11,6 +11,7 @@ use App\Http\Controllers\Admin\HolidayController;
 use App\Http\Controllers\Admin\ManageReviewController;
 use App\Http\Controllers\Admin\SalaryController;
 use App\Http\Controllers\Admin\SettingsController;
+use App\Http\Controllers\Admin\SpecialDayController;
 use App\Http\Controllers\Admin\TimekeepController;
 use App\Http\Controllers\Admin\UserController;
 use App\Http\Controllers\Admin\WorkDayController;
@@ -178,6 +179,15 @@ Route::group(['prefix' => 'admin'], function () {
             Route::get('/edit/{id}', [SettingsController::class, 'edit'])->name('setting.edit');
             Route::post('/update/{id}', [SettingsController::class, 'update'])->name('setting.update');
             Route::delete('/destroy/{id}', [SettingsController::class, 'destroy'])->name('setting.destroy');
+        });
+
+        Route::group(['prefix' => 'special-days'], function (): void {
+            Route::get('/index', [SpecialDayController::class, 'index'])->name('special-days.index');
+            Route::get('/create', [SpecialDayController::class, 'create'])->name('special-days.create');
+            Route::post('/store', [SpecialDayController::class, 'store'])->name('special-days.store');
+            Route::get('/edit/{id}', [SpecialDayController::class, 'edit'])->name('special-days.edit');
+            Route::post('/update/{id}', [SpecialDayController::class, 'update'])->name('special-days.update');
+            Route::delete('/destroy/{id}', [SpecialDayController::class, 'destroy'])->name('special-days.destroy');
         });
 
         Route::group(['prefix' => 'employee-performance-weekly'], function (): void {

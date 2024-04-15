@@ -510,6 +510,28 @@
                             @endif
 
                             @if($user->isAdmin() )
+                                <li class="nav-main-item {{  ($req == 'special-days.index') || ($req == 'user.create') ? ' open' : '' }}">
+                                    <a class="nav-main-link nav-main-link-submenu" data-toggle="submenu" aria-haspopup="true" aria-expanded="true" href="#">
+                                        <i class="nav-main-link-icon fas fa-user"></i>
+                                        <span class="nav-main-link-name">Ngày đặc biệt</span>
+                                    </a>
+                                    <ul class="nav-main-submenu">
+                                        <li class="nav-main-item">
+                                            <a class="nav-main-link {{ $req == 'special-days.index' ? 'active' : ''}}" href="{{route('special-days.index')}}">
+                                            <span class="nav-main-link-name">
+                                                Danh sách </span>
+                                            </a>
+                                        </li>
+                                        <li class="nav-main-item">
+                                            <a class="nav-main-link {{ $req == 'user.create' ? 'active' : ''}}" href="{{route('user.create')}}">
+                                                <span class="nav-main-link-name">Thêm mới</span>
+                                            </a>
+                                        </li>
+                                    </ul>
+                                </li>
+                            @endif
+
+                            @if($user->isAdmin() )
                                 <li class="nav-main-item">
                                     <a class="nav-main-link" href="{{route('setting.index')}}">
                                         <i class="nav-main-link-icon fas fa-pen"></i>
