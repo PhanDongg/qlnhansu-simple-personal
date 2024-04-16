@@ -534,7 +534,7 @@ class WorkDayController extends Controller
 
                     }
 
-                    $result[$month] = $workDay;
+                    $result[$month] = $this->checkConsecutiveDaysInWeek($workDay);
 
                 }
             } catch (\Exception $exception) {
@@ -545,4 +545,36 @@ class WorkDayController extends Controller
         return $result;
     }
 
+    function checkConsecutiveDaysInWeek($workDays)
+    {
+        $days = array();
+        $lastDate = null;
+        $lastWeek = null;
+        $checkThisWeek = array();
+        foreach ($workDays as $keyWeek => $weeks) {
+            foreach ($weeks as $dayInWeek) {
+                if ($lastWeek !== null && $lastDate !== null && ($dayInWeek->diffInDays($lastDate) !== 1) && ($keyWeek===$lastWeek) ) {
+                    $checkThisWeek[] = $keyWeek;
+                }
+                $lastDate = $dayInWeek;
+                $lastWeek = $keyWeek;
+            }
+        }
+
+        $lastDate = null;
+        $weekIndex = 1;
+        foreach ($checkThisWeek as $checkWeek){
+            foreach ($workDays[$checkWeek] as $keyWeek => $day) {
+                if ($lastWeek !== null && $lastDate !== null && ($day->diffInDays($lastDate) !== 1) ) {
+                    $weekIndex+=1;
+                }
+                $workDays[$checkWeek . '('.$weekIndex.')'][] = $day;
+                $lastDate = $day;
+            }
+            unset($workDays[$checkWeek]);
+            $weekIndex = 1;
+        }
+
+        return $workDays;
+    }
 }
