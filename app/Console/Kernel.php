@@ -46,11 +46,11 @@ class Kernel extends ConsoleKernel
                 $debt->save();
             }
         })->dailyAt('00:15');
-        $this->checkBirthday();
-        $this->checkSpecialDay();
-        $schedule->call(function () {
 
-        })->everyMinute('00:15');
+        $schedule->call(function () {
+            $this->checkBirthday();
+            $this->checkSpecialDay();
+        })->dailyAt('00:15');
     }
 
     /**
