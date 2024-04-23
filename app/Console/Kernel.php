@@ -73,50 +73,71 @@ class Kernel extends ConsoleKernel
             ->whereDay('date_of_birth', $currentDate->day)
             ->active()->get();
 
-        if (!empty($allEmployee)) {
-            $hpMale = SpecialDay::where('type', '=', SpecialDay::HAPPY_BIRTHDAY_MALE)->get();
-            $hpFemale = SpecialDay::where('type', '=', SpecialDay::HAPPY_BIRTHDAY_FEMALE)->get();
+        if ($allEmployee->isEmpty()) {
+            return;
+        }
 
-            $dataMale = [
-                'title' => '',
-                'content' => $hpMale[rand(0, sizeof($hpMale) - 1)]->congratulations
-            ];
+        $hpMale = SpecialDay::where('type', '=', SpecialDay::HAPPY_BIRTHDAY_MALE)->get();
+        $hpFemale = SpecialDay::where('type', '=', SpecialDay::HAPPY_BIRTHDAY_FEMALE)->get();
 
-            $dataFemale = [
-                'title' => '',
-                'content' => $hpFemale[rand(0, sizeof($hpFemale) - 1)]->congratulations
-            ];
+        $dataMale = [
+            'title' => $hpMale[rand(0, sizeof($hpMale) - 1)]->title,
+            'content' => $hpMale[rand(0, sizeof($hpMale) - 1)]->congratulations
+        ];
 
-            foreach ($allEmployee as $employee) {
-                if ($employee->sex == 'Nam') {
-                    $this->sendMail($dataMale, $employee, SpecialDay::HAPPY_BIRTHDAY_TITLE);
-                } else {
-                    $this->sendMail($dataFemale, $employee, SpecialDay::HAPPY_BIRTHDAY_TITLE);
-                }
+        $dataFemale = [
+            'title' => $hpFemale[rand(0, sizeof($hpFemale) - 1)]->title,
+            'content' => $hpFemale[rand(0, sizeof($hpFemale) - 1)]->congratulations
+        ];
+
+        foreach ($allEmployee as $employee) {
+            if ($employee->sex == 'Nam') {
+                $this->sendMail($dataMale, $employee, SpecialDay::HAPPY_BIRTHDAY_TITLE);
+            } else {
+                $this->sendMail($dataFemale, $employee, SpecialDay::HAPPY_BIRTHDAY_TITLE);
             }
-
         }
 
     }
 
-    private function checkSpecialDay(){
+    private function checkSpecialDay()
+    {
         $currentDate = Carbon::now();
         $specialDays = SpecialDay::where('type', '=', SpecialDay::SPECIAL_DAY)
             ->whereRaw('day = ?', [$currentDate->day])
             ->whereRaw('month = ?', [$currentDate->month])
             ->get();
 
-        if (empty($specialDays)) {
+        if ($specialDays->isEmpty()) {
             return;
         }
 
+        $specialDay = $specialDays[rand(0, sizeof($specialDays) - 1)];
+
         $data = [
-            'title' => '',
-            'content' => $specialDays[rand(0, sizeof($specialDays) - 1)]->congratulations
+            'title' => $specialDay->title,
+            'content' => $specialDay->congratulations
         ];
+
+        $checkSex = false;
+
+        switch ($specialDay->sex){
+            case 0:
+                $checkSex = true;
+            break;
+            case 1:
+                $checkSex = 'nam';
+                break;
+            case 2:
+                $checkSex = 'nữ';
+                break;
+        }
+
         $allEmployee = Employee::active()->get();
         foreach ($allEmployee as $employee) {
-            $this->sendMail($data, $employee, SpecialDay::HAPPY_SPECIAL_DAY_TITLE . $currentDate->day . '/' . $currentDate->month);
+            if ($employee->sex || $checkSex ){
+                $this->sendMail($data, $employee, SpecialDay::HAPPY_SPECIAL_DAY_TITLE . $currentDate->day . '/' . $currentDate->month);
+            }
         }
 
     }

@@ -90,7 +90,7 @@
                                     <em class="text-muted ">{{ $isSpecialDay?$specialDay->day.'/'.$specialDay->month:'Sinh Nhật' }}</em>
                                 </td>
                                 <td class="font-w600 text-center">
-                                    <em class="text-muted ">{{ $specialDay->congratulations }}</em>
+                                    <em class="text-muted ">{!! $specialDay->congratulations !!}</em>
                                 </td>
                                 <td class="font-w600 text-center">
                                     <em class="text-muted ">{{ $specialDayText }}</em>

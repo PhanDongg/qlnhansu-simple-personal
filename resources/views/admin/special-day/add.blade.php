@@ -5,7 +5,18 @@
 
 @section('js_after')
     <script src="https://cdnjs.cloudflare.com/ajax/libs/cleave.js/1.4.0/cleave.min.js"></script>
+    <script src="https://cdn.ckeditor.com/ckeditor5/39.0.1/classic/ckeditor.js"></script>
     <script type="text/javascript">
+
+        ClassicEditor
+            .create( document.querySelector( '#editor' ) )
+            .then( editor => {
+                console.log( editor );
+            } )
+            .catch( error => {
+                console.error( error );
+            } );
+
         window.onload = function() {
             $.ajaxSetup({
                 headers: {
@@ -24,6 +35,10 @@
                 $(selector).keydown(false);
             }
             configureDatePicker('#date');
+
+            $('#submit').click(function (){
+                $('#congratulations').val($('.ck-content').html());
+            });
         }
     </script>
     <script type="text/javascript">
@@ -59,23 +74,39 @@
                 @csrf
                 <div class="row">
 
-                    <div class="mb-3 col-lg-12">
-                        <label for="exampleInputEmail1" class="form-label">Ngày</label>
+                    <div class="mb-3 col-lg-6">
+                        <label for="date" class="form-label">Ngày</label>
                         <input type="text" class="form-control" tabindex="9" id="date" name="date"
                                placeholder="dd/mm" required aria-describedby="emailHelp">
                     </div>
 
+                    <div class="mb-3 col-lg-6">
+                        <label for="title" class="form-label">Tiêu đề</label>
+                        <input type="text" class="form-control" tabindex="9" id="title" name="title"
+                               required aria-describedby="emailHelp">
+                    </div>
+
                     <div class="mb-3 col-lg-12">
-                        <label for="exampleInputEmail1" class="form-label">Value</label>
-                        <textarea rows="4" class="form-control" tabindex="9" id="" name="congratulations" required aria-describedby="emailHelp"></textarea>
+                        <label for="editor" class="form-label">Nội dung lời chúc</label>
+                        <div id="editor"></div>
+                        <input type="hidden" name="congratulations" value="" id="congratulations" required>
                     </div>
 
                     <div class="mb-3 col-lg-6">
-                        <label for="exampleInputEmail1" class="form-label">Lời chúc dành cho</label>
-                        <select name="type" id="" class="form-control">
+                        <label for="type" class="form-label">Lời chúc dành cho</label>
+                        <select name="type" id="type" class="form-control">
                             <option value="1">Sinh Nhật Nhân Viên (Nam)</option>
                             <option value="2">Sinh Nhật Nhân Viên (Nữ)</option>
                             <option value="3">Ngày Đặc Biệt</option>
+                        </select>
+                    </div>
+
+                    <div class="mb-3 col-lg-6">
+                        <label for="sex" class="form-label">Giới tính nhân viên nhận lời chúc</label>
+                        <select name="sex" id="sex" class="form-control">
+                            <option value="0">Toàn công ty</option>
+                            <option value="1">Nam</option>
+                            <option value="2">Nữ</option>
                         </select>
                     </div>
 
