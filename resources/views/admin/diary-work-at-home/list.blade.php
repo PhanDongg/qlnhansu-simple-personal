@@ -28,14 +28,13 @@
             })
 
             $('#export').click(function (e) {
-                var allids = [];
-                $('input[name="options[]"]').each(function () {
-                    allids.push($(this).val());
-                })
                 e.preventDefault();
-                let _url = "{{ url('/admin/export-work-at-home') }}" + '/' + allids;
+                var name = $('select[name="name"]').val();
+                var start = $('#from').val();
+                var end = $('#to').val();
+                let _url = `{{ url('/admin/export-work-at-home') }}?name=${name}&start_date=${start}&end_date=${end}`;
                 window.open(_url, '_blank');
-            })
+            });
 
             // checkbox all checked
             checkboxAll.change(function () {
@@ -234,7 +233,6 @@
                     </div>
                 </div>
             </div>
-            <?php $totalHoliday = 0; ?>
             <div class="block-content block-content-full position-relative" >
                 <!-- DataTables init on table by adding .js-dataTable-full class, functionality is initialized in js/pages/tables_datatables.js -->
                 <table class="table table-bordered table-striped table-vcenter ">
@@ -296,7 +294,6 @@
                                     $titleTime = 'Buổi chiều';
                                     break;
                             }
-                            $totalHoliday += $days_diff;
                             $numberEmployee = !empty($dry->number_employee)?$dry->number_employee:1;
                             $performancePercent = $days_diff > 0 ? round((floatval($dry->performance) / ($timeWorkAtHome * $numberEmployee)) * 100,2) : 0;
                             if ($performancePercent < 50) {

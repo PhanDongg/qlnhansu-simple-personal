@@ -219,8 +219,7 @@ class WorkDayController extends Controller
     public function update(Request $request, $id)
     {
         $request->validate([
-            'applicable_date' => '  date',
-            'end_date' => 'date | after_or_equal:applicable_date',
+            'end_date' => 'after_or_equal:applicable_date',
         ], [
             'end_date.after_or_equal' => 'Ngày kết thúc không hợp lệ',
         ]);

@@ -48,9 +48,32 @@ class DiaryWorkAtHomeController extends Controller
             $builder->where('employee_id', self::ALL_COMPANY);
         }
 
+        $diaryList = $builder->get();
+
+        $totalHoliday = 0;
+        foreach ($diaryList as $dry){
+            $timeEndDate = strtotime($dry->end_date);
+            $timeStartDate = strtotime($dry->start_date);
+            $seconds_diff = -1;
+            if($timeEndDate>=$timeStartDate){
+                $seconds_diff  = $timeEndDate - $timeStartDate;
+            }
+            $days_diff = $seconds_diff > -1 ? round($seconds_diff / (60 * 60 * 24)) + 1 : 0;
+
+            switch ($dry->time) {
+                case 0:
+                    break;
+                case 2:
+                case 1:
+                    $days_diff /= 2;
+                    break;
+            }
+            $totalHoliday += $days_diff;
+        }
+
         $diary = $builder->orderBy('end_date', 'desc')->paginate(env('LIMIT_RECORD_PAGE', 20));
         // dd(DB::getQueryLog());
-        return view('admin.diary-work-at-home.list', compact('diary', 'employee'));
+        return view('admin.diary-work-at-home.list', compact('diary', 'employee','totalHoliday'));
     }
 
     /**
@@ -213,10 +236,10 @@ class DiaryWorkAtHomeController extends Controller
         }
     }
 
-    public function export($ids)
+    public function export(Request $request)
     {
         try {
-            return Excel::download(new ExportDiaryWorkAtHome($ids), 'diary_work_at_home.xlsx');
+            return Excel::download(new ExportDiaryWorkAtHome($request->get('name'),$request->get('start_date'),$request->get('end_date')), 'diary_work_at_home.xlsx');
             \Session::flash('success', 'Download successfully.');
         } catch (\Exception $exception) {
             \Session::flash('error', $exception->getMessage());
