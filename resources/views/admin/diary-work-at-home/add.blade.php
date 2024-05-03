@@ -233,7 +233,7 @@
                     </div>
                     <div class="mb-3 col-lg-6">
                         <label for="exampleInputEmail1" class="form-label">Hiệu quả đạt được (h)</label>
-                        <input type="number" step="0.1" tabindex="1" class="form-control" name="performance" required
+                        <input type="number" step="0.01" tabindex="1" class="form-control" name="performance" required
                                value="{{ old('performance') }}" aria-describedby="emailHelp" id="performance">
                         <div id="emailHelp" class="form-text">
                             <span style="color: red">
