@@ -189,6 +189,7 @@ Route::group(['prefix' => 'admin'], function () {
             Route::post('/update/{id}', [SpecialDayController::class, 'update'])->name('special-days.update');
             Route::delete('/destroy/{id}', [SpecialDayController::class, 'destroy'])->name('special-days.destroy');
         });
+        Route::post('ckeditor/upload', [SpecialDayController::class, 'upload'])->name('ckeditor.upload');
 
         Route::group(['prefix' => 'employee-performance-weekly'], function (): void {
             Route::get('/index', [EmployeePerformanceWeeklyController::class, 'index'])->name('employee-performance-weekly.index');

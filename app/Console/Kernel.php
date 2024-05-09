@@ -92,9 +92,9 @@ class Kernel extends ConsoleKernel
 
         foreach ($allEmployee as $employee) {
             if ($employee->sex == 'Nam') {
-                $this->sendMail($dataMale, $employee, SpecialDay::HAPPY_BIRTHDAY_TITLE);
+                $this->sendMail($dataMale, $employee);
             } else {
-                $this->sendMail($dataFemale, $employee, SpecialDay::HAPPY_BIRTHDAY_TITLE);
+                $this->sendMail($dataFemale, $employee);
             }
         }
 
@@ -119,35 +119,35 @@ class Kernel extends ConsoleKernel
             'content' => $specialDay->congratulations
         ];
 
-        $checkSex = false;
+        $checkSex = '';
 
         switch ($specialDay->sex){
-            case 0:
-                $checkSex = true;
-            break;
-            case 1:
-                $checkSex = 'nam';
+            case SpecialDay::ALL:
+                $checkSex = 'All';
                 break;
-            case 2:
-                $checkSex = 'nữ';
+            case SpecialDay::MALE:
+                $checkSex = 'Nam';
+                break;
+            case SpecialDay::FEMALE:
+                $checkSex = 'Nu';
                 break;
         }
 
         $allEmployee = Employee::active()->get();
         foreach ($allEmployee as $employee) {
-            if ($employee->sex || $checkSex ){
-                $this->sendMail($data, $employee, SpecialDay::HAPPY_SPECIAL_DAY_TITLE . $currentDate->day . '/' . $currentDate->month);
+            if ($employee->sex == $checkSex || $checkSex=='All' ){
+                $this->sendMail($data, $employee);
             }
         }
 
     }
 
-    private function sendMail($data, $customer, $subject)
+    private function sendMail($data, $customer)
     {
-        Mail::send('admin.mails.send', $data, function ($message) use ($customer, $subject) {
+        Mail::send('admin.mails.sendSpecialDay', $data, function ($message) use ($customer, $data) {
             $message->from(env('ADMIN_SENDER_EMAIL', 'test.fgc@gmail.com'), env('ADMIN_SENDER_NAME', 'Admin'))
                 ->to($customer->email)
-                ->subject($subject);
+                ->subject($data['title']);
         });
     }
 }

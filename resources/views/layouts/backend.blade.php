@@ -523,7 +523,7 @@
                                             </a>
                                         </li>
                                         <li class="nav-main-item">
-                                            <a class="nav-main-link {{ $req == 'user.create' ? 'active' : ''}}" href="{{route('user.create')}}">
+                                            <a class="nav-main-link {{ $req == 'special-days.create' ? 'active' : ''}}" href="{{route('special-days.create')}}">
                                                 <span class="nav-main-link-name">Thêm mới</span>
                                             </a>
                                         </li>

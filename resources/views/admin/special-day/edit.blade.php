@@ -8,14 +8,20 @@
     <script src="https://cdn.ckeditor.com/ckeditor5/39.0.1/classic/ckeditor.js"></script>
     <script type="text/javascript">
         ClassicEditor
-            .create( document.querySelector( '#editor' ) )
-            .then( editor => {
-                console.log( editor );
-            } )
-            .catch( error => {
-                console.error( error );
-            } );
-        window.onload = function() {
+            .create(document.querySelector('#editor'), {
+                ckfinder: {
+                    uploadUrl: "{{ route('ckeditor.upload',['_token'=>csrf_token()]) }}",
+                }, image: {
+                    toolbar: ['imageTextAlternative']
+                }
+            })
+            .then(editor => {
+                console.log(editor);
+            })
+            .catch(error => {
+                console.error(error);
+            });
+        window.onload = function () {
             $.ajaxSetup({
                 headers: {
                     'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
@@ -33,10 +39,22 @@
                 });
                 $(selector).keydown(false);
             }
+
             configureDatePicker('#date');
 
-            $('#submit').click(function (){
+            $('#submit').click(function () {
                 $('#congratulations').val($('.ck-content').html());
+            });
+
+            $('#type').change(function () {
+                if ($(this).val() === '3') {
+                    $('.form-date').removeClass('invisible');
+                } else {
+                    if (!$(this).hasClass('invisible')) {
+                        $('.form-date').addClass('invisible');
+                        $('#date').val('');
+                    }
+                }
             });
         }
     </script>
@@ -70,13 +88,6 @@
                 <div class="row">
 
                     <div class="mb-3 col-lg-6">
-                        <label for="exampleInputEmail1" class="form-label">Ngày</label>
-                        <input type="text" class="form-control" tabindex="9" id="date" name="date"
-                               placeholder="dd/mm" required aria-describedby="emailHelp"
-                               value="{{ $specialDay->day.'/'.$specialDay->month }}">
-                    </div>
-
-                    <div class="mb-3 col-lg-6">
                         <label for="title" class="form-label">Tiêu đề</label>
                         <input type="text" class="form-control" tabindex="9" id="title" name="title"
                                required aria-describedby="emailHelp"
@@ -90,16 +101,25 @@
                     </div>
 
                     <div class="mb-3 col-lg-6">
-                        <label for="exampleInputEmail1" class="form-label">Lời chúc dành cho</label>
-                        <select name="type" id="" class="form-control">
-                            <option @if($specialDay->type == 1) selected @endif value="1">Sinh Nhật Nhân Viên (Nam)</option>
-                            <option @if($specialDay->type == 2) selected @endif value="2">Sinh Nhật Nhân Viên (Nữ)</option>
+                        <label for="exampleInputEmail1" class="form-label">Dành cho sự kiện</label>
+                        <select name="type" id="type" class="form-control">
+                            <option @if($specialDay->type == 1) selected @endif value="1">Sinh Nhật Nhân Viên (Nam)
+                            </option>
+                            <option @if($specialDay->type == 2) selected @endif value="2">Sinh Nhật Nhân Viên (Nữ)
+                            </option>
                             <option @if($specialDay->type == 3) selected @endif value="3">Ngày Đặc Biệt</option>
                         </select>
                     </div>
 
+                    <div class="mb-3 col-lg-6 form-date @if($specialDay->type != 3) invisible @endif ">
+                        <label for="exampleInputEmail1" class="form-label">Ngày</label>
+                        <input type="text" class="form-control" tabindex="9" id="date" name="date"
+                               placeholder="dd/mm" aria-describedby="emailHelp"
+                               value="{{ $specialDay->type==3?$specialDay->day.'/'.$specialDay->month:'' }}">
+                    </div>
+
                     <div class="mb-3 col-lg-6">
-                        <label for="sex" class="form-label">Giới tính nhân viên nhận lời chúc</label>
+                        <label for="sex" class="form-label"> Đối tượng nhận lời chúc </label>
                         <select name="sex" id="" class="form-control">
                             <option @if($specialDay->sex == 0) selected @endif value="0">Toàn công ty</option>
                             <option @if($specialDay->sex == 1) selected @endif value="1">Nam</option>

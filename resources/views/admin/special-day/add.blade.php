@@ -9,7 +9,13 @@
     <script type="text/javascript">
 
         ClassicEditor
-            .create( document.querySelector( '#editor' ) )
+            .create( document.querySelector( '#editor' ), {
+                ckfinder: {
+                    uploadUrl: "{{ route('ckeditor.upload',['_token'=>csrf_token()]) }}",
+                }, image: {
+                    toolbar: ['imageTextAlternative']
+                }
+            } )
             .then( editor => {
                 console.log( editor );
             } )
@@ -38,6 +44,17 @@
 
             $('#submit').click(function (){
                 $('#congratulations').val($('.ck-content').html());
+            });
+
+            $('#type').change(function() {
+                if($(this).val() === '3'){
+                    $('.form-date').removeClass('invisible');
+                }else {
+                    if (!$(this).hasClass('invisible')) {
+                        $('.form-date').addClass('invisible');
+                        $('#date').val('');
+                    }
+                }
             });
         }
     </script>
@@ -75,12 +92,6 @@
                 <div class="row">
 
                     <div class="mb-3 col-lg-6">
-                        <label for="date" class="form-label">Ngày</label>
-                        <input type="text" class="form-control" tabindex="9" id="date" name="date"
-                               placeholder="dd/mm" required aria-describedby="emailHelp">
-                    </div>
-
-                    <div class="mb-3 col-lg-6">
                         <label for="title" class="form-label">Tiêu đề</label>
                         <input type="text" class="form-control" tabindex="9" id="title" name="title"
                                required aria-describedby="emailHelp">
@@ -93,7 +104,7 @@
                     </div>
 
                     <div class="mb-3 col-lg-6">
-                        <label for="type" class="form-label">Lời chúc dành cho</label>
+                        <label for="type" class="form-label">Dành cho sự kiện</label>
                         <select name="type" id="type" class="form-control">
                             <option value="1">Sinh Nhật Nhân Viên (Nam)</option>
                             <option value="2">Sinh Nhật Nhân Viên (Nữ)</option>
@@ -101,8 +112,14 @@
                         </select>
                     </div>
 
+                    <div class="mb-3 col-lg-6 form-date invisible">
+                        <label for="date" class="form-label">Ngày</label>
+                        <input type="text" class="form-control" tabindex="9" id="date" name="date"
+                               placeholder="dd/mm" aria-describedby="emailHelp" >
+                    </div>
+
                     <div class="mb-3 col-lg-6">
-                        <label for="sex" class="form-label">Giới tính nhân viên nhận lời chúc</label>
+                        <label for="sex" class="form-label">Đối tượng nhận lời chúc</label>
                         <select name="sex" id="sex" class="form-control">
                             <option value="0">Toàn công ty</option>
                             <option value="1">Nam</option>

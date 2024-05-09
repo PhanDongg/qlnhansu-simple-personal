@@ -32,9 +32,11 @@ class SpecialDayController extends Controller
         }
 
         $specialDays = $request->all();
-        list($day, $month) = explode('/', $specialDays['date']);
-        $specialDays['day'] = $day;
-        $specialDays['month'] = $month;
+        if(isset($specialDays['date'])){
+            list($day, $month) = explode('/', $specialDays['date']);
+            $specialDays['day'] = $day;
+            $specialDays['month'] = $month;
+        }
         $specialDays = SpecialDay::create($specialDays);
         if ($specialDays) {
             return redirect()->back()->with('success', 'Tạo mới thành công');
@@ -61,15 +63,32 @@ class SpecialDayController extends Controller
         }
 
         $specialDay = $request->all();
-        list($day, $month) = explode('/', $specialDay['date']);
-        $specialDay['day'] = $day;
-        $specialDay['month'] = $month;
+        if(isset($specialDays['date'])){
+            list($day, $month) = explode('/', $specialDay['date']);
+            $specialDay['day'] = $day;
+            $specialDay['month'] = $month;
+        }
         $specialDay = SpecialDay::findOrFail($id)->update($specialDay);
 
         if ($specialDay) {
             return redirect()->back()->with('success', 'Cập nhật thành công');
         } else {
             return redirect()->back()->with('error', 'Cập nhật không thành công');
+        }
+    }
+
+    public function upload(Request $request)
+    {
+        if ($request->hasFile('upload')) {
+            $originName = $request->file('upload')->getClientOriginalName();
+            $fileName = pathinfo($originName, PATHINFO_FILENAME);
+            $extension = $request->file('upload')->getClientOriginalExtension();
+            $fileName = $fileName . '_' . time() . '.' . $extension;
+
+            $request->file('upload')->move(public_path('media'), $fileName);
+
+            $url = asset('media/' . $fileName);
+            return response()->json(['fileName' => $fileName, 'uploaded'=> 1, 'url' => $url]);
         }
     }
 }

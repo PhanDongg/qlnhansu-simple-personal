@@ -11,9 +11,6 @@ class SpecialDay extends Model
     const HAPPY_BIRTHDAY_FEMALE = 2;
     const SPECIAL_DAY = 3;
 
-    const HAPPY_BIRTHDAY_TITLE = 'Chúc mừng sinh nhật';
-    const HAPPY_SPECIAL_DAY_TITLE = 'Chúc mừng ngày lễ ';
-
     const MALE = 1;
     const FEMALE = 2;
 

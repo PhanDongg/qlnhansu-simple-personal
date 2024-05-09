@@ -192,3 +192,11 @@ input[type="number"] {
 .ck-editor__main p{
     margin-bottom: 0px;
 }
+
+.ck-image-upload-complete-icon{
+    display: none;
+}
+
+.ck-widget .ck{
+    display: none;
+}
