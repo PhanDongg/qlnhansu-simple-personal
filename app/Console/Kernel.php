@@ -80,20 +80,27 @@ class Kernel extends ConsoleKernel
         $hpMale = SpecialDay::where('type', '=', SpecialDay::HAPPY_BIRTHDAY_MALE)->get();
         $hpFemale = SpecialDay::where('type', '=', SpecialDay::HAPPY_BIRTHDAY_FEMALE)->get();
 
-        $dataMale = [
-            'title' => $hpMale[rand(0, sizeof($hpMale) - 1)]->title,
-            'content' => $hpMale[rand(0, sizeof($hpMale) - 1)]->congratulations
-        ];
+        if (!$hpMale->isEmpty()) {
+            $hpIndex = rand(0, sizeof($hpMale) - 1);
+            $dataMale = [
+                'title' => $hpMale[$hpIndex]->title,
+                'content' => $hpMale[$hpIndex]->congratulations
+            ];
+        }
 
-        $dataFemale = [
-            'title' => $hpFemale[rand(0, sizeof($hpFemale) - 1)]->title,
-            'content' => $hpFemale[rand(0, sizeof($hpFemale) - 1)]->congratulations
-        ];
+        if (!$hpFemale->isEmpty()) {
+            $hpFemaleIndex = rand(0, sizeof($hpFemale - 1));
+            $dataFemale = [
+                'title' => $hpFemale[$hpFemaleIndex]->title,
+                'content' => $hpFemale[$hpFemaleIndex]->congratulations
+            ];
+        }
+
 
         foreach ($allEmployee as $employee) {
-            if ($employee->sex == 'Nam') {
+            if ($employee->sex == 'Nam' && !$hpMale->isEmpty()) {
                 $this->sendMail($dataMale, $employee);
-            } else {
+            } else if ($employee->sex == 'Nu' && !$hpFemale->isEmpty()) {
                 $this->sendMail($dataFemale, $employee);
             }
         }
@@ -121,7 +128,7 @@ class Kernel extends ConsoleKernel
 
         $checkSex = '';
 
-        switch ($specialDay->sex){
+        switch ($specialDay->sex) {
             case SpecialDay::ALL:
                 $checkSex = 'All';
                 break;
@@ -135,7 +142,7 @@ class Kernel extends ConsoleKernel
 
         $allEmployee = Employee::active()->get();
         foreach ($allEmployee as $employee) {
-            if ($employee->sex == $checkSex || $checkSex=='All' ){
+            if ($employee->sex == $checkSex || $checkSex == 'All') {
                 $this->sendMail($data, $employee);
             }
         }
