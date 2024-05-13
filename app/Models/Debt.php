@@ -31,6 +31,7 @@ class Debt extends Model
         'status',
         'paid',
         'recurring_payments',
-        'recurring_payment_date'
+        'recurring_payment_date',
+        'build_image'
     ];
 }

@@ -82,6 +82,7 @@ class DebtController extends Controller
 
     public function store(DebtRequest $request)
     {
+//        dd($request);
         $request->validated();
         $exist = Debt::where('customer_id', $request->customer_id)
             ->where('product_name', $request->product_name)
@@ -98,6 +99,9 @@ class DebtController extends Controller
             $request->total_price = str_replace(',', "", $request->total_price);
             $data['total_price'] = str_replace(',', "", $request->total_price);
             $data['recurring_payments'] = $request->total_price;
+            if ($request->hasFile('build_image')){
+                $data['build_image'] = $this->upload($request);
+            }
             $debt = Debt::create($data);
             if ($debt) {
                 return Redirect()->back()->with('success', 'Tạo mới thành công');
@@ -134,6 +138,12 @@ class DebtController extends Controller
         $data = $request->all();
         $data['total_price'] = str_replace(',', "", $request->total_price);
         $data['recurring_payments'] = str_replace(',', "", $request->recurring_payments);
+        if ($request->hasFile('build_image')){
+            $data['build_image'] = $this->upload($request);
+        }
+        if ($request->get('check_uploaded') == 'null'){
+            $data['build_image'] = '';
+        }
         $debt = Debt::find($id);
         if ($debt) {
             if ($debt->update($data)) {
@@ -180,5 +190,20 @@ class DebtController extends Controller
             \Session::flash('error', $exception->getMessage());
         }
 
+    }
+
+    private function upload(Request $request)
+    {
+        if ($request->hasFile('build_image')) {
+            $originName = $request->file('build_image')->getClientOriginalName();
+            $fileName = pathinfo($originName, PATHINFO_FILENAME);
+            $extension = $request->file('build_image')->getClientOriginalExtension();
+            $fileName = $fileName . '_' . time() . '.' . $extension;
+
+            $request->file('build_image')->move(public_path('media'), $fileName);
+
+            $url = asset('media/' . $fileName);
+            return $url;
+        }
     }
 }

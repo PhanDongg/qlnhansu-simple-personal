@@ -491,7 +491,7 @@
                                     {{ $debt->product_name }}
                                 </td>
                                 <td>
-                                    {{ number_format($debt->total_price) }}
+                                    {{ number_format(str_replace('.00','',$debt->total_price)) }}
                                 </td>
                                 <td>
                                     {{  number_format($debt->debtPaymentLogProduct->sum('money')) }}
@@ -508,7 +508,7 @@
                                     @if($debt->pay_type  == '3') Theo năm @endif
                                 </td>
                                 <td>
-                                    {{ $debt->recurring_payments }}
+                                    {{ str_replace('.00','',$debt->recurring_payments)}}
                                 </td>
                                 <td>
                                     {{ $debt->recurring_payment_date }}
