@@ -262,6 +262,7 @@
                             <th class="text-center">#</th>
                             <th>Họ tên</th>
                             <th>Số điện thoại</th>
+                            <th>Zalo</th>
                             <th>Email</th>
                             <th>Skype</th>
                             <th>Địa chỉ</th>
@@ -296,6 +297,9 @@
                                 </td>
                                 <td class="d-none d-sm-table-cell">
                                     {{ $customer->phone }}
+                                </td>
+                                <td>
+                                    {{ $customer->zalo }}
                                 </td>
                                 <td>
                                     {{ $customer->email }}

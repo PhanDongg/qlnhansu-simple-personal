@@ -71,7 +71,6 @@ class CustomerController extends Controller
 
     public function store(CustomersRequest $request)
     {
-        //
         $request->validated();
         $exits = Customer::where('name', $request->name)
         ->where('phone', $request->phone)
@@ -114,7 +113,7 @@ class CustomerController extends Controller
 
         $request->validate(
             [
-                'name' =>  'bail|required|regex:/^[^!@#\$%\^\&*\)\(+=._-]{2,}$/|max: 30|min:4',
+                'name' =>  'bail|required|regex:/^[^!@#\$%\^\&*\)\(+=._-]{2,}$/|max: 200|min:4',
                 'phone' => 'bail|required|regex:/^([0-9\s\-\+]*)$/|min:6|max:15',
                 'email' => 'bail|required|unique:customers,email,' . $request->route('customer') . '|email',
                 'address' => 'required'
@@ -122,7 +121,6 @@ class CustomerController extends Controller
             [
                 'name.required' => 'Không được để trống trường này.',
                 'name.regex' => 'Tên chỉ chấp nhận các kí tự là chữ và khoảng trắng',
-                'name.max' => 'Độ dài tên không được vươt quá 30 kí tự',
                 'name.min' => 'Độ dài tối thiếu không được ít hơn 4 ký tự',
                 'email.required' => 'Không được để trống trường này',
                 'email.email' => 'Bạn phải nhập đúng định dạng e-mail',

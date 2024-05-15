@@ -27,6 +27,7 @@ class DebtPay extends Model
         'pay_date',
         'note',
         'status',
-        'total_share'
+        'total_share',
+        'build_image'
     ];
 }

@@ -64,6 +64,12 @@
                                     </span>
                                 @enderror
                             </div>
+                            <div class="form-group">
+                                <label for="example-text-input">Zalo</label>
+                                <input type="text" class="form-control"
+                                       id="example-text-input" name="zalo" placeholder="Nhập địa chỉ zalo"
+                                       value="">
+                            </div>
 
                             <div class="form-group">
                                 <label for="example-email-input">Email <span class="text-danger">*</span></label>

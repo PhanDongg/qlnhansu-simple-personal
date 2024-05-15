@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use Illuminate\Foundation\Auth\Access\AuthorizesRequests;
 use Illuminate\Foundation\Bus\DispatchesJobs;
 use Illuminate\Foundation\Validation\ValidatesRequests;
+use Illuminate\Http\Request;
 use Illuminate\Routing\Controller as BaseController;
 use RealRashid\SweetAlert\Facades\Alert;
 use App\Models\Customer as ModelsCustomer;
@@ -62,5 +63,20 @@ class Controller extends BaseController
             $customers = ModelsCustomer::where('file', $query)->take(10)->select('name', 'id')->get();
         }
         return json_encode($customers);
+    }
+
+    public function upload(Request $request)
+    {
+        if ($request->hasFile('build_image')) {
+            $originName = $request->file('build_image')->getClientOriginalName();
+            $fileName = pathinfo($originName, PATHINFO_FILENAME);
+            $extension = $request->file('build_image')->getClientOriginalExtension();
+            $fileName = $fileName . '_' . time() . '.' . $extension;
+
+            $request->file('build_image')->move(public_path('media'), $fileName);
+
+            $url = asset('media/' . $fileName);
+            return $url;
+        }
     }
 }

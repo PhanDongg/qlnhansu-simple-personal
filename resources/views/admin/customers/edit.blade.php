@@ -84,6 +84,12 @@
                     </div>
 
                     <div class="mb-3 col-lg-6">
+                        <label for="exampleInputEmail1" class="form-label">Zalo</label>
+                        <input type="text" tabindex="2" class="form-control" name="zalo" required
+                               value="{{ $customer->zalo }}" id="exampleInputEmail1" aria-describedby="emailHelp">
+                    </div>
+
+                    <div class="mb-3 col-lg-6">
                         <label for="exampleInputEmail1" class="form-label">Email</label>
                         <input type="email" tabindex="9" name="email" required value="{{ $customer->email }}"
                             class="form-control" id="exampleInputEmail1" aria-describedby="emailHelp">

@@ -192,18 +192,4 @@ class DebtController extends Controller
 
     }
 
-    private function upload(Request $request)
-    {
-        if ($request->hasFile('build_image')) {
-            $originName = $request->file('build_image')->getClientOriginalName();
-            $fileName = pathinfo($originName, PATHINFO_FILENAME);
-            $extension = $request->file('build_image')->getClientOriginalExtension();
-            $fileName = $fileName . '_' . time() . '.' . $extension;
-
-            $request->file('build_image')->move(public_path('media'), $fileName);
-
-            $url = asset('media/' . $fileName);
-            return $url;
-        }
-    }
 }

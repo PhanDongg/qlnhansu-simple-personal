@@ -40,6 +40,29 @@
                 // this function in /assets/js/functions/searchAjax.js
             }, 100);
             });
+
+        $('#upload-image').change(function() {
+            readURL(this);
+        });
+
+        function readURL(input) {
+            if (input.files && input.files[0]) {
+                var reader = new FileReader();
+
+                reader.onload = function(e) {
+                    $('#uploaded-image').attr('src', e.target.result);
+                    $('#image-preview').show();
+                }
+
+                reader.readAsDataURL(input.files[0]);
+            }
+        }
+
+        $('#remove-image').click(function() {
+            $('#uploaded-image').attr('src', '');
+            $('#image-preview').hide();
+            $('#upload-image').val('');
+        });
     });
 </script>
 
@@ -148,8 +171,20 @@
                                 </div>
                             </div>
 
+                            <div class="form-group">
+                                <label for="upload-image">Upload hình ảnh build</label>
+                                <input type="file" class="form-control"
+                                       id="upload-image" name="build_image">
+                                <div id="image-preview" style="display: none">
+                                    <img id="uploaded-image" class="img-fluid" src="" alt="Uploaded Image">
+                                    <button id="remove-image" class="btn btn-alt-primary" type="button">Xóa ảnh</button>
+                                </div>
+                            </div>
+
                         </div>
                     </div>
+
+
                     <div class="row items-push">
                         <div class="col-lg-7 offset-lg-4">
                             <button id="submit" type="submit" class="btn btn-alt-primary" title="Thêm mới">Thêm mới</button>

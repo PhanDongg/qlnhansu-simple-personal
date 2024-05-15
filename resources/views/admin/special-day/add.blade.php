@@ -5,23 +5,44 @@
 
 @section('js_after')
     <script src="https://cdnjs.cloudflare.com/ajax/libs/cleave.js/1.4.0/cleave.min.js"></script>
-    <script src="https://cdn.ckeditor.com/ckeditor5/39.0.1/classic/ckeditor.js"></script>
+{{--    <script src="https://cdn.ckeditor.com/ckeditor5/39.0.1/classic/ckeditor.js"></script>--}}
+    <script src="{{ asset('/assets/ckeditor/build/ckeditor.js') }}"></script>
     <script type="text/javascript">
 
         ClassicEditor
-            .create( document.querySelector( '#editor' ), {
+            .create(document.querySelector('#editor'), {
                 ckfinder: {
-                    uploadUrl: "{{ route('ckeditor.upload',['_token'=>csrf_token()]) }}",
+                    uploadUrl: "{{ route('ckeditor.upload', ['_token' => csrf_token()]) }}",
                 }, image: {
-                    toolbar: ['imageTextAlternative']
+                    // toolbar: ['imageTextAlternative']
+                },
+                toolbar: {
+                    items: [
+                        'heading',
+                        '|',
+                        'fontfamily',
+                        'fontsize',
+                        'fontColor',
+                        'bold',
+                        'italic',
+                        'link',
+                        'bulletedList',
+                        'numberedList',
+                        'blockQuote',
+                        'insertTable',
+                        'undo',
+                        'redo',
+                        'uploadImage',
+                        'sourceEditing'
+                    ]
                 }
-            } )
-            .then( editor => {
-                console.log( editor );
-            } )
-            .catch( error => {
-                console.error( error );
-            } );
+            })
+            .then(editor => {
+                console.log(editor);
+            })
+            .catch(error => {
+                console.error(error);
+            });
 
         window.onload = function() {
             $.ajaxSetup({

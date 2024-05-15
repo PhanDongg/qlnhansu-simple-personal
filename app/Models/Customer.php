@@ -32,6 +32,7 @@ class Customer extends Model
         'id',
         'name',
         'phone',
+        'zalo',
         'email',
         'skype',
         'address',

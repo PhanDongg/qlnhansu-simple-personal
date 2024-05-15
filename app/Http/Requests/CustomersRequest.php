@@ -24,7 +24,7 @@ class CustomersRequest extends FormRequest
     public function rules()
     {
         return [
-            'name' =>  'bail|required|regex:/^[^!@#\$%\^\&*\)\(+=._-]{2,}$/|max: 30|min:4',
+            'name' =>  'bail|required|regex:/^[^!@#\$%\^\&*\)\(+=._-]{2,}$/|max: 200|min:4',
             'phone' => 'bail|required|regex:/^([0-9\s\-\+\(\)]*)$/|min:10|max:15',
             'email' => 'bail|unique:customers|required|email',
             'address' => 'required'

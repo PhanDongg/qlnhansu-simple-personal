@@ -85,6 +85,9 @@ class DebtPayController extends Controller
         $data = array();
         $data = $request->all();
         $data['money'] = str_replace(',', "", $request->money);
+        if ($request->hasFile('build_image')){
+            $data['build_image'] = $this->upload($request);
+        }
         $pay = DebtPay::create($data);
         if ($pay) {
             return Redirect()->back()->with('success', '');
@@ -114,6 +117,12 @@ class DebtPayController extends Controller
         $data = array();
         $data = $request->all();
         $data['money'] = str_replace(',', "", $request->money);
+        if ($request->hasFile('build_image')){
+            $data['build_image'] = $this->upload($request);
+        }
+        if ($request->get('check_uploaded') == 'null'){
+            $data['build_image'] = '';
+        }
         $pay = DebtPay::find($id);
         if ($pay) {
             if ($pay->update($data)) {

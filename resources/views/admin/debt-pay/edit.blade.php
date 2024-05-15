@@ -42,18 +42,43 @@
                 numeralThousandsGroupStyle: 'thousand'
             });
              $('#select_name').select2();
-        $('#select_name').select2();
-        $(document).on('keyup', '.select2-search__field', function(){
-            let timeout = null;
-            let url = "{{ route('debtSearchAjax') }}";
+            $('#select_name').select2();
+            $(document).on('keyup', '.select2-search__field', function(){
+                let timeout = null;
+                let url = "{{ route('debtSearchAjax') }}";
 
-            clearTimeout(timeout);
-            timeout = setTimeout(() => {
-                let query = $(this).val();
-                let _token = $('input[name="_token"]').val();
-                searchAjax(url, _token, query, 'select', '#select_name');
-                // this function in /assets/js/functions/searchAjax.js
-            }, 100);
+                clearTimeout(timeout);
+                timeout = setTimeout(() => {
+                    let query = $(this).val();
+                    let _token = $('input[name="_token"]').val();
+                    searchAjax(url, _token, query, 'select', '#select_name');
+                    // this function in /assets/js/functions/searchAjax.js
+                }, 100);
+                });
+
+            $('#upload-image').change(function() {
+                readURL(this);
+            });
+
+            function readURL(input) {
+                if (input.files && input.files[0]) {
+                    var reader = new FileReader();
+
+                    reader.onload = function(e) {
+                        $('#uploaded-image').attr('src', e.target.result);
+                        $('#image-preview').show();
+                        $('#check_uploaded').val('has-data');
+                    }
+
+                    reader.readAsDataURL(input.files[0]);
+                }
+            }
+
+            $('#remove-image').click(function() {
+                $('#uploaded-image').attr('src', '');
+                $('#image-preview').hide();
+                $('#upload-image').val('');
+                $('#check_uploaded').val('null');
             });
         });
     </script>
@@ -91,7 +116,7 @@
                 updateError()
             </script>
             @endif
-            <form style="width: 100%" action="{{ route('debt-pay.update', $pay->id) }}" method="post">
+            <form style="width: 100%" action="{{ route('debt-pay.update', $pay->id) }}" method="post" enctype="multipart/form-data">
                 @csrf
                 @method('put')
                 <div class="row">
@@ -171,6 +196,17 @@
                                     {{ $message }}
                                 @enderror
                             </span>
+                        </div>
+                    </div>
+
+                    <div class="col-lg-6 mb-3">
+                        <label for="upload-image">Upload hình ảnh build</label>
+                        <input type="file" class="form-control"
+                               id="upload-image" name="build_image">
+                        <div id="image-preview" @if (empty($pay->build_image)) style="display: none" @endif>
+                            <img id="uploaded-image" class="img-fluid" src="{{ $pay->build_image  }}" alt="Uploaded Image">
+                            <input class="d-none" id="check_uploaded" type="hide" name="check_uploaded">
+                            <button id="remove-image" class="btn btn-alt-primary" type="button">Xóa ảnh</button>
                         </div>
                     </div>
 
