@@ -299,7 +299,7 @@
                                     {{ $customer->phone }}
                                 </td>
                                 <td>
-                                    {{ $customer->zalo }}
+                                    <a target="_blank" href="https://zalo.me/{{ $customer->zalo }}">{{ $customer->zalo }}</a>
                                 </td>
                                 <td>
                                     {{ $customer->email }}
