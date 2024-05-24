@@ -26,7 +26,10 @@ class DiaryController extends Controller
             return view('errors.403');
         }
 
-        $employee = Employee::select(['id','name'])->get();
+        $employee = Employee::select(['id','name'])
+            ->orderBy('status', 'desc')
+            ->orderBy('name', 'asc')
+            ->get();
         DB::enableQueryLog();
         $builder = Diary::select();
 

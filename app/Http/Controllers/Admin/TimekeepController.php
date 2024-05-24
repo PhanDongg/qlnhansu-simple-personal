@@ -28,7 +28,10 @@ class TimekeepController extends Controller
             return view('errors.403');
         }
         //Chỉ lấy những trường cần thiết
-        $employee = Employee::select(['id','name'])->get();
+        $employee = Employee::select(['id','name'])
+            ->orderBy('status', 'desc')
+            ->orderBy('name', 'asc')
+            ->get();
 
         //Sử dụng được filterWhere là do đã định nghĩa scope trong BaseModel và include basemodel vào Timekeep model
         //Xem thêm: https://viblo.asia/p/scope-trong-laravel-jvElamGAlkw

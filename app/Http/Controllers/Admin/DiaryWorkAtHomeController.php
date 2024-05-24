@@ -33,7 +33,10 @@ class DiaryWorkAtHomeController extends Controller
         //
         $builder = DiaryWorkAtHome::select();
 
-        $employee = Employee::select(['id', 'name'])->get();
+        $employee = Employee::select(['id', 'name'])
+            ->orderBy('status', 'desc')
+            ->orderBy('name', 'asc')
+            ->get();
 
         if ($request->start_date and $request->end_date) {
             $start_date = date("Y-m-d", strtotime($request->start_date));

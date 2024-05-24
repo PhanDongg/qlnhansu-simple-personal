@@ -28,7 +28,10 @@ class ManageReviewController extends Controller
 
         $builder = ManageReview::select();
 
-        $employee = Employee::select(['id', 'name'])->get();
+        $employee = Employee::select(['id', 'name'])
+            ->orderBy('status', 'desc')
+            ->orderBy('name', 'asc')
+            ->get();
         if ($request->name) {
             $builder->whereHas('employee', function ($q) use ($request) {
                 $q->where('name', 'like', '%' . $request->name . '%');
