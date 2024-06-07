@@ -73,7 +73,8 @@ class ExportDiaryWorkAtHome implements FromCollection, WithHeadings
                     break;
             }
             $numberEmployee = !empty($di->number_employee)?$di->number_employee:1;
-            $performancePercent = $days_diff > 0 ? round((floatval($di->performance) / ($timeWorkAtHome * $numberEmployee)) * 100,2) : 0;
+            $totalTimeWorkAtHome = floatval($di->performance) + floatval($di->hrm_performance);
+            $performancePercent = $days_diff > 0 ? round(($totalTimeWorkAtHome / ($timeWorkAtHome * $numberEmployee)) * 100,2) : 0;
 
             $employee[] = [
                 'name' =>  $di->employee_id===0?'Toàn công ty':$di->employee->name,

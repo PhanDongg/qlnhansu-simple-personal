@@ -22,5 +22,6 @@ class DiaryWorkAtHome extends Model
         'performance',
         'time',
         'number_employee',
+        'hrm_performance',
     ];
 }

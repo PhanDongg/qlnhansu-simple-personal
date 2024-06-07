@@ -2,6 +2,7 @@
 
 @section('css_before')
     <style>
+        .button-hrm-load,
         .buttonload {
             background-color: #04AA6D;
             border: none;
@@ -131,6 +132,10 @@
                     );
                 })
             })
+
+            $('#sync-from-hrm').click(function (){
+                $('.button-hrm-load').removeClass('d-none');
+            })
         });
     </script>
 @endsection
@@ -212,18 +217,9 @@
                     </div>
 
                     <div class="mb-3 col-lg-6">
-                        <label for="" class="form-label">Hiệu quả đạt được (h)</label>
+                        <label for="" class="form-label">Hiệu quả đạt được outsource (h)</label>
                         <input type="number" step="0.01" tabindex="7" class="form-control" name="performance" required
                             value="{{ $diary->performance }}" id="performance" aria-describedby="emailHelp">
-                        <div id="emailHelp" class="form-text">
-                            <div id="emailHelp" class="form-text">
-                            @if ($errors->has('performance'))
-                                <span style="color: red">
-                                    <strong>{{ $errors->first('performance') }}</strong>
-                                </span>
-                            @endif
-                            </div>
-                        </div>
                         <div class="sync-from-clickup-wrapper">
                             <a id="sync-from-clickup" href="javascript:void(0);">Đồng bộ từ Clickup</a>
                             <button class="buttonload d-none">
@@ -242,6 +238,18 @@
                                 {{ $message }}
                                 @enderror
                             </span>
+                        </div>
+                    </div>
+
+                    <div class="mb-3 col-lg-6">
+                        <label for="" class="form-label">Hiệu quả đạt được dự án trong nước (h)</label>
+                        <input type="number" step="0.01" tabindex="7" class="form-control" name="hrm_performance" required
+                               value="{{ $diary->hrm_performance }}" id="hrm_performance" aria-describedby="emailHelp">
+                        <div class="sync-from-hrm-wrapper">
+                            <a id="sync-from-hrm" href="javascript:void(0);">Đồng bộ từ HRM</a>
+                            <button class="button-hrm-load d-none">
+                                <i class="fa fa-refresh fa-spin"></i>Loading
+                            </button>
                         </div>
                     </div>
 

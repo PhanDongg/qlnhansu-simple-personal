@@ -2,6 +2,7 @@
 
 @section('css_before')
     <style>
+        .button-hrm-load,
         .buttonload {
             background-color: #04AA6D;
             border: none;
@@ -101,7 +102,6 @@
                 }
             })
 
-
             $('#sync-from-clickup').click(function (){
                 $('.buttonload').removeClass('d-none');
                 let employeeId = $('#employee').val();
@@ -138,6 +138,11 @@
                     );
                 })
             })
+
+            $('#sync-from-hrm').click(function (){
+                $('.button-hrm-load').removeClass('d-none');
+            })
+
         });
     </script>
 @endsection
@@ -232,16 +237,9 @@
                         <div id="emailHelp" class="form-text"></div>
                     </div>
                     <div class="mb-3 col-lg-6">
-                        <label for="exampleInputEmail1" class="form-label">Hiệu quả đạt được (h)</label>
+                        <label for="exampleInputEmail1" class="form-label">Hiệu quả đạt được outsource (h)</label>
                         <input type="number" step="0.01" tabindex="1" class="form-control" name="performance" required
                                value="{{ old('performance') }}" aria-describedby="emailHelp" id="performance">
-                        <div id="emailHelp" class="form-text">
-                            <span style="color: red">
-                                @error('performance')
-                                {{ $message }}
-                                @enderror
-                            </span>
-                        </div>
 
                         <div class="sync-from-clickup-wrapper">
                             <a id="sync-from-clickup" href="javascript:void(0);">Đồng bộ từ Clickup</a>
@@ -262,6 +260,19 @@
                             </span>
                         </div>
                     </div>
+
+                    <div class="mb-3 col-lg-6">
+                        <label for="" class="form-label">Hiệu quả đạt được dự án trong nước (h)</label>
+                        <input type="number" step="0.01" tabindex="7" class="form-control" name="hrm_performance" required
+                               value="" id="hrm_performance" aria-describedby="emailHelp">
+                        <div class="sync-from-hrm-wrapper">
+                            <a id="sync-from-hrm" href="javascript:void(0);">Đồng bộ từ HRM</a>
+                            <button class="button-hrm-load d-none">
+                                <i class="fa fa-refresh fa-spin"></i>Loading
+                            </button>
+                        </div>
+                    </div>
+
                     <div class="col-lg-12">
                         <button type="submit" tabindex="10" class="btn btn-primary ">Submit</button>
                     </div>
