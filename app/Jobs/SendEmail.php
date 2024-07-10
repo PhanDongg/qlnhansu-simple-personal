@@ -40,7 +40,7 @@ class SendEmail implements ShouldQueue
     {
         $customer = $this->users;
         Mail::send('admin.mails.send', $this->data, function ($message) use ($customer) {
-            $message->from(env('ADMIN_SENDER_EMAIL', 'test.fgc@gmail.com'), env('ADMIN_SENDER_NAME', 'Admin'))
+            $message->from(env('ADMIN_SENDER_EMAIL', 'hrm.fgctechlution@gmail.com'), env('ADMIN_SENDER_NAME', 'Admin'))
                 ->to($customer->email)
                 ->subject($this->subject);
         });

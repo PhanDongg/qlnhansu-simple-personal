@@ -29,7 +29,7 @@ class MailNotify extends Mailable
     public function build()
     {
         return $this
-        ->from('tluong.1998@gmail.com')
+        ->from(env('ADMIN_SENDER_EMAIL', 'hrm.fgctechlution@gmail.com'))
         ->view('pages.mails.mail')
         ->subject('Notification email');
     }

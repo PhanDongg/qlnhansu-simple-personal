@@ -107,7 +107,7 @@ class SendMailController extends Controller
                 'total_paid' => $total_paid
             ];
             Mail::send('admin.mails.sendDebtMail', $data, function ($message) use ($data) {
-                $message->from(env('ADMIN_SENDER_EMAIL', 'test.fgc@gmail.com'), env('ADMIN_SENDER_NAME', 'Admin'))
+                $message->from(env('ADMIN_SENDER_EMAIL', 'hrm.fgctechlution@gmail.com'), env('ADMIN_SENDER_NAME', 'Admin'))
                     ->to($data['mail'])
                     ->subject(env('ADMIN_SUBJECT_DEBT', 'Công nợ FGC'));
             });

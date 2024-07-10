@@ -287,7 +287,7 @@ class ManageReviewController extends Controller
         $title = "FGC Techlution - Review kết quả làm việc theo quý [{$startDade->format('d/m/Y')}] - [{$endDate->format('d/m/Y')}]";
         try {
             Mail::send('sendMailReview',$data,function($message)  use($data, $pdf,$noti,$title) {
-                $message->from('anhtuancntt3@gmail.com', 'Fgct Mail')->to($data['manageReview']->employee->email)
+                $message->from(env('ADMIN_SENDER_EMAIL', 'hrm.fgctechlution@gmail.com'), env('ADMIN_SENDER_NAME', 'Admin'))->to($data['manageReview']->employee->email)
                     ->subject($title)
                     ->attachData($pdf->output(), "$noti");
             });
@@ -336,7 +336,7 @@ class ManageReviewController extends Controller
 
             try {
                 Mail::send('sendMailReview',$data,function($message)  use($data, $pdf,$noti,$title) {
-                    $message->from('anhtuancntt3@gmail.com', 'Fgct Mail')->to($data['manageReview']->employee->email)
+                    $message->from(env('ADMIN_SENDER_EMAIL', 'hrm.fgctechlution@gmail.com'), env('ADMIN_SENDER_NAME', 'Admin'))->to($data['manageReview']->employee->email)
                         ->subject($title)
                         ->attachData($pdf->output(), "$noti");
                 });

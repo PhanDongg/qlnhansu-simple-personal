@@ -30,6 +30,6 @@ class SendMail extends Mailable
      */
     public function build()
     {
-        return $this->subject($this->subject)->replyTo('fgct@gmail.com', "GĐ: Nguyễn Khánh Huy")->view('mails.mail_customer');
+        return $this->subject($this->subject)->replyTo(env('ADMIN_SENDER_EMAIL', 'hrm.fgctechlution@gmail.com'), env('ADMIN_SENDER_NAME', 'Admin'))->view('mails.mail_customer');
     }
 }

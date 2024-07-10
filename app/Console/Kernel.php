@@ -152,7 +152,7 @@ class Kernel extends ConsoleKernel
     private function sendMail($data, $customer)
     {
         Mail::send('admin.mails.sendSpecialDay', $data, function ($message) use ($customer, $data) {
-            $message->from(env('ADMIN_SENDER_EMAIL', 'test.fgc@gmail.com'), env('ADMIN_SENDER_NAME', 'Admin'))
+            $message->from(env('ADMIN_SENDER_EMAIL', 'hrm.fgctechlution@gmail.com'), env('ADMIN_SENDER_NAME', 'Admin'))
                 ->to($customer->email)
                 ->subject($data['title']);
         });
