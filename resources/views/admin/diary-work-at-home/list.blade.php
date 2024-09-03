@@ -301,7 +301,6 @@
                             $numberEmployee = !empty($dry->number_employee)?$dry->number_employee:1;
                             $totalTimeWorkAtHome = floatval($dry->performance) + floatval($dry->hrm_performance);
 
-                            echo $days_diff;
                             $performancePercent = $days_diff > 0 ? round(($totalTimeWorkAtHome / ($timeWorkAtHome * $numberEmployee *  $days_diff)) * 100,2) : 0;
 
                             if ($performancePercent < 50) {
