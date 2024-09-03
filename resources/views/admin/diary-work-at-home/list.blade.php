@@ -343,7 +343,7 @@
                                 <em class="">{{ $dry->reason }} </em>
                             </td>
                             <td>
-                                <em class="">{{ $dry->performance +  $dry->hrm_performance}} </em>
+                                <em class="">{{ floatval($dry->performance) + floatval($dry->hrm_performance) }}</em>
                             </td>
                             <td>
                                 <em class="">{{ $performancePercent . '%' }} </em>
