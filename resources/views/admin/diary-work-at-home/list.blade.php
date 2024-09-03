@@ -282,21 +282,28 @@
                             switch ($dry->time) {
                                 case 0:
                                     $titleTime = 'Cả ngày';
+                                    $days_diff_label = $days_diff;
                                     break;
                                 case 1:
                                     $timeWorkAtHome = 4;
-                                    $days_diff /= 2;
+                                    $days_diff = $days_diff!=1?($days_diff/2):$days_diff;
+                                    $days_diff_label = $days_diff/2;
                                     $titleTime = 'Buổi sáng';
                                     break;
                                 case 2:
                                     $timeWorkAtHome = 3.5;
-                                    $days_diff /= 2;
+                                    $days_diff = $days_diff!=1?($days_diff/2):$days_diff;
+                                    $days_diff_label = $days_diff/2;
                                     $titleTime = 'Buổi chiều';
                                     break;
                             }
+
                             $numberEmployee = !empty($dry->number_employee)?$dry->number_employee:1;
                             $totalTimeWorkAtHome = floatval($dry->performance) + floatval($dry->hrm_performance);
-                            $performancePercent = $days_diff > 0 ? round(($totalTimeWorkAtHome / ($timeWorkAtHome * $numberEmployee)) * 100,2) : 0;
+
+                            echo $days_diff;
+                            $performancePercent = $days_diff > 0 ? round(($totalTimeWorkAtHome / ($timeWorkAtHome * $numberEmployee *  $days_diff)) * 100,2) : 0;
+
                             if ($performancePercent < 50) {
                                 $color = 'yellow';
                             } elseif ($performancePercent < 55) {
@@ -327,7 +334,7 @@
                                 <em class="">{{ date('d/m/Y', strtotime($dry->end_date)) }}</em>
                             </td>
                             <td>
-                                <em class="">{{ $days_diff }} </em>
+                                <em class="">{{ $days_diff_label }} </em>
                             </td>
                             <td>
                                 <em class="">{{ $titleTime }} </em>

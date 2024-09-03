@@ -136,6 +136,23 @@
             $('#sync-from-hrm').click(function (){
                 $('.button-hrm-load').removeClass('d-none');
             })
+
+            $('#submit').click(function (event) {
+
+
+                var performanceInput = $('#performance');
+                if (performanceInput.val() === '') {
+                    performanceInput.val(0);
+                }
+
+                var hrmPerformanceInput = $('#hrm_performance');
+                if (hrmPerformanceInput.val() === '') {
+                    hrmPerformanceInput.val(0);
+                }
+
+                $('#form').submit();
+            });
+
         });
     </script>
 @endsection
@@ -218,8 +235,8 @@
 
                     <div class="mb-3 col-lg-6">
                         <label for="" class="form-label">Hiệu quả đạt được outsource (h)</label>
-                        <input type="number" step="0.01" tabindex="7" class="form-control" name="performance" required
-                            value="{{ $diary->performance }}" id="performance" aria-describedby="emailHelp">
+                        <input type="number" step="0.01" tabindex="7" class="form-control" name="performance"
+                            value="{{ $diary->performance }}" id="performance" aria-describedby="emailHelp" id="performance">
                         <div class="sync-from-clickup-wrapper">
                             <a id="sync-from-clickup" href="javascript:void(0);">Đồng bộ từ Clickup</a>
                             <button class="buttonload d-none">
@@ -243,8 +260,8 @@
 
                     <div class="mb-3 col-lg-6">
                         <label for="" class="form-label">Hiệu quả đạt được dự án trong nước (h)</label>
-                        <input type="number" step="0.01" tabindex="7" class="form-control" name="hrm_performance" required
-                               value="{{ $diary->hrm_performance }}" id="hrm_performance" aria-describedby="emailHelp">
+                        <input type="number" step="0.01" tabindex="7" class="form-control" name="hrm_performance"
+                               value="{{ $diary->hrm_performance }}" id="hrm_performance" aria-describedby="emailHelp" id="hrm_performance">
                         <div class="sync-from-hrm-wrapper">
                             <a id="sync-from-hrm" href="javascript:void(0);">Đồng bộ từ HRM</a>
                             <button class="button-hrm-load d-none">
@@ -254,7 +271,7 @@
                     </div>
 
                     <div class="col-lg-12">
-                        <button type="submit" tabindex="10" class="btn btn-primary ">Submit</button>
+                        <button type="submit" id="submit" tabindex="10" class="btn btn-primary ">Submit</button>
                     </div>
                 </div>
             </form>

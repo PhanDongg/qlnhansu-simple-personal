@@ -23,7 +23,7 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
     <script src="https://cdnjs.cloudflare.com/ajax/libs/cleave.js/1.4.0/cleave.min.js"></script>
     <script type="text/javascript">
-        window.onload = function() {
+        window.onload = function () {
             $.ajaxSetup({
                 headers: {
                     'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
@@ -53,14 +53,14 @@
         });
         $('#end_date').keydown(false);
 
-        $(document).ready(function() {
+        $(document).ready(function () {
             loadEmployees();
 
 
-            $('#start_date').change(function() {
+            $('#start_date').change(function () {
                 loadEmployees();
             })
-            $('#end_date').change(function() {
+            $('#end_date').change(function () {
                 console.log('hello');
                 loadEmployees();
             });
@@ -75,13 +75,13 @@
                         start_date: start_date,
                         end_date: end_date,
                     },
-                }).done(function(data) {
+                }).done(function (data) {
                     var html_option = '';
                     if (!data) {
                         html_option = '<option value="">--Chọn nhân viên--</option>';
                     } else {
                         html_option = '<option value="0">Toàn công ty</option>';
-                        data.forEach(function(item, index) {
+                        data.forEach(function (item, index) {
                             html_option += '<option value="' + item.id + '">' + item.name +
                                 '</option>';
                         });
@@ -90,19 +90,19 @@
                 })
             };
 
-            $('#employee').change(function (){
+            $('#employee').change(function () {
                 let numberEmployee = $('#number_employee');
                 let numberEmployeeInput = $('#number_employee_input');
                 //check toàn công ty;
-                if($(this).val()==0){
+                if ($(this).val() == 0) {
                     numberEmployee.removeClass('display');
-                }else {
+                } else {
                     numberEmployee.addClass('display');
                     numberEmployeeInput.val(1);
                 }
             })
 
-            $('#sync-from-clickup').click(function (){
+            $('#sync-from-clickup').click(function () {
                 $('.buttonload').removeClass('d-none');
                 let employeeId = $('#employee').val();
                 let startDate = $('#start_date').val();
@@ -112,12 +112,12 @@
                     type: "GET",
                     url: "{{ route('diary-work-at-home.sync-clickup') }}",
                     data: {
-                        employee_id : employeeId,
-                        start_date : startDate,
-                        end_date : endDate
+                        employee_id: employeeId,
+                        start_date: startDate,
+                        end_date: endDate
                     },
-                }).done(function (data){
-                    if (data!==''){
+                }).done(function (data) {
+                    if (data !== '') {
                         console.log(data);
                         $('#performance').val(data.time);
                         $('.buttonload').addClass('d-none');
@@ -128,7 +128,7 @@
                         );
 
                     }
-                }).fail(function (data){
+                }).fail(function (data) {
                     $('#performance').val(data);
                     $('.buttonload').addClass('d-none');
                     swal.fire(
@@ -139,9 +139,25 @@
                 })
             })
 
-            $('#sync-from-hrm').click(function (){
+            $('#sync-from-hrm').click(function () {
                 $('.button-hrm-load').removeClass('d-none');
             })
+
+            $('#submit').click(function (event) {
+
+
+                var performanceInput = $('#performance');
+                if (performanceInput.val() === '') {
+                    performanceInput.val(0);
+                }
+
+                var hrmPerformanceInput = $('#hrm_performance');
+                if (hrmPerformanceInput.val() === '') {
+                    hrmPerformanceInput.val(0);
+                }
+
+                $('#form').submit();
+            });
 
         });
     </script>
@@ -172,13 +188,14 @@
 
         <!-- Dynamic Table Full -->
         <div class="container">
-            <form style="width: 100%" action="{{ route('diary-work-at-home.store') }}" method="post">
+            <form id="form" style="width: 100%" action="{{ route('diary-work-at-home.store') }}" method="post">
                 @csrf
                 <div class="row">
                     <div class="mb-3 col-lg-6">
                         <label for="exampleInputEmail1" class="form-label">Ngày áp dụng</label>
-                        <input autocomplete="off" type="text" class="form-control" id="start_date" tabindex="1" name="start_date" placeholder="dd/mm/yyyy"
-                            value="{{ old('start_date') }}" aria-describedby="emailHelp">
+                        <input autocomplete="off" type="text" class="form-control" id="start_date" tabindex="1"
+                               name="start_date" placeholder="dd/mm/yyyy"
+                               value="{{ old('start_date') }}" aria-describedby="emailHelp">
                         <div id="emailHelp" class="form-text">
                             <div id="emailHelp" class="form-text">
                                 @if (is_object($errors) && $errors->has('start_date'))
@@ -192,8 +209,9 @@
 
                     <div class="mb-3 col-lg-6">
                         <label for="exampleInputEmail1" class="form-label">Ngày kết thúc</label>
-                        <input autocomplete="off" type="text" class="form-control" id="end_date" tabindex="2" name="end_date" required
-                            value="{{ old('end_date ') }}" aria-describedby="emailHelp" placeholder="dd/mm/yyyy">
+                        <input autocomplete="off" type="text" class="form-control" id="end_date" tabindex="2"
+                               name="end_date" required
+                               value="{{ old('end_date ') }}" aria-describedby="emailHelp" placeholder="dd/mm/yyyy">
                         <div id="emailHelp" class="form-text">
                             <div id="emailHelp" class="form-text">
                                 @if (is_object($errors) && $errors->has('end_date'))
@@ -208,9 +226,10 @@
                         <label for="exampleInputEmail1" class="form-label">Thời gian làm ở nhà</label>
                         <select name="time" class="form-control" tabindex="3" required
                                 id="time">
-                            <?php $timeOptions = [0=>'Cả ngày',1=>'Buổi sáng', 2=>'Buổi chiều'] ?>
+                            <?php
+                            $timeOptions = [0 => 'Cả ngày', 1 => 'Buổi sáng', 2 => 'Buổi chiều'] ?>
                             @foreach($timeOptions as $key => $option)
-                                <option value="{{ $key  }}" >{{ $option }} </option>
+                                <option value="{{ $key  }}">{{ $option }} </option>
                             @endforeach
                         </select>
                     </div>
@@ -238,7 +257,7 @@
                     </div>
                     <div class="mb-3 col-lg-6">
                         <label for="exampleInputEmail1" class="form-label">Hiệu quả đạt được outsource (h)</label>
-                        <input type="number" step="0.01" tabindex="1" class="form-control" name="performance" required
+                        <input type="number" step="0.01" tabindex="1" class="form-control" name="performance"
                                value="{{ old('performance') }}" aria-describedby="emailHelp" id="performance">
 
                         <div class="sync-from-clickup-wrapper">
@@ -250,7 +269,8 @@
                     </div>
                     <div class="mb-3 col-lg-6" id="number_employee">
                         <label for="number_employee" class="form-label">Số Người</label>
-                        <input id="number_employee_input" type="number" tabindex="1" class="form-control" name="number_employee" required
+                        <input id="number_employee_input" type="number" tabindex="1" class="form-control"
+                               name="number_employee" required
                                value="1" aria-describedby="emailHelp">
                         <div id="emailHelp" class="form-text">
                             <span style="color: red">
@@ -263,7 +283,7 @@
 
                     <div class="mb-3 col-lg-6">
                         <label for="" class="form-label">Hiệu quả đạt được dự án trong nước (h)</label>
-                        <input type="number" step="0.01" tabindex="7" class="form-control" name="hrm_performance" required
+                        <input type="number" step="0.01" tabindex="7" class="form-control" name="hrm_performance"
                                value="" id="hrm_performance" aria-describedby="emailHelp">
                         <div class="sync-from-hrm-wrapper">
                             <a id="sync-from-hrm" href="javascript:void(0);">Đồng bộ từ HRM</a>
@@ -274,7 +294,7 @@
                     </div>
 
                     <div class="col-lg-12">
-                        <button type="submit" tabindex="10" class="btn btn-primary ">Submit</button>
+                        <button type="submit" id="submit" tabindex="10" class="btn btn-primary ">Submit</button>
                     </div>
                 </div>
             </form>
