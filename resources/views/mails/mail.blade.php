@@ -284,6 +284,20 @@ $date = Carbon::create($approval_date);
 
                                         </td>
                                     </tr>
+                                    @if ($dataSalary->other_benefits > 0)
+                        <tr>
+                            <td width="auto" style="border: 1px solid #666666;">2</td>
+                            <td style="border: 1px solid #666666;">Trợ cấp khác (L3)</td>
+                            <td style="border: 1px solid #666666; text-align: right">
+                                    <?php
+                                    echo number_format($dataSalary->other_benefits, 0, '.', ',');
+                                    ?>
+                            </td>
+                            <td style="border: 1px solid #666666;">
+
+                            </td>
+                        </tr>
+                    @endif
                                     <tr class="colspan">
                                         <td colspan="2" style="border: 1px solid #666666; font-weight: 700; text-align: right ">
                                             Lương làm việc của tháng này (L)</td>
@@ -441,7 +455,7 @@ $date = Carbon::create($approval_date);
                                 <p>
                                     (1) Lương được tính dựa trên ngày công làm việc thực tế là số lượng ngày công
                                     có trong tháng
-                                    trừ các ngày nghỉ. Công thức L = L1 + L2
+                                    trừ các ngày nghỉ. Công thức L = L1 + L2 + L3
                                 </p>
                             </td>
                         </tr>

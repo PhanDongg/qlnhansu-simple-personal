@@ -261,13 +261,15 @@ class SalaryController extends Controller {
             $total_salary = 0;
             $total_subsidy = 0;
             $month_salary = 0;
+            $other_benefits = 0;
             $note_l1 = '';
             foreach ($total_salary_l1 as $key => $item) {
                 $month_salary += isset($item['month_salary']) ? $item['month_salary'] : 0;
                 $total_subsidy += isset($item['subsidy']) ? $item['subsidy'] : 0;
+                $other_benefits += isset($item['other_benefits']) ? $item['other_benefits'] : 0;
                 $note_l1 .= isset($item['note']) ? $item['note'] : '';
             }
-            $total_salary = $month_salary + $total_subsidy;
+            $total_salary = $month_salary + $total_subsidy + $other_benefits;
 
             $received_salary = ($total_salary + $leave_salary + $overtime_pay + $project_manager_salary + $bonus_work_result) - ($insurance + $union_fund) - $improvised;
             $received_salary = number_format($received_salary, 0, '.', ',');
@@ -284,6 +286,7 @@ class SalaryController extends Controller {
                 'paid_leave' => $paid_leave,
                 'unpaid_leave' => $unpaid_leave,
                 'project_manager_salary' => $project_manager_salary,
+                'other_benefits' => $other_benefits,
                 'improvised' => $improvised,
                 'bonus_work_result' => $bonus_work_result,
                 'note_bonus_work_result' => $note_bonus_work_result,
@@ -381,12 +384,14 @@ class SalaryController extends Controller {
                 $number_working_days = Timekeep::getActualNumberWorkingDaysOfMonth($employee_id, $request->month, $request->year, $diary->applicable_date, $diary->end_date);
                 $month_salary = str_replace(',', '', $diary->month_salary);
                 $subsidy = str_replace(',', '', $diary->subsidy);
+                $otherBenefits = str_replace(',', '', $diary->other_benefits);
                 $number_working_day = isset($number_working_days['number_working_day']) ? $number_working_days['number_working_day'] : 0;
                 $number_break_day = isset($number_working_days['number_break_day']) ? $number_working_days['number_break_day'] : 0;
                 //$numberWork = $number_working_day - $number_break_day;
                 $total_actual_working_days = $number_working_day - $number_break_day;
                 $total_salary_l1[$i]['month_salary'] = ($month_salary / $work_day) * $total_actual_working_days;
                 $total_salary_l1[$i]['subsidy'] = ($subsidy / $work_day) * $total_actual_working_days;
+                $total_salary_l1[$i]['other_benefits'] = ($otherBenefits / $work_day) * $total_actual_working_days;
                 $total_salary_l1[$i]['note'] = "<p>L1{$i}: Tính cho $total_actual_working_days trên tổng $work_day ngày làm việc với mức lương: $diary->month_salary/tháng</p>";
                 $insurance = str_replace(',', '', $diary->insurance);
                 $union_fund = str_replace(',', '', $diary->union_fund);
@@ -399,13 +404,15 @@ class SalaryController extends Controller {
             $total_salary = 0;
             $total_subsidy = 0;
             $month_salary = 0;
+            $other_benefits = 0;
             $note_l1 = '';
             foreach ($total_salary_l1 as $key => $item) {
                 $month_salary += isset($item['month_salary']) ? $item['month_salary'] : 0;
                 $total_subsidy += isset($item['subsidy']) ? $item['subsidy'] : 0;
+                $other_benefits += isset($item['other_benefits']) ? $item['other_benefits'] : 0;
                 $note_l1 .= isset($item['note']) ? $item['note'] : '';
             }
-            $total_salary = $month_salary + $total_subsidy;
+            $total_salary = $month_salary + $total_subsidy + $other_benefits;
 
             $received_salary = ($total_salary + $leave_salary + $overtime_pay + $project_manager_salary + $bonus_work_result) - ($insurance + $union_fund) - $improvised;
             $received_salary = number_format($received_salary, 0, '.', ',');
@@ -423,6 +430,7 @@ class SalaryController extends Controller {
                 'unpaid_leave' => $unpaid_leave,
                 'overtime_pay' => $overtime_pay,
                 'project_manager_salary' => $project_manager_salary,
+                'other_benefits' => $other_benefits,
                 'improvised' => $improvised,
                 'bonus_work_result' => $bonus_work_result,
                 'note_bonus_work_result' => $note_bonus_work_result,

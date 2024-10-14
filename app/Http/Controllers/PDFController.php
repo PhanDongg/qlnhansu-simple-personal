@@ -56,6 +56,7 @@ class PDFController extends Controller
         $data["month_salary"] = $data_salary->month_salary;
         $data["total_salary"] = $data_salary->total_salary ;
         $data["total_subsidy"] = $data_salary->total_subsidy ;
+        $data["other_benefits"] = $data_salary->other_benefits ;
         $data["leave_salary"] = $data_salary->leave_salary ;
         $data['note_l1'] = $data_salary->note_l1;
         $data["insurance"] = $data_salary->insurance ;
@@ -110,6 +111,7 @@ class PDFController extends Controller
             $data["month_salary"] = $data_salary->month_salary;
             $data["total_salary"] = $data_salary->total_salary ;
             $data["total_subsidy"] = $data_salary->total_subsidy ;
+            $data["other_benefits"] = $data_salary->other_benefits ;
             $data["leave_salary"] = $data_salary->leave_salary ;
             $data['note_l1'] = $data_salary->note_l1;
             $data["insurance"] = $data_salary->insurance ;

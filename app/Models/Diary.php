@@ -24,6 +24,8 @@ class Diary extends Model
         'number_days_leave',
         'salary_last_year',
         'applicable_date',
+        'other_benefits',
+        'other_benefits_note',
         'end_date',
     ];
     public static function getLastSalaryOfTheMonthOfEmployee($employee_id,$month,$year){

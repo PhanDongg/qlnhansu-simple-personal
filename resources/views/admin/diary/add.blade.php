@@ -58,6 +58,12 @@
                 numeralThousandsGroupStyle: 'thousand'
             });
 
+            new Cleave('#other_benefits', {
+                numeral: true,
+                numeralThousandsGroupStyle: 'thousand'
+            });
+
+
             $('#submit').click(function (){
                 let applicableDate =  $('#applicable_date').val();
                 let endDate =  $('#end_date').val();
@@ -181,8 +187,21 @@
                     <div class="mb-3 col-lg-6">
                         <label for="exampleInputEmail1" class="form-label">Trợ cấp quản lý (VNĐ)</label>
                         <input type="text" class="form-control" tabindex="5" id="subsidy" name="subsidy" required
-                            value="{{ !empty($diary)?$diary['management_allowance']:"" }}" aria-describedby="emailHelp">
+                            value="{{ !empty($diary)?$diary['subsidy']:"" }}" aria-describedby="emailHelp">
                     </div>
+
+                    <div class="mb-3 col-lg-6">
+                        <label for="exampleInputEmail1" class="form-label">Trợ cấp khác</label>
+                        <input type="text" class="form-control" tabindex="9" id="other_benefits" name="other_benefits" required
+                               value="{{ !empty($diary)?$diary['other_benefits']:"" }}" aria-describedby="emailHelp">
+                    </div>
+
+                    <div class="offset-6 mb-3 col-lg-6">
+                        <label for="exampleInputEmail1" class="form-label">Ghi chú trợ cấp</label>
+                        <input type="text" class="form-control" tabindex="9" id="" name="other_benefits_note" required
+                               value="{{ !empty($diary)?$diary['other_benefits_note']:"" }}" aria-describedby="emailHelp">
+                    </div>
+
                     <div class="col-lg-12">
                         <button id="submit" type="submit" tabindex="10" class="btn btn-primary ">Submit</button>
                     </div>
