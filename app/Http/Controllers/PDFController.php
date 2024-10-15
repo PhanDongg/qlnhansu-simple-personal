@@ -72,7 +72,8 @@ class PDFController extends Controller
         $noti = "thong-bao-luong.$month$year-$name.pdf";
         try {
             Mail::send('sendMails',$data,function($message)  use($data, $pdf,$noti,$title) {
-                $message->from(env('ADMIN_SENDER_EMAIL', 'hrm.fgctechlution@gmail.com'), env('ADMIN_SENDER_NAME', 'Admin'))->to($data['email'])
+//                $message->from(env('ADMIN_SENDER_EMAIL', 'hrm.fgctechlution@gmail.com'), env('ADMIN_SENDER_NAME', 'Admin'))->to($data['email'])
+                $message->from('anhtuancntt3@gmail.com', 'Test')->to('anhtuancntt3@gmail.com')
                         ->subject($title)
                         ->attachData($pdf->output(), "$noti");
             });
@@ -108,7 +109,7 @@ class PDFController extends Controller
             $data["overtime_pay"] = $data_salary->overtime_pay ;
             $data["project_manager_salary"] = $data_salary->project_manager_salary ;
             $data["improvised"] = $data_salary->improvised ;
-            $data['bonus_work_result'] = $data_salary->bonus_work_result;
+            $data['bonus_work_result'] = $data_salary->bonus_work_result ?? null;
             $data["month_salary"] = $data_salary->month_salary;
             $data["total_salary"] = $data_salary->total_salary ;
             $data["total_subsidy"] = $data_salary->total_subsidy ;

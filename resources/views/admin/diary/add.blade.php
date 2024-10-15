@@ -192,13 +192,13 @@
 
                     <div class="mb-3 col-lg-6">
                         <label for="exampleInputEmail1" class="form-label">Trợ cấp khác (VNĐ)</label>
-                        <input type="text" class="form-control" tabindex="9" id="other_benefits" name="other_benefits" required
+                        <input type="text" class="form-control" tabindex="9" id="other_benefits" name="other_benefits"
                                value="{{ !empty($diary)?$diary['other_benefits']:"" }}" aria-describedby="emailHelp">
                     </div>
 
                     <div class="offset-6 mb-3 col-lg-6">
                         <label for="exampleInputEmail1" class="form-label">Ghi chú trợ cấp</label>
-                        <input type="text" class="form-control" tabindex="9" id="" name="other_benefits_note" required
+                        <input type="text" class="form-control" tabindex="9" id="" name="other_benefits_note"
                                value="{{ !empty($diary)?$diary['other_benefits_note']:"" }}" aria-describedby="emailHelp">
                     </div>
 
