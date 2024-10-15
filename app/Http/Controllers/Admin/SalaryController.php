@@ -238,11 +238,13 @@ class SalaryController extends Controller {
             //Tối xử lý thêm ở đây
             $total_salary_l1 = [];
             $i = 0;
+            $otherBenefitsNote = '';
             foreach ($diaryList as $diary) {
 
                 $number_working_days = Timekeep::getActualNumberWorkingDaysOfMonth($employee_id, $request->month, $request->year, $diary->applicable_date, $diary->end_date);
                 $month_salary = str_replace(',', '', $diary->month_salary);
                 $subsidy = str_replace(',', '', $diary->subsidy);
+                $otherBenefitsNote = $diary->other_benefits_note;
                 $number_working_day = isset($number_working_days['number_working_day']) ? $number_working_days['number_working_day'] : 0;
                 $number_break_day = isset($number_working_days['number_break_day']) ? $number_working_days['number_break_day'] : 0;
                 $total_actual_working_days = $number_working_day - $number_break_day;
@@ -287,6 +289,7 @@ class SalaryController extends Controller {
                 'unpaid_leave' => $unpaid_leave,
                 'project_manager_salary' => $project_manager_salary,
                 'other_benefits' => $other_benefits,
+                'other_benefits_note' => $otherBenefitsNote,
                 'improvised' => $improvised,
                 'bonus_work_result' => $bonus_work_result,
                 'note_bonus_work_result' => $note_bonus_work_result,
@@ -385,6 +388,7 @@ class SalaryController extends Controller {
                 $month_salary = str_replace(',', '', $diary->month_salary);
                 $subsidy = str_replace(',', '', $diary->subsidy);
                 $otherBenefits = str_replace(',', '', $diary->other_benefits);
+                $otherBenefitsNote = $diary->other_benefits_note;
                 $number_working_day = isset($number_working_days['number_working_day']) ? $number_working_days['number_working_day'] : 0;
                 $number_break_day = isset($number_working_days['number_break_day']) ? $number_working_days['number_break_day'] : 0;
                 //$numberWork = $number_working_day - $number_break_day;
@@ -431,6 +435,7 @@ class SalaryController extends Controller {
                 'overtime_pay' => $overtime_pay,
                 'project_manager_salary' => $project_manager_salary,
                 'other_benefits' => $other_benefits,
+                'other_benefits_note' => $otherBenefitsNote??'',
                 'improvised' => $improvised,
                 'bonus_work_result' => $bonus_work_result,
                 'note_bonus_work_result' => $note_bonus_work_result,

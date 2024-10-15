@@ -44,6 +44,9 @@
             <td style="font-family: 'Times New Roman'; text-align:center;  width: 80px">
                 <b> Th (VNĐ)</b>
             </td>
+            <td style="font-family: 'Times New Roman'; text-align:center; width: 100px">
+                <b>Tc (VNĐ)</b>
+            </td>
             <td style="font-family: 'Times New Roman'; text-align:center; width: 80px">
                 <b>Bh (VNĐ)</b>
             </td>
@@ -89,11 +92,12 @@
                 </td>
                 <td style="text-align:right;">{{ number_format($data_salary->overtime_pay, 0, '.', ',') }}</td>
                 <td style="text-align:right;">{{ number_format($data_salary->bonus_work_result, 0, '.', ',') }}</td>
-                <td style="text-align:right;">{{ number_format($data_salary->insurance, 0, '.', ',') }}</td>
+                <td style="text-align:right;">{{ number_format($data_salary->other_benefits, 0, '.', ',') }}</td>
+                <td style="text-align:right;">{{ number_format($data_salary->insurance, 0, '.', ',') }} </td>
                 <td style="text-align:right;">{{ number_format($data_salary->union_fund, 0, '.', ',') }}</td>
                 <td style="text-align:right;">{{ number_format($data_salary->improvised, 0, '.', ',') }}</td>
                 <td style="text-align:right;">{{ $data_salary->received_salary }}</td>
-                <td style="text-align:center;">{{ $sa->employee->account_number }}</td><!-- comment -->
+                <td style="text-align:center;">'{{ $sa->employee->account_number }}</td><!-- comment -->
                 <td style="text-align:center;">{{ $sa->employee->branch }}</td><!-- comment -->
                 <td style="text-align:center;">{{ $sa->employee->account_name }}</td><!-- comment -->
 
@@ -175,6 +179,12 @@
                 <b>(Th)</b>
             </td>
             <td colspan="3">Thưởng kết quả làm việc kì trước</td>
+        </tr>
+        <tr>
+            <td style="text-align: center">
+                <b>(Tc)</b>
+            </td>
+            <td colspan="3">Các khoản trợ cấp khác</td>
         </tr>
         <tr>
             <td style="text-align: center">

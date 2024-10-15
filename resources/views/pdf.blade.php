@@ -286,21 +286,6 @@
                                         </td>
                                     </tr>
 
-                                    @if ($dataSalary->other_benefits > 0)
-                                    <tr>
-                                        <td width="auto" style="border: 1px solid #666666;">3</td>
-                                        <td style="border: 1px solid #666666;">Trợ cấp khác (L3)</td>
-                                        <td style="border: 1px solid #666666; text-align: right">
-                                            <?php
-                                            echo number_format($dataSalary->other_benefits, 0, '.', ',');
-                                            ?>
-                                        </td>
-                                        <td style="border: 1px solid #666666;">
-
-                                        </td>
-                                    </tr>
-                                    @endif
-
                                     <tr class="colspan">
                                         <td colspan="2"
                                             style="border: 1px solid #666666; font-weight: 700; text-align: right ">
@@ -401,13 +386,30 @@
                                         </td>
                                     </tr>
                                     {{ $i++ }}
+                                    @if ($dataSalary->other_benefits > 0)
+                                        <tr>
+                                            <td width="auto" style="border: 1px solid #666666;">{{ $i }}</td>
+                                            <td style="border: 1px solid #666666;">Trợ cấp khác</td>
+                                            <td style="border: 1px solid #666666; text-align: right">
+                                                    <?php
+                                                    echo number_format($dataSalary->other_benefits, 0, '.', ',');
+                                                    ?>
+                                            </td>
+                                            <td style="border: 1px solid #666666;">
+                                                    <?php
+                                                    echo $dataSalary->other_benefits_note;
+                                                    ?>
+                                            </td>
+                                        </tr>
+                                    @endif
+                                    {{ $i++ }}
                                     <tr>
                                         <td width="auto" style="border: 1px solid #666666;">{{ $i }}</td>
                                         <td style="border: 1px solid #666666;">Trích quỹ công đoàn công ty (Cd) </td>
                                         <td style="border: 1px solid #666666; text-align: right">
                                             (
                                             <?php
-                                            echo number_format($dataSalary->union_fund, 0, '.', ',');
+                                            echo number_format((float)$dataSalary->union_fund, 0, '.', ',');
                                             ?>
                                             )
                                         </td>
@@ -457,7 +459,7 @@
                             <td colspan="4">
                                 <p>
                                     (1) Lương được tính dựa trên ngày công làm việc thực tế là số lượng ngày
-                                    công có trong tháng trừ các ngày nghỉ. Công thức L = L1 + L2 +L3
+                                    công có trong tháng trừ các ngày nghỉ. Công thức L = L1 + L2
                                 </p>
                             </td>
                         </tr>
