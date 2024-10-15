@@ -271,9 +271,9 @@ class SalaryController extends Controller {
                 $other_benefits += isset($item['other_benefits']) ? $item['other_benefits'] : 0;
                 $note_l1 .= isset($item['note']) ? $item['note'] : '';
             }
-            $total_salary = $month_salary + $total_subsidy + $other_benefits;
+            $total_salary = $month_salary + $total_subsidy;
 
-            $received_salary = ($total_salary + $leave_salary + $overtime_pay + $project_manager_salary + $bonus_work_result) - ($insurance + $union_fund) - $improvised;
+            $received_salary = ($total_salary + $leave_salary + $overtime_pay + $project_manager_salary + $bonus_work_result + $other_benefits) - ($insurance + $union_fund) - $improvised;
             $received_salary = number_format($received_salary, 0, '.', ',');
 
             $data = array();
@@ -416,9 +416,9 @@ class SalaryController extends Controller {
                 $other_benefits += isset($item['other_benefits']) ? $item['other_benefits'] : 0;
                 $note_l1 .= isset($item['note']) ? $item['note'] : '';
             }
-            $total_salary = $month_salary + $total_subsidy + $other_benefits;
+            $total_salary = $month_salary + $total_subsidy;
 
-            $received_salary = ($total_salary + $leave_salary + $overtime_pay + $project_manager_salary + $bonus_work_result) - ($insurance + $union_fund) - $improvised;
+            $received_salary = ($total_salary + $leave_salary + $overtime_pay + $project_manager_salary + $bonus_work_result + $other_benefits) - ($insurance + $union_fund) - $improvised;
             $received_salary = number_format($received_salary, 0, '.', ',');
 
             $data = array();
