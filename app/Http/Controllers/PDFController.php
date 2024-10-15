@@ -72,8 +72,7 @@ class PDFController extends Controller
         $noti = "thong-bao-luong.$month$year-$name.pdf";
         try {
             Mail::send('sendMails',$data,function($message)  use($data, $pdf,$noti,$title) {
-//                $message->from(env('ADMIN_SENDER_EMAIL', 'hrm.fgctechlution@gmail.com'), env('ADMIN_SENDER_NAME', 'Admin'))->to($data['email'])
-                $message->from('anhtuancntt3@gmail.com', 'Test')->to('anhtuancntt3@gmail.com')
+                $message->from(env('ADMIN_SENDER_EMAIL', 'hrm.fgctechlution@gmail.com'), env('ADMIN_SENDER_NAME', 'Admin'))->to($data['email'])
                         ->subject($title)
                         ->attachData($pdf->output(), "$noti");
             });
