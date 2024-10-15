@@ -292,7 +292,7 @@ class SalaryController extends Controller {
                 'other_benefits_note' => $otherBenefitsNote,
                 'improvised' => $improvised,
                 'bonus_work_result' => $bonus_work_result,
-                'note_bonus_work_result' => $note_bonus_work_result,
+                'note_bonus_work_result' => $note_bonus_work_result??'',
                 'month_salary' => $month_salary,
                 'total_salary' => $total_salary,
                 'total_subsidy' => $total_subsidy,
