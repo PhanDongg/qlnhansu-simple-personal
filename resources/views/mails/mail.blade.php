@@ -368,7 +368,8 @@ $date = Carbon::create($approval_date);
                                         </td>
                                     </tr>
                                     {{ $i++ }}
-                                        @if ($dataSalary->other_benefits > 0)
+                                    @endif;
+                                    @if ($dataSalary->other_benefits > 0)
                                         <tr>
                                             <td width="auto" style="border: 1px solid #666666;">{{ $i }}</td>
                                             <td style="border: 1px solid #666666;">Trợ cấp khác</td>
@@ -383,9 +384,8 @@ $date = Carbon::create($approval_date);
                                                     ?>
                                             </td>
                                         </tr>
-                                    @endif
                                     {{ $i++ }}
-                                    @endif;
+                                    @endif
                                     <tr>
                                         <td width="auto" style="border: 1px solid #666666; text-align: center;">{{ $i }}</td>
                                         <td style="border: 1px solid #666666;">Trích nộp bảo hiểm xã hội-y

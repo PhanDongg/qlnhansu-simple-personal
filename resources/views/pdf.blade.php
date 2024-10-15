@@ -368,6 +368,7 @@
                                         </td>
                                     </tr>
                                     {{ $i++ }}
+                                    @endif;
                                     @if ($dataSalary->other_benefits > 0)
                                         <tr>
                                             <td width="auto" style="border: 1px solid #666666;">{{ $i }}</td>
@@ -383,9 +384,8 @@
                                                     ?>
                                             </td>
                                         </tr>
+                                        {{ $i++ }}
                                     @endif
-                                    {{ $i++ }}
-                                    @endif;
                                     <tr>
                                         <td width="auto" style="border: 1px solid #666666;">{{ $i }}</td>
                                         <td style="border: 1px solid #666666;">Trích nộp bảo hiểm xã hội-y
