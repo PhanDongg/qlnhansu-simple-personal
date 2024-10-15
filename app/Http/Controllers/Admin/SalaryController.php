@@ -244,7 +244,7 @@ class SalaryController extends Controller {
                 $number_working_days = Timekeep::getActualNumberWorkingDaysOfMonth($employee_id, $request->month, $request->year, $diary->applicable_date, $diary->end_date);
                 $month_salary = str_replace(',', '', $diary->month_salary);
                 $subsidy = str_replace(',', '', $diary->subsidy);
-                $otherBenefitsNote = $diary->other_benefits_note;
+                $otherBenefitsNote = $diary->other_benefits?str_replace(',', '', $diary->other_benefits):0;
                 $number_working_day = isset($number_working_days['number_working_day']) ? $number_working_days['number_working_day'] : 0;
                 $number_break_day = isset($number_working_days['number_break_day']) ? $number_working_days['number_break_day'] : 0;
                 $total_actual_working_days = $number_working_day - $number_break_day;
@@ -387,7 +387,7 @@ class SalaryController extends Controller {
                 $number_working_days = Timekeep::getActualNumberWorkingDaysOfMonth($employee_id, $request->month, $request->year, $diary->applicable_date, $diary->end_date);
                 $month_salary = str_replace(',', '', $diary->month_salary);
                 $subsidy = str_replace(',', '', $diary->subsidy);
-                $otherBenefits = str_replace(',', '', $diary->other_benefits);
+                $otherBenefits = $diary->other_benefits?str_replace(',', '', $diary->other_benefits):0;
                 $otherBenefitsNote = $diary->other_benefits_note;
                 $number_working_day = isset($number_working_days['number_working_day']) ? $number_working_days['number_working_day'] : 0;
                 $number_break_day = isset($number_working_days['number_break_day']) ? $number_working_days['number_break_day'] : 0;
