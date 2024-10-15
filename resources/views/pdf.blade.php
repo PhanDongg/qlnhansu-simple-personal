@@ -288,7 +288,7 @@
 
                                     @if ($dataSalary->other_benefits > 0)
                                     <tr>
-                                        <td width="auto" style="border: 1px solid #666666;">2</td>
+                                        <td width="auto" style="border: 1px solid #666666;">3</td>
                                         <td style="border: 1px solid #666666;">Trợ cấp khác (L3)</td>
                                         <td style="border: 1px solid #666666; text-align: right">
                                             <?php
