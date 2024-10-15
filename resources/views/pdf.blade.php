@@ -368,6 +368,23 @@
                                         </td>
                                     </tr>
                                     {{ $i++ }}
+                                    @if ($dataSalary->other_benefits > 0)
+                                        <tr>
+                                            <td width="auto" style="border: 1px solid #666666;">{{ $i }}</td>
+                                            <td style="border: 1px solid #666666;">Trợ cấp khác</td>
+                                            <td style="border: 1px solid #666666; text-align: right">
+                                                    <?php
+                                                    echo number_format($dataSalary->other_benefits, 0, '.', ',');
+                                                    ?>
+                                            </td>
+                                            <td style="border: 1px solid #666666;">
+                                                    <?php
+                                                    echo $dataSalary->other_benefits_note;
+                                                    ?>
+                                            </td>
+                                        </tr>
+                                    @endif
+                                    {{ $i++ }}
                                     @endif;
                                     <tr>
                                         <td width="auto" style="border: 1px solid #666666;">{{ $i }}</td>
@@ -385,23 +402,6 @@
 
                                         </td>
                                     </tr>
-                                    {{ $i++ }}
-                                    @if ($dataSalary->other_benefits > 0)
-                                        <tr>
-                                            <td width="auto" style="border: 1px solid #666666;">{{ $i }}</td>
-                                            <td style="border: 1px solid #666666;">Trợ cấp khác</td>
-                                            <td style="border: 1px solid #666666; text-align: right">
-                                                    <?php
-                                                    echo number_format($dataSalary->other_benefits, 0, '.', ',');
-                                                    ?>
-                                            </td>
-                                            <td style="border: 1px solid #666666;">
-                                                    <?php
-                                                    echo $dataSalary->other_benefits_note;
-                                                    ?>
-                                            </td>
-                                        </tr>
-                                    @endif
                                     {{ $i++ }}
                                     <tr>
                                         <td width="auto" style="border: 1px solid #666666;">{{ $i }}</td>
