@@ -107,7 +107,7 @@
             </tr>
         @endforeach
         <tr>
-            <td colspan="15" style="text-align: right;">
+            <td colspan="16" style="text-align: right;">
                 <b>Tổng chi phí lương</b>
             </td>
             <td style="text-align: right">
