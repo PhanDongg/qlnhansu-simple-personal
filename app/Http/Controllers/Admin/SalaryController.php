@@ -395,7 +395,7 @@ class SalaryController extends Controller {
                 $total_actual_working_days = $number_working_day - $number_break_day;
                 $total_salary_l1[$i]['month_salary'] = ($month_salary / $work_day) * $total_actual_working_days;
                 $total_salary_l1[$i]['subsidy'] = ($subsidy / $work_day) * $total_actual_working_days;
-                $total_salary_l1[$i]['other_benefits'] = ($otherBenefits / $work_day) * $total_actual_working_days;
+                $total_salary_l1[$i]['other_benefits'] = $otherBenefits;//($otherBenefits / $work_day) * $total_actual_working_days;
                 $total_salary_l1[$i]['note'] = "<p>L1{$i}: Tính cho $total_actual_working_days trên tổng $work_day ngày làm việc với mức lương: $diary->month_salary/tháng</p>";
                 $insurance = str_replace(',', '', $diary->insurance);
                 $union_fund = str_replace(',', '', $diary->union_fund);
