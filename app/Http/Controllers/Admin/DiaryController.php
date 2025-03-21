@@ -289,4 +289,16 @@ class DiaryController extends Controller
             throw $e;
         }
     }
+
+    public function getBenefitsInfo(Request $request)
+    {
+        $diaryList = Diary::getListSalaryOfTheMonthOfEmployee($request->employee_id, $request->month, $request->year);
+        $benefitsInfo = [];
+        foreach ($diaryList as $diary) {
+            $benefitsInfo['other_benefits'] = $diary->other_benefits;
+            $benefitsInfo['other_benefits_note'] = $diary->other_benefits_note;
+        }
+
+        return response()->json($benefitsInfo);
+    }
 }

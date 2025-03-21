@@ -49,16 +49,19 @@
                 changeTitleMonthYear();
                 loadNumber();
                 loadTotalAdvance();
+                loadBenefitsInfo()
             })
             $('#year').change(function () {
                 loadEmployees();
                 changeTitleMonthYear();
                 loadNumber();
                 loadTotalAdvance();
+                loadBenefitsInfo()
             });
             $('#employee_id').change(function () {
                 loadNumber();
                 loadTotalAdvance();
+                loadBenefitsInfo()
             });
 
             function loadTotalAdvance() {
@@ -154,6 +157,27 @@
                         $('#paid_leave').val(data[0]);
                         $('#unpaid_leave').val(data[1]);
                         $('#number_days_month').val(data[2]);
+                    }
+                })
+            };
+
+
+            function loadBenefitsInfo() {
+                var month = $('#month').val();
+                var year = $('#year').val();
+                var employee_id = $('#employee_id').val();
+                $.ajax({
+                    type: "GET",
+                    url: "{{ route('get-benefits-info') }}",
+                    data: {
+                        month: month,
+                        year: year,
+                        employee_id: employee_id,
+                    },
+                }).done(function (data) {
+                    if (data) {
+                        $('#other_benefits').val(data['other_benefits']);
+                        $('#other_benefits_note').val(data['other_benefits_note']);
                     }
                 })
             };
@@ -284,18 +308,33 @@
                         <ul class="list-group " id="list-group-advance">
                         </ul>
                     </div>
+
+                    <div class="mb-3 col-lg-6">
+                        <label for="exampleInputEmail1" class="form-label">Trợ cấp khác (VNĐ)</label>
+                        <input type="text" class="form-control" tabindex="8" name="other_benefits" id="other_benefits"
+                               value="0" aria-describedby="emailHelp">
+                    </div>
+
+
+                    <div class="mb-3 col-lg-6">
+                        <label for="exampleInputEmail1" class="form-label">Ngày duyệt</label>
+                        <input autocomplete="off" type="text" tabindex="4" class="form-control" name="approval_date" id="approval_date"
+                               placeholder="dd/mm/yyyy"
+                               value="" aria-describedby="emailHelp">
+                    </div>
+
+                    <div class="mb-3 col-lg-6">
+                        <label for="exampleInputEmail1" class="form-label">Ghi chú trợ cấp</label>
+                        <input type="text" class="form-control" tabindex="8" name="other_benefits_note" id="other_benefits_note"
+                               value="0" aria-describedby="emailHelp">
+                    </div>
+
                     <div class="mb-3 col-lg-6">
                         <label for="exampleInputEmail1" class="form-label">Trạng thái</label>
                         <div class="custom-control custom-switch custom-control-lg mb-2">
                             <input type="checkbox" id="add-status" class="custom-control-input" name="status" value="1">
                             <label class="custom-control-label" for="add-status"></label>
                         </div>
-                    </div>
-                    <div class="mb-3 col-lg-6">
-                        <label for="exampleInputEmail1" class="form-label">Ngày duyệt</label>
-                        <input autocomplete="off" type="text" tabindex="4" class="form-control" name="approval_date" id="approval_date"
-                               placeholder="dd/mm/yyyy"
-                               value="" aria-describedby="emailHelp">
                     </div>
                     <div class="col-lg-12">
                         <button type="submit" tabindex="10" class="btn btn-primary ">Submit</button>

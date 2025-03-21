@@ -78,6 +78,7 @@ Route::group(['prefix' => 'admin'], function () {
         Route::get('diary-create-employee', [DiaryController::class, 'getEmployee'])->name('diary.employee');
         Route::get('diary-edit-employee', [DiaryController::class, 'getEditEmployee'])->name('diary.edit.employee');
         Route::get('delete-all-diary', [DiaryController::class, 'deleteAll'])->name('delete.diary');
+        Route::get('get-benefits-info', [DiaryController::class, 'getBenefitsInfo'])->name('get-benefits-info');
 
         Route::resource('advance-salary', AdvanceSalaryController::class);
         Route::get('advance-salary-create-employee', [AdvanceSalaryController::class, 'getEmployee'])->name('advance-salary.employee');

@@ -125,6 +125,26 @@
                 })
             };
 
+            $('#refresh-other-benefits').click(function (){
+                var month = $('#month').val();
+                var year = $('#year').val();
+                var employee_id = $('#employee_id').val();
+                $.ajax({
+                    type: "GET",
+                    url: "{{ route('get-benefits-info') }}",
+                    data: {
+                        month: month,
+                        year: year,
+                        employee_id: employee_id,
+                    },
+                }).done(function (data) {
+                    if (data) {
+                        $('#other_benefits').val(data['other_benefits']);
+                        $('#other_benefits_note').val(data['other_benefits_note']);
+                    }
+                })
+            });
+
 
         });
     </script>
@@ -244,19 +264,38 @@
                         <input type="text" class="form-control" tabindex="8" name="improvised" id="improvised" required
                             value="{{ $dataSalary->improvised }}" aria-describedby="emailHelp">
                     </div>
+
                     <div class="mb-3 col-lg-6">
-                        <label for="exampleInputEmail1" class="form-label">Trạng thái</label>
-                        <div class="custom-control custom-switch custom-control-lg mb-2">
-                            <input type="checkbox" value="1" class="custom-control-input" id="edit-status"
-                                name="status" {{ old('status', $salary->status) == 1 ? 'checked' : '' }}>
-                            <label class="custom-control-label" for="edit-status"></label>
-                        </div>
+                        <label for="exampleInputEmail1" class="form-label">Trợ cấp khác (VNĐ)</label>
+                        <input type="text" class="form-control" tabindex="8" name="other_benefits" id="other_benefits" required
+                               value="{{ $dataSalary->other_benefits }}" aria-describedby="emailHelp">
                     </div>
+
                     <div class="mb-3 col-lg-6">
                         <label for="exampleInputEmail1" class="form-label">Ngày duyệt</label>
                         <input autocomplete="off" type="text" tabindex="4" class="form-control" name="approval_date" id="approval_date"
                             value="{{ date('d/m/Y', strtotime($salary->approval_date)) }}" aria-describedby="emailHelp"  placeholder="dd/mm/yyyy">
                     </div>
+
+                    <div class="mb-3 col-lg-6">
+                        <label for="exampleInputEmail1" class="form-label">Ghi chú trợ cấp</label>
+                        <input type="text" class="form-control" tabindex="8" name="other_benefits_note" id="other_benefits_note" required
+                               value="{{ $dataSalary->other_benefits_note }}" aria-describedby="emailHelp">
+
+                    </div>
+
+                    <div class="mb-3 col-lg-6">
+                        <label for="exampleInputEmail1" class="form-label">Trạng thái</label>
+                        <div class="custom-control custom-switch custom-control-lg mb-2">
+                            <input type="checkbox" value="1" class="custom-control-input" id="edit-status"
+                                   name="status" {{ old('status', $salary->status) == 1 ? 'checked' : '' }}>
+                            <label class="custom-control-label" for="edit-status"></label>
+                        </div>
+                    </div>
+                    <div class="mb-3 col-lg-6">
+                        <a class="btn btn-primary" id="refresh-other-benefits">Lấy thông tin hỗ trợ từ nhật ký lương</a>
+                    </div>
+
                     <input type="hidden" id="input_employee_id" name="input_employee_id"
                         value="{{ $salary->employee_id }}" />
                     <div class="col-lg-12">
