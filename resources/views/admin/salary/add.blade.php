@@ -336,6 +336,13 @@
                             <label class="custom-control-label" for="add-status"></label>
                         </div>
                     </div>
+
+                    <div class="mb-3 col-lg-6">
+                        <label for="exampleInputEmail1" class="form-label">Số ngày cố định</label>
+                        <input type="text" class="form-control" tabindex="8" name="fixed_number_of_days_off" id="fixed_number_of_days_off"
+                               value="0" aria-describedby="emailHelp">
+                    </div>
+
                     <div class="col-lg-12">
                         <button type="submit" tabindex="10" class="btn btn-primary ">Submit</button>
                     </div>

@@ -296,6 +296,13 @@
                         <a class="btn btn-primary" id="refresh-other-benefits">Lấy thông tin hỗ trợ từ nhật ký lương</a>
                     </div>
 
+                    <div class="mb-3 col-lg-6">
+                        <label for="exampleInputEmail1" class="form-label">Số ngày nghỉ cố định</label>
+                        <input type="text" class="form-control" tabindex="8" name="other_benefits_note" id="other_benefits_note" required
+                               value="{{ $dataSalary->fixed_number_of_days_off }}" aria-describedby="emailHelp">
+
+                    </div>
+
                     <input type="hidden" id="input_employee_id" name="input_employee_id"
                         value="{{ $salary->employee_id }}" />
                     <div class="col-lg-12">
