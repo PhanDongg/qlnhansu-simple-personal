@@ -271,7 +271,7 @@ class SalaryController extends Controller {
             }
             $total_salary = $month_salary + $total_subsidy;
 
-            $received_salary = ($total_salary + $leave_salary + $overtime_pay + $project_manager_salary + $bonus_work_result + $other_benefits) - ($insurance + $union_fund) - $improvised;
+            $received_salary = ($total_salary + $leave_salary + $overtime_pay + $project_manager_salary + $bonus_work_result + (float)$other_benefits) - ($insurance + $union_fund) - $improvised;
             $received_salary = number_format($received_salary, 0, '.', ',');
 
             $data = array();
@@ -414,7 +414,7 @@ class SalaryController extends Controller {
             }
             $total_salary = $month_salary + $total_subsidy;
 
-            $received_salary = ($total_salary + $leave_salary + $overtime_pay + $project_manager_salary + $bonus_work_result + $other_benefits) - ($insurance + $union_fund) - $improvised;
+            $received_salary = ($total_salary + $leave_salary + $overtime_pay + $project_manager_salary + $bonus_work_result + (float)$other_benefits) - ($insurance + $union_fund) - $improvised;
             $received_salary = number_format($received_salary, 0, '.', ',');
 
             $data = array();
