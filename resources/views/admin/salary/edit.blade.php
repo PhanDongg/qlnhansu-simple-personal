@@ -267,7 +267,7 @@
 
                     <div class="mb-3 col-lg-6">
                         <label for="exampleInputEmail1" class="form-label">Trợ cấp khác (VNĐ)</label>
-                        <input type="text" class="form-control" tabindex="8" name="other_benefits" id="other_benefits" required
+                        <input type="text" class="form-control" tabindex="8" name="other_benefits" id="other_benefits"
                                value="{{ $dataSalary->other_benefits }}" aria-describedby="emailHelp">
                     </div>
 
@@ -279,7 +279,7 @@
 
                     <div class="mb-3 col-lg-6">
                         <label for="exampleInputEmail1" class="form-label">Ghi chú trợ cấp</label>
-                        <input type="text" class="form-control" tabindex="8" name="other_benefits_note" id="other_benefits_note" required
+                        <input type="text" class="form-control" tabindex="8" name="other_benefits_note" id="other_benefits_note"
                                value="{{ $dataSalary->other_benefits_note }}" aria-describedby="emailHelp">
 
                     </div>
