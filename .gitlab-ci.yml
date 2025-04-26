@@ -5,7 +5,7 @@ deploy_to_server:
   stage: deploy
   only:
     - master
- script:
+  script:
     - echo "Start deploying to server..."
     - mkdir -p ~/.ssh
     - echo "$SSH_PRIVATE_KEY" | tr -d '\r' > ~/.ssh/id_rsa     # <-- tên phải là id_rsa
