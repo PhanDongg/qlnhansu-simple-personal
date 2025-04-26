@@ -8,7 +8,7 @@ deploy_to_server:
   script:
     - echo "Start deploying to server..."
     - mkdir -p ~/.ssh
-    - echo "$SSH_PRIVATE_KEY" | sed 's/\\n/\n/g' > ~/.ssh/id_rsa
+    - echo "$SSH_PRIVATE_KEY" > ~/.ssh/id_rsa
     - chmod 600 ~/.ssh/id_rsa
     - ssh-keyscan -H gitlab.com >> ~/.ssh/known_hosts
     - GIT_SSH_COMMAND="ssh -i ~/.ssh/id_rsa -o StrictHostKeyChecking=no" git clone git@gitlab.com:fgc-projects/qlnhansu-simple.git
