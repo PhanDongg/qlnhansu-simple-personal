@@ -10,8 +10,9 @@ deploy_to_server:
     - mkdir -p ~/.ssh
     - echo "$SSH_PRIVATE_KEY" | sed 's/\\n/\n/g' > ~/.ssh/id_rsa
     - chmod 600 ~/.ssh/id_rsa
-    - ssh-keyscan -H gitlab.com >> ~/.ssh/known_hosts  # Trust GitLab server
-    - GIT_SSH_COMMAND="ssh -i ~/.ssh/id_rsa" git clone git@gitlab.com:fgc-projects/qlnhansu-simple.git
+    - ssh-keyscan -H gitlab.com >> ~/.ssh/known_hosts
+    - GIT_SSH_COMMAND="ssh -i ~/.ssh/id_rsa -o StrictHostKeyChecking=no" git clone git@gitlab.com:fgc-projects/qlnhansu-simple.git
     - rsync -avz --delete ./qlnhansu-simple/ ubuntu@27.54.88.98:/services/service1/techlution/
   environment:
     name: production
+
