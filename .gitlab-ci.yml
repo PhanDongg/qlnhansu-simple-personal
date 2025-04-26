@@ -8,14 +8,10 @@ deploy_to_server:
   script:
     - echo "Start deploying to server..."
     - mkdir -p ~/.ssh
-    - echo "$SSH_PRIVATE_KEY" | tr -d '\r' > ~/.ssh/id_rsa     # <-- tên phải là id_rsa
+    - echo "$SSH_PRIVATE_KEY" | sed 's/\\n/\n/g' > ~/.ssh/id_rsa
     - chmod 600 ~/.ssh/id_rsa
-    - ssh-keyscan -H gitlab.com >> ~/.ssh/known_hosts           # <-- Thêm GitLab vào known_hosts
-    - ssh-keyscan -H 27.54.88.98 >> ~/.ssh/known_hosts
-    - mkdir -p /home/ubuntu_services/.ssh
-    - cp ~/.ssh/id_rsa /home/ubuntu_services/.ssh/id_rsa        # <-- Copy đúng tên id_rsa
-    - chmod 600 /home/ubuntu_services/.ssh/id_rsa
-    - git clone git@gitlab.com:fgc-projects/qlnhansu-simple.git
+    - ssh-keyscan -H gitlab.com >> ~/.ssh/known_hosts  # Trust GitLab server
+    - GIT_SSH_COMMAND="ssh -i ~/.ssh/id_rsa" git clone git@gitlab.com:fgc-projects/qlnhansu-simple.git
     - rsync -avz --delete ./qlnhansu-simple/ ubuntu@27.54.88.98:/services/service1/techlution/
   environment:
     name: production
