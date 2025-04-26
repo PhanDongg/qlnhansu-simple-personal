@@ -8,9 +8,12 @@ deploy_to_server:
   script:
     - echo "Start deploying to server..."
     - mkdir -p ~/.ssh
-    - echo "$SSH_PRIVATE_KEY" | tr -d '\r' > ~/.ssh/id_rsa
-    - chmod 600 ~/.ssh/id_rsa
+    - echo "$SSH_PRIVATE_KEY" | tr -d '\r' > ~/.ssh/dadesign_server
+    - chmod 600 ~/.ssh/dadesign_server
     - ssh-keyscan -H 103.82.195.252 >> ~/.ssh/known_hosts
+    - mkdir -p /home/ubuntu_services/.ssh
+    - cp ~/.ssh/dadesign_server /home/ubuntu_services/.ssh/
+    - chmod 600 /home/ubuntu_services/.ssh/dadesign_server
     - git clone git@gitlab.com:fgc-projects/qlnhansu-simple.git
     - rsync -avz --delete ./qlnhansu-simple/ ubuntu@103.82.195.252:/services/service1/techlution/
   environment:
