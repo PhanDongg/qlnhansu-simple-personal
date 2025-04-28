@@ -1,6 +1,7 @@
 variables:
   # Server configuration
   SERVER_USER: ubuntu_services
+  # gitlab server
   SERVER_IP: 27.54.88.98
   DEPLOY_PATH: /services/service1/techlution/
   # Repository configuration
@@ -18,7 +19,13 @@ lint:
   script:
     - echo "Kiểm tra cú pháp của file .gitlab-ci.yml"
     - apk add --no-cache git
-    - if [ -f .gitlab-ci.yml ]; then echo "File .gitlab-ci.yml tồn tại"; else echo "File .gitlab-ci.yml không tồn tại" && exit 1; fi
+    - |
+      if [ -f .gitlab-ci.yml ]; then
+        echo "File .gitlab-ci.yml tồn tại"
+      else
+        echo "File .gitlab-ci.yml không tồn tại"
+        exit 1
+      fi
     - echo "Kiểm tra định dạng YAML"
     - apk add --no-cache py3-pip
     - pip install yamllint
@@ -34,7 +41,7 @@ deploy_to_server:
     - mkdir -p ~/.ssh
     - echo -e "$SSH_PRIVATE_KEY" > ~/.ssh/id_rsa
     - chmod 600 ~/.ssh/id_rsa
-    - ssh-keyscan -H gitlab.com >> ~/.ssh/known_hosts
+    - ssh-keyscan -H $SERVER_IP >> ~/.ssh/known_hosts
     - GIT_SSH_COMMAND="ssh -i ~/.ssh/id_rsa -o StrictHostKeyChecking=no" git clone $REPO_URL
     - rsync -avz --delete ./qlnhansu-simple/ $SERVER_USER@$SERVER_IP:$DEPLOY_PATH
   environment:
