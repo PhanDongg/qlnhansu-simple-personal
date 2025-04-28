@@ -1,5 +1,19 @@
 stages:
+  - lint
   - deploy
+
+lint:
+  stage: lint
+  image: alpine:latest
+  script:
+    - echo "Kiểm tra cú pháp của file .gitlab-ci.yml"
+    - apk add --no-cache git
+    - if [ -f .gitlab-ci.yml ]; then echo "File .gitlab-ci.yml tồn tại"; else echo "File .gitlab-ci.yml không tồn tại" && exit 1; fi
+    - echo "Kiểm tra định dạng YAML"
+    - apk add --no-cache py3-pip
+    - pip install yamllint
+    - yamllint -d relaxed .gitlab-ci.yml || echo "Cảnh báo: File có thể có vấn đề về định dạng nhưng vẫn tiếp tục"
+  allow_failure: true
 
 deploy_to_server:
   stage: deploy
@@ -8,7 +22,7 @@ deploy_to_server:
   script:
     - echo "Start deploying to server..."
     - mkdir -p ~/.ssh
-    - echo "$SSH_PRIVATE_KEY" > ~/.ssh/id_rsa
+    - echo -e "$SSH_PRIVATE_KEY" > ~/.ssh/id_rsa
     - chmod 600 ~/.ssh/id_rsa
     - ssh-keyscan -H gitlab.com >> ~/.ssh/known_hosts
     - GIT_SSH_COMMAND="ssh -i ~/.ssh/id_rsa -o StrictHostKeyChecking=no" git clone git@gitlab.com:fgc-projects/qlnhansu-simple.git
