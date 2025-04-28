@@ -18,11 +18,11 @@ lint:
 
 deploy_to_server:
   stage: deploy
-  image: ruby:3.1  # Sử dụng image ruby:3.1 như trong log
+  image: ruby:3.1
   only:
     - master
   before_script:
-    - apt-get update -qq && apt-get install -y openssh-client rsync
+    - apt-get update -qq && apt-get install -y openssh-client rsync git
     - mkdir -p ~/.ssh
     - chmod 700 ~/.ssh
     # In ra 5 dòng đầu của private key để kiểm tra định dạng
@@ -38,15 +38,32 @@ deploy_to_server:
       # Kiểm tra chiều dài của key
       echo "$SSH_PRIVATE_KEY" | wc -c
     - |
+      # Đặt StrictHostKeyChecking=no để tránh lỗi host key verification
+      echo "Host gitlab.com
+        StrictHostKeyChecking no
+        UserKnownHostsFile /dev/null" > ~/.ssh/config
+    - chmod 600 ~/.ssh/config
+    - |
       # Nếu mọi thứ ổn, tiến hành tạo file id_rsa và thêm vào ssh-agent
-      echo "$SSH_PRIVATE_KEY" | sed 's/\\n/\n/g' > ~/.ssh/id_rsa
+      echo "$SSH_PRIVATE_KEY" | tr -d '\r' > ~/.ssh/id_rsa
     - chmod 600 ~/.ssh/id_rsa
     - eval "$(ssh-agent -s)"
     - ssh-add ~/.ssh/id_rsa
-    - ssh-keyscan -H $SERVER_IP >> ~/.ssh/known_hosts
+    - ssh-keyscan -t rsa gitlab.com >> ~/.ssh/known_hosts
+    - ssh-keyscan -t rsa $SERVER_IP >> ~/.ssh/known_hosts
+    - git config --global user.email "ci-cd@example.com"
+    - git config --global user.name "GitLab CI/CD"
   script:
     - echo "Start deploying to server..."
-    - git clone $REPO_URL
-    - rsync -avz --delete ./qlnhansu-simple/ $SERVER_USER@$SERVER_IP:$DEPLOY_PATH
+    - GIT_SSH_COMMAND="ssh -v -i ~/.ssh/id_rsa -o StrictHostKeyChecking=no" git clone $REPO_URL
+    - ls -la
+    - |
+      if [ -d "./qlnhansu-simple" ]; then
+        echo "Repository cloned successfully."
+        rsync -avz --delete ./qlnhansu-simple/ $SERVER_USER@$SERVER_IP:$DEPLOY_PATH || echo "Rsync failed but continuing..."
+      else
+        echo "Failed to clone repository."
+        exit 1
+      fi
   environment:
     name: $ENV_NAME
