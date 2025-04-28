@@ -13,35 +13,26 @@ deploy_to_server:
   image: ruby:3.1
   only:
     - master
+  cache:
+    key: ${CI_COMMIT_REF_SLUG}
+    paths:
+      - ~/.ssh/
   before_script:
     - apt-get update -qq && apt-get install -y openssh-client rsync git
     - mkdir -p ~/.ssh
     - chmod 700 ~/.ssh
     - echo "$SSH_PRIVATE_KEY" | tr -d '\r' > ~/.ssh/id_rsa
     - chmod 600 ~/.ssh/id_rsa
-    - |
-      # Đặt StrictHostKeyChecking=no để tránh lỗi host key verification
-      echo "Host gitlab.com
-        StrictHostKeyChecking no
-        UserKnownHostsFile /dev/null" > ~/.ssh/config
+    - echo "Host gitlab.com\n  StrictHostKeyChecking no\n  UserKnownHostsFile /dev/null" > ~/.ssh/config
     - chmod 600 ~/.ssh/config
     - eval "$(ssh-agent -s)"
     - ssh-add ~/.ssh/id_rsa
     - ssh-keyscan -t rsa gitlab.com >> ~/.ssh/known_hosts
     - ssh-keyscan -t rsa $SERVER_IP >> ~/.ssh/known_hosts
-    - git config --global user.email "ci-cd@example.com"
-    - git config --global user.name "GitLab CI/CD"
   script:
-    - echo "Start deploying to server..."
-    - GIT_SSH_COMMAND="ssh -v -i ~/.ssh/id_rsa -o StrictHostKeyChecking=no" git clone $REPO_URL
-    - ls -la
-    - |
-      if [ -d "./qlnhansu-simple" ]; then
-        echo "Repository cloned successfully."
-        rsync -avz --delete ./qlnhansu-simple/ $SERVER_USER@$SERVER_IP:$DEPLOY_PATH || echo "Rsync failed but continuing..."
-      else
-        echo "Failed to clone repository."
-        exit 1
-      fi
+    - echo "Deploying to $ENV_NAME environment..."
+    - git clone --depth=1 $REPO_URL
+    - rsync -az --delete ./qlnhansu-simple/ $SERVER_USER@$SERVER_IP:$DEPLOY_PATH
+    - echo "Deploy completed successfully!"
   environment:
     name: $ENV_NAME
