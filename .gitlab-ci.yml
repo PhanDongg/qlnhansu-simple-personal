@@ -19,13 +19,7 @@ lint:
   script:
     - echo "Kiểm tra cú pháp của file .gitlab-ci.yml"
     - apk add --no-cache git
-    - |
-      if [ -f .gitlab-ci.yml ]; then
-        echo "File .gitlab-ci.yml tồn tại"
-      else
-        echo "File .gitlab-ci.yml không tồn tại"
-        exit 1
-      fi
+    - if [ -f .gitlab-ci.yml ]; then echo "File .gitlab-ci.yml tồn tại"; else echo "File .gitlab-ci.yml không tồn tại"; exit 1; fi
     - echo "Kiểm tra định dạng YAML"
     - apk add --no-cache py3-pip
     - pip install yamllint
