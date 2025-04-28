@@ -1,3 +1,13 @@
+variables:
+  # Server configuration
+  SERVER_USER: ubuntu_services
+  SERVER_IP: 27.54.88.98
+  DEPLOY_PATH: /services/service1/techlution/
+  # Repository configuration
+  REPO_URL: git@gitlab.com:fgc-projects/qlnhansu-simple.git
+  # Environment configuration
+  ENV_NAME: production
+
 stages:
   - lint
   - deploy
@@ -25,8 +35,7 @@ deploy_to_server:
     - echo -e "$SSH_PRIVATE_KEY" > ~/.ssh/id_rsa
     - chmod 600 ~/.ssh/id_rsa
     - ssh-keyscan -H gitlab.com >> ~/.ssh/known_hosts
-    - GIT_SSH_COMMAND="ssh -i ~/.ssh/id_rsa -o StrictHostKeyChecking=no" git clone git@gitlab.com:fgc-projects/qlnhansu-simple.git
-    - rsync -avz --delete ./qlnhansu-simple/ ubuntu@27.54.88.98:/services/service1/techlution/
+    - GIT_SSH_COMMAND="ssh -i ~/.ssh/id_rsa -o StrictHostKeyChecking=no" git clone $REPO_URL
+    - rsync -avz --delete ./qlnhansu-simple/ $SERVER_USER@$SERVER_IP:$DEPLOY_PATH
   environment:
-    name: production
-
+    name: $ENV_NAME
