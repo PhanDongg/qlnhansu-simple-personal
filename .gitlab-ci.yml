@@ -6,15 +6,7 @@ variables:
   ENV_NAME: production
 
 stages:
-  - lint
   - deploy
-
-lint:
-  stage: lint
-  image: alpine:latest
-  script:
-    - echo "Kiểm tra cú pháp của file .gitlab-ci.yml"
-  allow_failure: true
 
 deploy_to_server:
   stage: deploy
@@ -25,28 +17,14 @@ deploy_to_server:
     - apt-get update -qq && apt-get install -y openssh-client rsync git
     - mkdir -p ~/.ssh
     - chmod 700 ~/.ssh
-    # In ra 5 dòng đầu của private key để kiểm tra định dạng
-    - echo "$SSH_PRIVATE_KEY" | head -n 5
-    - |
-      # Kiểm tra format của key
-      if echo "$SSH_PRIVATE_KEY" | grep -q "BEGIN RSA PRIVATE KEY"; then
-        echo "Private key is in OpenSSH format."
-      else
-        echo "Private key format is incorrect."
-      fi
-    - |
-      # Kiểm tra chiều dài của key
-      echo "$SSH_PRIVATE_KEY" | wc -c
+    - echo "$SSH_PRIVATE_KEY" | tr -d '\r' > ~/.ssh/id_rsa
+    - chmod 600 ~/.ssh/id_rsa
     - |
       # Đặt StrictHostKeyChecking=no để tránh lỗi host key verification
       echo "Host gitlab.com
         StrictHostKeyChecking no
         UserKnownHostsFile /dev/null" > ~/.ssh/config
     - chmod 600 ~/.ssh/config
-    - |
-      # Nếu mọi thứ ổn, tiến hành tạo file id_rsa và thêm vào ssh-agent
-      echo "$SSH_PRIVATE_KEY" | tr -d '\r' > ~/.ssh/id_rsa
-    - chmod 600 ~/.ssh/id_rsa
     - eval "$(ssh-agent -s)"
     - ssh-add ~/.ssh/id_rsa
     - ssh-keyscan -t rsa gitlab.com >> ~/.ssh/known_hosts
