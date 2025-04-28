@@ -28,7 +28,7 @@ deploy_to_server:
     - echo "$SSH_PRIVATE_KEY" | head -n 5
     - |
       # Kiểm tra format của key
-      if echo "$SSH_PRIVATE_KEY" | grep -q "BEGIN OPENSSH PRIVATE KEY"; then
+      if echo "$SSH_PRIVATE_KEY" | grep -q "BEGIN RSA PRIVATE KEY"; then
         echo "Private key is in OpenSSH format."
       else
         echo "Private key format is incorrect."
