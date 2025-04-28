@@ -24,6 +24,7 @@ deploy_to_server:
   before_script:
     - apt-get update -qq && apt-get install -y openssh-client rsync
     - mkdir -p ~/.ssh
+    - chmod 700 ~/.ssh
     # In ra 5 dòng đầu của private key để kiểm tra định dạng
     - echo "$SSH_PRIVATE_KEY" | head -n 5
     - |
