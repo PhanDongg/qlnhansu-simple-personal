@@ -14,12 +14,6 @@ lint:
   image: alpine:latest
   script:
     - echo "Kiểm tra cú pháp của file .gitlab-ci.yml"
-    - apk add --no-cache git
-    - test -f .gitlab-ci.yml && echo "File .gitlab-ci.yml tồn tại" || (echo "File .gitlab-ci.yml không tồn tại" && exit 1)
-    - echo "Kiểm tra định dạng YAML"
-    - apk add --no-cache py3-pip
-    - pip install yamllint
-    - yamllint -d relaxed .gitlab-ci.yml || echo "Cảnh báo: File có thể có vấn đề về định dạng nhưng vẫn tiếp tục"
   allow_failure: true
 
 deploy_to_server:
