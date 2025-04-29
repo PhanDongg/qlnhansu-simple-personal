@@ -1,6 +1,6 @@
 variables:
   SERVER_USER: ubuntu_services                      # User dùng để SSH deploy
-  SERVER_IP: 27.54.88.98                            # IP máy chủ nhận deploy
+  SERVER_IP: 103.82.195.252                            # IP máy chủ nhận deploy
   DEPLOY_PATH: /services/service1/techlution/       # Đường dẫn đích trên server
   REPO_URL: git@gitlab.com:fgc-projects/qlnhansu-simple.git  # Git repo code
   ENV_NAME: production                              # Tên môi trường (hiện tại là production)
