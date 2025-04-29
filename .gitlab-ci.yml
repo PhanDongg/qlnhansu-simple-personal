@@ -1,60 +1,58 @@
 variables:
-  SERVER_USER: ubuntu_services
-  SERVER_IP: 27.54.88.98
-  DEPLOY_PATH: /services/service1/techlution/
-  REPO_URL: git@gitlab.com:fgc-projects/qlnhansu-simple.git
-  ENV_NAME: production
+  SERVER_USER: ubuntu_services                      # User dùng để SSH deploy
+  SERVER_IP: 27.54.88.98                            # IP máy chủ nhận deploy
+  DEPLOY_PATH: /services/service1/techlution/       # Đường dẫn đích trên server
+  REPO_URL: git@gitlab.com:fgc-projects/qlnhansu-simple.git  # Git repo code
+  ENV_NAME: production                              # Tên môi trường (hiện tại là production)
 
 stages:
-  - deploy
+  - deploy                                           # Chỉ có 1 stage là deploy
 
 deploy_to_server:
   stage: deploy
-  image: ruby:3.1
+  image: ruby:3.1                                    # Dùng image Ruby (có sẵn môi trường Linux)
   only:
-    - master
+    - master                                         # Chỉ chạy khi push lên branch master
   before_script:
-    # 1. Cài các công cụ cần thiết
+    # 1. Cài đặt các công cụ cần thiết
     - apt-get update -qq && apt-get install -y openssh-client rsync git
 
-    # 2. Tạo thư mục ~/.ssh và đặt quyền an toàn
+    # 2. Tạo thư mục SSH và đặt quyền bảo mật
     - mkdir -p ~/.ssh
     - chmod 700 ~/.ssh
 
-    # 3. Ghi private key vào file, đảm bảo dòng xuống
+    # 3. Ghi SSH private key vào file id_rsa (được inject qua biến $SSH_PRIVATE_KEY)
     - echo "$SSH_PRIVATE_KEY" | sed 's/\\n/\n/g' > ~/.ssh/id_rsa
-    - chmod 600 ~/.ssh/id_rsa
+    - chmod 600 ~/.ssh/id_rsa                       # Quyền file chỉ cho phép đọc/ghi bởi owner
 
-    # 4. Khởi tạo SSH agent và thêm key
+    # 4. Khởi động ssh-agent và thêm private key vào
     - eval "$(ssh-agent -s)"
     - ssh-add ~/.ssh/id_rsa
 
-    # 5. Quét host key của GitLab và server bạn (phòng chống MITM)
+    # 5. Quét host key của gitlab.com và server deploy để tránh lỗi "host verification failed"
     - ssh-keyscan -H gitlab.com >> ~/.ssh/known_hosts
     - ssh-keyscan -H $SERVER_IP >> ~/.ssh/known_hosts
 
-    # 6. Cấu hình SSH riêng cho từng host (an toàn)
-    - |
-      cat <<EOF > ~/.ssh/config
-Host gitlab.com
-    HostName gitlab.com
-    User git
-    StrictHostKeyChecking yes
-    UserKnownHostsFile ~/.ssh/known_hosts
+    # 6. Tạo file SSH config để cấu hình riêng cho gitlab và server deploy
+    - echo "Host gitlab.com" >> ~/.ssh/config
+    - echo "  HostName gitlab.com" >> ~/.ssh/config
+    - echo "  User git" >> ~/.ssh/config
+    - echo "  StrictHostKeyChecking yes" >> ~/.ssh/config
+    - echo "  UserKnownHostsFile ~/.ssh/known_hosts" >> ~/.ssh/config
 
-Host deploy-server
-    HostName $SERVER_IP
-    User $SERVER_USER
-    StrictHostKeyChecking yes
-    UserKnownHostsFile ~/.ssh/known_hosts
-EOF
-    - chmod 600 ~/.ssh/config
+    - echo "Host deploy-server" >> ~/.ssh/config
+    - echo "  HostName $SERVER_IP" >> ~/.ssh/config
+    - echo "  User $SERVER_USER" >> ~/.ssh/config
+    - echo "  StrictHostKeyChecking yes" >> ~/.ssh/config
+    - echo "  UserKnownHostsFile ~/.ssh/known_hosts" >> ~/.ssh/config
+
+    - chmod 600 ~/.ssh/config                       # Đặt quyền cho file config
 
   script:
-    - echo "Deploying to $ENV_NAME environment..."
-    - git clone --depth=1 $REPO_URL
-    - rsync -az --delete ./qlnhansu-simple/ deploy-server:$DEPLOY_PATH
-    - echo "Deploy completed successfully."
+    - echo "Deploying to $ENV_NAME environment..."  # In ra thông báo bắt đầu deploy
+    - git clone --depth=1 $REPO_URL                 # Clone repo (chỉ lấy commit mới nhất)
+    - rsync -az --delete ./qlnhansu-simple/ deploy-server:$DEPLOY_PATH  # Đồng bộ code lên server
+    - echo "Deploy completed successfully."         # In ra thông báo hoàn tất
 
   environment:
-    name: $ENV_NAME
+    name: $ENV_NAME                                  # Đăng ký tên môi trường với GitLab
