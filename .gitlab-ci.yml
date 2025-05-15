@@ -44,6 +44,7 @@ deploy_to_server:
     - echo "Host deploy-server" >> ~/.ssh/config
     - echo "  HostName $SERVER_IP" >> ~/.ssh/config
     - echo "  User $SERVER_USER" >> ~/.ssh/config
+    - echo "  Port 26486" >> ~/.ssh/config
     - echo "  StrictHostKeyChecking yes" >> ~/.ssh/config
     - echo "  UserKnownHostsFile ~/.ssh/known_hosts" >> ~/.ssh/config
 
