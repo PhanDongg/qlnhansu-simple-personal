@@ -51,18 +51,18 @@ deploy_to_server:
     - chmod 600 ~/.ssh/config
 
     # (Tùy chọn) Kiểm tra debug kết nối SSH
-    - echo "🔍 Danh sách file trong ~/.ssh:"
+    - echo "Danh sách file trong ~/.ssh:"
     - ls -la ~/.ssh
-    - echo "🧪 Thử kết nối tới GitLab:"
+    - echo "Thử kết nối tới GitLab:"
     - ssh -T git@gitlab.com || true
-    - echo "🧪 Thử kết nối tới server deploy:"
-    - ssh -v deploy-server "echo ✅ Kết nối thành công đến deploy-server." || (echo "❌ SSH FAILED" && exit 1)
+    - echo "Thử kết nối tới server deploy:"
+    - ssh -v -p 26486 deploy-server (echo  "Kết nối thành công đến deploy-server.") || (echo "SSH FAILED" && exit 1)
 
   script:
-    - echo "🚀 Deploying to $ENV_NAME environment..."
+    - echo "Deploying to $ENV_NAME environment..."
     - git clone --depth=1 $REPO_URL
     - rsync -az --delete ./qlnhansu-simple/ deploy-server:$DEPLOY_PATH
-    - echo "✅ Deploy hoàn tất."
+    - echo "Deploy hoàn tất."
 
   environment:
     name: $ENV_NAME
