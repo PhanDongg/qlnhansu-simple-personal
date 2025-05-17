@@ -298,7 +298,7 @@
 
                     <div class="mb-3 col-lg-6">
                         <label for="exampleInputEmail1" class="form-label">Số ngày nghỉ cố định</label>
-                        <input type="text" class="form-control" tabindex="8" name="other_benefits_note" id="other_benefits_note" required
+                        <input type="text" class="form-control" tabindex="8" name="fixed_number_of_days_off" id="fixed_number_of_days_off" required
                                value="{{ !empty($dataSalary->fixed_number_of_days_off)?$dataSalary->fixed_number_of_days_off:0 }}" aria-describedby="emailHelp">
 
                     </div>
