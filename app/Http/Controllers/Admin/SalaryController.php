@@ -247,7 +247,7 @@ class SalaryController extends Controller {
                 $subsidy = str_replace(',', '', $diary->subsidy);
                 $number_working_day = isset($number_working_days['number_working_day']) ? $number_working_days['number_working_day'] : 0;
                 $number_break_day = isset($number_working_days['number_break_day']) ? $number_working_days['number_break_day'] : 0;
-                $total_actual_working_days = $number_working_day - ($number_break_day - $fixedNumberOfDaysOff);
+                $total_actual_working_days = $number_working_day - ($number_break_day + $fixedNumberOfDaysOff);
                 $total_salary_l1[$i]['month_salary'] = (($month_salary) / ($work_day - $fixedNumberOfDaysOff)) * $total_actual_working_days;
                 $total_salary_l1[$i]['subsidy'] = (($subsidy) / ($work_day - $fixedNumberOfDaysOff)) * $total_actual_working_days;
                 //$total_actual_working_days_final = $total_actual_working_days - $fixedNumberOfDaysOff;
@@ -392,7 +392,7 @@ class SalaryController extends Controller {
                 $number_working_day = isset($number_working_days['number_working_day']) ? $number_working_days['number_working_day'] : 0;
                 $number_break_day = isset($number_working_days['number_break_day']) ? $number_working_days['number_break_day'] : 0;
                 //$numberWork = $number_working_day - $number_break_day;
-                $total_actual_working_days = $number_working_day - ($number_break_day - $fixedNumberOfDaysOff);
+                $total_actual_working_days = $number_working_day - ($number_break_day + $fixedNumberOfDaysOff);
                 $total_salary_l1[$i]['month_salary'] = ($month_salary / ($work_day- $fixedNumberOfDaysOff)) * $total_actual_working_days;
                 $total_salary_l1[$i]['subsidy'] = ($subsidy / ($work_day - $fixedNumberOfDaysOff)) * $total_actual_working_days;
 
