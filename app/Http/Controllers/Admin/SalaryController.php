@@ -250,8 +250,8 @@ class SalaryController extends Controller {
                 $total_actual_working_days = $number_working_day - ($number_break_day + $fixedNumberOfDaysOff);
                 $total_salary_l1[$i]['month_salary'] = (($month_salary) / ($work_day - $fixedNumberOfDaysOff)) * $total_actual_working_days;
                 $total_salary_l1[$i]['subsidy'] = (($subsidy) / ($work_day - $fixedNumberOfDaysOff)) * $total_actual_working_days;
-                //$total_actual_working_days_final = $total_actual_working_days - $fixedNumberOfDaysOff;
-                $total_salary_l1[$i]['note'] = "<p>L1{$i}: Tính cho $total_actual_working_days trên tổng {($work_day - $fixedNumberOfDaysOff)} ngày làm việc với mức lương: $diary->month_salary</p>";
+                $total_actual_working_days_final = $work_day - $fixedNumberOfDaysOff;
+                $total_salary_l1[$i]['note'] = "<p>L1{$i}: Tính cho $total_actual_working_days trên tổng $total_actual_working_days_final ngày làm việc với mức lương: $diary->month_salary</p>";
                 $insurance = str_replace(',', '', $diary->insurance);
                 $union_fund = str_replace(',', '', $diary->union_fund);
                 $salary_last_year = str_replace(',', '', $diary->salary_last_year);
@@ -396,9 +396,8 @@ class SalaryController extends Controller {
                 $total_salary_l1[$i]['month_salary'] = ($month_salary / ($work_day- $fixedNumberOfDaysOff)) * $total_actual_working_days;
                 $total_salary_l1[$i]['subsidy'] = ($subsidy / ($work_day - $fixedNumberOfDaysOff)) * $total_actual_working_days;
 
-                //$total_actual_working_days_final = $total_actual_working_days - $fixedNumberOfDaysOff;
-
-                $total_salary_l1[$i]['note'] = "<p>L1{$i}: Tính cho $total_actual_working_days  trên tổng {($work_day- $fixedNumberOfDaysOff)} ngày làm việc với mức lương: $diary->month_salary/tháng</p>";
+                $total_actual_working_days_final = $work_day - $fixedNumberOfDaysOff;
+                $total_salary_l1[$i]['note'] = "<p>L1{$i}: Tính cho $total_actual_working_days  trên tổng $total_actual_working_days_final ngày làm việc với mức lương: $diary->month_salary/tháng</p>";
                 $insurance = str_replace(',', '', $diary->insurance);
                 $union_fund = str_replace(',', '', $diary->union_fund);
                 $salary_last_year = str_replace(',', '', $diary->salary_last_year);
