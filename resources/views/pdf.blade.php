@@ -197,7 +197,7 @@
                         <td></td>
                         <td>
                             <p>
-                                {{ $dataSalary->work_day }}</p>
+                                {{ $dataSalary->work_day - (!empty($dataSalary->fixed_number_of_days_off) ? $dataSalary->fixed_number_of_days_off : 0) }}</p>
                             </p>
                         </td>
                     </tr>
