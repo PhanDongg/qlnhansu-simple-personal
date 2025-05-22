@@ -4,6 +4,7 @@ variables:
   DEPLOY_PATH: /services/service1/techlution/
   REPO_URL: git@gitlab.com:fgc-projects/qlnhansu-simple.git
   ENV_NAME: production
+  SSH_PORT: 26486
 
 stages:
   - deploy
@@ -22,8 +23,12 @@ deploy_to_server:
     - chmod 600 ~/.ssh/id_rsa
     - eval "$(ssh-agent -s)"
     - ssh-add ~/.ssh/id_rsa
+
+    # Trust gitlab.com và deploy server
     - ssh-keyscan -H gitlab.com >> ~/.ssh/known_hosts
-    - ssh-keyscan -H $SERVER_IP >> ~/.ssh/known_hosts
+    - ssh-keyscan -p $SSH_PORT -H $SERVER_IP >> ~/.ssh/known_hosts
+
+    # SSH Config
     - |
       echo "Host gitlab.com
         HostName gitlab.com
@@ -34,24 +39,39 @@ deploy_to_server:
       echo "Host deploy-server
         HostName $SERVER_IP
         User $SERVER_USER
-        Port 26486
+        Port $SSH_PORT
         StrictHostKeyChecking no
         UserKnownHostsFile ~/.ssh/known_hosts" >> ~/.ssh/config
     - chmod 600 ~/.ssh/config
-    - ls -la ~/.ssh
+
+    # Test SSH connections
     - echo "Thử kết nối tới GitLab:"
     - ssh -T git@gitlab.com || true
     - echo "Thử kết nối tới server deploy:"
-    - ssh -vvv -p 26486 $SERVER_USER@$SERVER_IP "echo Kết nối thành công đến deploy-server." || (echo " SSH FAILED" && exit 1)
+    - ssh -vvv deploy-server "echo '✅ Kết nối thành công tới deploy-server'" || (echo "❌ SSH FAILED" && exit 1)
 
   script:
-    - echo "Deploying to $ENV_NAME environment..."
-    - git clone --depth=1 $REPO_URL
-    - rsync -avz --delete ./qlnhansu-simple/ $SERVER_USER@$SERVER_IP:$DEPLOY_PATH
-    - >
-      ssh -p 26486 $SERVER_USER@$SERVER_IP "cd $DEPLOY_PATH &&
-      echo 'Deploy hoàn tất vào thời gian:' &&
-      date"
+    - echo "🚀 Deploying to $ENV_NAME environment..."
+    - git clone --depth=1 $REPO_URL source_code
+    - |
+      rsync -avz --delete \
+        --exclude=".git" \
+        --exclude="node_modules" \
+        --exclude="storage" \
+        ./source_code/ deploy-server:$DEPLOY_PATH
+    - |
+      ssh deploy-server "
+        cd $DEPLOY_PATH &&
+        echo '📦 Đang cài đặt Composer...' &&
+        composer install --no-interaction --prefer-dist --optimize-autoloader &&
+        cp .env.$ENV_NAME .env &&
+        php artisan config:clear &&
+        php artisan config:cache &&
+        php artisan migrate --force &&
+        php artisan storage:link &&
+        chmod -R ug+rw storage bootstrap/cache &&
+        echo '✅ Deploy hoàn tất lúc:' && date
+      "
 
   environment:
     name: $ENV_NAME
