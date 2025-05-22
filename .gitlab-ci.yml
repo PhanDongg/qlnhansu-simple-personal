@@ -24,17 +24,24 @@ deploy_to_server:
     - eval "$(ssh-agent -s)"
     - ssh-add ~/.ssh/id_rsa
 
-    # Trust gitlab.com và deploy server
-    - ssh-keyscan -H gitlab.com >> ~/.ssh/known_hosts
-    - ssh-keyscan -p $SSH_PORT -H $SERVER_IP >> ~/.ssh/known_hosts
+    # Debug giá trị biến
+    - echo "SSH_PORT is $SSH_PORT"
+    - echo "SERVER_IP is $SERVER_IP"
 
-    # SSH Config
+    # Add GitLab to known_hosts
+    - ssh-keyscan -H gitlab.com >> ~/.ssh/known_hosts
+
+    # Add deploy server to known_hosts (sử dụng SSH_PORT đúng cách)
+    - ssh-keyscan -p "$SSH_PORT" -H "$SERVER_IP" >> ~/.ssh/known_hosts || (echo "⚠️ ssh-keyscan failed" && exit 1)
+
+    # Cấu hình SSH config
     - |
       echo "Host gitlab.com
         HostName gitlab.com
         User git
         StrictHostKeyChecking yes
         UserKnownHostsFile ~/.ssh/known_hosts" >> ~/.ssh/config
+
     - |
       echo "Host deploy-server
         HostName $SERVER_IP
@@ -42,36 +49,24 @@ deploy_to_server:
         Port $SSH_PORT
         StrictHostKeyChecking no
         UserKnownHostsFile ~/.ssh/known_hosts" >> ~/.ssh/config
-    - chmod 600 ~/.ssh/config
 
-    # Test SSH connections
+    - chmod 600 ~/.ssh/config
+    - ls -la ~/.ssh
+
     - echo "Thử kết nối tới GitLab:"
     - ssh -T git@gitlab.com || true
+
     - echo "Thử kết nối tới server deploy:"
-    - ssh -vvv deploy-server "echo '✅ Kết nối thành công tới deploy-server'" || (echo "❌ SSH FAILED" && exit 1)
+    - ssh -vvv -p "$SSH_PORT" $SERVER_USER@$SERVER_IP "echo ✅ Kết nối thành công đến deploy-server." || (echo "❌ SSH FAILED" && exit 1)
 
   script:
     - echo "🚀 Deploying to $ENV_NAME environment..."
-    - git clone --depth=1 $REPO_URL source_code
-    - |
-      rsync -avz --delete \
-        --exclude=".git" \
-        --exclude="node_modules" \
-        --exclude="storage" \
-        ./source_code/ deploy-server:$DEPLOY_PATH
-    - |
-      ssh deploy-server "
-        cd $DEPLOY_PATH &&
-        echo '📦 Đang cài đặt Composer...' &&
-        composer install --no-interaction --prefer-dist --optimize-autoloader &&
-        cp .env.$ENV_NAME .env &&
-        php artisan config:clear &&
-        php artisan config:cache &&
-        php artisan migrate --force &&
-        php artisan storage:link &&
-        chmod -R ug+rw storage bootstrap/cache &&
-        echo '✅ Deploy hoàn tất lúc:' && date
-      "
+    - git clone --depth=1 $REPO_URL
+    - rsync -avz --delete --exclude=".git" --exclude="node_modules" --exclude="storage" ./qlnhansu-simple/ $SERVER_USER@$SERVER_IP:$DEPLOY_PATH
+    - >
+      ssh -p "$SSH_PORT" $SERVER_USER@$SERVER_IP "cd $DEPLOY_PATH &&
+      echo '✅ Deploy hoàn tất vào thời gian:' &&
+      date"
 
   environment:
     name: $ENV_NAME
