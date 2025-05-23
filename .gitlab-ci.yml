@@ -1,21 +1,17 @@
+default:
+  variables:
+    SERVER_USER: "ubuntu_services"
+    SERVER_IP: "103.82.195.252"
+    DEPLOY_PATH: "/services/service1/techlution/"
+    REPO_URL: "git@gitlab.com:fgc-projects/qlnhansu-simple.git"
+    ENV_NAME: "production"
+    SSH_PORT: "26486"
+
 workflow:
   rules:
     - if: $CI_PIPELINE_SOURCE == "trigger"
-      variables:
-        SERVER_USER: $SERVER_USER
-        SERVER_IP: $SERVER_IP
-        DEPLOY_PATH: $DEPLOY_PATH
-        REPO_URL: $REPO_URL
-        ENV_NAME: $ENV_NAME
-        SSH_PORT: $SSH_PORT
     - if: $CI_PIPELINE_SOURCE == "web"
-      variables:
-        SERVER_USER: "ubuntu_services"
-        SERVER_IP: "103.82.195.252"
-        DEPLOY_PATH: "/services/service1/techlution/"
-        REPO_URL: "git@gitlab.com:fgc-projects/qlnhansu-simple.git"
-        ENV_NAME: "production"
-        SSH_PORT: "26486"
+    - if: $CI_PIPELINE_SOURCE == "push"
 
 stages:
   - deploy
