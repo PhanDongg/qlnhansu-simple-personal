@@ -24,17 +24,17 @@ deploy_to_server:
     - eval "$(ssh-agent -s)"
     - ssh-add ~/.ssh/id_rsa
 
-    # Debug giá trị biến
-    - echo "SSH_PORT is $SSH_PORT"
-    - echo "SERVER_IP is $SERVER_IP"
+    # Debug biến môi trường
+    - echo "SSH_PORT là: $SSH_PORT"
+    - echo "SERVER_IP là: $SERVER_IP"
 
-    # Add GitLab to known_hosts
+    # Thêm GitLab vào known_hosts
     - ssh-keyscan -H gitlab.com >> ~/.ssh/known_hosts
 
-    # Add deploy server to known_hosts (sử dụng SSH_PORT đúng cách)
-    - ssh-keyscan -p "$SSH_PORT" -H "$SERVER_IP" >> ~/.ssh/known_hosts || (echo "⚠️ ssh-keyscan failed" && exit 1)
+    # Thêm server deploy vào known_hosts
+    - ssh-keyscan -p "$SSH_PORT" -H "$SERVER_IP" >> ~/.ssh/known_hosts || (echo "⚠️ Lỗi ssh-keyscan" && exit 1)
 
-    # Cấu hình SSH config
+    # Cấu hình SSH
     - |
       echo "Host gitlab.com
         HostName gitlab.com
@@ -53,19 +53,24 @@ deploy_to_server:
     - chmod 600 ~/.ssh/config
     - ls -la ~/.ssh
 
-    - echo "Thử kết nối tới GitLab:"
+    # Kiểm tra kết nối
+    - echo "Kiểm tra kết nối tới GitLab:"
     - ssh -T git@gitlab.com || true
 
-    - echo "Thử kết nối tới server deploy:"
-    - ssh -vvv -p "$SSH_PORT" $SERVER_USER@$SERVER_IP "echo ✅ Kết nối thành công đến deploy-server." || (echo "❌ SSH FAILED" && exit 1)
+    - echo "Kiểm tra kết nối tới server deploy:"
+    - ssh -p "$SSH_PORT" $SERVER_USER@$SERVER_IP "echo ✅ Kết nối thành công." || (echo "❌ Lỗi kết nối SSH" && exit 1)
 
   script:
-    - echo "🚀 Deploying to $ENV_NAME environment..."
+    - echo "🚀 Đang triển khai môi trường $ENV_NAME..."
     - git clone --depth=1 $REPO_URL
-    - rsync -avz --delete --exclude=".git" --exclude="node_modules" --exclude="storage" ./qlnhansu-simple/ $SERVER_USER@$SERVER_IP:$DEPLOY_PATH
+    - rsync -avz --delete --exclude=".git" --exclude="node_modules" --exclude="storage" --exclude=".env" ./qlnhansu-simple/ $SERVER_USER@$SERVER_IP:$DEPLOY_PATH
     - >
       ssh -p "$SSH_PORT" $SERVER_USER@$SERVER_IP "cd $DEPLOY_PATH &&
-      echo '✅ Deploy hoàn tất vào thời gian:' &&
+      composer install --no-dev --optimize-autoloader &&
+      php artisan config:cache &&
+      php artisan route:cache &&
+      php artisan view:cache &&
+      echo '✅ Triển khai hoàn tất lúc:' &&
       date"
 
   environment:
