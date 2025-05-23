@@ -1,22 +1,21 @@
-inputs:
-  SERVER_USER:
-    description: "User SSH đăng nhập vào server"
-    default: "ubuntu_services"
-  SERVER_IP:
-    description: "Địa chỉ IP của server đích"
-    default: "103.82.195.252"
-  DEPLOY_PATH:
-    description: "Đường dẫn thư mục đích để deploy source"
-    default: "/services/service1/techlution/"
-  REPO_URL:
-    description: "Git repo cần clone để deploy"
-    default: "git@gitlab.com:fgc-projects/qlnhansu-simple.git"
-  ENV_NAME:
-    description: "Tên môi trường"
-    default: "production"
-  SSH_PORT:
-    description: "Cổng SSH"
-    default: "26486"
+workflow:
+  rules:
+    - if: $CI_PIPELINE_SOURCE == "trigger"
+      variables:
+        SERVER_USER: $SERVER_USER
+        SERVER_IP: $SERVER_IP
+        DEPLOY_PATH: $DEPLOY_PATH
+        REPO_URL: $REPO_URL
+        ENV_NAME: $ENV_NAME
+        SSH_PORT: $SSH_PORT
+    - if: $CI_PIPELINE_SOURCE == "web"
+      variables:
+        SERVER_USER: "ubuntu_services"
+        SERVER_IP: "103.82.195.252"
+        DEPLOY_PATH: "/services/service1/techlution/"
+        REPO_URL: "git@gitlab.com:fgc-projects/qlnhansu-simple.git"
+        ENV_NAME: "production"
+        SSH_PORT: "26486"
 
 stages:
   - deploy
@@ -36,11 +35,11 @@ deploy_to_server:
     - eval "$(ssh-agent -s)"
     - ssh-add ~/.ssh/id_rsa
 
-    - echo "SSH_PORT là: $[[ inputs.SSH_PORT ]]"
-    - echo "SERVER_IP là: $[[ inputs.SERVER_IP ]]"
+    - echo "SSH_PORT là: $SSH_PORT"
+    - echo "SERVER_IP là: $SERVER_IP"
 
     - ssh-keyscan -H gitlab.com >> ~/.ssh/known_hosts
-    - ssh-keyscan -p "$[[ inputs.SSH_PORT ]]" -H "$[[ inputs.SERVER_IP ]]" >> ~/.ssh/known_hosts || (echo "⚠️ Lỗi ssh-keyscan" && exit 1)
+    - ssh-keyscan -p "$SSH_PORT" -H "$SERVER_IP" >> ~/.ssh/known_hosts || (echo "⚠️ Lỗi ssh-keyscan" && exit 1)
 
     - echo "Host gitlab.com" >> ~/.ssh/config
     - echo "  HostName gitlab.com" >> ~/.ssh/config
@@ -49,9 +48,9 @@ deploy_to_server:
     - echo "  UserKnownHostsFile ~/.ssh/known_hosts" >> ~/.ssh/config
 
     - echo "Host deploy-server" >> ~/.ssh/config
-    - echo "  HostName $[[ inputs.SERVER_IP ]]" >> ~/.ssh/config
-    - echo "  User $[[ inputs.SERVER_USER ]]" >> ~/.ssh/config
-    - echo "  Port $[[ inputs.SSH_PORT ]]" >> ~/.ssh/config
+    - echo "  HostName $SERVER_IP" >> ~/.ssh/config
+    - echo "  User $SERVER_USER" >> ~/.ssh/config
+    - echo "  Port $SSH_PORT" >> ~/.ssh/config
     - echo "  StrictHostKeyChecking no" >> ~/.ssh/config
     - echo "  UserKnownHostsFile ~/.ssh/known_hosts" >> ~/.ssh/config
 
@@ -61,14 +60,14 @@ deploy_to_server:
     - ssh -T git@gitlab.com || true
 
     - echo "Kiểm tra kết nối tới server deploy:"
-    - ssh -p "$[[ inputs.SSH_PORT ]]" $[[ inputs.SERVER_USER ]]@$[[ inputs.SERVER_IP ]] "echo ✅ Kết nối thành công." || (echo "❌ Lỗi kết nối SSH" && exit 1)
+    - ssh -p "$SSH_PORT" $SERVER_USER@$SERVER_IP "echo ✅ Kết nối thành công." || (echo "❌ Lỗi kết nối SSH" && exit 1)
 
   script:
-    - echo "🚀 Đang triển khai môi trường $[[ inputs.ENV_NAME ]]..."
-    - git clone --depth=1 $[[ inputs.REPO_URL ]]
-    - rsync -avz --delete --exclude=".git" --exclude="node_modules" --exclude="storage" --exclude=".env" ./qlnhansu-simple/ $[[ inputs.SERVER_USER ]]@$[[ inputs.SERVER_IP ]]:$[[ inputs.DEPLOY_PATH ]]
+    - echo "🚀 Đang triển khai môi trường $ENV_NAME..."
+    - git clone --depth=1 $REPO_URL
+    - rsync -avz --delete --exclude=".git" --exclude="node_modules" --exclude="storage" --exclude=".env" ./qlnhansu-simple/ $SERVER_USER@$SERVER_IP:$DEPLOY_PATH
     - >
-      ssh -p "$[[ inputs.SSH_PORT ]]" $[[ inputs.SERVER_USER ]]@$[[ inputs.SERVER_IP ]] "cd $[[ inputs.DEPLOY_PATH ]] &&
+      ssh -p "$SSH_PORT" $SERVER_USER@$SERVER_IP "cd $DEPLOY_PATH &&
       composer install --no-dev --optimize-autoloader &&
       php artisan config:cache &&
       php artisan route:cache &&
@@ -77,4 +76,4 @@ deploy_to_server:
       date"
 
   environment:
-    name: $[[ inputs.ENV_NAME ]]
+    name: $ENV_NAME
