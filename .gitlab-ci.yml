@@ -1,11 +1,10 @@
-default:
-  variables:
-    SERVER_USER: "ubuntu_services"
-    SERVER_IP: "103.82.195.252"
-    DEPLOY_PATH: "/services/service1/techlution/"
-    REPO_URL: "git@gitlab.com:fgc-projects/qlnhansu-simple.git"
-    ENV_NAME: "production"
-    SSH_PORT: "26486"
+variables:
+  SERVER_USER: "ubuntu_services"
+  SERVER_IP: "103.82.195.252"
+  DEPLOY_PATH: "/services/service1/techlution/"
+  REPO_URL: "git@gitlab.com:fgc-projects/qlnhansu-simple.git"
+  ENV_NAME: "production"
+  SSH_PORT: "26486"
 
 workflow:
   rules:
