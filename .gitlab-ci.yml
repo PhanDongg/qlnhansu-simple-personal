@@ -1,4 +1,4 @@
-variables:
+variables: 
   SERVER_USER: "ubuntu_services"
   SERVER_IP: "103.82.195.252"
   DEPLOY_PATH: "/services/service1/techlution/"
@@ -29,31 +29,24 @@ deploy_to_server:
     - chmod 600 ~/.ssh/id_rsa
     - eval "$(ssh-agent -s)"
     - ssh-add ~/.ssh/id_rsa
-
     - echo "SSH_PORT là: $SSH_PORT"
     - echo "SERVER_IP là: $SERVER_IP"
-
     - ssh-keyscan -H gitlab.com >> ~/.ssh/known_hosts
     - ssh-keyscan -p "$SSH_PORT" -H "$SERVER_IP" >> ~/.ssh/known_hosts || (echo "⚠️ Lỗi ssh-keyscan" && exit 1)
-
     - echo "Host gitlab.com" >> ~/.ssh/config
     - echo "  HostName gitlab.com" >> ~/.ssh/config
     - echo "  User git" >> ~/.ssh/config
     - echo "  StrictHostKeyChecking yes" >> ~/.ssh/config
     - echo "  UserKnownHostsFile ~/.ssh/known_hosts" >> ~/.ssh/config
-
     - echo "Host deploy-server" >> ~/.ssh/config
     - echo "  HostName $SERVER_IP" >> ~/.ssh/config
     - echo "  User $SERVER_USER" >> ~/.ssh/config
     - echo "  Port $SSH_PORT" >> ~/.ssh/config
     - echo "  StrictHostKeyChecking no" >> ~/.ssh/config
     - echo "  UserKnownHostsFile ~/.ssh/known_hosts" >> ~/.ssh/config
-
     - chmod 600 ~/.ssh/config
-
     - echo "Kiểm tra kết nối tới GitLab:"
     - ssh -T git@gitlab.com || true
-
     - echo "Kiểm tra kết nối tới server deploy:"
     - ssh -p "$SSH_PORT" $SERVER_USER@$SERVER_IP "echo ✅ Kết nối thành công." || (echo "❌ Lỗi kết nối SSH" && exit 1)
 
@@ -61,14 +54,7 @@ deploy_to_server:
     - echo "🚀 Đang triển khai môi trường $ENV_NAME..."
     - git clone --depth=1 $REPO_URL
     - rsync -avz --delete --exclude=".git" --exclude="node_modules" --exclude="storage" --exclude=".env" ./qlnhansu-simple/ $SERVER_USER@$SERVER_IP:$DEPLOY_PATH
-    - >
-      ssh -p "$SSH_PORT" $SERVER_USER@$SERVER_IP "cd $DEPLOY_PATH &&
-      composer install --no-dev --optimize-autoloader &&
-      php artisan config:cache &&
-      php artisan route:cache &&
-      php artisan view:cache &&
-      echo '✅ Triển khai hoàn tất lúc:' &&
-      date"
+    - ssh -p "$SSH_PORT" $SERVER_USER@$SERVER_IP "cd $DEPLOY_PATH && composer install --no-dev --optimize-autoloader && php artisan config:cache && php artisan route:cache && php artisan view:cache && echo '✅ Triển khai hoàn tất lúc:' && date"
 
   environment:
     name: $ENV_NAME
