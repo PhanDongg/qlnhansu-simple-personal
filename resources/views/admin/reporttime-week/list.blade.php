@@ -1,0 +1,356 @@
+@extends('layouts.backend')
+
+@section('css_before')
+    <link rel="stylesheet" href="{{ asset('assets/css/styles.css') }}">;
+    <link rel="stylesheet" href="{{ asset('assets/css/responsive.css') }}">;
+@endsection
+@section('js_after')
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/sweetalert/2.1.0/sweetalert.min.js"></script>
+    <script type="text/javascript">
+        // Define these functions globally so they can be accessed from inline event handlers
+        function Showinput(label) {
+            var input = label.nextElementSibling;
+            if (input && input.type === "text") {
+                input.style.display = "inline";
+                input.focus();
+                label.style.display = "none";
+            }
+        }
+        
+        function Hideinput(input) {
+            var label = input.previousElementSibling;
+            if (label && label.tagName === "LABEL") {
+                label.style.display = "inline";
+                input.style.display = "none";
+            }
+        }
+        
+        $(window).on('load',function() {
+            var checkboxAll = $('#selectAll');
+            var checkboxItem = $('input[name="options[]"]')
+            var checkboxSubmit = $('.btn-check-submit');
+
+            // Load data from API
+          //  loadReporttimeData();
+            loadReporttimeWeekData();
+            
+            // Add change event handler to the dropdown
+            $('.form-search-select').on('change', function() {
+                var reportId = $(this).val();
+                loadReporttimeData(reportId);
+                console.log('on change');
+            });
+
+            function loadReporttimeData(reportId) {
+                // Show loading indicator
+                $('#reporttime-table-body').html('<tr><td colspan="12" class="text-center">Loading data...</td></tr>');
+                
+                // Prepare the URL with the report_id parameter if provided
+                var url = '{{ route("fetch.reporttime.data") }}';
+                if (reportId) {
+                    url += '?report_id=' + reportId;
+                }
+                
+                // Fetch data from our backend proxy endpoint
+                $.ajax({
+                    url: url,
+                    type: 'GET',
+                    dataType: 'json',
+                    success: function(response) {
+                        console.log('API Response data new:', response);
+                        // Check if response has tasks property or is an array directly
+                        var data = Array.isArray(response) ? response : 
+                                  (response.tasks ? response.tasks : []);
+                        
+                        if (data && data.length > 0) {
+                            displayReporttimeData(data);
+                        } else {
+                            // If no data from API, show error message
+                            $('#reporttime-table-body').html('<tr><td colspan="12" class="text-center">No data available</td></tr>');
+                         //   alert('No reporttime data available. Please try again later.');
+                        }
+                    },
+                    error: function(xhr, status, error) {
+                        console.error('Error fetching data:', error);
+                        console.error('Status:', status);
+                        console.error('Response:', xhr.responseText);
+                        
+                        // If API call fails, show error message
+                        $('#reporttime-table-body').html('<tr><td colspan="12" class="text-center">Error loading data</td></tr>');
+                        alert('Failed to load reporttime data: ' + (xhr.responseJSON || 'Server error'));
+                    }
+                });
+            }
+            //load data week
+            function loadReporttimeWeekData() {              
+                $('.form-search-select').html('<option>Loading data...</option>');
+                // Fetch data from our backend proxy endpoint
+                $.ajax({
+                    url: '{{ route("fetch.reporttimeweek.data") }}',
+                    type: 'GET',
+                    dataType: 'json',
+                    success: function(response) {
+                        console.log('API Response week:', response);
+                        // Check if response is an array directly or has a reports property
+                        var data = Array.isArray(response) ? response : 
+                                  (response.reports ? response.reports : []);
+                        
+                        if (data && data.length > 0) {
+                            displayReporttimeWeekData(data);
+                            
+                            // Automatically load data for the first report in the list
+                            if (data[0] && data[0].id) {
+                                loadReporttimeData(data[0].id);
+                            }
+                        } else {
+                            // If no data from API, show error message
+                            $('.form-search-select').html('<option>No data available</option>');
+                           // alert('No week data available. Please try again later.');
+                        }
+                    },
+                    error: function(xhr, status, error) {
+                        console.error('Failed to load week options from API:', error);
+                        console.error('Status:', status);
+                        console.error('Response:', xhr.responseText);
+                        
+                        // If API call fails, show error message
+                        $('.form-search-select').html('<option>Error loading data</option>');
+                        alert('Failed to load week data: ' + (xhr.responseJSON || 'Server error'));
+                    }
+                });
+            }
+
+              //data for select week
+              function displayReporttimeWeekData(data) {
+                var tableBody1 = $('.form-search-select');
+                tableBody1.empty();
+                
+                $.each(data, function(index, item) {
+                    var row =                  
+                        '<option value="' + (item.id || '') + '">' + item.name +'</option>';
+                    tableBody1.append(row);
+                });
+                
+            }
+
+            // Function to display sample data if API fails
+        
+            function displayReporttimeData(data) {
+                var tableBody = $('#reporttime-table-body');
+                tableBody.empty();
+                
+                $.each(data, function(index, item) {
+                    var row = '<tr>' +
+                        '<td class="text-center">' +
+                        '<span class="custom-checkbox">' +
+                        '<input type="checkbox" name="options[]" value="' + (item.id || '') + '">' +
+                        '<label for="checkbox1"></label>' +
+                        '</span>' +
+                        '</td>' +
+                        '<td >' + (index + 1) + '</td>' +
+                        '<td>' + (item.task_id || '') + '</td>' +
+                        '<td>' + (item.name || '') + '</td>' +
+                        '<td>' + (item.status || '') + '</td>' +
+                        '<td>' + (item.username || '') + '</td>' +
+                        '<td>' + (item.total_time || '') + '</td>' +
+                        '<td>' + (item.user_time || '') + '</td>' + 
+                        '<td>' + (item.total_time_level || '') + '</td>' +
+                        '<td>' + (item.time_rate || '') + '</td>' +
+                        '<td><label onclick="Showinput(this)">0</label><input style="display:none" class="col-lg-8" type="text" name="adjus" onblur="Hideinput(this)" /></td>' +
+                        '</tr>';
+                    tableBody.append(row);
+                });
+                
+                // Reinitialize checkbox events
+                checkboxItem = $('input[name="options[]"]');
+                initCheckboxEvents();
+            }
+
+            function initCheckboxEvents() {
+                // checkbox all checked
+                checkboxAll.change(function() {
+                    var isCheckedAll = $(this).prop('checked');
+                    checkboxItem.prop('checked', isCheckedAll);
+                    renderCheckAllSubmitBtn();
+                });
+
+                // checkbox item checked
+                checkboxItem.change(function() {
+                    var isCheckedAll = checkboxItem.length === $('input[name="options[]"]:checked').length
+                    checkboxAll.prop('checked', isCheckedAll);
+                    renderCheckAllSubmitBtn();
+                });
+            }
+
+            // render check all submit changed
+            function renderCheckAllSubmitBtn() {
+                var checkedCount = $('input[name="options[]"]:checked').length;
+
+                if (checkedCount > 0) {
+                    checkboxSubmit.removeClass('disabled');
+                } else {
+                    checkboxSubmit.addClass('disabled');
+                }
+            }
+
+            // checkbox all delete
+            $('#checkboxDelete').click(function(event) {
+                event.preventDefault();
+                swal({
+                        title: `Bạn có chắc chắn muốn xóa bản ghi?`,
+                        text: "Nếu bạn xóa, nó sẽ biến mất.",
+                        icon: "warning",
+                        buttons: true,
+                        dangerMode: true,
+                    })
+                    .then((willDelete) => {
+                        if (willDelete) {
+                            var allids = [];
+                            $('input[name="options[]"]:checked').each(function() {
+                                allids.push($(this).val());
+                            })
+
+                            $.ajax({
+                                type: "GET",
+                                url: "{{ route('delete.reporttime') }}",
+                                data: {
+                                    options: allids,
+                                },
+                                success: function(response) {
+                                    location.reload(alert(response));
+                                }
+                            })
+                        }
+                    });
+            });
+
+            // confirm delete
+            $('.submit_delete').click(function(event) {
+                var form = $(this).closest("form");
+                event.preventDefault();
+                swal({
+                        title: `Bạn có chắc chắn muốn xóa bản ghi?`,
+                        text: "Nếu bạn xóa, nó sẽ biến mất.",
+                        icon: "warning",
+                        buttons: true,
+                        dangerMode: true,
+                    })
+                    .then((willDelete) => {
+                        if (willDelete) {
+                            form.submit();
+                        }
+                    });
+            });
+          
+            $('#submit').click(function (event){
+                event.preventDefault();
+                var reportId = $('.form-search-select').val();
+                loadReporttimeData(reportId);
+            });
+
+            
+        });
+    </script>
+@endsection
+
+@section('content')
+    <?php
+    use App\Helpers\Helper;
+    use Carbon\Carbon;
+    ?>
+    @include('sweetalert::alert')
+    <!-- Hero -->
+    <div class="bg-body-light">
+        <div class="content content-full">
+            <div class="d-flex flex-column flex-sm-row justify-content-sm-between align-items-sm-center">
+                <h1 class="flex-sm-fill h3 my-2">
+                    Reporttime Week
+                </h1>
+            </div>
+        </div>
+    </div>
+    <!-- END Hero -->
+
+    <!-- Page Content -->
+    <div class="content">
+        <!-- Info -->
+
+        <!-- END Info -->
+
+        <!-- Dynamic Table Full -->
+        <div class="block block-rounded" style="overflow-x: auto">
+            <div class="block-header">
+                <div class="row">
+                    <div class="col-lg-12 col-md-12">
+                        <div class="form-search">
+                            <form action="{{ route('reporttime.index') }}" class="tree-most" method="get">
+                               
+                            <div class="orderby-wrapper row">
+                                    <div class="col-lg-8">
+                                        <label for="">Week reporttime</label>
+                                        <select name="name" class="orderby form-search-select">
+                                            
+                                          </select>
+                                    </div>
+                                   
+                                    
+                                    <!-- <div class="col-lg-6 form-search-btn" >
+                                        <button style="flex: 0 0 100%;width:100%" class="btn-primary btn-search col-lg-12" id="submit"><i class="fas fa-search"></i>
+                                            Tìm kiếm
+                                        </button>
+                                        
+                                    </div> -->
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                    <div class="col-lg-6 col-md-6 list-add">
+                      
+                    </div>
+                </div>
+
+
+            </div>
+        
+            <div class="block-content">
+                <!-- <div class="mb-3 text-right">
+                    <button id="refresh-data" class="btn btn-primary">
+                        <i class="fas fa-sync-alt"></i> Refresh Data
+                    </button>
+                </div> -->
+                <!-- DataTables init on table by adding .js-dataTable-full class, functionality is initialized in js/pages/tables_datatables.js -->
+                <table  class="table table-bordered table-striped table-vcenter">
+                    <thead>
+                        <tr>
+                            <th style="text-align: center; align-items: center;">
+                                <span class="custom-checkbox">
+                                    <input type="checkbox" id="selectAll">
+                                    <label for="selectAll"></label>
+                                </span>
+                            </th>
+                            <th>Stt</th>
+                             <th>Task_id</th>
+                            <th>Task_name</th>
+                            <th>Status</th>
+                            <th>User</th>
+                            <th>Total_time</th>
+                            <th>User_time</th>
+                            <th>Spenttime</th>
+                            <th>Rate</th>
+                            <th>FGC-Spent_time-Adjustment</th>
+                        </tr>
+                    </thead>
+                    <tbody id="reporttime-table-body">
+                        <!-- Data will be loaded here via AJAX -->
+                        <tr>
+                            <td colspan="11" class="text-center">Loading data...</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+        <!-- END Dynamic Table Full -->
+
+    </div>
+    <!-- END Page Content -->
+@endsection
