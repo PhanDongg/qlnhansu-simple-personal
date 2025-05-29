@@ -286,7 +286,7 @@
                             <form action="{{ route('reporttime.index') }}" class="tree-most" method="get">
                                
                             <div class="orderby-wrapper row">
-                                    <div class="col-lg-8">
+                                    <div class="col-lg-3">
                                         <label for="">Week reporttime</label>
                                         <select name="name" class="orderby form-search-select">
                                             
