@@ -97,11 +97,11 @@
             <!-- END Main Container -->
         </div>
         <!-- END Page Container -->
-        <!-- <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script> -->
+
         <script src="{{ asset('js/oneui.app.js') }}"></script>
         <script src="{{asset('js/plugins/jquery-validation/jquery.validate.min.js')}}"></script>
         <script src="{{asset('js/pages/op_auth_signin.min.js')}}"></script>
-        <script src="{{asset('js/plugins/bootstrap-notify/bootstrap-notify.min.js')}}"></script>
+        <script src="{{asset("js/plugins/bootstrap-notify/bootstrap-notify.min.js")}}"></script>
         <script>
             jQuery(function() {
                 @if (session()->has('warning'))

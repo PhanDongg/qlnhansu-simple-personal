@@ -14,44 +14,52 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony import */ var _bootstrap__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./bootstrap */ "./resources/js/oneui/bootstrap.js");
 /* harmony import */ var _modules_template__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ./modules/template */ "./resources/js/oneui/modules/template.js");
 function _typeof(obj) { "@babel/helpers - typeof"; return _typeof = "function" == typeof Symbol && "symbol" == typeof Symbol.iterator ? function (obj) { return typeof obj; } : function (obj) { return obj && "function" == typeof Symbol && obj.constructor === Symbol && obj !== Symbol.prototype ? "symbol" : typeof obj; }, _typeof(obj); }
-function _defineProperties(target, props) { for (var i = 0; i < props.length; i++) { var descriptor = props[i]; descriptor.enumerable = descriptor.enumerable || false; descriptor.configurable = true; if ("value" in descriptor) descriptor.writable = true; Object.defineProperty(target, _toPropertyKey(descriptor.key), descriptor); } }
+
+function _defineProperties(target, props) { for (var i = 0; i < props.length; i++) { var descriptor = props[i]; descriptor.enumerable = descriptor.enumerable || false; descriptor.configurable = true; if ("value" in descriptor) descriptor.writable = true; Object.defineProperty(target, descriptor.key, descriptor); } }
+
 function _createClass(Constructor, protoProps, staticProps) { if (protoProps) _defineProperties(Constructor.prototype, protoProps); if (staticProps) _defineProperties(Constructor, staticProps); Object.defineProperty(Constructor, "prototype", { writable: false }); return Constructor; }
-function _toPropertyKey(arg) { var key = _toPrimitive(arg, "string"); return _typeof(key) === "symbol" ? key : String(key); }
-function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input === null) return input; var prim = input[Symbol.toPrimitive]; if (prim !== undefined) { var res = prim.call(input, hint || "default"); if (_typeof(res) !== "object") return res; throw new TypeError("@@toPrimitive must return a primitive value."); } return (hint === "string" ? String : Number)(input); }
+
 function _classCallCheck(instance, Constructor) { if (!(instance instanceof Constructor)) { throw new TypeError("Cannot call a class as a function"); } }
+
 function _inherits(subClass, superClass) { if (typeof superClass !== "function" && superClass !== null) { throw new TypeError("Super expression must either be null or a function"); } subClass.prototype = Object.create(superClass && superClass.prototype, { constructor: { value: subClass, writable: true, configurable: true } }); Object.defineProperty(subClass, "prototype", { writable: false }); if (superClass) _setPrototypeOf(subClass, superClass); }
-function _setPrototypeOf(o, p) { _setPrototypeOf = Object.setPrototypeOf ? Object.setPrototypeOf.bind() : function _setPrototypeOf(o, p) { o.__proto__ = p; return o; }; return _setPrototypeOf(o, p); }
+
+function _setPrototypeOf(o, p) { _setPrototypeOf = Object.setPrototypeOf || function _setPrototypeOf(o, p) { o.__proto__ = p; return o; }; return _setPrototypeOf(o, p); }
+
 function _createSuper(Derived) { var hasNativeReflectConstruct = _isNativeReflectConstruct(); return function _createSuperInternal() { var Super = _getPrototypeOf(Derived), result; if (hasNativeReflectConstruct) { var NewTarget = _getPrototypeOf(this).constructor; result = Reflect.construct(Super, arguments, NewTarget); } else { result = Super.apply(this, arguments); } return _possibleConstructorReturn(this, result); }; }
+
 function _possibleConstructorReturn(self, call) { if (call && (_typeof(call) === "object" || typeof call === "function")) { return call; } else if (call !== void 0) { throw new TypeError("Derived constructors may only return object or undefined"); } return _assertThisInitialized(self); }
+
 function _assertThisInitialized(self) { if (self === void 0) { throw new ReferenceError("this hasn't been initialised - super() hasn't been called"); } return self; }
+
 function _isNativeReflectConstruct() { if (typeof Reflect === "undefined" || !Reflect.construct) return false; if (Reflect.construct.sham) return false; if (typeof Proxy === "function") return true; try { Boolean.prototype.valueOf.call(Reflect.construct(Boolean, [], function () {})); return true; } catch (e) { return false; } }
-function _getPrototypeOf(o) { _getPrototypeOf = Object.setPrototypeOf ? Object.getPrototypeOf.bind() : function _getPrototypeOf(o) { return o.__proto__ || Object.getPrototypeOf(o); }; return _getPrototypeOf(o); }
+
+function _getPrototypeOf(o) { _getPrototypeOf = Object.setPrototypeOf ? Object.getPrototypeOf : function _getPrototypeOf(o) { return o.__proto__ || Object.getPrototypeOf(o); }; return _getPrototypeOf(o); }
+
 /*
  *  Document   : app.js
  *  Author     : pixelcave
  *  Description: Main entry point
  *
  */
-
 // Import global dependencies
+ // Import required modules
 
+ // App extends Template
 
-// Import required modules
-
-
-// App extends Template
 var App = /*#__PURE__*/function (_Template) {
   _inherits(App, _Template);
+
   var _super = _createSuper(App);
+
   /*
    * Auto called when creating a new instance
    *
    */
   function App() {
     _classCallCheck(this, App);
+
     return _super.call(this);
   }
-
   /*
    *  Here you can override or extend any function you want from Template class
    *  if you would like to change/extend/remove the default functionality.
@@ -69,14 +77,12 @@ var App = /*#__PURE__*/function (_Template) {
    * EXAMPLE #1 - Removing default functionality by making it empty
    *
    */
-
   //  _uiInit() {}
 
   /*
    * EXAMPLE #2 - Extending default functionality with additional code
    *
    */
-
   //  _uiInit() {
   //      // Call original function
   //      super._uiInit();
@@ -88,12 +94,15 @@ var App = /*#__PURE__*/function (_Template) {
    * EXAMPLE #3 - Replacing default functionality by writing your own code
    *
    */
-
   //  _uiInit() {
   //      // Your own JS code without ever calling the original function's code
   //  }
+
+
   return _createClass(App);
 }(_modules_template__WEBPACK_IMPORTED_MODULE_1__["default"]); // Once everything is loaded
+
+
 
 jQuery(function () {
   // Create a new instance of App
@@ -125,7 +134,6 @@ __webpack_require__.r(__webpack_exports__);
  *  Description: Import global dependencies
  *
  */
-
 // Import all vital core JS files..
 
 
@@ -133,9 +141,8 @@ __webpack_require__.r(__webpack_exports__);
 
 
 
+ // ..and assign to window the ones that need it
 
-
-// ..and assign to window the ones that need it
 window.$ = window.jQuery = (jquery__WEBPACK_IMPORTED_MODULE_0___default());
 window.SimpleBar = simplebar__WEBPACK_IMPORTED_MODULE_1__["default"];
 window.Cookies = (js_cookie__WEBPACK_IMPORTED_MODULE_2___default());
@@ -153,31 +160,29 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony export */   "default": () => (/* binding */ Helpers)
 /* harmony export */ });
 /* harmony import */ var _tools__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./tools */ "./resources/js/oneui/modules/tools.js");
-function _typeof(obj) { "@babel/helpers - typeof"; return _typeof = "function" == typeof Symbol && "symbol" == typeof Symbol.iterator ? function (obj) { return typeof obj; } : function (obj) { return obj && "function" == typeof Symbol && obj.constructor === Symbol && obj !== Symbol.prototype ? "symbol" : typeof obj; }, _typeof(obj); }
 function _classCallCheck(instance, Constructor) { if (!(instance instanceof Constructor)) { throw new TypeError("Cannot call a class as a function"); } }
-function _defineProperties(target, props) { for (var i = 0; i < props.length; i++) { var descriptor = props[i]; descriptor.enumerable = descriptor.enumerable || false; descriptor.configurable = true; if ("value" in descriptor) descriptor.writable = true; Object.defineProperty(target, _toPropertyKey(descriptor.key), descriptor); } }
+
+function _defineProperties(target, props) { for (var i = 0; i < props.length; i++) { var descriptor = props[i]; descriptor.enumerable = descriptor.enumerable || false; descriptor.configurable = true; if ("value" in descriptor) descriptor.writable = true; Object.defineProperty(target, descriptor.key, descriptor); } }
+
 function _createClass(Constructor, protoProps, staticProps) { if (protoProps) _defineProperties(Constructor.prototype, protoProps); if (staticProps) _defineProperties(Constructor, staticProps); Object.defineProperty(Constructor, "prototype", { writable: false }); return Constructor; }
-function _toPropertyKey(arg) { var key = _toPrimitive(arg, "string"); return _typeof(key) === "symbol" ? key : String(key); }
-function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input === null) return input; var prim = input[Symbol.toPrimitive]; if (prim !== undefined) { var res = prim.call(input, hint || "default"); if (_typeof(res) !== "object") return res; throw new TypeError("@@toPrimitive must return a primitive value."); } return (hint === "string" ? String : Number)(input); }
+
 /*
  *  Document   : helpers.js
  *  Author     : pixelcave
  *  Description: Various jQuery plugins inits as well as custom helpers
  *
  */
-
 // Import required modules
+ // Helper variables
 
-
-// Helper variables
 var sparklineResize = false;
-var sparklineTimeout;
+var sparklineTimeout; // Helpers
 
-// Helpers
 var Helpers = /*#__PURE__*/function () {
   function Helpers() {
     _classCallCheck(this, Helpers);
   }
+
   _createClass(Helpers, null, [{
     key: "run",
     value:
@@ -187,6 +192,7 @@ var Helpers = /*#__PURE__*/function () {
      */
     function run(helpers) {
       var _this = this;
+
       var options = arguments.length > 1 && arguments[1] !== undefined ? arguments[1] : {};
       var helperList = {
         'core-bootstrap-tooltip': function coreBootstrapTooltip() {
@@ -280,6 +286,7 @@ var Helpers = /*#__PURE__*/function () {
           return _this.flatpickr();
         }
       };
+
       if (helpers instanceof Array) {
         for (var index in helpers) {
           if (helperList[helpers[index]]) {
@@ -292,7 +299,6 @@ var Helpers = /*#__PURE__*/function () {
         }
       }
     }
-
     /*
      ********************************************************************************************
      *
@@ -315,20 +321,19 @@ var Helpers = /*#__PURE__*/function () {
      * <button type="button" class="btn btn-primary js-tooltip" title="Tooltip Text">Example</button>
      *
      */
+
   }, {
     key: "coreBootstrapTooltip",
     value: function coreBootstrapTooltip() {
       jQuery('[data-toggle="tooltip"]:not(.js-tooltip-enabled)').add('.js-tooltip:not(.js-tooltip-enabled)').each(function (index, element) {
-        var el = jQuery(element);
+        var el = jQuery(element); // Add .js-tooltip-enabled class to tag it as activated and init it
 
-        // Add .js-tooltip-enabled class to tag it as activated and init it
         el.addClass('js-tooltip-enabled').tooltip({
           container: el.data('container') || 'body',
           animation: el.data('animation') || false
         });
       });
     }
-
     /*
      * Bootstrap Popover, for more examples you can check out https://getbootstrap.com/docs/4.5/components/popovers/
      *
@@ -340,13 +345,13 @@ var Helpers = /*#__PURE__*/function () {
      * <button type="button" class="btn btn-primary js-popover" title="Popover Title" data-content="This is the content of the Popover">Example</button>
      *
      */
+
   }, {
     key: "coreBootstrapPopover",
     value: function coreBootstrapPopover() {
       jQuery('[data-toggle="popover"]:not(.js-popover-enabled)').add('.js-popover:not(.js-popover-enabled)').each(function (index, element) {
-        var el = jQuery(element);
+        var el = jQuery(element); // Add .js-popover-enabled class to tag it as activated and init it
 
-        // Add .js-popover-enabled class to tag it as activated and init it
         el.addClass('js-popover-enabled').popover({
           container: el.data('container') || 'body',
           animation: el.data('animation') || false,
@@ -354,7 +359,6 @@ var Helpers = /*#__PURE__*/function () {
         });
       });
     }
-
     /*
      * Bootstrap Tab, for examples you can check out http://getbootstrap.com/docs/4.2/components/navs/#tabs
      *
@@ -365,6 +369,7 @@ var Helpers = /*#__PURE__*/function () {
      * Please check out the Tabs page for complete markup examples
      *
      */
+
   }, {
     key: "coreBootstrapTabs",
     value: function coreBootstrapTabs() {
@@ -376,7 +381,6 @@ var Helpers = /*#__PURE__*/function () {
         });
       });
     }
-
     /*
      * Bootstrap Custom File Input Filename
      *
@@ -387,21 +391,20 @@ var Helpers = /*#__PURE__*/function () {
      * Please check out the Tabs page for complete markup examples
      *
      */
+
   }, {
     key: "coreBootstrapCustomFileInput",
     value: function coreBootstrapCustomFileInput() {
       // Populate custom Bootstrap file inputs with selected filename
       jQuery('[data-toggle="custom-file-input"]:not(.js-custom-file-input-enabled)').each(function (index, element) {
-        var el = jQuery(element);
+        var el = jQuery(element); // Add .js-custom-file-input-enabled class to tag it as activated
 
-        // Add .js-custom-file-input-enabled class to tag it as activated
         el.addClass('js-custom-file-input-enabled').on('change', function (e) {
           var fileName = e.target.files.length > 1 ? e.target.files.length + ' ' + (el.data('lang-files') || 'Files') : e.target.files[0].name;
           el.next('.custom-file-label').css('overflow-x', 'hidden').html(fileName);
         });
       });
     }
-
     /*
      * Toggle class on element click
      *
@@ -416,20 +419,18 @@ var Helpers = /*#__PURE__*/function () {
      * <button type="button" class="btn btn-primary js-class-toggle" data-target="#elementID" data-class="exampleClass">Toggle</button>
      *
      */
+
   }, {
     key: "coreToggleClass",
     value: function coreToggleClass() {
       jQuery('[data-toggle="class-toggle"]:not(.js-class-toggle-enabled)').add('.js-class-toggle:not(.js-class-toggle-enabled)').on('click.pixelcave.helpers.core', function (e) {
-        var el = jQuery(e.currentTarget);
+        var el = jQuery(e.currentTarget); // Add .js-class-toggle-enabled class to tag it as activated and then blur it
 
-        // Add .js-class-toggle-enabled class to tag it as activated and then blur it
-        el.addClass('js-class-toggle-enabled').blur();
+        el.addClass('js-class-toggle-enabled').blur(); // Toggle class
 
-        // Toggle class
         jQuery(el.data('target').toString()).toggleClass(el.data('class').toString());
       });
     }
-
     /*
      * Scroll to element with animation
      *
@@ -441,29 +442,26 @@ var Helpers = /*#__PURE__*/function () {
      * <button type="button" class="btn btn-primary" data-toggle="scroll-to" data-speed="500" data-target="#elementID">Go</button>
      *
      */
+
   }, {
     key: "coreScrollTo",
     value: function coreScrollTo() {
       jQuery('[data-toggle="scroll-to"]:not(.js-scroll-to-enabled)').on('click.pixelcave.helpers.core', function (e) {
-        e.stopPropagation();
+        e.stopPropagation(); // Set variables
 
-        // Set variables
         var lHeader = jQuery('#page-header');
         var el = jQuery(e.currentTarget);
         var elTarget = el.data('target') || el.attr('href');
         var elSpeed = el.data('speed') || 1000;
-        var headerHeight = lHeader.length && jQuery('#page-container').hasClass('page-header-fixed') ? lHeader.outerHeight() : 0;
+        var headerHeight = lHeader.length && jQuery('#page-container').hasClass('page-header-fixed') ? lHeader.outerHeight() : 0; // Add .js-scroll-to-enabled class to tag it as activated
 
-        // Add .js-scroll-to-enabled class to tag it as activated
-        el.addClass('js-scroll-to-enabled');
+        el.addClass('js-scroll-to-enabled'); // Scroll to element
 
-        // Scroll to element
         jQuery('html, body').animate({
           scrollTop: jQuery(elTarget).offset().top - headerHeight
         }, elSpeed);
       });
     }
-
     /*
      * Add the correct copyright year to an element
      *
@@ -475,20 +473,20 @@ var Helpers = /*#__PURE__*/function () {
      * <span data-toggle="year-copy">2018</span>
      *
      */
+
   }, {
     key: "coreYearCopy",
     value: function coreYearCopy() {
       var el = jQuery('[data-toggle="year-copy"]:not(.js-year-copy-enabled)');
+
       if (el.length > 0) {
         var date = new Date();
         var curYear = date.getFullYear();
-        var baseYear = el.html().length > 0 ? el.html() : curYear;
+        var baseYear = el.html().length > 0 ? el.html() : curYear; // Add .js-scroll-to-enabled class to tag it as activated and set the correct year
 
-        // Add .js-scroll-to-enabled class to tag it as activated and set the correct year
         el.addClass('js-year-copy-enabled').html(parseInt(baseYear) >= curYear ? curYear : baseYear + '-' + curYear.toString().substr(2, 2));
       }
     }
-
     /*
      * jQuery Appear, for more examples you can check out https://github.com/bas2k/jquery.appear
      *
@@ -499,6 +497,7 @@ var Helpers = /*#__PURE__*/function () {
      * <div class="invisible" data-toggle="appear">...</div>
      *
      */
+
   }, {
     key: "coreAppear",
     value: function coreAppear() {
@@ -508,9 +507,8 @@ var Helpers = /*#__PURE__*/function () {
         var el = jQuery(element);
         var elCssClass = el.data('class') || 'animated fadeIn';
         var elOffset = el.data('offset') || 0;
-        var elTimeout = windowW < 992 ? 0 : el.data('timeout') ? el.data('timeout') : 0;
+        var elTimeout = windowW < 992 ? 0 : el.data('timeout') ? el.data('timeout') : 0; // Add .js-appear-enabled class to tag it as activated and init it
 
-        // Add .js-appear-enabled class to tag it as activated and init it
         el.addClass('js-appear-enabled').appear(function () {
           setTimeout(function () {
             el.removeClass('invisible').addClass(elCssClass);
@@ -520,7 +518,6 @@ var Helpers = /*#__PURE__*/function () {
         });
       });
     }
-
     /*
      * Ripple effect fuctionality
      *
@@ -531,49 +528,46 @@ var Helpers = /*#__PURE__*/function () {
      * <button type="button" class="btn btn-primary" data-toggle="click-ripple">Click Me!</button>
      *
      */
+
   }, {
     key: "coreRipple",
     value: function coreRipple() {
       jQuery('[data-toggle="click-ripple"]:not(.js-click-ripple-enabled)').each(function (index, element) {
-        var el = jQuery(element);
+        var el = jQuery(element); // Add .js-click-ripple-enabled class to tag it as activated and init it
 
-        // Add .js-click-ripple-enabled class to tag it as activated and init it
         el.addClass('js-click-ripple-enabled').css({
           overflow: 'hidden',
           position: 'relative',
           'z-index': 1
         }).on('click.pixelcave.helpers.core', function (e) {
           var cssClass = 'click-ripple',
-            ripple,
-            d,
-            x,
-            y;
+              ripple,
+              d,
+              x,
+              y; // If the ripple element doesn't exist in this element, add it..
 
-          // If the ripple element doesn't exist in this element, add it..
           if (el.children('.' + cssClass).length === 0) {
             el.prepend('<span class="' + cssClass + '"></span>');
           } else {
             // ..else remove .animate class from ripple element
             el.children('.' + cssClass).removeClass('animate');
-          }
+          } // Get the ripple element
 
-          // Get the ripple element
-          ripple = el.children('.' + cssClass);
 
-          // If the ripple element doesn't have dimensions, set them accordingly
+          ripple = el.children('.' + cssClass); // If the ripple element doesn't have dimensions, set them accordingly
+
           if (!ripple.height() && !ripple.width()) {
             d = Math.max(el.outerWidth(), el.outerHeight());
             ripple.css({
               height: d,
               width: d
             });
-          }
+          } // Get coordinates for our ripple element
 
-          // Get coordinates for our ripple element
+
           x = e.pageX - el.offset().left - ripple.width() / 2;
-          y = e.pageY - el.offset().top - ripple.height() / 2;
+          y = e.pageY - el.offset().top - ripple.height() / 2; // Position the ripple element and add the class .animate to it
 
-          // Position the ripple element and add the class .animate to it
           ripple.css({
             top: y + 'px',
             left: x + 'px'
@@ -581,7 +575,6 @@ var Helpers = /*#__PURE__*/function () {
         });
       });
     }
-
     /*
      ********************************************************************************************
      *
@@ -600,23 +593,20 @@ var Helpers = /*#__PURE__*/function () {
      * Helpers.run('print');
      *
      */
+
   }, {
     key: "print",
     value: function print() {
       // Store all #page-container classes
       var lPage = jQuery('#page-container');
-      var pageCls = lPage.prop('class');
+      var pageCls = lPage.prop('class'); // Remove all classes from #page-container
 
-      // Remove all classes from #page-container
-      lPage.prop('class', '');
+      lPage.prop('class', ''); // Print the page
 
-      // Print the page
-      window.print();
+      window.print(); // Restore all #page-container classes
 
-      // Restore all #page-container classes
       lPage.prop('class', pageCls);
     }
-
     /*
      * Table sections functionality
      *
@@ -627,30 +617,30 @@ var Helpers = /*#__PURE__*/function () {
      * Please check out the Table Helpers page for complete markup examples
      *
      */
+
   }, {
     key: "tableToolsSections",
     value: function tableToolsSections() {
       // For each table
       jQuery('.js-table-sections:not(.js-table-sections-enabled)').each(function (index, element) {
-        var table = jQuery(element);
+        var table = jQuery(element); // Add .js-table-sections-enabled class to tag it as activated
 
-        // Add .js-table-sections-enabled class to tag it as activated
-        table.addClass('js-table-sections-enabled');
+        table.addClass('js-table-sections-enabled'); // When a row is clicked in tbody.js-table-sections-header
 
-        // When a row is clicked in tbody.js-table-sections-header
         jQuery('.js-table-sections-header > tr', table).on('click.pixelcave.helpers', function (e) {
           if (e.target.type !== 'checkbox' && e.target.type !== 'button' && e.target.tagName.toLowerCase() !== 'a' && !jQuery(e.target).parent('a').length && !jQuery(e.target).parent('button').length && !jQuery(e.target).parent('.custom-control').length && !jQuery(e.target).parent('label').length) {
             var row = jQuery(e.currentTarget);
             var tbody = row.parent('tbody');
+
             if (!tbody.hasClass('show')) {
               jQuery('tbody', table).removeClass('show table-active');
             }
+
             tbody.toggleClass('show table-active');
           }
         });
       });
     }
-
     /*
      * Checkable table functionality
      *
@@ -661,33 +651,33 @@ var Helpers = /*#__PURE__*/function () {
      * Please check out the Table Helpers page for complete markup examples
      *
      */
+
   }, {
     key: "tableToolsCheckable",
     value: function tableToolsCheckable() {
       var _this2 = this;
+
       // For each table
       jQuery('.js-table-checkable:not(.js-table-checkable-enabled)').each(function (index, element) {
-        var table = jQuery(element);
+        var table = jQuery(element); // Add .js-table-checkable-enabled class to tag it as activated
 
-        // Add .js-table-checkable-enabled class to tag it as activated
-        table.addClass('js-table-checkable-enabled');
+        table.addClass('js-table-checkable-enabled'); // When a checkbox is clicked in thead
 
-        // When a checkbox is clicked in thead
         jQuery('thead input:checkbox', table).on('click.pixelcave.helpers', function (e) {
-          var checkedStatus = jQuery(e.currentTarget).prop('checked');
+          var checkedStatus = jQuery(e.currentTarget).prop('checked'); // Check or uncheck all checkboxes in tbody
 
-          // Check or uncheck all checkboxes in tbody
           jQuery('tbody input:checkbox', table).each(function (index, element) {
             var checkbox = jQuery(element);
             checkbox.prop('checked', checkedStatus).change();
+
             _this2.tableToolscheckRow(checkbox, checkedStatus);
           });
-        });
+        }); // When a checkbox is clicked in tbody
 
-        // When a checkbox is clicked in tbody
         jQuery('tbody input:checkbox, tbody input + label', table).on('click.pixelcave.helpers', function (e) {
           var checkbox = jQuery(e.currentTarget);
           var checkedStatus = checkbox.prop('checked');
+
           if (!checkedStatus) {
             jQuery('thead input:checkbox', table).prop('checked', false);
           } else {
@@ -695,16 +685,18 @@ var Helpers = /*#__PURE__*/function () {
               jQuery('thead input:checkbox', table).prop('checked', true);
             }
           }
-          _this2.tableToolscheckRow(checkbox, checkbox.prop('checked'));
-        });
 
-        // When a row is clicked in tbody
+          _this2.tableToolscheckRow(checkbox, checkbox.prop('checked'));
+        }); // When a row is clicked in tbody
+
         jQuery('tbody > tr', table).on('click.pixelcave.helpers', function (e) {
           if (e.target.type !== 'checkbox' && e.target.type !== 'button' && e.target.tagName.toLowerCase() !== 'a' && !jQuery(e.target).parent('a').length && !jQuery(e.target).parent('button').length && !jQuery(e.target).parent('.custom-control').length && !jQuery(e.target).parent('label').length) {
             var checkbox = jQuery('input:checkbox', e.currentTarget);
             var checkedStatus = checkbox.prop('checked');
             checkbox.prop('checked', !checkedStatus).change();
+
             _this2.tableToolscheckRow(checkbox, !checkedStatus);
+
             if (checkedStatus) {
               jQuery('thead input:checkbox', table).prop('checked', false);
             } else {
@@ -715,9 +707,8 @@ var Helpers = /*#__PURE__*/function () {
           }
         });
       });
-    }
+    } // Checkable table functionality helper - Checks or unchecks table row
 
-    // Checkable table functionality helper - Checks or unchecks table row
   }, {
     key: "tableToolscheckRow",
     value: function tableToolscheckRow(checkbox, checkedStatus) {
@@ -727,7 +718,6 @@ var Helpers = /*#__PURE__*/function () {
         checkbox.closest('tr').removeClass('table-active');
       }
     }
-
     /*
      ********************************************************************************************
      *
@@ -746,6 +736,7 @@ var Helpers = /*#__PURE__*/function () {
      * Please check out the Gallery page in Components for complete markup examples
      *
      */
+
   }, {
     key: "magnific",
     value: function magnific() {
@@ -761,7 +752,6 @@ var Helpers = /*#__PURE__*/function () {
         });
       });
     }
-
     /*
      * Summernote init, for more examples you can check out https://summernote.org/
      *
@@ -774,6 +764,7 @@ var Helpers = /*#__PURE__*/function () {
      *
      *
      */
+
   }, {
     key: "summernote",
     value: function summernote() {
@@ -784,13 +775,11 @@ var Helpers = /*#__PURE__*/function () {
           airMode: true,
           tooltip: false
         });
-      });
+      }); // Init full text editor
 
-      // Init full text editor
       jQuery('.js-summernote:not(.js-summernote-enabled)').each(function (index, element) {
-        var el = jQuery(element);
+        var el = jQuery(element); // Add .js-summernote-enabled class to tag it as activated and init it
 
-        // Add .js-summernote-enabled class to tag it as activated and init it
         el.addClass('js-summernote-enabled').summernote({
           height: el.data('height') || 350,
           minHeight: el.data('min-height') || null,
@@ -798,7 +787,6 @@ var Helpers = /*#__PURE__*/function () {
         });
       });
     }
-
     /*
      * CKEditor init, for more examples you can check out http://ckeditor.com/
      *
@@ -810,27 +798,25 @@ var Helpers = /*#__PURE__*/function () {
      * <div id="js-ckeditor-inline">Hello inline CKEditor!</div>
      *
      */
+
   }, {
     key: "ckeditor",
     value: function ckeditor() {
       // Init inline text editor
       if (jQuery('#js-ckeditor-inline:not(.js-ckeditor-inline-enabled)').length) {
         jQuery('#js-ckeditor-inline').attr('contenteditable', 'true');
-        CKEDITOR.inline('js-ckeditor-inline');
+        CKEDITOR.inline('js-ckeditor-inline'); // Add .js-ckeditor-inline-enabled class to tag it as activated
 
-        // Add .js-ckeditor-inline-enabled class to tag it as activated
         jQuery('#js-ckeditor-inline').addClass('js-ckeditor-inline-enabled');
-      }
+      } // Init full text editor
 
-      // Init full text editor
+
       if (jQuery('#js-ckeditor:not(.js-ckeditor-enabled)').length) {
-        CKEDITOR.replace('js-ckeditor');
+        CKEDITOR.replace('js-ckeditor'); // Add .js-ckeditor-enabled class to tag it as activated
 
-        // Add .js-ckeditor-enabled class to tag it as activated
         jQuery('#js-ckeditor').addClass('js-ckeditor-enabled');
       }
     }
-
     /*
      * CKEditor 5 init, for more examples you can check out http://ckeditor.com/
      *
@@ -843,6 +829,7 @@ var Helpers = /*#__PURE__*/function () {
      * <div id="js-ckeditor5-inline">Hello inline CKEditor 5!</div>
      *
      */
+
   }, {
     key: "ckeditor5",
     value: function ckeditor5() {
@@ -852,25 +839,22 @@ var Helpers = /*#__PURE__*/function () {
           window.editor = editor;
         })["catch"](function (error) {
           console.error('There was a problem initializing the inline editor.', error);
-        });
+        }); // Add .js-ckeditor5-inline-enabled class to tag it as activated
 
-        // Add .js-ckeditor5-inline-enabled class to tag it as activated
         jQuery('#js-ckeditor5-inline').addClass('js-ckeditor5-inline-enabled');
-      }
+      } // Init full text editor
 
-      // Init full text editor
+
       if (jQuery('#js-ckeditor5-classic:not(.js-ckeditor5-classic-enabled)').length) {
         ClassicEditor.create(document.querySelector('#js-ckeditor5-classic')).then(function (editor) {
           window.editor = editor;
         })["catch"](function (error) {
           console.error('There was a problem initializing the classic editor.', error);
-        });
+        }); // Add .js-ckeditor5-classic-enabled class to tag it as activated
 
-        // Add .js-ckeditor5-classic-enabled class to tag it as activated
         jQuery('#js-ckeditor5-classic').addClass('js-ckeditor5-classic-enabled');
       }
     }
-
     /*
      * SimpleMDE init, for more examples you can check out https://github.com/NextStepWebs/simplemde-markdown-editor
      *
@@ -881,24 +865,22 @@ var Helpers = /*#__PURE__*/function () {
      * <textarea class="js-simplemde" id="simplemde" name="simplemde">Hello SimpleMDE!</textarea>
      *
      */
+
   }, {
     key: "simpleMDE",
     value: function simpleMDE() {
       // Init markdown editor (with .js-simplemde class)
       jQuery('.js-simplemde:not(.js-simplemde-enabled)').each(function (index, element) {
-        var el = jQuery(element);
+        var el = jQuery(element); // Add .js-simplemde-enabled class to tag it as activated
 
-        // Add .js-simplemde-enabled class to tag it as activated
-        el.addClass('js-simplemde-enabled');
+        el.addClass('js-simplemde-enabled'); // Init editor
 
-        // Init editor
         new SimpleMDE({
           element: el[0],
           autoDownloadFontAwesome: false
         });
       });
     }
-
     /*
      * Slick init, for more examples you can check out http://kenwheeler.github.io/slick/
      *
@@ -913,14 +895,14 @@ var Helpers = /*#__PURE__*/function () {
      * </div>
      *
      */
+
   }, {
     key: "slick",
     value: function slick() {
       // Get each slider element (with .js-slider class)
       jQuery('.js-slider:not(.js-slider-enabled)').each(function (index, element) {
-        var el = jQuery(element);
+        var el = jQuery(element); // Add .js-slider-enabled class to tag it as activated and init it
 
-        // Add .js-slider-enabled class to tag it as activated and init it
         el.addClass('js-slider-enabled').slick({
           arrows: el.data('arrows') || false,
           dots: el.data('dots') || false,
@@ -932,7 +914,6 @@ var Helpers = /*#__PURE__*/function () {
         });
       });
     }
-
     /*
      * Bootstrap Datepicker init, for more examples you can check out https://github.com/eternicode/bootstrap-datepicker
      *
@@ -943,23 +924,23 @@ var Helpers = /*#__PURE__*/function () {
      * <input type="text" class="js-datepicker form-control">
      *
      */
+
   }, {
     key: "datepicker",
     value: function datepicker() {
       // Init datepicker (with .js-datepicker and .input-daterange class)
       jQuery('.js-datepicker:not(.js-datepicker-enabled)').add('.input-daterange:not(.js-datepicker-enabled)').each(function (index, element) {
-        var el = jQuery(element);
+        var el = jQuery(element); // Add .js-datepicker-enabled class to tag it as activated and init it
 
-        // Add .js-datepicker-enabled class to tag it as activated and init it
         el.addClass('js-datepicker-enabled').datepicker({
           weekStart: el.data('week-start') || 0,
           autoclose: el.data('autoclose') || false,
           todayHighlight: el.data('today-highlight') || false,
           orientation: 'bottom' // Position issue when using BS4, set it to bottom until officially supported
+
         });
       });
     }
-
     /*
      * Bootstrap Colorpicker init, for more examples you can check out https://github.com/itsjavi/bootstrap-colorpicker/
      *
@@ -970,6 +951,7 @@ var Helpers = /*#__PURE__*/function () {
      * <input type="text" class="js-colorpicker form-control" value="#db4a39">
      *
      */
+
   }, {
     key: "colorpicker",
     value: function colorpicker() {
@@ -979,7 +961,6 @@ var Helpers = /*#__PURE__*/function () {
         jQuery(element).addClass('js-colorpicker-enabled').colorpicker();
       });
     }
-
     /*
      * Masked Inputs, for more examples you can check out https://github.com/digitalBush/jquery.maskedinput
      *
@@ -990,6 +971,7 @@ var Helpers = /*#__PURE__*/function () {
      * Please check out the Form plugins page for complete markup examples
      *
      */
+
   }, {
     key: "maskedInputs",
     value: function maskedInputs() {
@@ -1007,7 +989,6 @@ var Helpers = /*#__PURE__*/function () {
       jQuery('.js-masked-time:not(.js-masked-enabled)').mask('99:99');
       jQuery('.js-masked-date').add('.js-masked-date-dash').add('.js-masked-phone').add('.js-masked-phone-ext').add('.js-masked-taxid').add('.js-masked-ssn').add('.js-masked-pkey').add('.js-masked-time').addClass('js-masked-enabled');
     }
-
     /*
      * Select2, for more examples you can check out https://github.com/select2/select2
      *
@@ -1023,20 +1004,19 @@ var Helpers = /*#__PURE__*/function () {
      * </select>
      *
      */
+
   }, {
     key: "select2",
     value: function select2() {
       // Init Select2 (with .js-select2 class)
       jQuery('.js-select2:not(.js-select2-enabled)').each(function (index, element) {
-        var el = jQuery(element);
+        var el = jQuery(element); // Add .js-select2-enabled class to tag it as activated and init it
 
-        // Add .js-select2-enabled class to tag it as activated and init it
         el.addClass('js-select2-enabled').select2({
           placeholder: el.data('placeholder') || false
         });
       });
     }
-
     /*
      * Highlight.js, for more examples you can check out https://highlightjs.org/usage/
      *
@@ -1047,6 +1027,7 @@ var Helpers = /*#__PURE__*/function () {
      * Please check out the Syntax Highlighting page in Components for complete markup examples
      *
      */
+
   }, {
     key: "highlightjs",
     value: function highlightjs() {
@@ -1055,7 +1036,6 @@ var Helpers = /*#__PURE__*/function () {
         hljs.initHighlighting();
       }
     }
-
     /*
      * Bootstrap Notify, for more examples you can check out http://bootstrap-growl.remabledesigns.com/
      *
@@ -1066,18 +1046,19 @@ var Helpers = /*#__PURE__*/function () {
      * Please check out the Notifications page for examples
      *
      */
+
   }, {
     key: "notify",
     value: function notify() {
       var options = arguments.length > 0 && arguments[0] !== undefined ? arguments[0] : {};
+
       if (jQuery.isEmptyObject(options)) {
         // Init notifications (with .js-notify class)
         jQuery('.js-notify:not(.js-notify-enabled)').each(function (index, element) {
           // Add .js-notify-enabled class to tag it as activated and init it
           jQuery(element).addClass('js-notify-enabled').on('click.pixelcave.helpers', function (e) {
-            var el = jQuery(e.currentTarget);
+            var el = jQuery(e.currentTarget); // Create notification
 
-            // Create notification
             jQuery.notify({
               icon: el.data('icon') || '',
               message: el.data('message'),
@@ -1132,7 +1113,6 @@ var Helpers = /*#__PURE__*/function () {
         });
       }
     }
-
     /*
      * Easy Pie Chart, for more examples you can check out http://rendro.github.io/easy-pie-chart/
      *
@@ -1145,14 +1125,14 @@ var Helpers = /*#__PURE__*/function () {
      * </div>
      *
      */
+
   }, {
     key: "easyPieChart",
     value: function easyPieChart() {
       // Init Easy Pie Charts (with .js-pie-chart class)
       jQuery('.js-pie-chart:not(.js-pie-chart-enabled)').each(function (index, element) {
-        var el = jQuery(element);
+        var el = jQuery(element); // Add .js-pie-chart-enabled class to tag it as activated and init it
 
-        // Add .js-pie-chart-enabled class to tag it as activated and init it
         el.addClass('js-pie-chart-enabled').easyPieChart({
           barColor: el.data('bar-color') || '#777777',
           trackColor: el.data('track-color') || '#eeeeee',
@@ -1163,7 +1143,6 @@ var Helpers = /*#__PURE__*/function () {
         });
       });
     }
-
     /*
      * Bootstrap Maxlength, for more examples you can check out https://github.com/mimo84/bootstrap-maxlength
      *
@@ -1174,14 +1153,14 @@ var Helpers = /*#__PURE__*/function () {
      * <input type="text" class="js-maxlength form-control" maxlength="20">
      *
      */
+
   }, {
     key: "maxlength",
     value: function maxlength() {
       // Init Bootstrap Maxlength (with .js-maxlength class)
       jQuery('.js-maxlength:not(.js-maxlength-enabled)').each(function (index, element) {
-        var el = jQuery(element);
+        var el = jQuery(element); // Add .js-maxlength-enabled class to tag it as activated and init it
 
-        // Add .js-maxlength-enabled class to tag it as activated and init it
         el.addClass('js-maxlength-enabled').maxlength({
           alwaysShow: el.data('always-show') ? true : false,
           threshold: el.data('threshold') || 10,
@@ -1194,7 +1173,6 @@ var Helpers = /*#__PURE__*/function () {
         });
       });
     }
-
     /*
      * Ion Range Slider, for more examples you can check out https://github.com/IonDen/ion.rangeSlider
      *
@@ -1205,21 +1183,20 @@ var Helpers = /*#__PURE__*/function () {
      * <input type="text" class="js-rangeslider form-control" value="50">
      *
      */
+
   }, {
     key: "rangeslider",
     value: function rangeslider() {
       // Init Ion Range Slider (with .js-rangeslider class)
       jQuery('.js-rangeslider:not(.js-rangeslider-enabled)').each(function (index, element) {
-        var el = jQuery(element);
+        var el = jQuery(element); // Add .js-rangeslider-enabled class to tag it as activated and init it
 
-        // Add .js-rangeslider-enabled class to tag it as activated and init it
         jQuery(element).addClass('js-rangeslider-enabled').ionRangeSlider({
           input_values_separator: ';',
           skin: el.data('skin') || 'round'
         });
       });
     }
-
     /*
      * jQuery Sparkline Charts, for more examples you can check out http://omnipotent.net/jquery.sparkline/#s-docs
      *
@@ -1230,18 +1207,17 @@ var Helpers = /*#__PURE__*/function () {
      * <span class="js-sparkline" data-type="line" data-points="[10,20,30,25,15,40,45]"></span>
      *
      */
+
   }, {
     key: "sparkline",
     value: function sparkline() {
-      var self = this;
+      var self = this; // Init jQuery Sparkline Charts (with .js-sparkline class)
 
-      // Init jQuery Sparkline Charts (with .js-sparkline class)
       jQuery('.js-sparkline:not(.js-sparkline-enabled)').each(function (index, element) {
         var el = jQuery(element);
         var type = el.data('type');
-        var options = {};
+        var options = {}; // Sparkline types
 
-        // Sparkline types
         var types = {
           line: function line() {
             options['type'] = type;
@@ -1276,35 +1252,32 @@ var Helpers = /*#__PURE__*/function () {
             options['posBarColor'] = el.data('pos-bar-color') || '#82b54b';
             options['negBarColor'] = el.data('neg-bar-color') || '#e04f1a';
           }
-        };
+        }; // If the correct type is set init the chart
 
-        // If the correct type is set init the chart
         if (types[type]) {
-          types[type]();
+          types[type](); // Extra options added only if specified
 
-          // Extra options added only if specified
           if (type === 'line') {
             if (el.data('chart-range-min') >= 0 || el.data('chart-range-min')) {
               options['chartRangeMin'] = el.data('chart-range-min');
             }
+
             if (el.data('chart-range-max') >= 0 || el.data('chart-range-max')) {
               options['chartRangeMax'] = el.data('chart-range-max');
             }
-          }
+          } // Add common options used in all types
 
-          // Add common options used in all types
+
           options['width'] = el.data('width') || '120px';
           options['height'] = el.data('height') || '80px';
           options['tooltipPrefix'] = el.data('tooltip-prefix') ? el.data('tooltip-prefix') + ' ' : '';
-          options['tooltipSuffix'] = el.data('tooltip-suffix') ? ' ' + el.data('tooltip-suffix') : '';
+          options['tooltipSuffix'] = el.data('tooltip-suffix') ? ' ' + el.data('tooltip-suffix') : ''; // If we need a responsive width for the chart, then don't add .js-sparkline-enabled class and re-run the helper on window resize
 
-          // If we need a responsive width for the chart, then don't add .js-sparkline-enabled class and re-run the helper on window resize
           if (options['width'] === '100%') {
             if (!sparklineResize) {
               // Make sure that we bind the event only once
-              sparklineResize = true;
+              sparklineResize = true; // On window resize, re-run the Sparkline helper
 
-              // On window resize, re-run the Sparkline helper
               jQuery(window).on('resize.pixelcave.helpers.sparkline', function (e) {
                 clearTimeout(sparklineTimeout);
                 sparklineTimeout = setTimeout(function () {
@@ -1315,16 +1288,15 @@ var Helpers = /*#__PURE__*/function () {
           } else {
             // It has a specific width (it doesn't need to re-init again on resize), so add .js-sparkline-enabled class to tag it as activated
             jQuery(element).addClass('js-sparkline-enabled');
-          }
+          } // Finally init it
 
-          // Finally init it
+
           jQuery(element).sparkline(el.data('points') || [0], options);
         } else {
           console.log('[jQuery Sparkline JS Helper] Please add a correct type (line, bar, pie or tristate) in all your elements with \'js-sparkline\' class.');
         }
       });
     }
-
     /*
      * jQuery Validation, for more examples you can check out https://github.com/jzaefferer/jquery-validation
      *
@@ -1335,6 +1307,7 @@ var Helpers = /*#__PURE__*/function () {
      * By calling the helper, you set up the default options that will be used for jQuery Validation
      *
      */
+
   }, {
     key: "validation",
     value: function validation() {
@@ -1355,7 +1328,6 @@ var Helpers = /*#__PURE__*/function () {
         }
       });
     }
-
     /*
      * Flatpickr init, for more examples you can check out https://github.com/flatpickr/flatpickr
      *
@@ -1366,31 +1338,34 @@ var Helpers = /*#__PURE__*/function () {
      * <input type="text" class="js-flatpickr form-control">
      *
      */
+
   }, {
     key: "flatpickr",
     value: function (_flatpickr) {
       function flatpickr() {
         return _flatpickr.apply(this, arguments);
       }
+
       flatpickr.toString = function () {
         return _flatpickr.toString();
       };
+
       return flatpickr;
     }(function () {
       // Init Flatpickr (with .js-flatpickr class)
       jQuery('.js-flatpickr:not(.js-flatpickr-enabled)').each(function (index, element) {
-        var el = jQuery(element);
+        var el = jQuery(element); // Add .js-flatpickr-enabled class to tag it as activated
 
-        // Add .js-flatpickr-enabled class to tag it as activated
-        el.addClass('js-flatpickr-enabled');
+        el.addClass('js-flatpickr-enabled'); // Init it
 
-        // Init it
         flatpickr(el, {});
       });
     })
   }]);
+
   return Helpers;
 }();
+
 
 
 /***/ }),
@@ -1407,24 +1382,22 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony export */ });
 /* harmony import */ var _tools__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./tools */ "./resources/js/oneui/modules/tools.js");
 /* harmony import */ var _helpers__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ./helpers */ "./resources/js/oneui/modules/helpers.js");
-function _typeof(obj) { "@babel/helpers - typeof"; return _typeof = "function" == typeof Symbol && "symbol" == typeof Symbol.iterator ? function (obj) { return typeof obj; } : function (obj) { return obj && "function" == typeof Symbol && obj.constructor === Symbol && obj !== Symbol.prototype ? "symbol" : typeof obj; }, _typeof(obj); }
 function _classCallCheck(instance, Constructor) { if (!(instance instanceof Constructor)) { throw new TypeError("Cannot call a class as a function"); } }
-function _defineProperties(target, props) { for (var i = 0; i < props.length; i++) { var descriptor = props[i]; descriptor.enumerable = descriptor.enumerable || false; descriptor.configurable = true; if ("value" in descriptor) descriptor.writable = true; Object.defineProperty(target, _toPropertyKey(descriptor.key), descriptor); } }
+
+function _defineProperties(target, props) { for (var i = 0; i < props.length; i++) { var descriptor = props[i]; descriptor.enumerable = descriptor.enumerable || false; descriptor.configurable = true; if ("value" in descriptor) descriptor.writable = true; Object.defineProperty(target, descriptor.key, descriptor); } }
+
 function _createClass(Constructor, protoProps, staticProps) { if (protoProps) _defineProperties(Constructor.prototype, protoProps); if (staticProps) _defineProperties(Constructor, staticProps); Object.defineProperty(Constructor, "prototype", { writable: false }); return Constructor; }
-function _toPropertyKey(arg) { var key = _toPrimitive(arg, "string"); return _typeof(key) === "symbol" ? key : String(key); }
-function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input === null) return input; var prim = input[Symbol.toPrimitive]; if (prim !== undefined) { var res = prim.call(input, hint || "default"); if (_typeof(res) !== "object") return res; throw new TypeError("@@toPrimitive must return a primitive value."); } return (hint === "string" ? String : Number)(input); }
+
 /*
  *  Document   : template.js
  *  Author     : pixelcave
  *  Description: UI Framework custom functionality
  *
  */
-
 // Import required modules
 
+ // Template
 
-
-// Template
 var Template = /*#__PURE__*/function () {
   /*
    * Auto called when creating a new instance
@@ -1432,13 +1405,15 @@ var Template = /*#__PURE__*/function () {
    */
   function Template() {
     _classCallCheck(this, Template);
+
     this._uiInit();
   }
-
   /*
    * Init all vital functionality
    *
    */
+
+
   _createClass(Template, [{
     key: "_uiInit",
     value: function _uiInit() {
@@ -1455,111 +1430,108 @@ var Template = /*#__PURE__*/function () {
       this._lHeaderSearchInput = jQuery('#page-header-search-input');
       this._lHeaderLoader = jQuery('#page-header-loader');
       this._lMain = jQuery('#main-container');
-      this._lFooter = jQuery('#page-footer');
+      this._lFooter = jQuery('#page-footer'); // Helper variables
 
-      // Helper variables
       this._lSidebarScroll = false;
       this._lSideOverlayScroll = false;
-      this._windowW = _tools__WEBPACK_IMPORTED_MODULE_0__["default"].getWidth();
+      this._windowW = _tools__WEBPACK_IMPORTED_MODULE_0__["default"].getWidth(); // Base UI Init
 
-      // Base UI Init
       this._uiHandleSidebars('init');
+
       this._uiHandleNav();
-      this._uiHandleTheme();
 
-      // API Init
+      this._uiHandleTheme(); // API Init
+
+
       this._uiApiLayout();
-      this._uiApiBlocks();
 
-      // Core Helpers Init
-      this.helpers(['core-bootstrap-tooltip', 'core-bootstrap-popover', 'core-bootstrap-tabs', 'core-bootstrap-custom-file-input', 'core-toggle-class', 'core-scroll-to', 'core-year-copy', 'core-appear', 'core-ripple']);
+      this._uiApiBlocks(); // Core Helpers Init
 
-      // Page Loader (hide it)
+
+      this.helpers(['core-bootstrap-tooltip', 'core-bootstrap-popover', 'core-bootstrap-tabs', 'core-bootstrap-custom-file-input', 'core-toggle-class', 'core-scroll-to', 'core-year-copy', 'core-appear', 'core-ripple']); // Page Loader (hide it)
+
       this._uiHandlePageLoader();
     }
-
     /*
      * Handles sidebar and side overlay scrolling functionality/styles
      *
      */
+
   }, {
     key: "_uiHandleSidebars",
     value: function _uiHandleSidebars(mode) {
       var self = this;
+
       if (mode === 'init') {
         // Add 'side-trans-enabled' class to #page-container (enables sidebar and side overlay transition on open/close)
         // Fixes IE10, IE11 and Edge bug in which animation was executed on each page load - really annoying!
-        self._lPage.addClass('side-trans-enabled');
+        self._lPage.addClass('side-trans-enabled'); // Init custom scrolling
 
-        // Init custom scrolling
+
         this._uiHandleSidebars();
       } else {
         // If .side-scroll is added to #page-container enable custom scrolling
         if (self._lPage.hasClass('side-scroll')) {
           // Init custom scrolling on Sidebar
           if (self._lSidebar.length > 0 && !self._lSidebarScroll) {
-            self._lSidebarScroll = new SimpleBar(self._lSidebarScrollCon[0]);
+            self._lSidebarScroll = new SimpleBar(self._lSidebarScrollCon[0]); // Enable scrolling lock
 
-            // Enable scrolling lock
             jQuery('.simplebar-content-wrapper', self._lSidebar).scrollLock('enable');
-          }
+          } // Init custom scrolling on Side Overlay
 
-          // Init custom scrolling on Side Overlay
+
           if (self._lSideOverlay.length > 0 && !self._lSideOverlayScroll) {
-            self._lSideOverlayScroll = new SimpleBar(self._lSideOverlay[0]);
+            self._lSideOverlayScroll = new SimpleBar(self._lSideOverlay[0]); // Enable scrolling lock
 
-            // Enable scrolling lock
             jQuery('.simplebar-content-wrapper', self._lSideOverlay).scrollLock('enable');
           }
         } else {
           // If custom scrolling exists on Sidebar remove it
           if (self._lSidebar && self._lSidebarScroll) {
             // Disable scrolling lock
-            jQuery('.simplebar-content-wrapper', self._lSidebar).scrollLock('disable');
+            jQuery('.simplebar-content-wrapper', self._lSidebar).scrollLock('disable'); // Unmount Simplebar
 
-            // Unmount Simplebar
             self._lSidebarScroll.unMount();
-            self._lSidebarScroll = null;
 
-            // Remove Simplebar leftovers
+            self._lSidebarScroll = null; // Remove Simplebar leftovers
+
             self._lSidebarScrollCon.removeAttr('data-simplebar').html(jQuery('.simplebar-content', self._lSidebar).html());
-          }
+          } // If custom scrolling exists on Side Overlay remove it
 
-          // If custom scrolling exists on Side Overlay remove it
+
           if (self._lSideOverlay && self._lSideOverlayScroll) {
             // Disable scrolling lock
-            jQuery('.simplebar-content-wrapper', self._lSideOverlay).scrollLock('disable');
+            jQuery('.simplebar-content-wrapper', self._lSideOverlay).scrollLock('disable'); // Unmount Simplebar
 
-            // Unmount Simplebar
             self._lSideOverlayScroll.unMount();
-            self._lSideOverlayScroll = null;
 
-            // Remove Simplebar leftovers
+            self._lSideOverlayScroll = null; // Remove Simplebar leftovers
+
             self._lSideOverlay.removeAttr('data-simplebar').html(jQuery('.simplebar-content', self._lSideOverlay).html());
           }
         }
       }
     }
-
     /*
      * Toggle Submenu functionality
      *
      */
+
   }, {
     key: "_uiHandleNav",
     value: function _uiHandleNav() {
       // Unbind event in case it is already enabled
-      this._lPage.off('click.pixelcave.menu');
+      this._lPage.off('click.pixelcave.menu'); // When a submenu link is clicked
 
-      // When a submenu link is clicked
+
       this._lPage.on('click.pixelcave.menu', '[data-toggle="submenu"]', function (e) {
         // Get link
-        var link = jQuery(e.currentTarget);
+        var link = jQuery(e.currentTarget); // Check if we are in horizontal navigation, large screen and hover is enabled
 
-        // Check if we are in horizontal navigation, large screen and hover is enabled
         if (!(_tools__WEBPACK_IMPORTED_MODULE_0__["default"].getWidth() > 991 && link.parents('.nav-main').hasClass('nav-main-horizontal nav-main-hover'))) {
           // Get link's parent
           var parentLi = link.parent('li');
+
           if (parentLi.hasClass('open')) {
             // If submenu is open, close it..
             parentLi.removeClass('open');
@@ -1569,23 +1541,25 @@ var Template = /*#__PURE__*/function () {
             link.closest('ul').children('li').removeClass('open');
             parentLi.addClass('open');
             link.attr('aria-expanded', 'true');
-          }
+          } // Remove focus from submenu link
 
-          // Remove focus from submenu link
+
           link.blur();
         }
+
         return false;
       });
     }
-
     /*
      * Page loading screen functionality
      *
      */
+
   }, {
     key: "_uiHandlePageLoader",
     value: function _uiHandlePageLoader() {
       var mode = arguments.length > 0 && arguments[0] !== undefined ? arguments[0] : 'hide';
+
       if (mode === 'show') {
         if (this._lpageLoader.length) {
           this._lpageLoader.addClass('show');
@@ -1598,96 +1572,90 @@ var Template = /*#__PURE__*/function () {
         }
       }
     }
-
     /*
      * Set active color theme functionality
      *
      */
+
   }, {
     key: "_uiHandleTheme",
     value: function _uiHandleTheme() {
       var themeEl = jQuery('#css-theme');
-      var cookies = this._lPage.hasClass('enable-cookies') ? true : false;
+      var cookies = this._lPage.hasClass('enable-cookies') ? true : false; // If cookies are enabled
 
-      // If cookies are enabled
       if (cookies) {
-        var themeName = Cookies.get('oneuiThemeName') || false;
+        var themeName = Cookies.get('oneuiThemeName') || false; // Update color theme
 
-        // Update color theme
         if (themeName) {
           _tools__WEBPACK_IMPORTED_MODULE_0__["default"].updateTheme(themeEl, themeName);
-        }
+        } // Update theme element
 
-        // Update theme element
+
         themeEl = jQuery('#css-theme');
-      }
+      } // Set the active color theme link as active
 
-      // Set the active color theme link as active
-      jQuery('[data-toggle="theme"][data-theme="' + (themeEl.length ? themeEl.attr('href') : 'default') + '"]').addClass('active');
 
-      // Unbind event in case it is already enabled
-      this._lPage.off('click.pixelcave.themes');
+      jQuery('[data-toggle="theme"][data-theme="' + (themeEl.length ? themeEl.attr('href') : 'default') + '"]').addClass('active'); // Unbind event in case it is already enabled
 
-      // When a color theme link is clicked
+      this._lPage.off('click.pixelcave.themes'); // When a color theme link is clicked
+
+
       this._lPage.on('click.pixelcave.themes', '[data-toggle="theme"]', function (e) {
-        e.preventDefault();
+        e.preventDefault(); // Get element and data
 
-        // Get element and data
         var el = jQuery(e.currentTarget);
-        var themeName = el.data('theme');
+        var themeName = el.data('theme'); // Set this color theme link as active
 
-        // Set this color theme link as active
         jQuery('[data-toggle="theme"]').removeClass('active');
-        jQuery('[data-toggle="theme"][data-theme="' + themeName + '"]').addClass('active');
+        jQuery('[data-toggle="theme"][data-theme="' + themeName + '"]').addClass('active'); // Update color theme
 
-        // Update color theme
-        _tools__WEBPACK_IMPORTED_MODULE_0__["default"].updateTheme(themeEl, themeName);
+        _tools__WEBPACK_IMPORTED_MODULE_0__["default"].updateTheme(themeEl, themeName); // Update theme element
 
-        // Update theme element
-        themeEl = jQuery('#css-theme');
+        themeEl = jQuery('#css-theme'); // If cookies are enabled, save the new active color theme
 
-        // If cookies are enabled, save the new active color theme
         if (cookies) {
           Cookies.set('oneuiThemeName', themeName, {
             expires: 7
           });
-        }
+        } // Blur the link/button
 
-        // Blur the link/button
+
         el.blur();
       });
     }
-
     /*
      * Layout API
      *
      */
+
   }, {
     key: "_uiApiLayout",
     value: function _uiApiLayout() {
       var mode = arguments.length > 0 && arguments[0] !== undefined ? arguments[0] : 'init';
-      var self = this;
+      var self = this; // Get current window width
 
-      // Get current window width
-      self._windowW = _tools__WEBPACK_IMPORTED_MODULE_0__["default"].getWidth();
+      self._windowW = _tools__WEBPACK_IMPORTED_MODULE_0__["default"].getWidth(); // API with object literals
 
-      // API with object literals
       var layoutAPI = {
         init: function init() {
           // Unbind events in case they are already enabled
           self._lPage.off('click.pixelcave.layout');
-          self._lPage.off('click.pixelcave.overlay');
 
-          // Call layout API on button click
+          self._lPage.off('click.pixelcave.overlay'); // Call layout API on button click
+
+
           self._lPage.on('click.pixelcave.layout', '[data-toggle="layout"]', function (e) {
             var el = jQuery(e.currentTarget);
-            self._uiApiLayout(el.data('action'));
-            el.blur();
-          });
 
-          // Prepend Page Overlay div if enabled (used when Side Overlay opens)
+            self._uiApiLayout(el.data('action'));
+
+            el.blur();
+          }); // Prepend Page Overlay div if enabled (used when Side Overlay opens)
+
+
           if (self._lPage.hasClass('enable-page-overlay')) {
             self._lPage.prepend('<div id="page-overlay"></div>');
+
             jQuery('#page-overlay').on('click.pixelcave.overlay', function (e) {
               self._uiApiLayout('side_overlay_close');
             });
@@ -1759,14 +1727,17 @@ var Template = /*#__PURE__*/function () {
           jQuery(document).on('keydown.pixelcave.sideOverlay', function (e) {
             if (e.which === 27) {
               e.preventDefault();
+
               self._uiApiLayout('side_overlay_close');
             }
           });
+
           self._lPage.addClass('side-overlay-o');
         },
         side_overlay_close: function side_overlay_close() {
           // Unbind ESCAPE key
           jQuery(document).off('keydown.pixelcave.sideOverlay');
+
           self._lPage.removeClass('side-overlay-o');
         },
         side_overlay_mode_hover_toggle: function side_overlay_mode_hover_toggle() {
@@ -1798,21 +1769,24 @@ var Template = /*#__PURE__*/function () {
         },
         header_search_on: function header_search_on() {
           self._lHeaderSearch.addClass('show');
-          self._lHeaderSearchInput.focus();
 
-          // When ESCAPE key is hit close the search section
+          self._lHeaderSearchInput.focus(); // When ESCAPE key is hit close the search section
+
+
           jQuery(document).on('keydown.pixelcave.header.search', function (e) {
             if (e.which === 27) {
               e.preventDefault();
+
               self._uiApiLayout('header_search_off');
             }
           });
         },
         header_search_off: function header_search_off() {
           self._lHeaderSearch.removeClass('show');
-          self._lHeaderSearchInput.blur();
 
-          // Unbind ESCAPE key
+          self._lHeaderSearchInput.blur(); // Unbind ESCAPE key
+
+
           jQuery(document).off('keydown.pixelcave.header.search');
         },
         header_loader_on: function header_loader_on() {
@@ -1823,14 +1797,17 @@ var Template = /*#__PURE__*/function () {
         },
         side_scroll_toggle: function side_scroll_toggle() {
           self._lPage.toggleClass('side-scroll');
+
           self._uiHandleSidebars();
         },
         side_scroll_native: function side_scroll_native() {
           self._lPage.removeClass('side-scroll');
+
           self._uiHandleSidebars();
         },
         side_scroll_custom: function side_scroll_custom() {
           self._lPage.addClass('side-scroll');
+
           self._uiHandleSidebars();
         },
         content_layout_toggle: function content_layout_toggle() {
@@ -1851,36 +1828,33 @@ var Template = /*#__PURE__*/function () {
         content_layout_full_width: function content_layout_full_width() {
           self._lPage.removeClass('main-content-boxed main-content-narrow');
         }
-      };
+      }; // Call layout API
 
-      // Call layout API
       if (layoutAPI[mode]) {
         layoutAPI[mode]();
       }
     }
-
     /*
      * Blocks API
      *
      */
+
   }, {
     key: "_uiApiBlocks",
     value: function _uiApiBlocks() {
       var _this = this;
+
       var mode = arguments.length > 0 && arguments[0] !== undefined ? arguments[0] : 'init';
       var block = arguments.length > 1 && arguments[1] !== undefined ? arguments[1] : false;
-      var self = this;
+      var self = this; // Helper variables
 
-      // Helper variables
-      var elBlock, btnFullscreen, btnContentToggle;
+      var elBlock, btnFullscreen, btnContentToggle; // Set default icons for fullscreen and content toggle buttons
 
-      // Set default icons for fullscreen and content toggle buttons
       var iconFullscreen = 'si si-size-fullscreen';
       var iconFullscreenActive = 'si si-size-actual';
       var iconContent = 'si si-arrow-up';
-      var iconContentActive = 'si si-arrow-down';
+      var iconContentActive = 'si si-arrow-down'; // API with object literals
 
-      // API with object literals
       var blockAPI = {
         init: function init() {
           // Auto add the default toggle icons to fullscreen and content toggle buttons
@@ -1891,27 +1865,25 @@ var Template = /*#__PURE__*/function () {
           jQuery('[data-toggle="block-option"][data-action="content_toggle"]').each(function (index, element) {
             var el = jQuery(element);
             el.html('<i class="' + (el.closest('.block').hasClass('block-mode-hidden') ? iconContentActive : iconContent) + '"></i>');
-          });
+          }); // Unbind event in case it is already enabled
 
-          // Unbind event in case it is already enabled
-          self._lPage.off('click.pixelcave.blocks');
+          self._lPage.off('click.pixelcave.blocks'); // Call blocks API on option button click
 
-          // Call blocks API on option button click
+
           self._lPage.on('click.pixelcave.blocks', '[data-toggle="block-option"]', function (e) {
             _this._uiApiBlocks(jQuery(e.currentTarget).data('action'), jQuery(e.currentTarget).closest('.block'));
           });
         },
         fullscreen_toggle: function fullscreen_toggle() {
-          elBlock.removeClass('block-mode-pinned').toggleClass('block-mode-fullscreen');
+          elBlock.removeClass('block-mode-pinned').toggleClass('block-mode-fullscreen'); // Enable/disable scroll lock to block
 
-          // Enable/disable scroll lock to block
           if (elBlock.hasClass('block-mode-fullscreen')) {
             jQuery(elBlock).scrollLock('enable');
           } else {
             jQuery(elBlock).scrollLock('disable');
-          }
+          } // Update block option icon
 
-          // Update block option icon
+
           if (btnFullscreen.length) {
             if (elBlock.hasClass('block-mode-fullscreen')) {
               jQuery('i', btnFullscreen).removeClass(iconFullscreen).addClass(iconFullscreenActive);
@@ -1921,31 +1893,26 @@ var Template = /*#__PURE__*/function () {
           }
         },
         fullscreen_on: function fullscreen_on() {
-          elBlock.removeClass('block-mode-pinned').addClass('block-mode-fullscreen');
+          elBlock.removeClass('block-mode-pinned').addClass('block-mode-fullscreen'); // Enable scroll lock to block
 
-          // Enable scroll lock to block
-          jQuery(elBlock).scrollLock('enable');
+          jQuery(elBlock).scrollLock('enable'); // Update block option icon
 
-          // Update block option icon
           if (btnFullscreen.length) {
             jQuery('i', btnFullscreen).removeClass(iconFullscreen).addClass(iconFullscreenActive);
           }
         },
         fullscreen_off: function fullscreen_off() {
-          elBlock.removeClass('block-mode-fullscreen');
+          elBlock.removeClass('block-mode-fullscreen'); // Disable scroll lock to block
 
-          // Disable scroll lock to block
-          jQuery(elBlock).scrollLock('disable');
+          jQuery(elBlock).scrollLock('disable'); // Update block option icon
 
-          // Update block option icon
           if (btnFullscreen.length) {
             jQuery('i', btnFullscreen).removeClass(iconFullscreenActive).addClass(iconFullscreen);
           }
         },
         content_toggle: function content_toggle() {
-          elBlock.toggleClass('block-mode-hidden');
+          elBlock.toggleClass('block-mode-hidden'); // Update block option icon
 
-          // Update block option icon
           if (btnContentToggle.length) {
             if (elBlock.hasClass('block-mode-hidden')) {
               jQuery('i', btnContentToggle).removeClass(iconContent).addClass(iconContentActive);
@@ -1955,25 +1922,22 @@ var Template = /*#__PURE__*/function () {
           }
         },
         content_hide: function content_hide() {
-          elBlock.addClass('block-mode-hidden');
+          elBlock.addClass('block-mode-hidden'); // Update block option icon
 
-          // Update block option icon
           if (btnContentToggle.length) {
             jQuery('i', btnContentToggle).removeClass(iconContent).addClass(iconContentActive);
           }
         },
         content_show: function content_show() {
-          elBlock.removeClass('block-mode-hidden');
+          elBlock.removeClass('block-mode-hidden'); // Update block option icon
 
-          // Update block option icon
           if (btnContentToggle.length) {
             jQuery('i', btnContentToggle).removeClass(iconContentActive).addClass(iconContent);
           }
         },
         state_toggle: function state_toggle() {
-          elBlock.toggleClass('block-mode-loading');
+          elBlock.toggleClass('block-mode-loading'); // Return block to normal state if the demostration mode is on in the refresh option button - data-action-mode="demo"
 
-          // Return block to normal state if the demostration mode is on in the refresh option button - data-action-mode="demo"
           if (jQuery('[data-toggle="block-option"][data-action="state_toggle"][data-action-mode="demo"]', elBlock).length) {
             setTimeout(function () {
               elBlock.removeClass('block-mode-loading');
@@ -2002,27 +1966,25 @@ var Template = /*#__PURE__*/function () {
           elBlock.removeClass('d-none');
         }
       };
+
       if (mode === 'init') {
         // Call Block API
         blockAPI[mode]();
       } else {
         // Get block element
-        elBlock = block instanceof jQuery ? block : jQuery(block);
+        elBlock = block instanceof jQuery ? block : jQuery(block); // If element exists, procceed with block functionality
 
-        // If element exists, procceed with block functionality
         if (elBlock.length) {
           // Get block option buttons if exist (need them to update their icons)
           btnFullscreen = jQuery('[data-toggle="block-option"][data-action="fullscreen_toggle"]', elBlock);
-          btnContentToggle = jQuery('[data-toggle="block-option"][data-action="content_toggle"]', elBlock);
+          btnContentToggle = jQuery('[data-toggle="block-option"][data-action="content_toggle"]', elBlock); // Call Block API
 
-          // Call Block API
           if (blockAPI[mode]) {
             blockAPI[mode]();
           }
         }
       }
     }
-
     /*
      ********************************************************************************************
      *
@@ -2035,46 +1997,47 @@ var Template = /*#__PURE__*/function () {
      * Init base functionality
      *
      */
+
   }, {
     key: "init",
     value: function init() {
       this._uiInit();
     }
-
     /*
      * Layout API
      *
      */
+
   }, {
     key: "layout",
     value: function layout(mode) {
       this._uiApiLayout(mode);
     }
-
     /*
      * Blocks API
      *
      */
+
   }, {
     key: "block",
     value: function block(mode, _block) {
       this._uiApiBlocks(mode, _block);
     }
-
     /*
      * Handle Page Loader
      *
      */
+
   }, {
     key: "loader",
     value: function loader(mode, colorClass) {
       this._uiHandlePageLoader(mode, colorClass);
     }
-
     /*
      * Run Helpers
      *
      */
+
   }, {
     key: "helpers",
     value: function helpers(_helpers) {
@@ -2082,8 +2045,10 @@ var Template = /*#__PURE__*/function () {
       _helpers__WEBPACK_IMPORTED_MODULE_1__["default"].run(_helpers, options);
     }
   }]);
+
   return Template;
 }();
+
 
 
 /***/ }),
@@ -2098,12 +2063,12 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony export */ __webpack_require__.d(__webpack_exports__, {
 /* harmony export */   "default": () => (/* binding */ Tools)
 /* harmony export */ });
-function _typeof(obj) { "@babel/helpers - typeof"; return _typeof = "function" == typeof Symbol && "symbol" == typeof Symbol.iterator ? function (obj) { return typeof obj; } : function (obj) { return obj && "function" == typeof Symbol && obj.constructor === Symbol && obj !== Symbol.prototype ? "symbol" : typeof obj; }, _typeof(obj); }
 function _classCallCheck(instance, Constructor) { if (!(instance instanceof Constructor)) { throw new TypeError("Cannot call a class as a function"); } }
-function _defineProperties(target, props) { for (var i = 0; i < props.length; i++) { var descriptor = props[i]; descriptor.enumerable = descriptor.enumerable || false; descriptor.configurable = true; if ("value" in descriptor) descriptor.writable = true; Object.defineProperty(target, _toPropertyKey(descriptor.key), descriptor); } }
+
+function _defineProperties(target, props) { for (var i = 0; i < props.length; i++) { var descriptor = props[i]; descriptor.enumerable = descriptor.enumerable || false; descriptor.configurable = true; if ("value" in descriptor) descriptor.writable = true; Object.defineProperty(target, descriptor.key, descriptor); } }
+
 function _createClass(Constructor, protoProps, staticProps) { if (protoProps) _defineProperties(Constructor.prototype, protoProps); if (staticProps) _defineProperties(Constructor, staticProps); Object.defineProperty(Constructor, "prototype", { writable: false }); return Constructor; }
-function _toPropertyKey(arg) { var key = _toPrimitive(arg, "string"); return _typeof(key) === "symbol" ? key : String(key); }
-function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input === null) return input; var prim = input[Symbol.toPrimitive]; if (prim !== undefined) { var res = prim.call(input, hint || "default"); if (_typeof(res) !== "object") return res; throw new TypeError("@@toPrimitive must return a primitive value."); } return (hint === "string" ? String : Number)(input); }
+
 /*
  *  Document   : tools.js
  *  Author     : pixelcave
@@ -2115,6 +2080,7 @@ var Tools = /*#__PURE__*/function () {
   function Tools() {
     _classCallCheck(this, Tools);
   }
+
   _createClass(Tools, null, [{
     key: "updateTheme",
     value:
@@ -2135,19 +2101,21 @@ var Tools = /*#__PURE__*/function () {
         }
       }
     }
-
     /*
      * Returns current browser's window width
      *
      */
+
   }, {
     key: "getWidth",
     value: function getWidth() {
       return window.innerWidth || document.documentElement.clientWidth || document.body.clientWidth;
     }
   }]);
+
   return Tools;
 }();
+
 
 
 /***/ })
