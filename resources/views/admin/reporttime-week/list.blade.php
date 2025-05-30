@@ -60,6 +60,9 @@
             $('.form-search-select').on('change', function() {
                 var reportId = $(this).val();
                 loadReporttimeData(reportId);
+                // Display totals in footer
+                $(".footer_total_time,.footer_total_user_time,.footer_spend_time,.footer_total_rate,.footer_adjus").text(0);
+               
                 console.log('on change');
             });
 
