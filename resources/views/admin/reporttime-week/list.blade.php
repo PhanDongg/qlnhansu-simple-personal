@@ -1,11 +1,16 @@
 @extends('layouts.backend')
 
 @section('css_before')
-    <link rel="stylesheet" href="{{ asset('assets/css/styles.css') }}">;
-    <link rel="stylesheet" href="{{ asset('assets/css/responsive.css') }}">;
+    <link rel="stylesheet" href="{{ asset('assets/css/styles.css') }}">
+    <link rel="stylesheet" href="{{ asset('assets/css/responsive.css') }}">
+    <style>
+        table.table-reporttime td label{font-weight:normal}
+        table.table-reporttime tfoot td{font-weight:bold}
+        table.table-reporttime thead th{    vertical-align: middle;}
+    </style>
 @endsection
 @section('js_after')
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/sweetalert/2.1.0/sweetalert.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/sweetalert/2.1.0/sweetalert.min.js"></script> <!-- SỬ DỤNG SWEETALERT ĐỂ LÀM HỘP THOẠI ALERT CỦA JAVASCRIPT : https://viblo.asia/p/su-dung-sweetalert-de-lam-hop-thoai-alert-cua-javascript-lA7GKwEyGKZQ-->
     <script type="text/javascript">
         // Define these functions globally so they can be accessed from inline event handlers
         function Showinput(label) {
@@ -16,15 +21,32 @@
                 label.style.display = "none";
             }
         }
-        
+
         function Hideinput(input) {
             var label = input.previousElementSibling;
             if (label && label.tagName === "LABEL") {
+                // Update the label with the new value
+                var newValue = parseFloat(input.value) || 0;
+                label.textContent = newValue.toFixed(2);
+                
+                // Update the footer total
+                updateAdjustmentTotal();
+                
+                // Hide the input
                 label.style.display = "inline";
                 input.style.display = "none";
             }
         }
         
+        function updateAdjustmentTotal() {
+            var total = 0;
+            $('input[name="adjus"]').each(function() {
+                var value = parseFloat($(this).val()) || 0;
+                total += value;
+            });
+            $(".footer_adjus").text(total.toFixed(2));
+        }
+
         $(window).on('load',function() {
             var checkboxAll = $('#selectAll');
             var checkboxItem = $('input[name="options[]"]')
@@ -33,7 +55,7 @@
             // Load data from API
           //  loadReporttimeData();
             loadReporttimeWeekData();
-            
+
             // Add change event handler to the dropdown
             $('.form-search-select').on('change', function() {
                 var reportId = $(this).val();
@@ -44,13 +66,13 @@
             function loadReporttimeData(reportId) {
                 // Show loading indicator
                 $('#reporttime-table-body').html('<tr><td colspan="12" class="text-center">Loading data...</td></tr>');
-                
+
                 // Prepare the URL with the report_id parameter if provided
                 var url = '{{ route("fetch.reporttime.data") }}';
                 if (reportId) {
                     url += '?report_id=' + reportId;
                 }
-                
+
                 // Fetch data from our backend proxy endpoint
                 $.ajax({
                     url: url,
@@ -59,9 +81,9 @@
                     success: function(response) {
                         console.log('API Response data new:', response);
                         // Check if response has tasks property or is an array directly
-                        var data = Array.isArray(response) ? response : 
+                        var data = Array.isArray(response) ? response :
                                   (response.tasks ? response.tasks : []);
-                        
+
                         if (data && data.length > 0) {
                             displayReporttimeData(data);
                         } else {
@@ -74,7 +96,7 @@
                         console.error('Error fetching data:', error);
                         console.error('Status:', status);
                         console.error('Response:', xhr.responseText);
-                        
+
                         // If API call fails, show error message
                         $('#reporttime-table-body').html('<tr><td colspan="12" class="text-center">Error loading data</td></tr>');
                         alert('Failed to load reporttime data: ' + (xhr.responseJSON || 'Server error'));
@@ -82,7 +104,7 @@
                 });
             }
             //load data week
-            function loadReporttimeWeekData() {              
+            function loadReporttimeWeekData() {
                 $('.form-search-select').html('<option>Loading data...</option>');
                 // Fetch data from our backend proxy endpoint
                 $.ajax({
@@ -92,12 +114,12 @@
                     success: function(response) {
                         console.log('API Response week:', response);
                         // Check if response is an array directly or has a reports property
-                        var data = Array.isArray(response) ? response : 
+                        var data = Array.isArray(response) ? response :
                                   (response.reports ? response.reports : []);
-                        
+
                         if (data && data.length > 0) {
                             displayReporttimeWeekData(data);
-                            
+
                             // Automatically load data for the first report in the list
                             if (data[0] && data[0].id) {
                                 loadReporttimeData(data[0].id);
@@ -112,7 +134,7 @@
                         console.error('Failed to load week options from API:', error);
                         console.error('Status:', status);
                         console.error('Response:', xhr.responseText);
-                        
+
                         // If API call fails, show error message
                         $('.form-search-select').html('<option>Error loading data</option>');
                         alert('Failed to load week data: ' + (xhr.responseJSON || 'Server error'));
@@ -124,21 +146,28 @@
               function displayReporttimeWeekData(data) {
                 var tableBody1 = $('.form-search-select');
                 tableBody1.empty();
-                
+
                 $.each(data, function(index, item) {
-                    var row =                  
+                    var row =
                         '<option value="' + (item.id || '') + '">' + item.name +'</option>';
                     tableBody1.append(row);
                 });
-                
+
             }
 
             // Function to display sample data if API fails
-        
+
             function displayReporttimeData(data) {
                 var tableBody = $('#reporttime-table-body');
                 tableBody.empty();
-                
+                 
+                var footer_total_time = 0;
+                var footer_total_user_time = 0;
+                var footer_spend_time =0; 
+                var footer_total_rate = 0;
+                var footer_adjus =0;
+                var total_arr_user = [];
+
                 $.each(data, function(index, item) {
                     var row = '<tr>' +
                         '<td class="text-center">' +
@@ -153,14 +182,39 @@
                         '<td>' + (item.status || '') + '</td>' +
                         '<td>' + (item.username || '') + '</td>' +
                         '<td>' + (item.total_time || '') + '</td>' +
-                        '<td>' + (item.user_time || '') + '</td>' + 
+                        '<td>' + (item.user_time || '') + '</td>' +
                         '<td>' + (item.total_time_level || '') + '</td>' +
                         '<td>' + (item.time_rate || '') + '</td>' +
-                        '<td><label onclick="Showinput(this)">0</label><input style="display:none" class="col-lg-8" type="text" name="adjus" onblur="Hideinput(this)" /></td>' +
+                        '<td><label onclick="Showinput(this)">' + (parseFloat(item.adjus) || 0).toFixed(2) + '</label><input style="display:none" class="col-lg-8" type="text" name="adjus" value="' + (parseFloat(item.adjus) || 0).toFixed(2) + '" onblur="Hideinput(this)" /></td>' +
                         '</tr>';
                     tableBody.append(row);
+                    // Parse values and handle NaN
+                    var totalTime = parseFloat(item.total_time) || 0;
+                    var userTime = parseFloat(item.user_time) || 0;
+                    var spentTime = parseFloat(item.total_time_level) || 0;
+                    var rateTime = parseFloat(item.time_rate) || 0;
+                    var adjusTime = parseFloat(item.adjus) || 0;
+                    
+                    // Add to totals
+                    footer_total_time += totalTime;
+                    footer_total_user_time += userTime;
+                    footer_spend_time += spentTime; 
+                    footer_total_rate += rateTime;
+                    footer_adjus += adjusTime;
+                    total_arr_user.push(userTime);
+
                 });
+                console.log(total_arr_user);
+                // Display totals in footer
+                $(".footer_total_time").text(footer_total_time.toFixed(2));
+                $(".footer_total_user_time").text(footer_total_user_time.toFixed(2));
+                $(".footer_spend_time").text(footer_spend_time.toFixed(2));
+                $(".footer_total_rate").text(footer_total_rate.toFixed(2));
+                $(".footer_adjus").text(footer_adjus.toFixed(2));
                 
+                // Calculate adjustment total from input values
+                updateAdjustmentTotal();
+                    
                 // Reinitialize checkbox events
                 checkboxItem = $('input[name="options[]"]');
                 initCheckboxEvents();
@@ -241,22 +295,21 @@
                         }
                     });
             });
-          
+
             $('#submit').click(function (event){
                 event.preventDefault();
                 var reportId = $('.form-search-select').val();
                 loadReporttimeData(reportId);
             });
 
-            
+
         });
     </script>
 @endsection
 
 @section('content')
     <?php
-    use App\Helpers\Helper;
-    use Carbon\Carbon;
+        use Carbon\Carbon;
     ?>
     @include('sweetalert::alert')
     <!-- Hero -->
@@ -284,32 +337,32 @@
                     <div class="col-lg-12 col-md-12">
                         <div class="form-search">
                             <form action="{{ route('reporttime.index') }}" class="tree-most" method="get">
-                               
+
                             <div class="orderby-wrapper row 4446666">
                                     <div class="col-lg-3">
                                         <label for="">Week reporttime</label>
                                         <select name="name" class="orderby form-search-select">
-                                            
+
                                           </select>
                                     </div>
                                      <!-- <div class="col-lg-6 form-search-btn" >
                                         <button style="flex: 0 0 100%;width:100%" class="btn-primary btn-search col-lg-12" id="submit"><i class="fas fa-search"></i>
                                             Tìm kiếm
                                         </button>
-                                        
+
                                     </div> -->
                                 </div>
                             </form>
                         </div>
                     </div>
                     <div class="col-lg-6 col-md-6 list-add">
-                      
+
                     </div>
                 </div>
 
 
             </div>
-        
+
             <div class="block-content">
                 <!-- <div class="mb-3 text-right">
                     <button id="refresh-data" class="btn btn-primary">
@@ -317,16 +370,16 @@
                     </button>
                 </div> -->
                 <!-- DataTables init on table by adding .js-dataTable-full class, functionality is initialized in js/pages/tables_datatables.js -->
-                <table  class="table table-bordered table-striped table-vcenter">
+                <table  class="table table-bordered table-striped table-vcenter table-reporttime">
                     <thead>
                         <tr>
-                            <th style="text-align: center; align-items: center;">
+                            <th>
                                 <span class="custom-checkbox">
                                     <input type="checkbox" id="selectAll">
                                     <label for="selectAll"></label>
                                 </span>
                             </th>
-                            <th>Stt</th>
+                            <th >Stt</th>
                              <th>Task_id</th>
                             <th>Task_name</th>
                             <th>Status</th>
@@ -344,6 +397,16 @@
                             <td colspan="11" class="text-center">Loading data...</td>
                         </tr>
                     </tbody>
+                    <tfoot>
+                     <tr>
+                    <th colspan="6">Totals</th>
+                    <td class="footer_total_time">0</td>
+                    <td class="footer_total_user_time">0</td>
+                    <td class="footer_spend_time">0</td>
+                    <td class="footer_total_rate">0</td>
+                    <td class="footer_adjus">0</td>
+                    </tr>
+                  </tfoot>
                 </table>
             </div>
         </div>

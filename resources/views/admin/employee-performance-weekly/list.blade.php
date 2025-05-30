@@ -1,8 +1,8 @@
 @extends('layouts.backend')
 
 @section('css_before')
-    <link rel="stylesheet" href="{{ asset('assets/css/styles.css') }}">;
-    <link rel="stylesheet" href="{{ asset('assets/css/responsive.css') }}">;
+    <link rel="stylesheet"  href="{{ asset('assets/css/styles.css') }}">
+    <link rel="stylesheet" href="{{ asset('assets/css/responsive.css') }}">
 @endsection
 @section('js_after')
     <script src="https://cdnjs.cloudflare.com/ajax/libs/sweetalert/2.1.0/sweetalert.min.js"></script>
