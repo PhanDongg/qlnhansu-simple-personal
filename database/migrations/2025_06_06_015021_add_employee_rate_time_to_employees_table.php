@@ -14,7 +14,7 @@ class AddEmployeeRateTimeToEmployeesTable extends Migration
     public function up()
     {
         Schema::table('employees', function (Blueprint $table) {
-            $table->float('employee_rate_time', 8, 2)->nullable(); // hoặc kiểu dữ liệu khác tùy ý
+            $table->decimal('employee_rate_time', 8, 2)->nullable(); // hoặc kiểu dữ liệu khác tùy ý
         });
     }
 
