@@ -16,6 +16,7 @@ class AddEmployeeRateTimeToEmployeesTable extends Migration
         Schema::table('employees', function (Blueprint $table) {
             $table->integer('employee_rate_time', 8, 2)->nullable(); // hoặc kiểu dữ liệu khác tùy ý
         });
+        
     }
 
     /**
