@@ -40,6 +40,7 @@ class Employee extends Authenticatable
         'probation_day',
         'official_day',
         'status',
+        'employee_rate_time',
         'quit_job_day',
         'email_click_up',
         'working_department',
