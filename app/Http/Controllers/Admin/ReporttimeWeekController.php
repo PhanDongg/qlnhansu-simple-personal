@@ -4,9 +4,14 @@ namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
 use App\Models\Employee;
+use App\Exports\ExportReportTimeWeek;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Http;
+use Maatwebsite\Excel\Facades\Excel;
+use Maatwebsite\Excel\Concerns\FromArray;
+use RealRashid\SweetAlert\Facades\Alert;
+
 
 class ReporttimeWeekController extends Controller
 {
@@ -34,7 +39,7 @@ class ReporttimeWeekController extends Controller
     {
         try {
             // Get report_id from request, default to 216 if not provided
-            $reportId = $request->input('report_id', '216');
+            $reportId = $request->input('report_id', '218');
             
             // Try to use the configuration value first, fall back to hardcoded URL if not available
             $baseUrl = config('services.service_site.base_url');
@@ -165,4 +170,41 @@ class ReporttimeWeekController extends Controller
         // Since we're fetching data from an external API, we don't actually delete anything
         return response()->json("Operation not supported for external API data");
     }
+
+    public function export(Request $request){
+        $weekId = $request->input('week'); // e.g. 218
+        $weekText = $request->input('week_text'); // e.g. "May.W4(25.May - 31.May) - 2025"
+        //return "123";
+        try {
+ // API return JSON rồi render file Excel
+// $reportId = 218;           
+ $baseUrl = config('services.service_site.base_url');
+ $apiUrl = $baseUrl 
+     ? $baseUrl . '/reporttime/index.php?type=list_task&report_id=' . $weekId 
+     : 'https://servicesites.b2bdev.com.au/reporttime/index.php?type=list_task&report_id=' . $weekId;
+
+     $response = Http::timeout(30)
+     ->withoutVerifying() // Disable SSL certificate verification
+     ->get($apiUrl);
+
+ // Check if the request was successful
+ if ($response->successful()) {
+    // return response()->json($response->json());
+   // $data = $response->json();
+    $data = $response['tasks']; // get data task
+    if($weekText){
+        return Excel::download(new ExportReportTimeWeek($data), $weekText . '.xlsx');
+    }else{
+        return Excel::download(new ExportReportTimeWeek($data), 'Report_week.xlsx');
+    }
+     
+ }
+            \Session::flash('success', 'Download successfully.');
+        } catch (\Exception $exception) {
+            \Session::flash('error', $exception->getMessage());
+        }
+        return back();
+     }
 }
+
+

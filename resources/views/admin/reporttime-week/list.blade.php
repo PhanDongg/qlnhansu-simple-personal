@@ -28,16 +28,16 @@
                 // Update the label with the new value
                 var newValue = parseFloat(input.value) || 0;
                 label.textContent = newValue.toFixed(2);
-                
+
                 // Update the footer total
                 updateAdjustmentTotal();
-                
+
                 // Hide the input
                 label.style.display = "inline";
                 input.style.display = "none";
             }
         }
-        
+
         function updateAdjustmentTotal() {
             var total = 0;
             $('input[name="adjus"]').each(function() {
@@ -55,6 +55,7 @@
             // Load data from API
           //  loadReporttimeData();
             loadReporttimeWeekData();
+          
 
             // Add change event handler to the dropdown
             $('.form-search-select').on('change', function() {
@@ -62,7 +63,7 @@
                 loadReporttimeData(reportId);
                 // Display totals in footer
                 $(".footer_total_time,.footer_total_user_time,.footer_spend_time,.footer_total_rate,.footer_adjus").text(0);
-               
+                $('input[name="week_text"]').val($('.form-search-select').find('option:selected').text());
                 console.log('on change');
             });
 
@@ -127,6 +128,7 @@
                             if (data[0] && data[0].id) {
                                 loadReporttimeData(data[0].id);
                             }
+                            $('input[name="week_text"]').val($('.form-search-select').find('option:selected').text());
                         } else {
                             // If no data from API, show error message
                             $('.form-search-select').html('<option>No data available</option>');
@@ -151,8 +153,8 @@
                 tableBody1.empty();
 
                 $.each(data, function(index, item) {
-                    var row =
-                        '<option value="' + (item.id || '') + '">' + item.name +'</option>';
+                    var selected = (item.id == 218) ? ' selected' : '';
+                    var row = '<option value="' + (item.id || '') + '"' + selected + '>' + item.name + '</option>';
                     tableBody1.append(row);
                 });
 
@@ -163,10 +165,10 @@
             function displayReporttimeData(data) {
                 var tableBody = $('#reporttime-table-body');
                 tableBody.empty();
-                 
+
                 var footer_total_time = 0;
                 var footer_total_user_time = 0;
-                var footer_spend_time =0; 
+                var footer_spend_time =0;
                 var footer_total_rate = 0;
                 var footer_adjus =0;
                 var total_arr_user = [];
@@ -197,11 +199,11 @@
                     var spentTime = parseFloat(item.total_time_level) || 0;
                     var rateTime = parseFloat(item.time_rate) || 0;
                     var adjusTime = parseFloat(item.adjus) || 0;
-                    
+
                     // Add to totals
                     footer_total_time += totalTime;
                     footer_total_user_time += userTime;
-                    footer_spend_time += spentTime; 
+                    footer_spend_time += spentTime;
                     footer_total_rate += rateTime;
                     footer_adjus += adjusTime;
                     total_arr_user.push(userTime);
@@ -214,10 +216,10 @@
                 $(".footer_spend_time").text(footer_spend_time.toFixed(2));
                 $(".footer_total_rate").text(footer_total_rate.toFixed(2));
                 $(".footer_adjus").text(footer_adjus.toFixed(2));
-                
+
                 // Calculate adjustment total from input values
                 updateAdjustmentTotal();
-                    
+
                 // Reinitialize checkbox events
                 checkboxItem = $('input[name="options[]"]');
                 initCheckboxEvents();
@@ -299,6 +301,9 @@
                     });
             });
 
+            
+       
+
             $('#submit').click(function (event){
                 event.preventDefault();
                 var reportId = $('.form-search-select').val();
@@ -339,21 +344,31 @@
                 <div class="row">
                     <div class="col-lg-12 col-md-12">
                         <div class="form-search">
-                            <form action="{{ route('reporttime.index') }}" class="tree-most" method="get">
+                        
+                            <form action="{{ route('export.reporttime') }}" class="tree-most" method="GET">
 
                             <div class="orderby-wrapper row 4446666">
-                                    <div class="col-lg-3">
+                                    <div class="col-lg-6 ">
                                         <label for="">Week reporttime</label>
-                                        <select name="name" class="orderby form-search-select">
+                                        <select name="week" class="orderby form-search-select">
 
                                           </select>
-                                    </div>
+                                          <input  type="hidden" name="week_text"/>
+                                     </div>
+                                     <div class="col-lg-6 ">
+                                         <label  style="visibility: hidden;display:block">Xuất file excel</label>
+                                          <button class="btn-primary bg-success btn-reset col-lg-3" id="export_" style="width: 200px;max-width: 100%;margin-top: 6px !important;">
+                                            <i class="fas si si-printer"></i>
+                                            Xuất file excel
+                                        </button>
                                      <!-- <div class="col-lg-6 form-search-btn" >
                                         <button style="flex: 0 0 100%;width:100%" class="btn-primary btn-search col-lg-12" id="submit"><i class="fas fa-search"></i>
                                             Tìm kiếm
                                         </button>
 
                                     </div> -->
+                                 
+                                    </div>
                                 </div>
                             </form>
                         </div>

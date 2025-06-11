@@ -223,6 +223,8 @@ Route::group(['prefix' => 'admin'], function () {
         Route::get('fetch-reporttime-week', [ReporttimeWeekController::class, 'fetchApiDataWeek'])->name('fetch.reporttimeweek.data');
         Route::get('delete-all-reporttime', [ReporttimeWeekController::class, 'deleteAll'])->name('delete.reporttime');
         Route::get('/admin/reporttime-week/weeks', [ReporttimeWeekController::class, 'fetchApiDataWeek']);
+        Route::get('export-reporttime', [ReporttimeWeekController::class, 'export'])->name('export.reporttime');
+        
         
 
     });
