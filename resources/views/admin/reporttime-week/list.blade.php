@@ -348,14 +348,14 @@
                             <form action="{{ route('export.reporttime') }}" class="tree-most" method="GET">
 
                             <div class="orderby-wrapper row 4446666">
-                                    <div class="col-lg-6 ">
+                                    <div class="col-lg-3 ">
                                         <label for="">Week reporttime</label>
                                         <select name="week" class="orderby form-search-select">
 
                                           </select>
                                           <input  type="hidden" name="week_text"/>
                                      </div>
-                                     <div class="col-lg-6 ">
+                                     <div class="col-lg-3 ">
                                          <label  style="visibility: hidden;display:block">Xuất file excel</label>
                                           <button class="btn-primary bg-success btn-reset col-lg-3" id="export_" style="width: 200px;max-width: 100%;margin-top: 6px !important;">
                                             <i class="fas si si-printer"></i>
