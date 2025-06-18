@@ -22,7 +22,7 @@
         @yield('css_before')
         <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap">
         <link rel="stylesheet" id="css-main" href="{{ asset('/css/oneui.css') }}">
-        <link rel="stylesheet" href="{{asset('assets/css/styles.css')}}">;
+        <link rel="stylesheet" href="{{asset('assets/css/styles.css')}}">
         <!-- You can include a specific file from public/css/themes/ folder to alter the default color theme of the template. eg: -->
         <link rel="stylesheet" id="css-theme" href="{{'/css/themes/custom.css'}}">
         @yield('css_after')
@@ -354,6 +354,29 @@
                                 </ul>
                             </li>
                             @endif
+
+                            @if($user->isAdmin() || $user->isAccountant())
+                            <li class="nav-main-item  {{($req == 'reporttime.index') || ($req == 'reporttime.create') ? ' open' : '' }}">
+                                <a class="nav-main-link nav-main-link-submenu" data-toggle="submenu" aria-haspopup="true" aria-expanded="true" href="#">
+                                    <i class="nav-main-link-icon fas fa-calendar-alt"></i>
+                                    <span class="nav-main-link-name">Reporttime Weeks</span>
+                                </a>
+                                <ul class="nav-main-submenu">
+                                    <li class="nav-main-item">
+                                        <a class="nav-main-link {{ $req == 'reporttime.index' ? 'active' : ''}}" href="{{route('reporttime.index')}}">
+                                            <span class="nav-main-link-name">
+                                                Danh sách </span>
+                                        </a>
+                                    </li>
+                                    <!-- <li class="nav-main-item">
+                                        <a class="nav-main-link {{ $req == 'reporttime.create' ? 'active' : ''}}" href="{{route('reporttime.create')}}">
+                                            <span class="nav-main-link-name">Thêm mới</span>
+                                        </a>
+                                    </li> -->
+                                </ul>
+                            </li>
+                            @endif
+
 
                             @if($user->isAdmin() || $user->isAccountant())
                                 <li class="nav-main-item  {{($req == 'employee-performance-weekly.index') || ($req == 'workday.create') ? ' open' : '' }}">

@@ -15,6 +15,8 @@ use App\Http\Controllers\Admin\SpecialDayController;
 use App\Http\Controllers\Admin\TimekeepController;
 use App\Http\Controllers\Admin\UserController;
 use App\Http\Controllers\Admin\WorkDayController;
+use App\Http\Controllers\Admin\ReporttimeWeekController;
+
 use App\Http\Controllers\CustomerController;
 use App\Http\Controllers\DebtController;
 use App\Http\Controllers\DebtPayController;
@@ -215,6 +217,16 @@ Route::group(['prefix' => 'admin'], function () {
             Route::get('/send-all-mails', [ManageReviewController::class, 'sendMails'])->name('manage-review.send-mails');
         });
 
+        //reporttime week
+        Route::resource('reporttime', ReporttimeWeekController::class);
+        Route::get('fetch-reporttime-data', [ReporttimeWeekController::class, 'fetchApiData'])->name('fetch.reporttime.data');
+        Route::get('fetch-reporttime-week', [ReporttimeWeekController::class, 'fetchApiDataWeek'])->name('fetch.reporttimeweek.data');
+        Route::get('delete-all-reporttime', [ReporttimeWeekController::class, 'deleteAll'])->name('delete.reporttime');
+        Route::get('/admin/reporttime-week/weeks', [ReporttimeWeekController::class, 'fetchApiDataWeek']);
+        Route::get('export-reporttime', [ReporttimeWeekController::class, 'export'])->name('export.reporttime');
+        
+        
+
     });
 });
 // For front-end
@@ -271,5 +283,3 @@ Route::get('/home', [App\Http\Controllers\HomeController::class, 'index'])->name
 Route::get('mail-debt', function () {
     return view('admin/mails/sendDebtMail');
 });
-
-

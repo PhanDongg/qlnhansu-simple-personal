@@ -242,6 +242,7 @@
                         <th>Giới tính</th>
                         <th style="width: 100px">Chức vụ</th>
                         <th style="text-align: center" width="120px">Loại nhân viên</th>
+                        <th style="text-align: center" width="120px">Rate Time</th>
                         <th>Trạng thái</th>
                         <th style="text-align: center" width="100px">
                             <div class="display-center">
@@ -288,8 +289,12 @@
                                 {{ $ls->type_of_employee }}
                             </td>
                             <td>
+                                {{ $ls->employee_rate_time }}
+                            </td>
+                            <td>
                                 {{ $ls->status }}
                             </td>
+                           
                             <td style="text-align: center">
                                 <div class="display-center">
                                     <a class="dt-button buttons-copy btn btn-html5 btn-options btn-sm btn-primary"

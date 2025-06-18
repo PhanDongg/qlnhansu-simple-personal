@@ -314,6 +314,16 @@
                                aria-describedby="emailHelp">
                         <div id="emailHelp" class="form-text"></div>
                     </div>
+                
+                    <div class="mb-3 col-lg-6">
+                        <label for="exampleInputEmail1" class="form-label">Rate Time</label>
+                        <input type="text" tabindex="20" name="employee_rate_time" value="{{ old('employee_rate_time',$employee->employee_rate_time) }}"
+                               id="employee-rate-time" 
+                            class="form-control" aria-describedby="emailHelp">
+                        <div id="emailHelp" class="form-text"></div>
+                    </div>
+
+
 
                     <div class="col-lg-12">
                         <button id="submit" type="submit" tabindex="22" class="btn btn-primary ">Submit</button>
