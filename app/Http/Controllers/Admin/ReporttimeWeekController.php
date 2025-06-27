@@ -49,10 +49,26 @@ class ReporttimeWeekController extends Controller
             $response = Http::timeout(30)
                 ->withoutVerifying() // Disable SSL certificate verification
                 ->get($apiUrl);
-
             // Check if the request was successful
             if ($response->successful()) {
-                return response()->json($response->json());
+                //duyệt data trả về từ response
+                $data = $response->json();
+
+                //response  dạng ['tasks' => [...]], thì:
+                if (isset($data['tasks']) && is_array($data['tasks'])) {
+                    foreach ($data['tasks'] as &$task) {
+                        // Truy vấn DB lấy spenttime_adjustment theo task_id và username
+                        $spenttimeAdjustment = ReporttimeWeek::where('task_id', $task['task_id'])
+                            ->where('username', $task['username'])
+                            ->value('spenttime_adjustment');
+                        $task['spenttime_adjustment'] = $spenttimeAdjustment;
+                    }
+                }
+                // Trả lại response đã bổ sung
+               // dd($data);
+              // dd($response->json());
+                //return response()->json($response->json());   
+                return response()->json($data);
             } else {
                 // Log the error for debugging
                 \Log::error('API request failed: ' . $response->status() . ' - ' . $response->body());
@@ -171,7 +187,7 @@ class ReporttimeWeekController extends Controller
                                                   //return "123";
         try {
             // API return JSON rồi render file Excel
-           // $reportId = 218;
+            // $reportId = 218;
             $baseUrl = config('services.service_site.base_url');
             $apiUrl  = $baseUrl
             ? $baseUrl . '/reporttime/index.php?type=list_task&report_id=' . $weekId
@@ -199,40 +215,38 @@ class ReporttimeWeekController extends Controller
         }
         return back();
     }
-   //save report
+    //save report
     public function saveReportTime(Request $request)
     {
         try {
-           
-     //$weekId = $request->input('week_id');
-      $rows   = $request->input('rows');
-\Log::info('Raw request data 444:', $rows);
-     
-        
-      
-       if (!$rows || !is_array($rows)) {
-        return response()->json([
-            'success' => false,
-            'message' => 'No rows to save or invalid format.'
-        ]);
-    }
-   // dd($rows);
-   
-        foreach ($rows as $row) {
-           
-            if (!is_array($row) || !isset($row['task_id'], $row['username'])) {
-                \Log::error('Invalid row format:', [$row]);
-                continue;
-            }
-            \Log::info('Raw request data in for each:', $rows);
-            ReporttimeWeek::updateOrCreate_report($row);
-        }
 
-        return response()->json(['success' => true, 'message' => 'Report time saved successfully.']);
-    } catch (\Exception $e) {
-        \Log::error('Save error: ' . $e->getMessage());
-        return response()->json(['success' => false, 'message' => $e->getMessage()], 500);
-    }
+            //$weekId = $request->input('week_id');
+            $rows = $request->input('rows');
+            \Log::info('Raw request data 444:', $rows);
+
+            if (! $rows || ! is_array($rows)) {
+                return response()->json([
+                    'success' => false,
+                    'message' => 'No rows to save or invalid format.',
+                ]);
+            }
+            // dd($rows);
+
+            foreach ($rows as $row) {
+
+                if (! is_array($row) || ! isset($row['task_id'], $row['username'])) {
+                    \Log::error('Invalid row format:', [$row]);
+                    continue;
+                }
+                \Log::info('Raw request data in for each:', $rows);
+                ReporttimeWeek::updateOrCreate_report($row);
+            }
+
+            return response()->json(['success' => true, 'message' => 'Report time saved successfully.']);
+        } catch (\Exception $e) {
+            \Log::error('Save error: ' . $e->getMessage());
+            return response()->json(['success' => false, 'message' => $e->getMessage()], 500);
+        }
     }
 
 }

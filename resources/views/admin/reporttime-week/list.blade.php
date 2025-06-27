@@ -24,6 +24,7 @@
         }
 
         function Hideinput(input) {
+            console.log('adjus');
             var label = input.previousElementSibling;
             if (label && label.tagName === "LABEL") {
                 // Update the label with the new value
@@ -44,6 +45,7 @@
                 var value = parseFloat($(this).val()) || 0;
                 total += value;
             });
+            console.log('total-adjus'+total);
             $(".footer_adjus").text(total.toFixed(2));
         }
 
@@ -189,7 +191,7 @@
                         '<td>' + (item.user_time || '') + '</td>' +
                         '<td>' + (item.total_time_level || '') + '</td>' +
                         '<td>' + (item.time_rate || '') + '</td>' +
-                        '<td><label onclick="Showinput(this)">' + (parseFloat(item.adjus) || 0).toFixed(2) + '</label><input style="display:none" class="col-lg-8" type="text" maxlength="4" name="adjus" value="' + (parseFloat(item.adjus) || 0).toFixed(2) + '" onblur="Hideinput(this)" /></td>' +
+                        '<td><label onclick="Showinput(this)">' + (parseFloat(item.spenttime_adjustment) || 0).toFixed(2) + '</label><input style="display:none" class="col-lg-8" type="text" maxlength="4" name="adjus" value="' + (parseFloat(item.spenttime_adjustment) || 0).toFixed(2) + '" onblur="Hideinput(this)" /></td>' +
                         '</tr>';
                     tableBody.append(row);
                     // Parse values and handle NaN
@@ -197,7 +199,7 @@
                     var userTime = parseFloat(item.user_time) || 0;
                     var spentTime = parseFloat(item.total_time_level) || 0;
                     var rateTime = parseFloat(item.time_rate) || 0;
-                    var adjusTime = parseFloat(item.adjus) || 0;
+                    var adjusTime = parseFloat(item.spenttime_adjustment) || 0;
 
                     // Add to totals
                     footer_total_time += totalTime;
@@ -208,13 +210,16 @@
                     total_arr_user.push(userTime);
 
                 });
-                console.log(total_arr_user);
+                console.log("footer_adjus" + footer_adjus);
                 // Display totals in footer
                 $(".footer_total_time").text(footer_total_time.toFixed(2));
                 $(".footer_total_user_time").text(footer_total_user_time.toFixed(2));
                 $(".footer_spend_time").text(footer_spend_time.toFixed(2));
                 $(".footer_total_rate").text(footer_total_rate.toFixed(2));
-                $(".footer_adjus").text(footer_adjus.toFixed(2));
+                 $(".footer_adjus").text(footer_adjus.toFixed(2));
+                $(".footer_adjus").attr('fgc',footer_adjus);
+               
+               
 
                 // Calculate adjustment total from input values
                 updateAdjustmentTotal();
@@ -431,7 +436,6 @@ $('#submit').click(function (event){
                         <div class="form-search">
 
                             <form action="{{ route('export.reporttime') }}" class="tree-most" method="POST">
-
                             <div class="orderby-wrapper row 4446666">
                                     <div class="col-lg-3 ">
                                         <label for="">Week reporttime</label>
