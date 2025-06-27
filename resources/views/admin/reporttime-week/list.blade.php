@@ -360,18 +360,11 @@ $('#submit').click(function (event){
         headers: {
         'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
     },
-    //     contentType: 'application/json',
-    // headers: {'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')},
     data: JSON.stringify({
       
         rows: selectedRows
     }),
-    // data: {
-    //     week_id: weekId,
-    //    // rows: JSON.stringify(selectedRows), // <-- pass as raw array
-    //    rows: selectedRows, // <-- pass as raw array
-    //     _token: $('meta[name="csrf-token"]').attr('content')
-    // },
+
         success: function(response) {
             swal({
                         text: `Dữ liệu đã được lưu`,
