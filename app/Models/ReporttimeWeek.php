@@ -10,33 +10,50 @@ class ReporttimeWeek extends Model
 {
     use HasFactory, BaseModel;
 
-    public function reporttime()
-    {
-        return $this->belongsTo('App\Models\ReporttimeWeek', 'task_id', 'id');
-    }
-
+    // public function reporttime()
+    // {
+    //     return $this->belongsTo('App\Models\ReporttimeWeek', 'task_id', 'id');
+    // }
+    protected $table = 'reporttime_weeks';
     protected $fillable = [
-        'id',
+        'report_week_id',
         'task_id',
-        'name',
-        'status',
         'username',
-        'user_time',
-        'total_time',
-        'total_time_level',
-        'time_rate'
+        'spenttime',
+        'spenttime_adjustment',
     ];
 
-    public $timestamps = false;
-    /**
-     * Tính số ngày công thực tế theo khoảng lương và số ngày nghỉ theo khoảng lương
+    public $timestamps = false; //if your table does not have created_at and updated_at columns.
+    
+   /**
+     * Custom wrapper to simplify updateOrCreate by accepting one array.
+     *
+     * @param array $fullData
+     * @return Model
      */
-   
-    public static function getNumberDate($start_date, $end_date)
+    public static function updateOrCreate_report(array $fullData)
     {
-        $first_date = strtotime($start_date);
-        $second_date = strtotime($end_date);
-        $datediff = $first_date - $second_date;
-        return floor($datediff / (60 * 60 * 24));
+        // Choose which keys identify a unique row (used for lookup)
+        $lookupKeys = [
+           'report_week_id',
+            'task_id',
+            'username',
+        ];
+
+        // Split into $conditions and $updateData
+        $conditions = [];
+        $updates = [];
+        \Log::info('Raw request data on MODELS:', $fullData);
+        foreach ($fullData as $key => $value) {
+            if (in_array($key, $lookupKeys)) {
+                $conditions[$key] = $value;
+            } else {
+                $updates[$key] = $value;
+            }
+        }
+        //updateOrCreate luon co 2 array: condition and data
+        
+        return self::updateOrCreate($conditions, $updates);
     }
+
 }

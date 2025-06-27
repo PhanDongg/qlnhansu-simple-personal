@@ -54,7 +54,7 @@
 
             // Load data from API
           //  loadReporttimeData();
-            loadReporttimeWeekData();
+           loadReporttimeWeekData();
           
 
             // Add change event handler to the dropdown
@@ -304,12 +304,108 @@
             
        
 
-            $('#submit').click(function (event){
-                event.preventDefault();
-                var reportId = $('.form-search-select').val();
-                loadReporttimeData(reportId);
-            });
+            // $('#submit').click(function (event){
+            //     event.preventDefault();
+            //     var reportId = $('.form-search-select').val();
+            //     loadReporttimeData(reportId);
+            // });
+//save dât when click "Save Report Time"
+$('#submit').click(function (event){
+    event.preventDefault();
+    // Get selected week ID
+    var weekId = $('.form-search-select').val();
+    //var weekId = 218;
+    // Collect all selected rows' data
+    var selectedRows = [];
+    $('#reporttime-table-body input[name="options[]"]:checked').each(function() {
+        var $row = $(this).closest('tr');
+        selectedRows.push({
+             //   id: $(this).val(),           
+             report_week_id: weekId,
+            task_id: $row.find('td').eq(2).text(),
+          //  name: $row.find('td').eq(3).text(),
+          //  status: $row.find('td').eq(4).text(),
+            username: $row.find('td').eq(5).text(),
+          //  total_time: $row.find('td').eq(6).text(),
+          //  user_time: $row.find('td').eq(7).text(),
+            spenttime: $row.find('td').eq(8).text(),
+           // rate: $row.find('td').eq(9).text(),
+           spenttime_adjustment: $row.find('td').eq(10).find('label').text()
+        });
+    });
 
+    if (selectedRows.length === 0) {
+        swal({
+                        title: `Hãy chọn ít nhất 1 dòng để save`,
+                         icon: "warning",
+                       // buttons: true,
+                       buttons: {
+        confirm: {
+            text: "OK",
+            visible: true,
+            className: "", // optional custom class
+            closeModal: true
+        }
+    },
+                        dangerMode: true,
+                    })
+        return;
+    }
+    console.log(selectedRows); 
+    // Send data to backend via AJAX
+    $.ajax({
+         url: '{{ route("save.reporttime") }}',
+        type: 'POST',
+        contentType: 'application/json', // important!
+        headers: {
+        'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
+    },
+    //     contentType: 'application/json',
+    // headers: {'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')},
+    data: JSON.stringify({
+      
+        rows: selectedRows
+    }),
+    // data: {
+    //     week_id: weekId,
+    //    // rows: JSON.stringify(selectedRows), // <-- pass as raw array
+    //    rows: selectedRows, // <-- pass as raw array
+    //     _token: $('meta[name="csrf-token"]').attr('content')
+    // },
+        success: function(response) {
+            swal({
+                        text: `Dữ liệu đã được lưu`,
+                        icon: "success",
+                        buttons: {
+        confirm: {
+            text: "OK",
+            visible: true,
+            className: "", // optional custom class
+            closeModal: true
+        }
+    },
+                        dangerMode: true,
+                    })
+            // Optionally reload or update UI
+        },
+        error: function(xhr) {
+            swal({
+                        title: `Lỗi lưu dữ liệu`,
+                         icon: "warning",
+                         buttons: {
+        confirm: {
+            text: "OK",
+            visible: true,
+            className: "", // optional custom class
+            closeModal: true
+        }
+    },
+                        dangerMode: true,
+                    })
+                    console.log(xhr.responseJSON ? xhr.responseJSON.message : xhr);
+        }
+    });
+});
 
         });
     </script>
@@ -345,7 +441,7 @@
                     <div class="col-lg-12 col-md-12">
                         <div class="form-search">
                         
-                            <form action="{{ route('export.reporttime') }}" class="tree-most" method="GET">
+                            <form action="{{ route('export.reporttime') }}" class="tree-most" method="POST">
 
                             <div class="orderby-wrapper row 4446666">
                                     <div class="col-lg-3 ">
@@ -353,6 +449,7 @@
                                         <select name="week" class="orderby form-search-select">
 
                                           </select>
+                                          <!-- name of file export -->
                                           <input  type="hidden" name="week_text"/>
                                      </div>
                                      <div class="col-lg-3 ">
@@ -361,12 +458,15 @@
                                             <i class="fas si si-printer"></i>
                                             Xuất file excel
                                         </button>
-                                     <!-- <div class="col-lg-6 form-search-btn" >
-                                        <button style="flex: 0 0 100%;width:100%" class="btn-primary btn-search col-lg-12" id="submit"><i class="fas fa-search"></i>
-                                            Tìm kiếm
-                                        </button>
+                                     
 
-                                    </div> -->
+                                    </div>
+                                    <div class="col-lg-3 " >
+                                    <label  style="visibility: hidden;display:block">Save Report Time</label>
+                                        <button style="flex: 0 0 100%;width:100%;margin-top: 6px !important;" class="btn-primary btn-search col-lg-12"  id="submit">
+                                            Save Report Time
+                                        </button>
+                                    </div>
                                  
                                     </div>
                                 </div>
@@ -410,6 +510,26 @@
                         </tr>
                     </thead>
                     <tbody id="reporttime-table-body">
+
+                    <!-- <tr>
+                            <td>
+                            <span class="custom-checkbox">
+                                        <input type="checkbox" name="options[]" value="1">
+                                        <label for="checkbox1"></label>
+                                    </span>
+                            </td>
+                            <td >Stt</td>
+                            <td>86cz79cyx</td>
+                            <td>Task_name</td>
+                            <td>Status</td>
+                            <td>User</td>
+                            <td>Total_time</td>
+                            <td>Hieu Duong</td>
+                            <td>6</td>
+                            <td>Rate</td>
+                            <td><label>2</label></td>
+                        </tr> -->
+                       
                         <!-- Data will be loaded here via AJAX -->
                         <tr>
                             <td colspan="11" class="text-center">Loading data...</td>
