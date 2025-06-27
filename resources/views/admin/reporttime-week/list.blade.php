@@ -45,7 +45,6 @@
                 var value = parseFloat($(this).val()) || 0;
                 total += value;
             });
-            console.log('total-adjus'+total);
             $(".footer_adjus").text(total.toFixed(2));
         }
 
@@ -210,16 +209,13 @@
                     total_arr_user.push(userTime);
 
                 });
-                console.log("footer_adjus" + footer_adjus);
+                //console.log("footer_adjus" + footer_adjus);
                 // Display totals in footer
                 $(".footer_total_time").text(footer_total_time.toFixed(2));
                 $(".footer_total_user_time").text(footer_total_user_time.toFixed(2));
                 $(".footer_spend_time").text(footer_spend_time.toFixed(2));
                 $(".footer_total_rate").text(footer_total_rate.toFixed(2));
                  $(".footer_adjus").text(footer_adjus.toFixed(2));
-                $(".footer_adjus").attr('fgc',footer_adjus);
-               
-               
 
                 // Calculate adjustment total from input values
                 updateAdjustmentTotal();
