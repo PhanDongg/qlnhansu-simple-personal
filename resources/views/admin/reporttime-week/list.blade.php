@@ -445,16 +445,16 @@ $('#submit').click(function (event){
                                           <!-- name of file export -->
                                           <input  type="hidden" name="week_text"/>
                                      </div>
-                                     <div class="col-lg-3 ">
+                                     <div class="col-lg-2 ">
                                          <label  style="visibility: hidden;display:block">Xuất file excel</label>
-                                          <button class="btn-primary bg-success btn-reset col-lg-3" id="export_" style="width: 200px;max-width: 100%;margin-top: 6px !important;">
+                                          <button class="btn-primary bg-success btn-reset" id="export_" style="width: 100%;max-width: 100%;margin-top: 6px !important;">
                                             <i class="fas si si-printer"></i>
                                             Xuất file excel
                                         </button>
                                      
 
                                     </div>
-                                    <div class="col-lg-3 " >
+                                    <div class="col-lg-2 " >
                                     <label  style="visibility: hidden;display:block">Save Report Time</label>
                                         <button style="flex: 0 0 100%;width:100%;margin-top: 6px !important;" class="btn-primary btn-search col-lg-12"  id="submit">
                                             Save Report Time
