@@ -18,6 +18,7 @@
             if (input && input.type === "text") {
                 input.style.display = "inline";
                 input.focus();
+                input.value="";
                 label.style.display = "none";
             }
         }
@@ -37,7 +38,6 @@
                 input.style.display = "none";
             }
         }
-
         function updateAdjustmentTotal() {
             var total = 0;
             $('input[name="adjus"]').each(function() {
@@ -55,7 +55,6 @@
             // Load data from API
           //  loadReporttimeData();
            loadReporttimeWeekData();
-          
 
             // Add change event handler to the dropdown
             $('.form-search-select').on('change', function() {
@@ -190,7 +189,7 @@
                         '<td>' + (item.user_time || '') + '</td>' +
                         '<td>' + (item.total_time_level || '') + '</td>' +
                         '<td>' + (item.time_rate || '') + '</td>' +
-                        '<td><label onclick="Showinput(this)">' + (parseFloat(item.adjus) || 0).toFixed(2) + '</label><input style="display:none" class="col-lg-8" type="text" name="adjus" value="' + (parseFloat(item.adjus) || 0).toFixed(2) + '" onblur="Hideinput(this)" /></td>' +
+                        '<td><label onclick="Showinput(this)">' + (parseFloat(item.adjus) || 0).toFixed(2) + '</label><input style="display:none" class="col-lg-8" type="text" maxlength="4" name="adjus" value="' + (parseFloat(item.adjus) || 0).toFixed(2) + '" onblur="Hideinput(this)" /></td>' +
                         '</tr>';
                     tableBody.append(row);
                     // Parse values and handle NaN
@@ -301,9 +300,6 @@
                     });
             });
 
-            
-       
-
             // $('#submit').click(function (event){
             //     event.preventDefault();
             //     var reportId = $('.form-search-select').val();
@@ -320,7 +316,7 @@ $('#submit').click(function (event){
     $('#reporttime-table-body input[name="options[]"]:checked').each(function() {
         var $row = $(this).closest('tr');
         selectedRows.push({
-             //   id: $(this).val(),           
+             //   id: $(this).val(),
              report_week_id: weekId,
             task_id: $row.find('td').eq(2).text(),
           //  name: $row.find('td').eq(3).text(),
@@ -351,7 +347,7 @@ $('#submit').click(function (event){
                     })
         return;
     }
-    console.log(selectedRows); 
+    console.log(selectedRows);
     // Send data to backend via AJAX
     $.ajax({
          url: '{{ route("save.reporttime") }}',
@@ -361,7 +357,7 @@ $('#submit').click(function (event){
         'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
     },
     data: JSON.stringify({
-      
+
         rows: selectedRows
     }),
 
@@ -433,7 +429,7 @@ $('#submit').click(function (event){
                 <div class="row">
                     <div class="col-lg-12 col-md-12">
                         <div class="form-search">
-                        
+
                             <form action="{{ route('export.reporttime') }}" class="tree-most" method="POST">
 
                             <div class="orderby-wrapper row 4446666">
@@ -451,7 +447,7 @@ $('#submit').click(function (event){
                                             <i class="fas si si-printer"></i>
                                             Xuất file excel
                                         </button>
-                                     
+
 
                                     </div>
                                     <div class="col-lg-2 " >
@@ -460,7 +456,7 @@ $('#submit').click(function (event){
                                             Save Report Time
                                         </button>
                                     </div>
-                                 
+
                                     </div>
                                 </div>
                             </form>
@@ -503,26 +499,6 @@ $('#submit').click(function (event){
                         </tr>
                     </thead>
                     <tbody id="reporttime-table-body">
-
-                    <!-- <tr>
-                            <td>
-                            <span class="custom-checkbox">
-                                        <input type="checkbox" name="options[]" value="1">
-                                        <label for="checkbox1"></label>
-                                    </span>
-                            </td>
-                            <td >Stt</td>
-                            <td>86cz79cyx</td>
-                            <td>Task_name</td>
-                            <td>Status</td>
-                            <td>User</td>
-                            <td>Total_time</td>
-                            <td>Hieu Duong</td>
-                            <td>6</td>
-                            <td>Rate</td>
-                            <td><label>2</label></td>
-                        </tr> -->
-                       
                         <!-- Data will be loaded here via AJAX -->
                         <tr>
                             <td colspan="11" class="text-center">Loading data...</td>
