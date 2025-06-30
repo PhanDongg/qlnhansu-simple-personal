@@ -34,7 +34,7 @@ class ReporttimeWeekController extends Controller
     {
         try {
             // Get report_id from request, default to 216 if not provided
-            $reportId = $request->input('report_id', '218');
+            $reportId = $request->input('report_id', '220');
 
             // Try to use the configuration value first, fall back to hardcoded URL if not available
             $baseUrl = config('services.service_site.base_url');
@@ -53,13 +53,14 @@ class ReporttimeWeekController extends Controller
             if ($response->successful()) {
                 //duyệt data trả về từ response
                 $data = $response->json();
-
+               // dd($data['info']['id']);   //220   
                 //response  dạng ['tasks' => [...]], thì:
                 if (isset($data['tasks']) && is_array($data['tasks'])) {
                     foreach ($data['tasks'] as &$task) {
                         // Truy vấn DB lấy spenttime_adjustment theo task_id và username
                         $spenttimeAdjustment = ReporttimeWeek::where('task_id', $task['task_id'])
                             ->where('username', $task['username'])
+                            ->where('report_week_id', $data['info']['id'])
                             ->value('spenttime_adjustment');
                         $task['spenttime_adjustment'] = $spenttimeAdjustment;
                     }

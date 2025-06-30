@@ -153,7 +153,7 @@
                 tableBody1.empty();
 
                 $.each(data, function(index, item) {
-                    var selected = (item.id == 218) ? ' selected' : '';
+                    var selected = (item.id == 220) ? ' selected' : '';
                     var row = '<option value="' + (item.id || '') + '"' + selected + '>' + item.name + '</option>';
                     tableBody1.append(row);
                 });
