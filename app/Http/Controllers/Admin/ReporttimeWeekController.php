@@ -66,9 +66,7 @@ class ReporttimeWeekController extends Controller
                     }
                 }
                 // Trả lại response đã bổ sung
-               // dd($data);
-              // dd($response->json());
-                //return response()->json($response->json());   
+                   //return response()->json($response->json());   
                 return response()->json($data);
             } else {
                 // Log the error for debugging

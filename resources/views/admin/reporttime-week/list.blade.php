@@ -15,10 +15,11 @@
         // Define these functions globally so they can be accessed from inline event handlers
         function Showinput(label) {
             var input = label.nextElementSibling;
+           var label_value = label.textContent;
             if (input && input.type === "text") {
                 input.style.display = "inline";
                 input.focus();
-                input.value="";
+                input.value= label_value;
                 label.style.display = "none";
             }
         }
@@ -182,7 +183,7 @@
                         '</span>' +
                         '</td>' +
                         '<td >' + (index + 1) + '</td>' +
-                        '<td>' + (item.task_id || '') + '</td>' +
+                        '<td><a href="'+item.task_url+ '" target="_blank">' + (item.task_id || '') + '</a></td>' +
                         '<td>' + (item.name || '') + '</td>' +
                         '<td>' + (item.status || '') + '</td>' +
                         '<td>' + (item.username || '') + '</td>' +
@@ -190,7 +191,7 @@
                         '<td>' + (item.user_time || '') + '</td>' +
                         '<td>' + (item.total_time_level || '') + '</td>' +
                         '<td>' + (item.time_rate || '') + '</td>' +
-                        '<td><label onclick="Showinput(this)">' + (parseFloat(item.spenttime_adjustment) || 0).toFixed(2) + '</label><input style="display:none" class="col-lg-8" type="text" maxlength="4" name="adjus" value="' + (parseFloat(item.spenttime_adjustment) || 0).toFixed(2) + '" onblur="Hideinput(this)" /></td>' +
+                        '<td><label onclick="Showinput(this)">' + (parseFloat(item.spenttime_adjustment) || 0).toFixed(2) + '</label><input style="display:none" class="col-lg-8" type="text" maxlength="5" name="adjus" value="' + (parseFloat(item.spenttime_adjustment) || 0).toFixed(2) + '" onblur="Hideinput(this)" /></td>' +
                         '</tr>';
                     tableBody.append(row);
                     // Parse values and handle NaN
