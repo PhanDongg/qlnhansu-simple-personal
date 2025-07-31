@@ -57,15 +57,26 @@ class EmployeePerformanceWeeklyImport implements ToCollection
 
         $userReport = [];
 
+        $levelKeys = [];
+        for ($i = 1; $i <= 5; $i++) {
+            $idx = array_search("Level {$i}", $header);
+            if ($idx !== false) {
+                $levelKeys[] = $idx;
+            }
+        }
+
         foreach ($listData as $item) {
             $userName = $item[$keyOfUserName];
-            $UserTime = $item[$keyOfUserTime];
+            $sumLevels = 0.0;
+            foreach ($levelKeys as $col) {
+                $sumLevels += (float) ($item[$col] ?? 0);
+            }
 
             if (!isset($userReport[$userName])) {
                 $userReport[$userName] = 0;
             }
 
-            $userReport[$userName] += (float)$UserTime;
+            $userReport[$userName] += $sumLevels;
         }
 
         if (empty($userReport)) return;
