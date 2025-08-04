@@ -164,15 +164,6 @@ class DebtPaymentLogProductController extends Controller
         }
     }
 
-    public function edit($id)
-    {
-        //
-    }
-
-    public function update(Request $request)
-    {
-    }
-
     public function destroy($id)
     {
         //
@@ -208,5 +199,60 @@ class DebtPaymentLogProductController extends Controller
             return redirect()->back()->with('notFound', '');
         }
 
+    }
+
+    public function getListDebtPayByCustomerId($customerId)
+    {
+        $debt = Debt::where('customer_id', $customerId)
+            ->where('paid', 0)->get();
+        return response()->json($debt);
+    }
+
+    public function debtAllocation(Request $request)
+    {
+        $debtIds = $request->input('debt');
+
+        if (!empty($debtIds)) {
+            DB::beginTransaction();
+            try {
+                $debtRecords = Debt::whereIn('id', $debtIds)->get();
+                $debtPayInfo = DebtPay::where('id', $request->get('pay_id'))->first();
+
+                $money = $debtPayInfo->money;
+                $totalShare = $debtPayInfo->total_share;
+
+                foreach ($debtRecords as $record) {
+                    if (($money - $record->total_price) < 0) {
+                        DB::rollBack();
+                        return Redirect()->back()->with('Not enough money to pay off debt', '');
+                    }
+
+                    $record->paid = 1;
+                    $record->save();
+
+                    $money -= $record->total_price;
+                    $totalShare += $record->total_price;
+
+                    $item = new ModelsDebtPaymentLogProduct;
+                    $item->debt_pay_id = $request->get('pay_id');
+                    $item->debt_id = $record->id;
+                    $item->money = $record->total_price;
+                    $item->date_log = date("Y-m-d");
+                    $item->save();
+                }
+
+                $debtPayInfo->money = $money;
+                $debtPayInfo->total_share = $totalShare;
+                $debtPayInfo->save();
+
+                DB::commit();
+                return Redirect()->back()->with('shared', '');
+            } catch (\Exception $e) {
+                DB::rollBack();
+                return Redirect()->back()->with('error', 'Đã xảy ra lỗi khi chia nợ: ' . $e->getMessage());
+            }
+        }
+
+        return Redirect()->back()->with('error', 'Không có dữ liệu chia nợ.');
     }
 }

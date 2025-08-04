@@ -160,6 +160,75 @@
                 let _url = "{{ url('/admin/debt-pay/export') }}" + '/' + allids;
                 window.open(_url, '_blank');
             })
+
+            $('.btPaymentStore').click(function (e) {
+                const total = parseFloat($(this).data('totalMoney'));
+                const payId = parseFloat($(this).data('payId'));
+                $('#payId').val(payId);
+                $('#total-money').text(total);
+                const id = $(this).data('customerId');
+                const url = "{{ url('admin/payment/getListDebtPayByCustomerId') }}/" + id;
+
+                $.ajax({
+                    type: 'GET',
+                    url: url,
+                    dataType: 'json',
+                    success(res) {
+                        let html = '';
+                        if (res.length === 0) {
+                            Swal.fire({
+                                icon: 'success',
+                                title: 'Thông Báo',
+                                text: 'Bạn không có khoản nợ nào',
+                            })
+                        } else {
+                            res.forEach(item => {
+                                html += `
+                                <tr>
+                                    <td class="text-center">
+                                        <span class="custom-checkbox">
+                                            <input type="checkbox" class="debt-checkbox" data-price="${item.total_price}" id="checkbox${item.id}" name="debt[]" value="${item.id}">
+                                            <label for="checkbox${item.id}"></label>
+                                        </span>
+                                    </td>
+                                    <td>${item.product_name}</td>
+                                    <td>${item.total_price}</td>
+                                </tr>
+                            `;
+                            });
+                            $('#debt-table-body').html(html);
+                            $('#paymentStore').modal('show');
+                        }
+
+                    },
+                    error(err) {
+                        console.error(err);
+                    }
+                });
+            });
+
+            $(document).on('change', '.debt-checkbox', function () {
+                let currentMoneyEl = $('#total-money');
+                let selected = parseInt($(this).data('price'));
+                let currentMoney = parseInt(currentMoneyEl.text());
+
+                if ($(this).is(':checked')) {
+                    currentMoney -= selected;
+                } else {
+                    currentMoney += selected;
+                }
+
+                if (currentMoney < 0) {
+                    alert("Số tiền bạn chọn vượt quá số tiền hiện có!");
+                    $(this).prop('checked', false);
+                    return;
+                }
+
+                let formatted = Number.isInteger(currentMoney) ? currentMoney : currentMoney.toFixed(2);
+                currentMoneyEl.text(formatted);
+            });
+
+
         });
     </script>
 
@@ -264,6 +333,15 @@
             @if (Session::has('error'))
                 <script>
                     dropError()
+                </script>
+            @endif
+            @if (Session::has('Not enough money to pay off debt'))
+                <script>
+                    Swal.fire({
+                        icon: 'error',
+                        title: 'Lỗi...',
+                        text: 'Không đủ tiền để chia nợ',
+                    })
                 </script>
             @endif
             @if (Session::has('process_success'))
@@ -386,13 +464,21 @@
                                                 </button>
                                             </form>
 
+{{--                                            @if($pay->status == 1 && $pay->money- $pay->total_share != 0 )--}}
+{{--                                            <form action="{{route('payment.store', ['debt_pay_id'=> $pay->id, 'customer_id'=> $pay->customer_id] )}}" method="POST">--}}
+{{--                                                @csrf--}}
+{{--                                                <button class="dt-button buttons-copy btn btn-html5 btn-sm btn-warning btn-options" title="Phân bổ">--}}
+{{--                                                    <i class="fas fa-share-alt"></i>--}}
+{{--                                                </button>--}}
+{{--                                            </form>--}}
+{{--                                            @endif--}}
                                             @if($pay->status == 1 && $pay->money- $pay->total_share != 0 )
-                                            <form action="{{route('payment.store', ['debt_pay_id'=> $pay->id, 'customer_id'=> $pay->customer_id] )}}" method="POST">
-                                                @csrf
-                                                <button class="dt-button buttons-copy btn btn-html5 btn-sm btn-warning btn-options" title="Phân bổ">
+                                                <button class="btPaymentStore dt-button buttons-copy btn btn-html5 btn-sm btn-warning btn-options" title="Phân bổ"
+                                                        data-total-money="{{ number_format($pay->money) }}"
+                                                        data-pay-id="{{ $pay->id }}"
+                                                        data-customer-id="{{ ($pay->customer_id) }}">
                                                     <i class="fas fa-share-alt"></i>
                                                 </button>
-                                            </form>
                                             @endif
                                         </div>
                                     </td>
@@ -412,4 +498,42 @@
 
     </div>
     <!-- END Page Content -->
+    <div class="modal fade" id="paymentStore" tabindex="-1" aria-labelledby="paymentStoreModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="paymentStoreModalLabel">Danh Sách Ghi Nợ</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close">
+                        <i class="fas fa-times"></i>
+                    </button>
+                </div>
+                <form method="POST" action="{{route('debtAllocation')}}">
+                    @csrf
+                    <div class="modal-body">
+
+                        <h3>Tổng Tiền: <span id="total-money"></span></h3>
+                        <input id="payId" type="hidden" name="pay_id" value="0">
+                        <table class="table table-bordered">
+                            <thead>
+                            <tr>
+                                <th style="text-align: center; align-items: center;">
+                                    Lựa chọn
+                                </th>
+                                <th>Sản phẩm</th>
+                                <th>Tổng tiền</th>
+                            </tr>
+                            </thead>
+                            <tbody id="debt-table-body"></tbody>
+                        </table>
+
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Đóng</button>
+                        <button type="submit" class="btn btn-primary">Phân Bổ</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
 @endsection
+

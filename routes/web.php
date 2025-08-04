@@ -168,6 +168,8 @@ Route::group(['prefix' => 'admin'], function () {
         Route::resource('payment', DebtPaymentLogProductController::class);
         Route::group(['prefix' => 'payment'], function (): void {
             Route::post('/drop', [DebtPaymentLogProductController::class, 'dropAjax'])->name('debtPaymentDropAjax');
+            Route::get('/getListDebtPayByCustomerId/{customerId}', [DebtPaymentLogProductController::class, 'getListDebtPayByCustomerId'])->name('getListDebtPayByCustomerId');
+            Route::post('/DebtAllocation', [DebtPaymentLogProductController::class, 'debtAllocation'])->name('debtAllocation');
         });
 
         Route::post('send-and-save', [SendMailController::class, 'sendAndSave'])->name('sendAndSave');
