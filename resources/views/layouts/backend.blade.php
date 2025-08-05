@@ -448,7 +448,7 @@
                             <li class="nav-main-item {{  ($req == 'debt.index') || ($req == 'debt.create') ? ' open' : '' }}">
                                 <a class="nav-main-link nav-main-link-submenu" data-toggle="submenu" aria-haspopup="true" aria-expanded="true" href="#">
                                     <i class="nav-main-link-icon fas fa-credit-card"></i>
-                                    <span class="nav-main-link-name">Ghi nợ</span>
+                                    <span class="nav-main-link-name">Khoản phải trả </span>
                                 </a>
                                 <ul class="nav-main-submenu">
                                     <li class="nav-main-item">
@@ -470,7 +470,7 @@
                             <li class="nav-main-item {{  ($req  == 'debt-pay.index') || ($req == 'debt-pay.create') ? ' open' : '' }}">
                                 <a class="nav-main-link nav-main-link-submenu" data-toggle="submenu" aria-haspopup="true" aria-expanded="true" href="#">
                                     <i class="nav-main-link-icon fab fa-paypal"></i>
-                                    <span class="nav-main-link-name">Trả nợ</span>
+                                    <span class="nav-main-link-name">Nhật ký thanh toán</span>
                                 </a>
                                 <ul class="nav-main-submenu">
                                     <li class="nav-main-item">

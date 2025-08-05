@@ -290,8 +290,8 @@
                                         <label for="">Hình thức thanh toán</label><br>
                                         <select name="search_pay_type" id="potential" class="orderby form-control" ">
                                             <option @if( old('search_pay_type',request()->search_pay_type) == null) selected @endif value="">---Lựa chọn hình thức thanh toán ---</option>
-                                            <option @if( old('search_pay_type',request()->search_pay_type) != null && old('search_pay_type',request()->search_pay_type) == 0) selected @endif value="0">Trực tiếp</option>
-                                            <option @if(old('search_pay_type',request()->search_pay_type) == 1) selected @endif value="1">Trực tuyến</option>
+                                            <option @if( old('search_pay_type',request()->search_pay_type) != null && old('search_pay_type',request()->search_pay_type) == 0) selected @endif value="0">Tiền mặt</option>
+                                            <option @if(old('search_pay_type',request()->search_pay_type) == 1) selected @endif value="1">Chuyển khoản</option>
                                         </select>
                                     </div>
                                 </div>
@@ -446,7 +446,7 @@
                                       {{ number_format($pay->total_share) }}
                                     </td>
                                     <td>
-                                        {{ $pay->pay_type == 1 ? 'Trực tuyến' : 'Trực tiếp' }}
+                                        {{ $pay->pay_type == 1 ? 'Chuyển khoản' : 'Tiền mặt' }}
                                     </td>
                                     <td>
                                         {{ date('d/m/Y', strtotime($pay->pay_date)) }}

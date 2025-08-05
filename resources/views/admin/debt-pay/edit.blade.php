@@ -155,8 +155,8 @@
                         <label for="exampleInputEmail1" class="form-label"> Hình thức thanh toán <span
                                 class="text-danger">*</span></label>
                         <select name="pay_type" tabindex="5" class="form-control">
-                            <option @if ($pay->pay_type == 0) selected @endif value="0">Thanh toán trực tiếp</option>
-                            <option @if ($pay->pay_type == 1) selected @endif value="1">Thanh toán trực tuyến </option>
+                            <option @if ($pay->pay_type == 0) selected @endif value="0">Tiền mặt</option>
+                            <option @if ($pay->pay_type == 1) selected @endif value="1">Chuyển khoản</option>
                         </select>
                         <div id="emailHelp" class="form-text">
                             <span style="color: red">

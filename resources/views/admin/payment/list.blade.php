@@ -102,7 +102,7 @@
                                     </td>
 
                                     <td>
-                                        {{ $payment->debtPay->pay_type == 1 ? "Thanh toán trực tuyến" : "Thanh toán trực tiếp" }}
+                                        {{ $payment->debtPay->pay_type == 1 ? "Chuyển khoản" : "Tiền mặt" }}
                                     </td>
 
                                     <td>

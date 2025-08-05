@@ -73,7 +73,7 @@
         <div class="content content-full">
             <div class="d-flex flex-column flex-sm-row justify-content-sm-between align-items-sm-center">
                 <h1 class="flex-sm-fill h3 my-2">
-                    Khách hàng trả nợ
+                    Khách hàng thanh toán
                 </h1>
                 <a class="dt-button buttons-copy btn btn-html5 btn-sm btn-primary"
                 href="{{ route('debt-pay.index') }}" title="Trở về trang chủ">
@@ -131,10 +131,10 @@
                                 <label for="example-text-input">Hình thức thanh toán<span class="text-danger">*</span></label>
                                  <select name="pay_type" tabindex="5" class="form-control" required>
                                     <option value="0">
-                                       Thanh toán trực tiếp
+                                       Tiền mặt
                                     </option>
                                     <option value="1">
-                                       Thanh toán trực tuyến
+                                       Chuyển khoản
                                     </option>
                                     </select>
                             </div>
