@@ -162,10 +162,10 @@
             })
 
             $('.btPaymentStore').click(function (e) {
-                const total = parseFloat($(this).data('totalMoney'));
+                const rawValue = $(this).data('totalMoney');
                 const payId = parseFloat($(this).data('payId'));
                 $('#payId').val(payId);
-                $('#total-money').text(total);
+                $('#total-money').text(rawValue);
                 const id = $(this).data('customerId');
                 const url = "{{ url('admin/payment/getListDebtPayByCustomerId') }}/" + id;
 
@@ -192,7 +192,11 @@
                                         </span>
                                     </td>
                                     <td>${item.product_name}</td>
-                                    <td>${item.total_price}</td>
+                                    <td>${
+                                    item.total_price
+                                        .toString()
+                                        .replace(/\B(?=(\d{3})+(?!\d))/g, ',')
+                                }</td>
                                 </tr>
                             `;
                             });
@@ -208,9 +212,13 @@
             });
 
             $(document).on('change', '.debt-checkbox', function () {
-                let currentMoneyEl = $('#total-money');
-                let selected = parseInt($(this).data('price'));
-                let currentMoney = parseInt(currentMoneyEl.text());
+                const currentMoneyEl = $('#total-money');
+
+                const rawText = currentMoneyEl.text();
+                const cleanedText = rawText.replace(/,/g, '');
+
+                const selected = parseInt($(this).data('price'), 10);
+                let currentMoney = parseInt(cleanedText, 10);
 
                 if ($(this).is(':checked')) {
                     currentMoney -= selected;
@@ -219,15 +227,19 @@
                 }
 
                 if (currentMoney < 0) {
-                    alert("Số tiền bạn chọn vượt quá số tiền hiện có!");
+                    Swal.fire({
+                        icon: 'error',
+                        title: 'Thông Báo',
+                        text: 'Số tiền bạn chọn vượt quá số tiền hiện có!',
+                    })
                     $(this).prop('checked', false);
                     return;
                 }
 
-                let formatted = Number.isInteger(currentMoney) ? currentMoney : currentMoney.toFixed(2);
+                const formatted = currentMoney.toLocaleString('en-US');
+
                 currentMoneyEl.text(formatted);
             });
-
 
         });
     </script>
@@ -472,7 +484,7 @@
 {{--                                                </button>--}}
 {{--                                            </form>--}}
 {{--                                            @endif--}}
-                                            @if($pay->status == 1 && $pay->money- $pay->total_share != 0 )
+                                            @if($pay->status == 1)
                                                 <button class="btPaymentStore dt-button buttons-copy btn btn-html5 btn-sm btn-warning btn-options" title="Phân bổ"
                                                         data-total-money="{{ number_format($pay->money) }}"
                                                         data-pay-id="{{ $pay->id }}"
@@ -511,7 +523,7 @@
                     @csrf
                     <div class="modal-body">
 
-                        <h3>Tổng Tiền: <span id="total-money"></span></h3>
+                        <h3>Số tiền cần phân bổ: <span id="total-money"></span></h3>
                         <input id="payId" type="hidden" name="pay_id" value="0">
                         <table class="table table-bordered">
                             <thead>
@@ -520,7 +532,7 @@
                                     Lựa chọn
                                 </th>
                                 <th>Sản phẩm</th>
-                                <th>Tổng tiền</th>
+                                <th>Tổng tiền (VNĐ)</th>
                             </tr>
                             </thead>
                             <tbody id="debt-table-body"></tbody>
