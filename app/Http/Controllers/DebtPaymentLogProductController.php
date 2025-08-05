@@ -210,17 +210,21 @@ class DebtPaymentLogProductController extends Controller
 
     public function debtAllocation(Request $request)
     {
-        $debtIds = $request->input('debt');
+        $debts = $request->input('debt');
+        $debtIdsType1 = collect($debts)->where('type', '1')->pluck('id')->all();
+        $debtIdsType2 = collect($debts)->where('type', '2')->pluck('id')->all();
 
-        if (!empty($debtIds)) {
-            DB::beginTransaction();
-            try {
-                $debtRecords = Debt::whereIn('id', $debtIds)->get();
-                $debtPayInfo = DebtPay::where('id', $request->get('pay_id'))->first();
+        if(!empty($debtIdsType2) && sizeof($debtIdsType2) > 1){
+            return Redirect()->back()->with('Not enough money to pay off debt', '');
+        }
 
-                $money = $debtPayInfo->money;
-                $totalShare = $debtPayInfo->total_share;
-
+        DB::beginTransaction();
+        try {
+            $debtPayInfo = DebtPay::where('id', $request->get('pay_id'))->first();
+            $money = $debtPayInfo->money - $debtPayInfo->total_share;
+            $totalShare = $debtPayInfo->total_share;
+            if (!empty($debtIdsType1)) {
+                $debtRecords = Debt::whereIn('id', $debtIdsType1)->get();
                 foreach ($debtRecords as $record) {
                     if (($money - $record->total_price) < 0) {
                         DB::rollBack();
@@ -240,18 +244,33 @@ class DebtPaymentLogProductController extends Controller
                     $item->date_log = date("Y-m-d");
                     $item->save();
                 }
-
-                $debtPayInfo->money = $money;
-                $debtPayInfo->total_share = $totalShare;
-                $debtPayInfo->save();
-
-                DB::commit();
-                return Redirect()->back()->with('shared', '');
-            } catch (\Exception $e) {
-                DB::rollBack();
-                return Redirect()->back()->with('error', 'Đã xảy ra lỗi khi chia nợ: ' . $e->getMessage());
             }
+
+            if(!empty($debtIdsType2)){
+                $debt2Record = Debt::where('id', $debtIdsType2[0])->first();
+                if (!empty($debt2Record) && $debt2Record->total_price > $money) {
+                    $totalShare += $money;
+
+                    $item = new ModelsDebtPaymentLogProduct;
+                    $item->debt_pay_id = $request->get('pay_id');
+                    $item->debt_id = $debt2Record->id;
+                    $item->money = $money;
+                    $item->date_log = date("Y-m-d");
+                    $item->save();
+                }
+            }
+
+            $debtPayInfo->total_share = $totalShare;
+            $debtPayInfo->save();
+
+            DB::commit();
+            return Redirect()->back()->with('shared', '');
+        } catch (\Exception $e) {
+            DB::rollBack();
+            dd($e->getMessage());
+            return Redirect()->back()->with('error', 'Đã xảy ra lỗi khi chia nợ: ' . $e->getMessage());
         }
+
 
         return Redirect()->back()->with('error', 'Không có dữ liệu chia nợ.');
     }

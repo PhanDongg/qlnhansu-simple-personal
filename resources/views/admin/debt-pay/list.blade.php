@@ -161,6 +161,7 @@
                 window.open(_url, '_blank');
             })
 
+            var leftover = 0;
             $('.btPaymentStore').click(function (e) {
                 const rawValue = $(this).data('totalMoney');
                 const payId = parseFloat($(this).data('payId'));
@@ -182,25 +183,42 @@
                                 text: 'Bạn không có khoản nợ nào',
                             })
                         } else {
-                            res.forEach(item => {
+                            res.forEach((item, index) => {
+                                const type = 1;
+
                                 html += `
-                                <tr>
-                                    <td class="text-center">
-                                        <span class="custom-checkbox">
-                                            <input type="checkbox" class="debt-checkbox" data-price="${item.total_price}" id="checkbox${item.id}" name="debt[]" value="${item.id}">
-                                            <label for="checkbox${item.id}"></label>
-                                        </span>
+                            <tr>
+                                <td class="text-center">
+                                    <span class="custom-checkbox">
+                                        <input
+                                          type="checkbox"
+                                          class="debt-checkbox"
+                                          data-price="${item.total_price}"
+                                          id="checkbox${item.id}"
+                                          name="debt[${index}][id]"
+                                          data-type="1"
+                                          value="${item.id}"
+                                        >
+                                        <label for="checkbox${item.id}"></label>
+
+                                        <input
+                                          class="debt-type"
+                                          type="hidden"
+                                          name="debt[${index}][type]"
+                                          value="${type}"
+                                        >
+                                    </span>
                                     </td>
                                     <td>${item.product_name}</td>
                                     <td>${
-                                    item.total_price
-                                        .toString()
-                                        .replace(/\B(?=(\d{3})+(?!\d))/g, ',')
-                                }</td>
-                                </tr>
-                            `;
+                                        item.total_price
+                                            .toString()
+                                            .replace(/\B(?=(\d{3})+(?!\d))/g, ',')
+                                    }</td>
+                                </tr>`;
                             });
                             $('#debt-table-body').html(html);
+                            leftover = 0;
                             $('#paymentStore').modal('show');
                         }
 
@@ -212,33 +230,52 @@
             });
 
             $(document).on('change', '.debt-checkbox', function () {
-                const currentMoneyEl = $('#total-money');
+                const $moneyEl   = $('#total-money');
+                const rawText    = $moneyEl.text().replace(/,/g, '');
+                let currentMoney = parseInt(rawText, 10);
 
-                const rawText = currentMoneyEl.text();
-                const cleanedText = rawText.replace(/,/g, '');
+                const selected   = parseInt($(this).data('price'), 10);
 
-                const selected = parseInt($(this).data('price'), 10);
-                let currentMoney = parseInt(cleanedText, 10);
-
-                if ($(this).is(':checked')) {
-                    currentMoney -= selected;
-                } else {
-                    currentMoney += selected;
-                }
-
-                if (currentMoney < 0) {
+                if(currentMoney === 0 && $(this).is(':checked')){
                     Swal.fire({
                         icon: 'error',
                         title: 'Thông Báo',
-                        text: 'Số tiền bạn chọn vượt quá số tiền hiện có!',
-                    })
+                        text: 'Bạn không thể phân bố',
+                    });
                     $(this).prop('checked', false);
                     return;
                 }
 
-                const formatted = currentMoney.toLocaleString('en-US');
+                if ($(this).is(':checked')) {
+                    if (selected > currentMoney) {
+                        leftover       = currentMoney;
+                        currentMoney   = 0;
+                        $(this).attr('data-type', '2');
+                        Swal.fire({
+                            icon: 'warning',
+                            title: 'Thông Báo',
+                            text: 'Bạn chỉ phân bổ được phần còn lại!',
+                        });
+                    } else {
+                        currentMoney -= selected;
+                        $(this).attr('data-type', '1');
+                        $(this).removeData('leftover');
+                    }
+                } else {
+                    if ($(this).attr('data-type') === '2') {
+                        currentMoney += leftover;
+                        leftover = 0;
+                    } else {
+                        currentMoney += selected;
+                    }
+                    $(this).attr('data-type', '1');
+                }
+                const newType = $(this).attr('data-type');
+                $(this).closest('span.custom-checkbox')
+                    .find('input.debt-type')
+                    .val(newType);
 
-                currentMoneyEl.text(formatted);
+                $moneyEl.text(currentMoney.toLocaleString('en-US'));
             });
 
         });
@@ -484,9 +521,9 @@
 {{--                                                </button>--}}
 {{--                                            </form>--}}
 {{--                                            @endif--}}
-                                            @if($pay->status == 1)
+                                            @if($pay->status == 1 && $pay->money- $pay->total_share != 0 )
                                                 <button class="btPaymentStore dt-button buttons-copy btn btn-html5 btn-sm btn-warning btn-options" title="Phân bổ"
-                                                        data-total-money="{{ number_format($pay->money) }}"
+                                                        data-total-money="{{ number_format($pay->money- $pay->total_share) }}"
                                                         data-pay-id="{{ $pay->id }}"
                                                         data-customer-id="{{ ($pay->customer_id) }}">
                                                     <i class="fas fa-share-alt"></i>
