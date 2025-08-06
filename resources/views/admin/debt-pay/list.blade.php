@@ -283,9 +283,12 @@
             const payments = JSON.parse( document.getElementById('debt_payment_money'+id).value)
             let row = ""
             let total = 0
+
             payments.map((element, index) => {
+                const [year, month, day] = element.date_log.split('-');
+                const formattedDate = `${day}/${month}/${year}`;
                 let money = element.money.toLocaleString('en-US', { style: 'decimal' });
-                row += "<tr><td>" + (index + 1) + "</td> <td>" + element.debt.product_name + "</td> <td>" + element.date_log + "</td> <td class='text-right'>" + money +  "</td> </tr> "
+                row += "<tr><td>" + (index + 1) + "</td> <td>" + element.debt.product_name + "</td> <td>" + formattedDate + "</td> <td class='text-right'>" + money +  "</td> </tr> "
                 total += element.money
             });
             total = total.toLocaleString('en-US', { style: 'decimal' });
@@ -486,7 +489,7 @@
                                     <td class="text-center">{{ number_format($index + 1) }}</td>
 
                                     <td class="">
-                                        {{ $pay->name }}
+                                        {{ $pay->customer->name }}
                                     </td>
                                     <td class="d-none d-sm-table-cell">
                                       {{ number_format($pay->money) }}
@@ -614,7 +617,7 @@
             <div class="modal-content">
                 <!-- Modal Header -->
                 <div class="modal-header">
-                    <h4 class="modal-title">Lịch sử thanh toán</h4>
+                    <h4 class="modal-title">Lịch sử phân bổ</h4>
                     <button type="button" class="close" data-dismiss="modal" title="Đóng">&times;</button>
                 </div>
                 <!-- Modal body -->

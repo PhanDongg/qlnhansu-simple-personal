@@ -58,17 +58,17 @@ class DebtController extends Controller
             $send_mail = true;
         }
 
-        $debts = Debt::with('customer')
+        $debts = Debt::with('customer','debtPaymentLogProduct.debtPay')
             ->whereHas('customer', function ($query) use ($search_name) {
                 $query->filterWhere('id', '=', $search_name);
-            }) //filter where thay cho việc check if end_date có giá trị hay ko
+            })
             ->filterWhere('pay_type', '=', $pay_type)
             ->filterWhere('status', '=', $status)
             ->filterWhere('paid', '=', $paid)
             ->filterWhere('start_date', '>=', $start_date)
             ->filterWhere('start_date', '<=', $end_date)
             ->orderBy('id', 'desc')
-            ->paginate(env('LIMIT_RECORD_PAGE', 20)); // Xử lý phân trang
+            ->paginate(env('LIMIT_RECORD_PAGE', 20));
         $customers = Customer::take(env('LIMIT_RECORD_PAGE', 10))->get();
         return view('admin.debts.list')->with(['debts' => $debts, 'customers' => $customers, 'send_mail' => $send_mail, 'search_name' => $search_name]);
         //

@@ -40,13 +40,19 @@
             const payments = JSON.parse( document.getElementById('debt_payment_money'+id).value)
             let row = ""
             let total = 0
+            let customerName = document.getElementById('debt_payment_money'+id).dataset.customerName;
             payments.map(element => {
-                let money = element.money.toLocaleString('it-IT', {style : 'currency', currency : 'VND'});
-                row += "<tr> <td>" + element.date_log + "</td> <td>" + money +  "</td> <td><button onclick='dropAjax("+element.id +")' class='btn btn-danger' title='Xóa'>Xóa </button></td> </tr> "
+                const [year, month, day] = element.date_log.split('-');
+                const formattedDate = `${day}/${month}/${year}`;
+                let money = element.money.toLocaleString('en-US', { style: 'decimal' });
+
+                let pay_type = element.debt_pay.pay_type == 1 ? 'Chuyển khoản' : 'Tiền mặt'
+
+                row += "<tr><td>" + customerName +" - "+ pay_type + "</td> <td>" + formattedDate + "</td> <td>" + money +  "</td> <td><button onclick='dropAjax("+element.id +")' class='btn btn-danger' title='Xóa'>Xóa </button></td> </tr> "
                 total += element.money
             });
-            total = total.toLocaleString('it-IT', {style : 'currency', currency : 'VND'});
-            document.getElementById('modal_content').innerHTML = row + "<tr><td >Tổng tiền: </td>  <td colspan='2'> "+total + "</td></tr>"
+            total = total.toLocaleString('en-US', { style: 'decimal' });
+            document.getElementById('modal_content').innerHTML = row + "<tr><td >Tổng tiền: </td>  <td class='text-right' colspan='3'> "+total + "</td></tr>"
             document.getElementById('modal-view-details').innerHTML = '<a class="dt-button buttons-copy btn btn-html5 btn-primary table-btn" title="Xem chi tiết" href="'+url+'">Xem chi tiết</a>'
         }
     </script>
@@ -279,7 +285,7 @@
 
         <!-- The Modal -->
         <div class="modal" id="details_modal">
-            <div class="modal-dialog">
+            <div class="modal-dialog modal-dialog-centered modal-lg">
                 <div class="modal-content">
                 <!-- Modal Header -->
                 <div class="modal-header">
@@ -292,6 +298,9 @@
                         <table class="table table-bordered table-striped table-vcenter ">
                             <thead>
                                 <tr>
+                                    <th>
+                                        Phân bổ từ
+                                    </th>
                                     <th>
                                         Ngày trả
                                     </th>
@@ -495,7 +504,7 @@
                                 </td>
                                 <td>
                                     {{  number_format($debt->debtPaymentLogProduct->sum('money')) }}
-                                    <input type="hidden" id="debt_payment_money{{$debt->id}}" value="{{$debt->debtPaymentLogProduct}}" />
+                                    <input type="hidden" id="debt_payment_money{{$debt->id}}" value="{{$debt->debtPaymentLogProduct}}" data-customer-name="{{ $debt->customer->name }}"/>
                                 </td>
                                 <td>
                                     {!! $debt->paid == 0 ? '<span class="badge badge-warning"> Chưa hoàn thành</span>' : '<span class="badge badge-success"> Đã hoàn thành</span>' !!}
