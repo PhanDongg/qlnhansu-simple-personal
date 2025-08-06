@@ -284,12 +284,12 @@
             let row = ""
             let total = 0
             payments.map((element, index) => {
-                let money = element.money.toLocaleString('it-IT', {style : 'currency', currency : 'VND'});
-                row += "<tr><td>" + (index + 1) + "</td> <td>" + element.debt.product_name + "</td> <td>" + element.date_log + "</td> <td>" + money +  "</td> </tr> "
+                let money = element.money.toLocaleString('en-US', { style: 'decimal' });
+                row += "<tr><td>" + (index + 1) + "</td> <td>" + element.debt.product_name + "</td> <td>" + element.date_log + "</td> <td class='text-right'>" + money +  "</td> </tr> "
                 total += element.money
             });
-            total = total.toLocaleString('it-IT', {style : 'currency', currency : 'VND'});
-            document.getElementById('modal_content').innerHTML = row + "<tr><td >Tổng tiền: </td>  <td colspan='3'> "+total + "</td></tr>"
+            total = total.toLocaleString('en-US', { style: 'decimal' });
+            document.getElementById('modal_content').innerHTML = row + "<tr><td >Tổng tiền: </td>  <td colspan='3' class='text-right'> "+total + "</td></tr>"
         }
     </script>
 
@@ -632,8 +632,8 @@
                                 <th>
                                     Ngày phân bổ
                                 </th>
-                                <th>
-                                    Số tiền phân bổ
+                                <th class="text-right">
+                                    Số tiền phân bổ (VNĐ)
                                 </th>
                             </tr>
                             </thead>
