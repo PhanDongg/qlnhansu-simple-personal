@@ -50,13 +50,7 @@ class DebtPayController extends Controller
         $pay_type = $request->search_pay_type;
         $pay_from = $request->from;
         $pay_to = $request->to;
-        $search_data = DB::table('customers')
-            ->join(
-                'debt_pays',
-                'customers.id',
-                '=',
-                'customer_id'
-            );
+        $search_data = DebtPay::with(['customer', 'debtPaymentLogProduct.debt']);
         if ($search_name) {
             $search_data = $search_data->where('customers.id',  $search_name);
         }

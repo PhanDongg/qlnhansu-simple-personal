@@ -279,6 +279,18 @@
             });
 
         });
+        function onLoad(id) {
+            const payments = JSON.parse( document.getElementById('debt_payment_money'+id).value)
+            let row = ""
+            let total = 0
+            payments.map((element, index) => {
+                let money = element.money.toLocaleString('it-IT', {style : 'currency', currency : 'VND'});
+                row += "<tr><td>" + (index + 1) + "</td> <td>" + element.debt.product_name + "</td> <td>" + element.date_log + "</td> <td>" + money +  "</td> </tr> "
+                total += element.money
+            });
+            total = total.toLocaleString('it-IT', {style : 'currency', currency : 'VND'});
+            document.getElementById('modal_content').innerHTML = row + "<tr><td >Tổng tiền: </td>  <td colspan='3'> "+total + "</td></tr>"
+        }
     </script>
 
 
@@ -480,7 +492,18 @@
                                       {{ number_format($pay->money) }}
                                     </td>
                                     <td class="d-none d-sm-table-cell">
-                                      {{ number_format($pay->total_share) }}
+                                        {{ number_format($pay->total_share) }}
+                                        @if(number_format($pay->total_share)>0)
+                                            <a class="dt-button buttons-copy btn btn-html5 btn-sm btn-warning table-btn details btn-options " title="Xem nhanh"
+                                               data-target="#details_modal" data-toggle="modal"
+                                               onclick="onLoad({{$pay->id}})" title="details">
+                                                <i class="fas fa-info-circle"></i>
+                                            </a>
+
+                                            <input type="hidden" id="debt_payment_money{{$pay->id}}"
+                                                   value="{{ $pay->debtPaymentLogProduct }}"
+                                            />
+                                        @endif
                                     </td>
                                     <td>
                                         {{ $pay->pay_type == 1 ? 'Chuyển khoản' : 'Tiền mặt' }}
@@ -581,6 +604,51 @@
                         <button type="submit" class="btn btn-primary">Phân Bổ</button>
                     </div>
                 </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- The Modal -->
+    <div class="modal" id="details_modal">
+        <div class="modal-dialog modal-dialog-centered modal-lg">
+            <div class="modal-content">
+                <!-- Modal Header -->
+                <div class="modal-header">
+                    <h4 class="modal-title">Lịch sử thanh toán</h4>
+                    <button type="button" class="close" data-dismiss="modal" title="Đóng">&times;</button>
+                </div>
+                <!-- Modal body -->
+                <div class="modal-body">
+                    <div class="table-responsive">
+                        <table class="table table-bordered table-striped table-vcenter ">
+                            <thead>
+                            <tr>
+                                <th>
+                                    STT
+                                </th>
+                                <th>
+                                    Tên mặt hàng
+                                </th>
+                                <th>
+                                    Ngày phân bổ
+                                </th>
+                                <th>
+                                    Số tiền phân bổ
+                                </th>
+                            </tr>
+                            </thead>
+                            <tbody id="modal_content">
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+                <!-- Modal footer -->
+                <div class="modal-footer">
+                    <div id="modal-view-details">
+
+                    </div>
+                    <button type="button" class="btn btn-danger" data-dismiss="modal" title="Đóng">Đóng</button>
+                </div>
             </div>
         </div>
     </div>
