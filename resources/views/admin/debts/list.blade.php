@@ -46,9 +46,14 @@
                 const formattedDate = `${day}/${month}/${year}`;
                 let money = element.money.toLocaleString('en-US', { style: 'decimal' });
 
-                let pay_type = element.debt_pay.pay_type == 1 ? 'Chuyển khoản' : 'Tiền mặt'
+                const [year1, month1, day1] = element.debt_pay.pay_date.split('-');
+                const formattedDate1 = `${day1}/${month1}/${year1}`;
 
-                row += "<tr><td>" + customerName +" - "+ pay_type + "</td> <td>" + formattedDate + "</td> <td>" + money +  "</td> <td><button onclick='dropAjax("+element.id +")' class='btn btn-danger' title='Xóa'>Xóa </button></td> </tr> "
+                let pay_type = element.debt_pay.pay_type == 1 ? 'Chuyển khoản' : 'Tiền mặt';
+                debtPayMon =  element.debt_pay.money.toLocaleString('en-US', { style: 'decimal' })
+
+                row += "<tr><td>" + customerName +" - "+ pay_type + " - " + formattedDate1 + " -["+debtPayMon +" VNĐ]"+
+                    "</td> <td>" + formattedDate + "</td> <td>" + money +  "</td> <td class='text-right'><button onclick='dropAjax("+element.id +")' class='btn btn-danger' title='Xóa'>Xóa </button></td> </tr> "
                 total += element.money
             });
             total = total.toLocaleString('en-US', { style: 'decimal' });
