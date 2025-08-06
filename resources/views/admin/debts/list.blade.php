@@ -299,10 +299,10 @@
                             <thead>
                                 <tr>
                                     <th>
-                                        Phân bổ từ
+                                        Nguồn phân bổ
                                     </th>
                                     <th>
-                                        Ngày trả
+                                        Ngày phân bổ
                                     </th>
                                     <th>
                                         Số tiền (VNĐ)
