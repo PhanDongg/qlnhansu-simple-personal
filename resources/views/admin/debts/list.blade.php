@@ -290,7 +290,7 @@
 
         <!-- The Modal -->
         <div class="modal" id="details_modal">
-            <div class="modal-dialog modal-dialog-centered modal-lg">
+            <div class="modal-dialog modal-dialog-centered modal-xl">
                 <div class="modal-content">
                 <!-- Modal Header -->
                 <div class="modal-header">
