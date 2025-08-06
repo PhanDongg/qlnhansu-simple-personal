@@ -57,7 +57,14 @@
                 total += element.money
             });
             total = total.toLocaleString('en-US', { style: 'decimal' });
-            document.getElementById('modal_content').innerHTML = row + "<tr><td >Tổng tiền: </td>  <td class='text-right' colspan='3'> "+total + "</td></tr>"
+            row += `
+      <tr>
+        <td colspan="2" style="border-right: none">Tổng tiền:</td>
+        <td class="text-right" style="border-right: none;border-left: none;">${total}</td>
+        <td style="border-left: none;"></td>
+      </tr>`;
+
+            document.getElementById('modal_content').innerHTML = row;
             document.getElementById('modal-view-details').innerHTML = '<a class="dt-button buttons-copy btn btn-html5 btn-primary table-btn" title="Xem chi tiết" href="'+url+'">Xem chi tiết</a>'
         }
     </script>
