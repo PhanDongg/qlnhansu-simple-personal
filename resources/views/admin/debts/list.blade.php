@@ -53,7 +53,7 @@
                 debtPayMon =  element.debt_pay.money.toLocaleString('en-US', { style: 'decimal' })
 
                 row += "<tr><td>" + customerName +" - "+ pay_type + " - " + formattedDate1 + " -["+debtPayMon +" VNĐ]"+
-                    "</td> <td>" + formattedDate + "</td> <td>" + money +  "</td> <td class='text-right'><button onclick='dropAjax("+element.id +")' class='btn btn-danger' title='Xóa'>Xóa </button></td> </tr> "
+                    "</td> <td>" + formattedDate + "</td> <td class='text-right'>" + money +  "</td> <td class='text-right'><button onclick='dropAjax("+element.id +")' class='btn btn-danger' title='Xóa'>Xóa </button></td> </tr> "
                 total += element.money
             });
             total = total.toLocaleString('en-US', { style: 'decimal' });
@@ -316,7 +316,7 @@
                                     <th>
                                         Ngày phân bổ
                                     </th>
-                                    <th>
+                                    <th class="text-right">
                                         Số tiền (VNĐ)
                                     </th>
                                     <th>
